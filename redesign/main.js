@@ -46,6 +46,8 @@ if (motionOK && 'IntersectionObserver' in window) {
     ['#about .sec-head'], ['.about-text', '.about-facts > div'],
     ['#team .sec-head'], ['.group-co'], ['.person'],
     ['#contact .sec-head'], ['.contact-info', '.office'],
+    // Service subpages.
+    ['.svc-sec .sec-head'], ['.svc-handle li'], ['.svc-sits li'], ['.svc-you', '.svc-we'], ['.svc-notes li'], ['.svc-q'],
   ];
   const targets = [];
   groups.forEach((sels) => {
