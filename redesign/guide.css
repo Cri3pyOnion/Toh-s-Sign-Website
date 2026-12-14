@@ -1,0 +1,112 @@
+/* Compliance guides (MIDA, MITI, DOSH, DOE), on top of styles.css and service.css.
+ * Same colours as the rest of the site: white page, navy type, one amber action, light blue bands.
+ * Layout: the guide on the left, a side column on the right that stays in view (page contents and a
+ * contact card). On phones the side column folds away and a WhatsApp bar sits at the bottom. */
+
+/* ---------- Intro ---------- */
+.gd-hero { padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 88px); border-bottom: 1px solid var(--color-rule); }
+.gd-eyebrow { margin-bottom: var(--space-md); color: var(--color-brand); }
+.gd-eyebrow::before { content: ""; display: inline-block; vertical-align: middle; width: 24px; height: 2px; margin-right: 10px; background: var(--color-accent); }
+.gd-title { max-width: 22ch; font-size: clamp(2.25rem, 3.4vw + 0.75rem, 4rem); line-height: 1.05; letter-spacing: -0.04em; color: var(--color-brand); }
+.gd-lead { margin-top: var(--space-lg); max-width: 62ch; }
+.gd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+
+/* ---------- Body: guide + side column ---------- */
+.gd-body { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: clamp(40px, 6vw, 96px); align-items: start; padding-block: clamp(48px, 6vw, 88px); }
+.gd-main { display: grid; gap: clamp(48px, 6vw, 80px); min-width: 0; }
+.gd-sec { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.gd-sec h2 { font-size: clamp(1.625rem, 1.4vw + 1rem, 2.25rem); letter-spacing: -0.03em; margin-bottom: var(--space-lg); }
+.gd-prose { display: grid; gap: var(--space-md); max-width: 68ch; color: var(--color-ink-2); line-height: 1.65; }
+.gd-prose strong { color: var(--color-ink); font-weight: 600; }
+
+/* Who needs it: amber markers. */
+.gd-who { display: grid; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; max-width: 68ch; }
+.gd-who li { position: relative; padding-left: 28px; color: var(--color-ink); line-height: 1.55; }
+.gd-who li::before { content: ""; position: absolute; left: 4px; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+
+/* What we help with: ticked rows on hairlines. */
+.gd-help { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); list-style: none; margin: 0; padding: 0; }
+.gd-help li { display: flex; align-items: flex-start; gap: var(--space-sm); padding: 14px 0; border-bottom: 1px solid var(--color-rule-strong); color: var(--color-ink); line-height: 1.45; }
+.gd-help li:nth-child(-n + 2) { border-top: 1px solid var(--color-rule-strong); }
+.gd-help .ico { margin-top: 2px; color: var(--color-brand); stroke-width: 2.25; }
+
+/* Documents to prepare: a checklist on a light blue panel. */
+.gd-docs { padding: clamp(20px, 3vw, 32px); border-radius: var(--r); background: oklch(93.5% 0.04 258); }
+.gd-docs-group + .gd-docs-group { margin-top: var(--space-lg); }
+.gd-docs-title { margin-bottom: var(--space-sm); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-brand); }
+.gd-doc-list { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.gd-doc { display: flex; align-items: flex-start; gap: var(--space-sm); padding: 12px 14px; border-radius: var(--r-sm); background: #fff; line-height: 1.45; color: var(--color-ink); }
+.gd-doc input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--color-brand); cursor: pointer; }
+.gd-doc label { cursor: pointer; }
+.gd-doc:has(input:checked) label { color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-rule-strong); }
+.gd-docs-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-lg); }
+.gd-docs-count { font-size: var(--text-sm); color: var(--color-ink-2); }
+.gd-docs-foot[hidden] { display: none; }
+
+/* Process: numbered steps on a vertical line. */
+.gd-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.gd-step { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--space-lg); padding-bottom: var(--space-xl); counter-increment: step; }
+.gd-step:last-child { padding-bottom: 0; }
+.gd-step::before { content: counter(step, decimal-leading-zero); grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--color-brand); background: #fff; font-size: var(--text-sm); font-weight: 600; color: var(--color-brand); position: relative; z-index: 1; }
+.gd-step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--color-rule-strong); }
+.gd-step-title { padding-top: 10px; font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.015em; color: var(--color-ink); }
+.gd-step-text { margin-top: 4px; max-width: 62ch; color: var(--color-ink-2); line-height: 1.6; }
+
+/* Good to know: short notes with an amber edge. */
+.gd-notes { display: grid; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; }
+.gd-notes li { padding: var(--space-md) var(--space-lg); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); color: var(--color-ink); line-height: 1.55; max-width: 72ch; }
+
+/* ---------- Side column ---------- */
+.gd-side { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: var(--space-lg); }
+.gd-toc-title { margin-bottom: var(--space-sm); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+.gd-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--color-rule-strong); }
+.gd-toc a { display: block; margin-left: -1px; padding: 6px 0 6px 14px; border-left: 2px solid transparent; font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; transition: color var(--dur-short), border-color var(--dur-short); }
+.gd-toc a:hover { color: var(--color-ink); }
+.gd-toc a[aria-current="true"] { color: var(--color-brand); font-weight: 600; border-left-color: var(--color-accent); }
+.gd-card { display: grid; gap: var(--space-md); padding: var(--space-lg); border: 1px solid var(--color-rule-strong); border-top: 4px solid var(--color-accent); background: #fff; }
+.gd-card-title { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.015em; }
+.gd-card-text { font-size: var(--text-sm); color: var(--color-muted); }
+.gd-card .btn { width: 100%; }
+.gd-card-points { display: grid; gap: 8px; list-style: none; margin: 0; padding: var(--space-md) 0 0; border-top: 1px solid var(--color-rule); }
+.gd-card-points li { display: flex; gap: 8px; font-size: var(--text-sm); color: var(--color-ink-2); }
+.gd-card-points .ico { width: 16px; height: 16px; margin-top: 3px; color: var(--color-success); stroke-width: 2.25; }
+
+/* ---------- Related guides ---------- */
+.gd-related { padding-block: clamp(56px, 7vw, 104px); }
+.gd-related-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-lg); }
+.gd-related-title { font-size: var(--text-xl); }
+.gd-rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
+.gd-rel a { display: grid; gap: 6px; height: 100%; padding: var(--space-lg); border-radius: var(--r-sm); background: #fff; text-decoration: none; color: var(--color-ink); transition: transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.gd-rel a:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -24px oklch(20% 0.05 264 / 0.45); }
+.gd-rel-agency { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-brand); }
+.gd-rel-name { font-weight: 600; line-height: 1.35; }
+.gd-rel .ico { margin-top: var(--space-sm); color: var(--color-muted); transition: transform var(--dur-long) var(--ease-out); }
+.gd-rel a:hover .ico { transform: translateX(4px); color: var(--color-brand); }
+
+/* ---------- Phone WhatsApp bar ---------- */
+.gd-bar { display: none; }
+
+/* ---------- Chinese ---------- */
+.gd-title:lang(zh) { letter-spacing: 0.01em; line-height: 1.2; font-weight: 600; }
+:lang(zh) .gd-sec h2, :lang(zh) .gd-step-title, :lang(zh) .gd-card-title { letter-spacing: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 64rem) {
+  .gd-body { grid-template-columns: minmax(0, 1fr); }
+  .gd-side { position: static; }
+  .gd-toc { display: none; }
+  .gd-rel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .gd-help { grid-template-columns: minmax(0, 1fr); }
+  .gd-help li:nth-child(2) { border-top: 0; }
+  .gd-step { grid-template-columns: 36px minmax(0, 1fr); column-gap: var(--space-md); }
+  .gd-step::before { width: 36px; height: 36px; font-size: var(--text-xs); }
+  .gd-step:not(:last-child)::after { left: 17px; top: 36px; }
+  .gd-step-title { padding-top: 6px; font-size: var(--text-md); }
+  .gd-rel { grid-template-columns: minmax(0, 1fr); }
+  .page-guide { padding-bottom: 72px; }
+  .gd-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); gap: var(--space-sm); padding: 10px var(--space-md) calc(10px + env(safe-area-inset-bottom)); background: color-mix(in oklab, #fff 94%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--color-rule); }
+  .gd-bar .btn { flex: 1; min-height: 44px; }
+}
+.gd-docs-note { margin-top: var(--space-md); }
