@@ -21,6 +21,8 @@
     boxes.forEach((b) => b.addEventListener('change', update));
     foot.hidden = false;
     update();
+    // Announce the count when a box is ticked (set after the first update, so nothing is read out on load).
+    count.setAttribute('aria-live', 'polite');
   }
 
   // ---------- Contents: mark the section you are reading ----------

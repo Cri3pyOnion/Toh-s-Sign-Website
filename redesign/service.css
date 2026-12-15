@@ -78,7 +78,7 @@
 .svc-more-link .ico { color: var(--color-muted); transition: transform var(--dur-long) var(--ease-out), color var(--dur-short); }
 .svc-more-link:hover .svc-more-name { color: var(--color-brand); transform: translateX(6px); }
 .svc-more-link:hover .ico { color: var(--color-brand); transform: translateX(4px); }
-.svc-more-link.is-current .svc-more-no { color: var(--color-accent-2); }
+.svc-more-link.is-current .svc-more-no { color: var(--color-brand); font-weight: 600; }
 .svc-more-link.is-current .svc-more-name { color: var(--color-brand); font-weight: 600; }
 
 /* ---------- Chinese ---------- */

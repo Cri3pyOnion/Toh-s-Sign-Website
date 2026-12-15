@@ -66,7 +66,8 @@
 .track-node:focus-visible { outline: none; }
 .track-node:focus-visible .track-dot { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 
-.path.is-live .steps { display: block; }
+/* Vertical scrolling stays with the page; sideways swipes go to the step card. */
+.path.is-live .steps { display: block; touch-action: pan-y; }
 .path.is-live .step { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: var(--space-xl); padding: clamp(24px, 4vw, 48px); min-height: 15rem; box-shadow: 0 30px 60px -40px color-mix(in oklab, var(--color-shadow) 35%, transparent); }
 .path.is-live .step[hidden] { display: none; }
 .path.is-live .step-title { font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem); letter-spacing: -0.03em; }
