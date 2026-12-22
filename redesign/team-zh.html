@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=2">
   <link rel="stylesheet" href="base.css?v=2">
   <link rel="stylesheet" href="styles.css?v=48">
-  <link rel="stylesheet" href="team.css?v=7">
+  <link rel="stylesheet" href="team.css?v=8">
 </head>
 <body class="page-team">
   <a class="skip" href="#main">跳至内容</a>
@@ -57,7 +57,7 @@
           <p class="eyebrow tm-eyebrow">我们的团队 · 始于1997年</p>
           <h1 id="tm-title" class="tm-title"><span class="line"><span>每一份执照</span></span> <span class="line"><span class="tm-mark">背后的团队</span></span></h1>
           <p class="lead tm-lead">一个团队，一站式服务。自1997年起，我们为马来西亚企业准备、提交并跟进执照申请。认识带领我们的人。</p>
-          <p class="tm-actions"><a class="link-arrow" href="#path"><span>看看个案如何推进</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v11M5.5 11 10 15.5 14.5 11"/></svg></a></p>
+          <p class="tm-actions"><a class="link-arrow" href="#members"><span>认识团队成员</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v11M5.5 11 10 15.5 14.5 11"/></svg></a></p>
         </div>
         <ul class="wall" aria-label="团队成员">
             <li class="wall-tile"><a href="#p-ck-toh"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh 的照片"><span class="wall-name">CK Toh</span></a></li>
@@ -70,63 +70,8 @@
       </div>
     </section>
 
-    <!-- How your case moves: a track of steps, each with the person you will hear from.
-         Without JavaScript every step shows as a list. -->
-    <section id="path" class="tm-path section-tint" aria-labelledby="path-title">
-      <div class="container">
-        <header class="tm-head">
-          <p class="eyebrow">个案如何推进</p>
-          <h2 id="path-title">每一步，都有专人负责</h2>
-          <p class="lead">从第一通电话到批准信，您始终知道是谁在处理您的文件。</p>
-        </header>
-        <div class="path" data-path>
-          <div class="track" role="tablist" aria-label="个案步骤" hidden>
-            <span class="track-line" aria-hidden="true"><span class="track-fill"></span></span>
-            <button class="track-node" type="button" role="tab" id="tab-0" aria-controls="step-0" aria-selected="true"><span class="track-dot num">01</span><span class="track-label">免费咨询</span></button>
-            <button class="track-node" type="button" role="tab" id="tab-1" aria-controls="step-1" aria-selected="false" tabindex="-1"><span class="track-dot num">02</span><span class="track-label">专人负责</span></button>
-            <button class="track-node" type="button" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false" tabindex="-1"><span class="track-dot num">03</span><span class="track-label">报价与账户</span></button>
-            <button class="track-node" type="button" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false" tabindex="-1"><span class="track-dot num">04</span><span class="track-label">准备文件</span></button>
-            <button class="track-node" type="button" role="tab" id="tab-4" aria-controls="step-4" aria-selected="false" tabindex="-1"><span class="track-dot num">05</span><span class="track-label">提交与跟进</span></button>
-            <button class="track-node" type="button" role="tab" id="tab-5" aria-controls="step-5" aria-selected="false" tabindex="-1"><span class="track-dot num">06</span><span class="track-label">对接政府部门</span></button>
-            <button class="track-node track-done" type="button" role="tab" id="tab-6" aria-controls="step-6" aria-selected="false" tabindex="-1"><span class="track-dot"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></span><span class="track-label">获批</span></button>
-          </div>
-          <ol class="steps">
-          <li class="step" id="step-0">
-            <div class="step-copy"><p class="step-no num">步骤 01</p><h3 class="step-title">免费咨询</h3><p class="step-text">我们免费评估您的个案，在您决定之前坦白告诉您是否符合申请资格。</p></div>
-            <div class="step-who"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="" loading="lazy"><p><span class="step-who-label">您的联系人</span><span class="step-who-name">CK Toh</span><span class="step-who-role">创办人 · 总裁兼人力资源</span></p></div>
-          </li>
-          <li class="step" id="step-1">
-            <div class="step-copy"><p class="step-no num">步骤 02</p><h3 class="step-title">专人负责</h3><p class="step-text">由一位顾问从初步评估到获批，全程负责您的申请。</p></div>
-            <div class="step-who"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="" loading="lazy"><p><span class="step-who-label">您的联系人</span><span class="step-who-name">May Lee</span><span class="step-who-role">总经理</span></p></div>
-          </li>
-          <li class="step" id="step-2">
-            <div class="step-copy"><p class="step-no num">步骤 03</p><h3 class="step-title">报价与账户</h3><p class="step-text">报价、付款和 WhatsApp 进度更新，都有固定的联系人。</p></div>
-            <div class="step-who"><img src="assets/team/chloe.jpg" width="480" height="797" alt="" loading="lazy"><p><span class="step-who-label">您的联系人</span><span class="step-who-name">Chloe</span><span class="step-who-role">客户经理</span></p></div>
-          </li>
-          <li class="step" id="step-3">
-            <div class="step-copy"><p class="step-no num">步骤 04</p><h3 class="step-title">准备文件</h3><p class="step-text">每份文件都按您的执照类别和行业专门准备。</p></div>
-            <div class="step-who"><img src="assets/team/pecky.jpg" width="480" height="797" alt="" loading="lazy"><p><span class="step-who-label">您的联系人</span><span class="step-who-name">Pecky</span><span class="step-who-role">行政顾问</span></p></div>
-          </li>
-          <li class="step" id="step-4">
-            <div class="step-copy"><p class="step-no num">步骤 05</p><h3 class="step-title">提交与跟进</h3><p class="step-text">提交前提早指出问题，提交后持续跟进直到有结果。</p></div>
-            <div class="step-who"><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="" loading="lazy"><p><span class="step-who-label">您的联系人</span><span class="step-who-name">Mahe.V</span><span class="step-who-role">行政运营经理</span></p></div>
-          </li>
-          <li class="step" id="step-5">
-            <div class="step-copy"><p class="step-no num">步骤 06</p><h3 class="step-title">对接政府部门</h3><p class="step-text">与市政局及各机构的会面、现场检查和查询，由我们替您处理。</p></div>
-            <div class="step-who"><img src="assets/team/azir.jpg" width="480" height="797" alt="" loading="lazy"><p><span class="step-who-label">您的联系人</span><span class="step-who-name">Azir</span><span class="step-who-role">联络经理</span></p></div>
-          </li>
-          <li class="step step-done" id="step-6">
-            <div class="step-copy"><p class="step-no"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></p><h3 class="step-title">获批</h3><p class="step-text">获批后，我们会为您跟进续期日期和合规事项。</p></div>
-            <div class="step-stamp" aria-hidden="true"><span>获批</span></div>
-          </li>
-          </ol>
-          <p class="path-controls" hidden><button class="btn btn-sm path-play" type="button" data-play="看看个案如何推进" data-pause="暂停" aria-pressed="false">看看个案如何推进</button></p>
-        </div>
-      </div>
-    </section>
-
     <!-- Members: a plain grid of portraits with name and role. -->
-    <section class="tm-members" aria-labelledby="mem-title">
+    <section id="members" class="tm-members" aria-labelledby="mem-title">
       <div class="container">
         <header class="tm-head">
           <p class="eyebrow">团队</p>
@@ -220,6 +165,6 @@
   </footer>
 
   <script src="main.js?v=32" defer></script>
-  <script src="team.js?v=4" defer></script>
+  <script src="team.js?v=5" defer></script>
 </body>
 </html>
