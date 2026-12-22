@@ -422,7 +422,7 @@ def build(i, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=2">
   <link rel="stylesheet" href="base.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=49">
   <link rel="stylesheet" href="service.css?v=4">
 </head>
 <body class="page-service">
