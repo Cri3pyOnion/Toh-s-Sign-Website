@@ -1,5 +1,5 @@
 /* Our team page, on top of styles.css. Its own design:
- * a white intro with a wall of the six portraits, a plain grid of the members, and the two companies
+ * a white intro, a plain grid of the members, and the two companies
  * framed like registration certificates.
  * All motion is transform, opacity or background-size, and off under reduced motion. */
 
@@ -9,27 +9,15 @@
 .tm-head .eyebrow::before { content: ""; display: inline-block; vertical-align: middle; width: 24px; height: 2px; margin-right: 10px; background: var(--color-accent); }
 
 /* ---------- Intro ---------- */
-.tm-hero { padding-block: clamp(48px, 7vw, 104px) clamp(72px, 9vw, 136px); overflow: hidden; }
-.tm-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.tm-hero { padding-block: clamp(48px, 7vw, 104px) clamp(40px, 5vw, 72px); }
+/* Headline left, introduction right, sitting on the headline’s last line. */
+.tm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
 .tm-eyebrow { margin-bottom: var(--space-lg); }
 .tm-title { max-width: none; display: flex; flex-direction: column; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.045em; color: var(--color-brand); }
 .tm-title .line { display: block; }
 .tm-title .line > span { display: inline; }
 .tm-mark { color: var(--color-ink); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 90% / 100% 0.24em no-repeat; padding-inline: 0.04em; }
-.tm-lead { margin-top: var(--space-lg); max-width: 46ch; }
-.tm-actions { margin-top: var(--space-xl); }
-.link-arrow .ico { transition: transform var(--dur-long) var(--ease-out); }
-.tm-actions .link-arrow:hover .ico { transform: translateY(3px); }
-
-.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); list-style: none; margin: 0; padding: 0 0 48px; }
-.wall-tile:nth-child(3n + 2) { transform: translateY(48px); }
-.wall-tile a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--r); background: var(--color-paper-3); }
-.wall-tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 800ms var(--ease-out); }
-.wall-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 12px 10px; background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 75%, transparent), transparent); color: var(--color-on-field); font-size: var(--text-sm); font-weight: 600; transform: translateY(100%); transition: transform var(--dur-long) var(--ease-out); }
-.wall-tile a:hover img, .wall-tile a:focus-visible img { transform: scale(1.06); }
-.wall-tile a:hover .wall-name, .wall-tile a:focus-visible .wall-name { transform: none; }
-.wall-tile a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-@media (hover: none) { .wall-name { transform: none; } }
+.tm-lead { max-width: 46ch; padding-bottom: 0.35em; }
 
 /* ---------- Members ---------- */
 .tm-members { padding-block: clamp(72px, 9vw, 136px); }
@@ -81,12 +69,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .tm-title .line > span { display: inline-block; animation: rise 1000ms var(--ease-out) both; }
   .js .tm-title .line + .line > span { animation: rise 1000ms var(--ease-out) 120ms both, mark 900ms var(--ease-out) 700ms both; }
-  .js .tm-eyebrow, .js .tm-lead, .js .tm-actions { animation: fade-up 800ms var(--ease-out) both; }
+  .js .tm-eyebrow, .js .tm-lead { animation: fade-up 800ms var(--ease-out) both; }
   .js .tm-lead { animation-delay: 260ms; }
-  .js .tm-actions { animation-delay: 380ms; }
-  .js .wall-tile a { animation: tile-in 900ms var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * 90ms); }
   @keyframes mark { from { background-size: 0% 0.24em; } }
-  @keyframes tile-in { from { opacity: 0; transform: translateY(32px) scale(0.96); } }
 }
 
 /* ---------- Chinese ---------- */
@@ -98,14 +83,11 @@
   .members { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; }
 }
 @media (max-width: 64rem) {
-  .tm-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .wall { max-width: 36rem; }
+  .tm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .tm-lead { padding-bottom: 0; }
   .co-pair { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
-  .wall { gap: 6px; padding-bottom: 28px; }
-  .wall-tile:nth-child(3n + 2) { transform: translateY(28px); }
-  .wall-name { font-size: var(--text-xs); padding: 24px 8px 6px; }
   .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-sm); }
   .member-name { font-size: var(--text-md); margin-top: var(--space-sm); }
   .member-role { font-size: var(--text-xs); }

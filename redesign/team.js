@@ -4,8 +4,6 @@
   const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  document.querySelectorAll('.wall-tile a').forEach((a, i) => a.style.setProperty('--i', i));
-
   // ---------- Certificates tilt a little toward the mouse ----------
   if (finePointer && motionOK) {
     document.querySelectorAll('.co-card').forEach((card) => {
