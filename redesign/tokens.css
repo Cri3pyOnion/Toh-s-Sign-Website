@@ -8,12 +8,16 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* Brand: Toh's Sign navy #00357a (field), amber #ffbd59 (signal, the one primary action), read from the live site. */
-  --color-paper: oklch(97.4% 0.006 258); --color-paper-2: oklch(94.2% 0.01 258); --color-paper-3: oklch(90.5% 0.014 258);
+  /* Brand: Toh's Sign navy #00357a (field), amber #ffbd59 (signal, the one primary action), read from the live site.
+     This file is the one source for colour; page stylesheets use these names only. */
+  --color-paper: #fff; --color-paper-2: oklch(97.6% 0.005 258); --color-paper-3: oklch(94.5% 0.009 258);
+  --color-tint: oklch(97% 0.012 258);
   --color-ink: oklch(20.7% 0.054 264); --color-ink-2: oklch(36% 0.05 262); --color-muted: oklch(47% 0.04 262);
-  --color-rule: oklch(84% 0.02 258);
-  --color-field: oklch(34.5% 0.128 258); --color-field-2: oklch(40% 0.13 258); --color-on-field: oklch(97.4% 0.006 258); --color-on-field-2: oklch(86% 0.04 258);
+  --color-rule: oklch(91.5% 0.01 258); --color-rule-strong: oklch(84% 0.02 258);
+  --color-field: oklch(34.5% 0.128 258); --color-field-deep: oklch(25% 0.1 260); --color-brand: var(--color-field);
+  --color-on-field: #fff; --color-on-field-2: oklch(94% 0.02 258);
   --color-accent: oklch(84.1% 0.138 75); --color-accent-2: oklch(80% 0.15 72); --color-accent-ink: oklch(20.7% 0.054 264);
+  --color-shadow: oklch(20% 0.05 264);
   --color-focus: oklch(48% 0.19 258); --color-focus-on-field: oklch(84.1% 0.138 75);
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 0px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;

@@ -1,0 +1,90 @@
+/* Our team page, on top of styles.css. Its own design:
+ * a white intro, a plain grid of the members, and the two companies
+ * framed like registration certificates.
+ * All motion is transform, opacity or background-size, and off under reduced motion. */
+
+/* ---------- Shared ---------- */
+.tm-head { display: grid; gap: var(--space-md); max-width: 48rem; margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* ---------- Intro ---------- */
+.tm-hero { padding-block: clamp(64px, 8vw, 120px); --engrave-x: -16rem; --engrave-ink: 0.3; }
+/* Headline left, introduction right, sitting on the headline’s last line. */
+.tm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.tm-title { max-width: none; display: flex; flex-direction: column; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.04em; color: var(--color-brand); }
+.tm-title .line { display: block; }
+.tm-title .line > span { display: inline; }
+.tm-mark { color: var(--color-ink); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 100% 0.07em no-repeat; padding-inline: 0.04em; }
+.tm-lead { max-width: 46ch; padding-bottom: 0.35em; }
+
+/* ---------- Members ---------- */
+.tm-members { padding-block: clamp(72px, 9vw, 136px); }
+.members { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xl) var(--space-md); list-style: none; margin: 0; padding: 0; }
+.member { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.member-photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--color-paper-3); }
+.member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 800ms var(--ease-out); }
+.member:hover .member-photo img { transform: scale(1.03); }
+.member-name { margin-top: var(--space-sm); font-size: var(--text-md); font-weight: 600; letter-spacing: -0.02em; }
+.member-role { margin-top: 2px; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ---------- The group ---------- */
+.tm-group { padding-block: clamp(72px, 9vw, 136px); }
+.co-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); perspective: 1200px; }
+.co-card { padding: 10px; border: 1px solid var(--color-rule-strong); border-radius: var(--r); background: var(--color-paper); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 500ms var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.co-card:hover { box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--color-shadow) 45%, transparent); }
+.co-inner { display: grid; gap: var(--space-sm); height: 100%; padding: clamp(20px, 3vw, 36px); border: 1px dashed var(--color-accent-2); border-radius: calc(var(--r) - 6px); }
+.co-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-md); margin-bottom: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
+.co-top img { width: 56px; height: 56px; object-fit: contain; }
+.co-top p { display: grid; text-align: right; }
+.co-kind { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-brand); }
+.co-est { font-size: var(--text-xs); color: var(--color-muted); }
+.co-name { font-size: var(--text-xl); letter-spacing: -0.02em; line-height: 1.2; }
+.co-reg { font-size: var(--text-sm); color: var(--color-muted); }
+.co-reg .num { color: var(--color-ink); font-weight: 600; letter-spacing: 0.04em; }
+.co-text { color: var(--color-ink-2); }
+.co-list { display: grid; gap: 8px; list-style: none; margin: var(--space-sm) 0 0; padding: var(--space-md) 0 0; border-top: 1px solid var(--color-rule); }
+.co-list li { display: flex; align-items: flex-start; gap: 10px; font-size: var(--text-sm); }
+.co-list .ico { width: 16px; height: 16px; margin-top: 3px; color: var(--color-success); stroke-width: 2.25; }
+
+/* ---------- Careers band ---------- */
+.t-join { background: var(--color-accent); color: var(--color-accent-ink); }
+.t-join-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; padding-block: clamp(48px, 6vw, 80px); }
+.t-join h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem); }
+.t-join p { margin-top: var(--space-xs); max-width: 60ch; }
+
+/* ---------- Pager ---------- */
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); padding-block: clamp(48px, 6vw, 88px); }
+.pager-link { display: grid; gap: 6px; padding: var(--space-lg) 0; border-top: 2px solid var(--color-ink); text-decoration: none; color: var(--color-ink); }
+.pager-next { text-align: right; }
+.pager-dir { font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.pager-title { font-size: clamp(1.5rem, 2vw + 0.75rem, 2.5rem); font-weight: 600; letter-spacing: -0.035em; transition: transform var(--dur-long) var(--ease-out), color var(--dur-short); }
+.pager-link:hover .pager-title { color: var(--color-brand); transform: translateX(-6px); }
+.pager-next:hover .pager-title { transform: translateX(6px); }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .tm-title .line > span { display: inline-block; animation: rise 1000ms var(--ease-out) both; }
+  .js .tm-title .line + .line > span { animation: rise 1000ms var(--ease-out) 120ms both, mark 900ms var(--ease-out) 700ms both; }
+  @keyframes mark { from { background-size: 0% 0.07em; } }
+}
+
+/* ---------- Chinese ---------- */
+.tm-title:lang(zh) { letter-spacing: 0.01em; line-height: 1.15; font-weight: 600; }
+:lang(zh) .member-name, :lang(zh) .co-name, :lang(zh) .pager-title, :lang(zh) .t-join h2 { letter-spacing: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 75rem) {
+  .members { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 48rem; }
+}
+@media (max-width: 64rem) {
+  .tm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .tm-lead { padding-bottom: 0; }
+  .co-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-sm); }
+  .member-name { font-size: var(--text-md); margin-top: var(--space-sm); }
+  .member-role { font-size: var(--text-xs); }
+  .pager { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pager-next { text-align: left; }
+  .t-join-row { align-items: flex-start; }
+}
