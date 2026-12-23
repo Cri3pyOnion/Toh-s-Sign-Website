@@ -106,8 +106,8 @@ for z, t in T.items():
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
         if name == "contact":  # the one subpage that keeps the box layout
-            assert '  <link rel="stylesheet" href="folio.css?v=2">' in h
-            h = h.replace('  <link rel="stylesheet" href="folio.css?v=2">', '  <link rel="stylesheet" href="service.css?v=12">\n  <link rel="stylesheet" href="bento.css?v=2">')
+            assert '  <link rel="stylesheet" href="folio.css?v=3">' in h
+            h = h.replace('  <link rel="stylesheet" href="folio.css?v=3">', '  <link rel="stylesheet" href="service.css?v=12">\n  <link rel="stylesheet" href="bento.css?v=3">')
         h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
         drop = {"contact": "guide|folio|cert", "privacy": "folio|cert", "why": "guide"}.get(name, "guide|cert")  # cert.js is the 3D licence; guide.js marks the contents list, folio.js moves the rest

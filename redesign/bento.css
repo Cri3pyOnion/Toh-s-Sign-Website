@@ -8,7 +8,6 @@ h1, h2, h3, h4, b, legend, .btn, .tile-name, .svc-term { overflow-wrap: normal; 
 
 /* ---------- Page shell ---------- */
 .mast { top: calc(var(--gap) * 2); width: min(100% - var(--gap) * 4, var(--container)); margin: calc(var(--gap) * 2) auto calc((var(--nav-h) + var(--gap) * 2) * -1); }
-.mast.is-hidden:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 40px)); }
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); padding: var(--gap); }
 main > *, main[data-service] > section:not(.svc-hero, .svc-cta) { margin: 0; border-radius: var(--box-r); }
 main > section, main > nav:not(.gd-toc), main > .pager { background-color: #fff; }

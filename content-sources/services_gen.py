@@ -389,10 +389,10 @@ def page(slug, lang):
     return f"service-{slug}{UI[lang]['sfx']}.html"
 
 
-def item(x):
+def item(x, n):
     if isinstance(x, tuple):
-        return f'<li class="cert"><span class="svc-term">{x[0]}</span><span class="svc-desc">{x[1]}</span></li>'
-    return f'<li class="cert"><span class="svc-term">{x}</span></li>'
+        return f'<li class="cert" id="c{n}"><span class="svc-term">{x[0]}</span><span class="svc-desc">{x[1]}</span></li>'
+    return f'<li class="cert" id="c{n}"><span class="svc-term">{x}</span></li>'
 
 
 def build(i, lang):
@@ -411,7 +411,7 @@ def build(i, lang):
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans">中文</a>'
     else:
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a>'
-    handle = "\n".join(f"          {item(x)}" for x in d["handle"])
+    handle = "\n".join(f"          {item(x, n)}" for n, x in enumerate(d["handle"], 1))
     guides = ""
     if slug == "compliance":
         from guides_content import GUIDES
@@ -524,8 +524,8 @@ def build(i, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="folio.css?v=3">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -665,7 +665,7 @@ def build(i, lang):
     </div>
   </footer>
 
-  <script src="main.js?v=35" defer></script>
+  <script src="main.js?v=36" defer></script>
   <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>

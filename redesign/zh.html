@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=2">
-  <link rel="stylesheet" href="home.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="home.css?v=7">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳至内容</a>
@@ -129,8 +129,31 @@
 
     <section class="scope" aria-labelledby="scope-title">
       <div class="container scope-row">
-        <h2 id="scope-title">我们办理的执照与审批</h2>
-        <ul class="scope-list"><li>营业执照</li><li>工厂许可证</li><li>酒牌执照</li><li>娱乐执照</li><li>招牌执照</li><li>广告牌及LED屏幕</li><li>建筑图审批</li><li>装修准证</li><li>MIDA</li><li>MITI</li><li>KKM</li><li>DOE</li><li>DOSH</li><li>SSM公司注册</li><li>清真认证</li><li>HACCP 及 GMP</li><li>商标注册</li><li>进出口许可证</li></ul>
+        <div class="scope-side">
+          <h2 id="scope-title">我们办理的执照与审批</h2>
+          <!-- Follows the line being pointed at (home.js); wide screens only. -->
+          <div class="scope-view" aria-hidden="true" hidden><div class="scope-plates"></div><p class="scope-now"></p></div>
+        </div>
+        <ul class="scope-list">
+          <li><a href="service-business-zh.html#c1" data-service="business" data-art="business"><span class="scope-name">营业执照</span><span class="scope-text">适用于店铺单位、办公室和商店。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-business-zh.html#c2" data-service="sand" data-art="g-factory"><span class="scope-name">工厂许可证</span><span class="scope-text">适用于制造、加工、作坊和仓库。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-entertainment-zh.html#c1" data-service="advertisement" data-art="l-bottle"><span class="scope-name">酒牌执照</span><span class="scope-text">适用于店内或外带销售酒类。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-entertainment-zh.html#c2" data-service="entertainment" data-art="entertainment"><span class="scope-name">娱乐执照</span><span class="scope-text">适用于在场所内举办公众娱乐。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-advertisement-zh.html#c1" data-service="business" data-art="l-sign"><span class="scope-name">招牌执照</span><span class="scope-text">适用于招牌、墙面招牌、高空招牌和立柱招牌。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-advertisement-zh.html#c1" data-service="advertisement" data-art="advertisement"><span class="scope-name">广告牌及LED屏幕</span><span class="scope-text">适用于广告牌、LED 屏幕和围板广告。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-engineering-zh.html#c1" data-service="engineering" data-art="engineering"><span class="scope-name">建筑图审批</span><span class="scope-text">扩建、夹层、遮阳篷和斜坡的图纸。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-engineering-zh.html#c1" data-service="advertisement" data-art="l-roller"><span class="scope-name">装修准证</span><span class="scope-text">装修、隔间和排风扇的图纸。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-mida-manufacturing-licence-zh.html" data-service="sand" data-art="g-factory"><span class="scope-name">MIDA</span><span class="scope-text">制造执照与 ICA10 豁免信，逐步说明。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-certificate-of-origin-zh.html" data-service="advertisement" data-art="g-origin"><span class="scope-name">MITI</span><span class="scope-text">为您的出口货物申请原产地证明。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance-zh.html#c3" data-service="business" data-art="l-health"><span class="scope-name">KKM</span><span class="scope-text">卫生部审批，以及 NPRA、FoSIM 和食品处理证书。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-doe-environmental-zh.html" data-service="environment" data-art="g-environment"><span class="scope-name">DOE</span><span class="scope-text">书面通知与环境审批。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-dosh-workplace-zh.html" data-service="compliance" data-art="g-workplace"><span class="scope-name">DOSH</span><span class="scope-text">职场责任与 MyKKP 通报。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance-zh.html#c1" data-service="business" data-art="l-company"><span class="scope-name">SSM公司注册</span><span class="scope-text">适用于 Sdn Bhd、独资和合伙。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance-zh.html#c4" data-service="advertisement" data-art="other"><span class="scope-name">清真认证</span><span class="scope-text">HALAL 与 MESTI 认证。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance-zh.html#c4" data-service="sand" data-art="l-food"><span class="scope-name">HACCP 及 GMP</span><span class="scope-text">食品安全与良好生产规范认证。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance-zh.html#c1" data-service="advertisement" data-art="l-mark"><span class="scope-name">商标注册</span><span class="scope-text">把您的品牌注册为商标。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance-zh.html#c5" data-service="business" data-art="l-truck"><span class="scope-name">进出口许可证</span><span class="scope-text">进出口准证、MAQIS、HS 编码与免税。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
@@ -197,7 +220,7 @@
       </div>
     </section>
 
-    <section id="team" class="section crew" aria-labelledby="team-title">
+    <section id="team" class="section hand" aria-labelledby="team-title">
       <div class="container">
         <header class="sec-head">
           <h2 id="team-title">集团与领导团队</h2>
@@ -300,8 +323,8 @@
   </footer>
 
 
-  <script src="main.js?v=35" defer></script>
+  <script src="main.js?v=36" defer></script>
   <script src="cert.js?v=2" defer></script>
-  <script src="home.js?v=3" defer></script>
+  <script src="home.js?v=4" defer></script>
 </body>
 </html>

@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=2">
-  <link rel="stylesheet" href="home.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="home.css?v=7">
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -133,8 +133,31 @@
     <!-- Scope: every license and approval, as a ruled index. -->
     <section class="scope" aria-labelledby="scope-title">
       <div class="container scope-row">
-        <h2 id="scope-title">Licenses and approvals we handle</h2>
-        <ul class="scope-list"><li>Business license</li><li>Factory license</li><li>Liquor license</li><li>Entertainment license</li><li>Signboard license</li><li>Billboards and LED screens</li><li>Building plan approval</li><li>Renovation permits</li><li>MIDA</li><li>MITI</li><li>KKM</li><li>DOE</li><li>DOSH</li><li>SSM registration</li><li>HALAL certification</li><li>HACCP and GMP</li><li>Trademark registration</li><li>Import and export permits</li></ul>
+        <div class="scope-side">
+          <h2 id="scope-title">Licenses and approvals we handle</h2>
+          <!-- Follows the line being pointed at (home.js); wide screens only. -->
+          <div class="scope-view" aria-hidden="true" hidden><div class="scope-plates"></div><p class="scope-now"></p></div>
+        </div>
+        <ul class="scope-list">
+          <li><a href="service-business.html#c1" data-service="business" data-art="business"><span class="scope-name">Business license</span><span class="scope-text">For shop units, offices and stores.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-business.html#c2" data-service="sand" data-art="g-factory"><span class="scope-name">Factory license</span><span class="scope-text">For manufacturing, processing, workshops and warehouses.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-entertainment.html#c1" data-service="advertisement" data-art="l-bottle"><span class="scope-name">Liquor license</span><span class="scope-text">For selling alcohol on-premise or off-premise.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-entertainment.html#c2" data-service="entertainment" data-art="entertainment"><span class="scope-name">Entertainment license</span><span class="scope-text">For public entertainment at your premise.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-advertisement.html#c1" data-service="business" data-art="l-sign"><span class="scope-name">Signboard license</span><span class="scope-text">For signboards, wall signs, sky signs and pylon signs.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-advertisement.html#c1" data-service="advertisement" data-art="advertisement"><span class="scope-name">Billboards and LED screens</span><span class="scope-text">For billboards, LED screens and hoarding signs.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-engineering.html#c1" data-service="engineering" data-art="engineering"><span class="scope-name">Building plan approval</span><span class="scope-text">Plans for extensions, mezzanine floors, awnings and ramps.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-engineering.html#c1" data-service="advertisement" data-art="l-roller"><span class="scope-name">Renovation permits</span><span class="scope-text">Plans for renovations, partitions and exhaust fans.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-mida-manufacturing-licence.html" data-service="sand" data-art="g-factory"><span class="scope-name">MIDA</span><span class="scope-text">Manufacturing Licence and ICA10 exemption, step by step.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-certificate-of-origin.html" data-service="advertisement" data-art="g-origin"><span class="scope-name">MITI</span><span class="scope-text">Certificate of Origin for the goods you export.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance.html#c3" data-service="business" data-art="l-health"><span class="scope-name">KKM</span><span class="scope-text">Ministry of Health, together with NPRA, FoSIM and food handling certificates.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-doe-environmental.html" data-service="environment" data-art="g-environment"><span class="scope-name">DOE</span><span class="scope-text">Written notification and environmental approvals.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="guide-dosh-workplace.html" data-service="compliance" data-art="g-workplace"><span class="scope-name">DOSH</span><span class="scope-text">Workplace duties and MyKKP notification.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance.html#c1" data-service="business" data-art="l-company"><span class="scope-name">SSM registration</span><span class="scope-text">For Sdn Bhd, sole proprietorship and partnership.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance.html#c4" data-service="advertisement" data-art="other"><span class="scope-name">HALAL certification</span><span class="scope-text">HALAL and MESTI certification.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance.html#c4" data-service="sand" data-art="l-food"><span class="scope-name">HACCP and GMP</span><span class="scope-text">Food safety and good manufacturing practice certification.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance.html#c1" data-service="advertisement" data-art="l-mark"><span class="scope-name">Trademark registration</span><span class="scope-text">Register your brand as a trademark.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a href="service-compliance.html#c5" data-service="business" data-art="l-truck"><span class="scope-name">Import and export permits</span><span class="scope-text">Import and export permits, MAQIS, HS codes and duty-free.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
@@ -207,7 +230,7 @@
     </section>
 
     <!-- Group and leadership: the six people across the full width, then the two companies. -->
-    <section id="team" class="section crew" aria-labelledby="team-title">
+    <section id="team" class="section hand" aria-labelledby="team-title">
       <div class="container">
         <header class="sec-head">
           <h2 id="team-title">Group and leadership</h2>
@@ -310,8 +333,8 @@
   </footer>
 
 
-  <script src="main.js?v=35" defer></script>
+  <script src="main.js?v=36" defer></script>
   <script src="cert.js?v=2" defer></script>
-  <script src="home.js?v=3" defer></script>
+  <script src="home.js?v=4" defer></script>
 </body>
 </html>

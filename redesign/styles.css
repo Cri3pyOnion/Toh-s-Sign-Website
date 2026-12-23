@@ -47,12 +47,13 @@ h3 { letter-spacing: -0.02em; }
 
 /* ---------- Masthead ---------- */
 /* A white bar floating over the page. Its negative margin lets the first section run up behind it. */
-.mast { position: sticky; top: 12px; z-index: var(--z-sticky-nav); width: min(100% - 24px, var(--container)); margin: 12px auto calc((var(--nav-h) + 12px) * -1); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-paper) 94%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 14px 34px -18px color-mix(in oklab, var(--color-shadow) 55%, transparent); transition: transform var(--dur-long) var(--ease-out); }
+.mast { position: sticky; top: 12px; z-index: var(--z-sticky-nav); width: min(100% - 24px, var(--container)); margin: 12px auto calc((var(--nav-h) + 12px) * -1); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-paper) 97%, transparent); box-shadow: 0 14px 34px -18px color-mix(in oklab, var(--color-shadow) 55%, transparent); transition: transform var(--dur-long) var(--ease-out); }
 .mast .container { padding-inline: clamp(18px, 2.4vw, 32px); }
 .svc-hero > .container, .gd-hero > .container, .tm-hero > .container { padding-top: calc(var(--nav-h) + 24px); }
-.mast.is-hidden { transform: translateY(calc(-100% - 24px)); }
-/* Keyboard focus inside the masthead always brings it back into view. */
-.mast:has(:focus-visible) { transform: none; }
+/* Always in view; once the page moves it draws in a little, so it covers less. Only a scale, so nothing on the page shifts. */
+.mast { transform-origin: 50% 0; }
+.mast.is-slim:not(:has(.menu.is-open)) { transform: translateY(-4px) scale(0.93); }
+@media (max-width: 64rem) { .mast.is-slim:not(:has(.menu.is-open)) { transform: translateY(-4px) scale(0.97); } }
 .mast-row { display: flex; align-items: center; gap: var(--space-xl); min-height: var(--nav-h); }
 /* The link is 44px tall for touch; the row is taller, so nothing moves. */
 .logo { display: flex; align-items: center; min-height: 44px; flex: none; }

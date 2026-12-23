@@ -19,23 +19,22 @@ if (toggle && menu) {
 // Everything below only adds movement; the page reads the same without it.
 const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
-// Sticky masthead: hides while scrolling down, returns on scroll up.
+// Masthead: always in view, a little slimmer once the page has moved.
 const mast = document.querySelector('.mast');
-let lastY = window.scrollY;
 let ticking = false;
-const onScroll = () => {
-  const y = window.scrollY;
-  if (mast) {
-    const menuOpen = toggle?.getAttribute('aria-expanded') === 'true';
-    mast.classList.toggle('is-hidden', motionOK && !menuOpen && y > lastY && y > 160);
-  }
-  lastY = y;
-  ticking = false;
-};
+const onScroll = () => { mast?.classList.toggle('is-slim', window.scrollY > 120); ticking = false; };
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
 if (motionOK && 'IntersectionObserver' in window) {
+  // The team cards are held together and dealt out once, when they come into view.
+  const hand = document.querySelector('.hand .people');
+  if (hand && hand.getBoundingClientRect().top > window.innerHeight) {
+    hand.classList.add('is-held');
+    const deal = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hand.classList.remove('is-held'); deal.disconnect(); } }, { threshold: 0.35 });
+    deal.observe(hand);
+  }
+
   // Hairlines and the engraving on navy bands draw once when they come into view. Text is never hidden.
   const draws = document.querySelectorAll('.licenses, .why-grid, .svc-cta, .section-field');
   const drawIO = new IntersectionObserver((entries) => entries.forEach((e) => {

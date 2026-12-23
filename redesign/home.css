@@ -44,7 +44,7 @@
 
 /* ---------- One heading for every band: large title left, short text right ---------- */
 .home .section { padding-block: var(--band); }
-.home .sec-head { align-items: end; margin-bottom: clamp(36px, 4.4vw, 72px); } .home .sec-head .lead { margin: 0; max-width: 40ch; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); line-height: 1.5; color: var(--color-ink-2); }
+.home .sec-head { align-items: end; margin-bottom: clamp(36px, 4.4vw, 72px); } .home .sec-head .lead { margin-block: 0; max-width: 40ch; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); line-height: 1.5; color: var(--color-ink-2); }
 .home .sec-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(40px, 4.4vw, 72px); } .home .sec-cta .btn { min-height: 56px; padding-inline: 28px; } .home .sec-cta .link-arrow { min-height: 44px; font-size: 1.0625rem; }
 
 /* ---------- Track record: written on one wide certificate ---------- */
@@ -58,11 +58,20 @@
 .home .figure:nth-child(2) dt { margin-top: clamp(16px, 2.4cqi, 36px); font-size: clamp(1.25rem, 2.6cqi, 2.125rem); font-weight: 500; letter-spacing: -0.025em; color: var(--color-ink); }
 .award-seal { position: absolute; right: clamp(10px, 3.4cqi, 60px); bottom: clamp(10px, 2.4cqi, 40px); width: clamp(120px, 16cqi, 210px); height: auto; }
 
-/* ---------- Everything handled: a ruled index ---------- */
+/* ---------- Everything handled: each line opens its page; the plate on the left follows the pointer ---------- */
 .home .scope { padding-block: var(--band); border: 0; background: #fff; }
-.home .scope-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(28px, 5vw, 88px); align-items: start; padding-block: 0; } .home .scope h2 { max-width: 12ch; font-size: clamp(2rem, 3.6vw, 3.5rem); }
-.home .scope-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; color: var(--color-ink); }
-.home .scope-list li { padding: clamp(14px, 1.35vw, 22px) 0; border-top: 1px solid var(--hair); } .home .scope-list li:nth-child(n)::after { content: none; }
+.home .scope-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(36px, 5vw, 88px); align-items: start; padding-block: 0; } .home .scope h2 { max-width: 12ch; font-size: clamp(2rem, 3.6vw, 3.5rem); }
+.scope-side { position: sticky; top: calc(var(--nav-h) + 40px); } .scope-view { margin-top: clamp(24px, 2.4vw, 40px); }
+.scope-plates { position: relative; aspect-ratio: 1.42; overflow: clip; background: var(--color-paper-3); } .scope-plates .plate { grid-template-rows: minmax(0, 1fr); position: absolute; inset: 0; animation: sheet-in 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards; } .scope-plates .plate img { width: auto; height: 74%; animation: sheet-up 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes sheet-in { from { clip-path: inset(100% 0 0); } } @keyframes sheet-up { from { translate: 0 56px; scale: 0.92; } }
+.scope-now { min-height: 3em; max-width: 34ch; margin-top: 18px; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; color: var(--color-field); }
+.home .scope-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); font-size: clamp(1.125rem, 1.5vw, 1.4375rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; color: var(--color-ink); }
+.home .scope-list li { border-top: 1px solid var(--hair); } .home .scope-list li:nth-child(n)::after { content: none; }
+.scope-list a { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 4px 14px; min-height: clamp(56px, 5vw, 74px); padding: 10px 0; color: inherit; text-decoration: none; transition: padding 420ms var(--ease-out), color 180ms; }
+.scope-list a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--s); scale: 1 0; transform-origin: 50% 100%; transition: scale 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.scope-list .ico { width: 24px; height: 24px; translate: -6px 0; transition: translate 420ms var(--ease-out); } .scope-text { grid-column: 1; font-size: 1rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; color: var(--color-ink-2); }
+.scope.is-live .scope-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* shown beside the plate instead; still read aloud with the link */
+.scope.is-live a.is-now, .scope.is-live a:focus-visible { padding-inline: 18px; color: var(--s-ink); } .scope.is-live a.is-now::before { scale: 1; } .scope.is-live a.is-now .ico { translate: 0; }
 
 /* ---------- Six promises: a ruled list, each with its drawing on a printed plate ---------- */
 .home #why { background: var(--ivory); }
@@ -81,12 +90,6 @@
 .home #about .sec-head { grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); } .home #about .sec-head .lead { max-width: 25em; font-size: clamp(1.625rem, 3.3vw, 3.25rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.16; color: #fff; } .home #about h2 { font-size: clamp(1.25rem, 2vw, 2rem); letter-spacing: -0.025em; color: var(--color-accent); }
 .home .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 6vw, 104px); } .home .about-text { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(32px, 6vw, 112px); } .home .about-text p { max-width: none; margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--color-ink-2); }
 .home .about-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); margin: 0; } .home .about-facts > div:nth-child(n) { padding: 22px 0 0; border: 0; border-top: 1px solid #c9974a; } .home .about-facts dt { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; color: #fff; } .home .about-facts dd { margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--color-ink-2); }
-
-/* ---------- The people, edge to edge, then the two companies ---------- */
-.home #team { padding-bottom: var(--band); } .home #team .people { margin: 0; } .home #team .sec-head { margin-bottom: clamp(36px, 4.4vw, 72px); }
-.home .group { grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--hair); } .home .group-co { grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 48px); padding: clamp(22px, 2.4vw, 38px) 0; border: 0; border-top: 1px solid var(--hair); border-radius: 0; } .home .group-mark { width: 88px; height: 88px; }
-.home .group-co > div { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px clamp(24px, 4vw, 72px); align-items: center; } .home .group-name { order: -1; margin: 0; grid-row: 1 / span 2; font-size: clamp(1.375rem, 2.6vw, 2.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.12; color: var(--color-field); } .home .group-reg { margin-top: 10px; font-size: 1rem; color: var(--color-ink-2); }
-.home .group .eyebrow { align-self: end; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-ink); } .home .group-role { align-self: start; margin: 0; max-width: 48ch; font-size: 1.0625rem; line-height: 1.5; color: var(--color-ink-2); }
 
 /* ---------- Contact: the amber ending, printed like a plate ---------- */
 .home #contact { --color-ink-2: oklch(28% 0.055 262); --color-muted: oklch(30% 0.055 262); --color-focus: oklch(20.7% 0.054 264); --hair: oklch(20.7% 0.054 264 / 0.42); isolation: isolate; overflow: clip; background: #ffbd59; color: var(--color-ink); padding-block: clamp(96px, 11vw, 192px); }
@@ -121,17 +124,16 @@
   .home .art { display: block; width: min(100%, 26rem); height: auto; justify-self: center; } .home #lic-engineering .art { padding: 7%; background: #0c4da6; outline: 1px solid oklch(100% 0 0 / 0.42); outline-offset: -14px; } /* white lines need a dark plate */
   .home #contact::after { content: none; }
   .home .sec-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .home .scope-row { grid-template-columns: minmax(0, 1fr); } .home .scope h2 { max-width: none; }
+  .home .scope-row { grid-template-columns: minmax(0, 1fr); } .home .scope h2 { max-width: none; } .scope-side { position: static; } .scope-list a:active { color: var(--s-ink); } .scope-list a:active::before { scale: 1; }
   .vow { grid-template-columns: clamp(10rem, 27vw, 17rem) minmax(0, 1fr); gap: 8px clamp(24px, 4vw, 44px); padding: 18px 0; } .vow::before { grid-row: 1 / span 2; } .vow dt { align-self: end; } .vow dd { grid-column: 2; align-self: start; }
   .home .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
 }
 @media (max-width: 40rem) {
   .home .figures { grid-template-columns: minmax(0, 1fr); padding: 0; } .home .figure:nth-child(2) { margin: 0; } .home .figure:nth-child(n) { padding-bottom: 22px; }
   .award-seal { width: 92px; right: 4px; bottom: 6px; }
-  .home .scope-list { gap: 0 16px; font-size: 1rem; letter-spacing: -0.015em; }
+  .home .scope-list { grid-template-columns: minmax(0, 1fr); font-size: 1.1875rem; } .scope-list a { padding: 14px 0; }
   .vow { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 0 30px; } .vow::before { grid-row: auto; aspect-ratio: 1.9; margin-bottom: 8px; } .vow dd { grid-column: 1; }
   .home .about-text { grid-template-columns: minmax(0, 1fr); } .home .about-facts { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
-  .home .group-co { grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 16px; } .home .group-mark { width: 56px; height: 56px; } .home .group-co > div { grid-template-columns: minmax(0, 1fr); } .home .group-name { grid-row: auto; } .home .group .eyebrow { margin-top: 10px; }
   .home .contact-lines, .home .office { grid-template-columns: minmax(0, 1fr); } .home .contact-line { grid-template-columns: 5rem minmax(0, 1fr) auto; min-height: 72px; } .home .contact-lines li:last-child { border-bottom: 0; }
 }
 /* Still version on desktop: the finished licence stays beside the headline, each service shows its drawing. */

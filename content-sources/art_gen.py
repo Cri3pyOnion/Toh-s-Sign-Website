@@ -82,8 +82,60 @@ WHY["map"] = (
 for k, v in WHY.items():
     ART["w-" + k] = v
 
+# ---------- One drawing per kind of licence (art-l-*): the homepage list and the sheets on the service pages ----------
+KIND = {}
+R, G, S = "#e8562f", "#17865a", "#f3c79a"
+KIND["music"] = (
+ ".m{transform-origin:170px 330px;animation:m 3.4s ease-in-out infinite alternate}@keyframes m{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}.n{animation:n 3s ease-out infinite}.o{animation-delay:-1.5s}@keyframes n{from{transform:translate(0,30px) scale(.6);opacity:0}30%{opacity:1}to{transform:translate(26px,-64px) scale(1.1);opacity:0}}",
+ f'<g class="m"><path d="M132 176h76l-16 168h-44z" fill="{D}"/><path d="M138 214h64" stroke="{A}" stroke-width="13"/><circle cx="170" cy="116" r="70" fill="{P}"/><path d="M112 78h116M100 116h140M112 154h116M134 52v128M170 46v140M206 52v128" stroke="{W}" stroke-width="7"/><path d="M96 170h148" stroke="{A}" stroke-width="22"/></g>'
+ + f'<g class="n" style="transform-origin:310px 150px"><path d="M296 178V104l52-14v74" stroke="{A}" stroke-width="13"/><ellipse cx="282" cy="180" rx="19" ry="15" fill="{A}"/><ellipse cx="334" cy="166" rx="19" ry="15" fill="{A}"/></g>'
+ + f'<g class="n o" style="transform-origin:300px 280px"><path d="M310 306v-70l28 14" stroke="{W}" stroke-width="12"/><ellipse cx="296" cy="308" rx="18" ry="14" fill="{W}"/></g>')
+KIND["bottle"] = (
+ ".b{transform-origin:150px 340px;animation:b 4s ease-in-out infinite alternate}@keyframes b{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}.f{animation:f 2.8s ease-in infinite}@keyframes f{from{transform:translateY(30px);opacity:0}40%{opacity:1}to{transform:translateY(-46px);opacity:0}}",
+ f'<path d="M40 342h320" stroke="{A}" stroke-width="12"/><g class="b"><path d="M126 40h48v74c0 22 34 34 34 78v132a14 14 0 0 1-14 14h-88a14 14 0 0 1-14-14V192c0-44 34-56 34-78z" fill="{D}"/><path d="M120 34h60v30h-60z" fill="{A}"/><path d="M92 210h116v82H92z" fill="{W}"/><path d="M112 236h76M112 264h48" stroke="{P}" stroke-width="10"/></g>'
+ + f'<path d="M248 178h88l-10 160h-68z" fill="{W}" fill-opacity=".85"/><path d="M253 238h78l-6 94h-66z" fill="{A}"/><circle class="f" cx="280" cy="290" r="8" fill="{W}"/><circle class="f" style="animation-delay:-1.2s" cx="304" cy="304" r="6" fill="{W}"/>')
+KIND["sign"] = (
+ ".s{transform-origin:232px 104px;animation:s 3.6s ease-in-out infinite alternate}@keyframes s{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}.l{animation:l 2.4s steps(1) infinite}@keyframes l{50%{opacity:.35}}",
+ f'<path d="M64 40v304" stroke="{N}" stroke-width="22"/><path d="M64 88h286" stroke="{N}" stroke-width="13"/><path d="M64 158c50 0 70-26 76-66" stroke="{N}" stroke-width="10"/><g class="s"><path d="M152 92v36M312 92v36" stroke="{N}" stroke-width="8"/><rect x="116" y="126" width="232" height="150" rx="16" fill="{D}"/><rect x="134" y="144" width="196" height="114" rx="8" fill="{W}"/><circle class="l" cx="182" cy="201" r="28" fill="{A}"/><path d="M230 184h76M230 218h52" stroke="{D}" stroke-width="13"/></g><path d="M34 344h70" stroke="{N}" stroke-width="16"/>')
+KIND["roller"] = (
+ ".r{animation:r 4.5s ease-in-out infinite alternate}@keyframes r{from{transform:translateY(-34px)}to{transform:translateY(96px)}}.p{transform-origin:150px 40px;animation:p 4.5s ease-in-out infinite alternate}@keyframes p{from{transform:scaleY(.2)}to{transform:scaleY(1)}}",
+ f'<rect x="40" y="40" width="320" height="300" rx="12" fill="{W}"/><path d="M40 190h320M146 40v150M254 190v150" stroke="{P}" stroke-width="7"/><g class="p"><path d="M74 40h152v196H74z" fill="{A}"/></g><g class="r"><rect x="62" y="112" width="176" height="56" rx="14" fill="{D}"/><path d="M238 140h46v56h-88v44" stroke="{N}" stroke-width="12"/><path d="M196 240v76" stroke="{R}" stroke-width="26"/></g>')
+KIND["health"] = (
+ ".h{transform-origin:264px 246px;animation:h 1.8s ease-in-out infinite}@keyframes h{0%,100%{transform:scale(1)}30%{transform:scale(1.08)}}.l{stroke-dasharray:1;animation:l 3.6s linear infinite}@keyframes l{from{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}",
+ f'<rect x="66" y="50" width="210" height="280" rx="18" fill="{W}"/><rect x="126" y="32" width="90" height="38" rx="12" fill="{D}"/><path d="M98 112h146M98 146h100" stroke="#b9c6da" stroke-width="11"/><path class="l" pathLength="1" d="M94 214h36l16-36 26 74 18-38h34" stroke="{R}" stroke-width="10"/><g class="h"><circle cx="272" cy="256" r="76" fill="{D}"/><path d="M272 216v80M232 256h80" stroke="{W}" stroke-width="26"/></g>')
+KIND["company"] = (
+ ".w path{animation:w 5s steps(1) infinite}.w path:nth-child(2n){animation-delay:-2s}.w path:nth-child(3n){animation-delay:-3.4s}@keyframes w{40%{opacity:.35}70%{opacity:1}}.c{transform-origin:296px 286px;animation:c 3.4s ease-in-out infinite alternate}@keyframes c{to{transform:rotate(8deg) scale(1.05)}}",
+ f'<path d="M30 342h340" stroke="{N}" stroke-width="13"/><path d="M82 336V70l110-34v300z" fill="{D}"/><path d="M192 336V120h118v216z" fill="{P}"/><g class="w" stroke="{A}" stroke-width="15"><path d="M112 118h18"/><path d="M148 108h18"/><path d="M112 164h18"/><path d="M148 158h18"/><path d="M112 210h18"/><path d="M148 208h18"/></g><path d="M118 336v-66h38v66z" fill="{W}"/><path d="M220 160h20M264 160h20M220 200h20M264 200h20" stroke="{W}" stroke-width="15"/>'
+ + f'<g class="c"><circle cx="296" cy="286" r="56" fill="{A}"/><path d="M272 288l17 18 33-38" stroke="{N}" stroke-width="14"/></g>')
+KIND["food"] = (
+ ".l{transform-origin:330px 250px;animation:l 5s cubic-bezier(.6,0,.3,1) infinite}@keyframes l{0%,20%,100%{transform:none}45%,80%{transform:rotate(16deg) translateY(-26px)}}.k{stroke-dasharray:1;animation:k 5s ease infinite}@keyframes k{0%,45%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}",
+ f'<circle cx="190" cy="196" r="46" fill="{G}"/><path class="k" pathLength="1" d="M168 198l16 17 30-36" stroke="{W}" stroke-width="13"/><g class="l"><path d="M60 254a130 130 0 0 1 260 0z" fill="{P}"/><path d="M92 238a98 98 0 0 1 58-72" stroke="{W}" stroke-width="12"/><circle cx="190" cy="112" r="17" fill="{A}"/></g><path d="M36 268h308" stroke="{D}" stroke-width="24"/><path d="M92 300h196" stroke="{A}" stroke-width="16"/>')
+KIND["mark"] = (
+ ".t{transform-origin:120px 70px;animation:t 3.6s ease-in-out infinite alternate}@keyframes t{from{transform:rotate(-8deg)}to{transform:rotate(7deg)}}.g{transform-origin:290px 284px;animation:g 7s linear infinite}@keyframes g{0%,60%{transform:none}80%,100%{transform:rotate(360deg)}}",
+ f'<g class="t"><path d="M120 70c-20-30-50-34-66-18" stroke="{N}" stroke-width="8"/><path d="M96 58h148l98 104-134 134L96 206z" fill="{A}"/><circle cx="132" cy="94" r="15" fill="{W}"/><path d="M166 182l58-58M200 214l40-40" stroke="{N}" stroke-width="14"/></g><g class="g"><circle cx="290" cy="284" r="62" fill="{D}"/><circle cx="290" cy="284" r="46" stroke="{W}" stroke-width="7"/><path d="M276 308v-48h18a14 14 0 0 1 0 28h-18M296 290l12 18" stroke="{W}" stroke-width="9"/></g>')
+KIND["truck"] = (
+ ".v{animation:v .9s ease-in-out infinite alternate}@keyframes v{to{transform:translateY(-6px)}}.d{animation:d 1.2s linear infinite}@keyframes d{to{transform:translateX(-80px)}}",
+ f'<clipPath id="t"><path d="M20 320h360v40H20z"/></clipPath><g clip-path="url(#t)"><path class="d" d="M20 344h36M100 344h36M180 344h36M260 344h36M340 344h36M420 344h36" stroke="{W}" stroke-width="9"/></g><g class="v"><path d="M36 116h206v170H36z" fill="{D}"/><path d="M72 146v110M106 146v110M140 146v110M174 146v110M208 146v110" stroke="{P}" stroke-width="8"/><path d="M252 166h62l50 58v62H252z" fill="{A}"/><path d="M276 188h30l28 36h-58z" fill="{W}"/></g>'
+ + "".join(f'<circle cx="{x}" cy="292" r="32" fill="{N}"/><circle cx="{x}" cy="292" r="12" fill="{W}"/>' for x in (96, 306)))
+KIND["land"] = (
+ ".p{transform-origin:220px 240px;animation:p 2.6s ease-in-out infinite alternate}@keyframes p{to{transform:translateY(-18px)}}",
+ f'<path d="M200 170l170 84-170 88L30 254z" fill="#9fd3a8"/><path d="M200 170l-170 84 85 44 170-86z" fill="#6cb98a"/><path d="M115 211l170 87M285 212L115 298" stroke="{W}" stroke-width="8"/><g class="p"><path d="M200 246c-40-46-56-72-56-100a56 56 0 0 1 112 0c0 28-16 54-56 100z" fill="{R}"/><circle cx="200" cy="146" r="22" fill="{W}"/></g>')
+KIND["edit"] = (
+ ".e{animation:e 4s ease-in-out infinite}@keyframes e{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,0)}}.i{stroke-dasharray:1;animation:i 4s ease-in-out infinite}@keyframes i{0%,100%{stroke-dashoffset:1}50%{stroke-dashoffset:0}}",
+ f'<rect x="60" y="40" width="230" height="300" rx="16" fill="{W}"/><path d="M96 96h120" stroke="{D}" stroke-width="15"/><path d="M96 140h158M96 180h158" stroke="#b9c6da" stroke-width="11"/><path class="i" pathLength="1" d="M96 252h120" stroke="{R}" stroke-width="12"/><g class="e"><path d="M146 246l18-46 122-122 32 32-122 122z" fill="{A}"/><path d="M146 246l18-46 32 32z" fill="{N}"/><path d="M262 102l32 32" stroke="{N}" stroke-width="9"/></g>')
+KIND["banner"] = (
+ ".a{animation:a 2.4s ease-in-out infinite alternate}@keyframes a{from{transform:skewY(-2deg)}to{transform:skewY(3deg)}}.b{transform-origin:200px 60px}",
+ f'<path d="M48 40v304M352 40v304" stroke="{N}" stroke-width="14"/><g class="a b"><path d="M54 76c50 24 96-16 146 6s98-14 146 4v112c-48-18-96 18-146-4s-96 20-146-6z" fill="{R}"/><path d="M96 134c40 12 66-10 104 2s60-8 104 2" stroke="{W}" stroke-width="17"/></g>'
+ + "".join(f'<path d="M{68 + i * 56} {262 + (i % 2) * 6}h40l-20 44z" fill="{c}"/>' for i, c in enumerate((A, W, D, A, W))) + f'<path d="M54 258q146 22 292 0" stroke="{N}" stroke-width="7"/>')
+KIND["street"] = (
+ ".u{transform-origin:150px 330px;animation:u 4s ease-in-out infinite alternate}@keyframes u{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}",
+ f'<path d="M24 340h352" stroke="{N}" stroke-width="13"/><g class="u"><path d="M150 110v226" stroke="{N}" stroke-width="12"/><path d="M30 132a122 100 0 0 1 240 0z" fill="{A}"/><path d="M110 132a62 100 0 0 1 80 0z" fill="{W}"/></g><path d="M84 256h132" stroke="{D}" stroke-width="16"/><path d="M106 262v74M194 262v74" stroke="{D}" stroke-width="10"/>'
+ + f'<path d="M296 336l30-96h12l30 96z" fill="{R}"/><path d="M314 282h36M304 312h56" stroke="{W}" stroke-width="13"/>')
+for k, v in KIND.items():
+    ART["l-" + k] = v
+
 for k, (css, body) in ART.items():
-    name = k if k.startswith("w-") else "g-" + k
+    name = k if k[:2] in ("w-", "l-") else "g-" + k
     (OUT / f"art-{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" width="800" height="760"><style>@media (prefers-reduced-motion:no-preference){{{css}}}</style><g fill="none" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>',
         encoding="utf-8", newline="\n")
