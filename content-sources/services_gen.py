@@ -324,6 +324,21 @@ ZH = [
   ),
 ]
 
+# What we do for the client, as single tasks (same content as each service's "we" sentence).
+WE = {
+  "en": [["Check the premise", "Prepare the application", "Submit it to the council", "Follow up with officers", "Coordinate inspections and other approvals", "Remind you when it’s time to renew"],
+         ["Check the premise suits the activity", "Identify which licenses apply", "Prepare the applications and supporting documents", "Submit and follow up with the authorities", "Handle renewals"],
+         ["Check the design against council requirements", "Advise on changes", "Arrange drawings where needed", "Submit and follow up", "Handle renewals"],
+         ["Prepare the drawings, endorsed by qualified professionals where the council requires it", "Submit them", "Follow up on comments and amendments", "Connect the approval to your license application"],
+         ["Identify which agencies apply", "Prepare the applications", "Submit and follow up", "Keep track of renewals"]],
+  "zh": [["检查场所", "准备申请", "向市政局提交", "跟进官员", "协调检查及其他所需审批", "在执照到期前提醒您更新"],
+         ["检查场所是否适合该活动", "确定需要哪些执照", "准备申请及证明文件", "提交并跟进有关当局", "处理更新"],
+         ["按市政局的要求检查设计", "建议修改", "按需安排图纸", "提交并跟进", "处理更新"],
+         ["准备所需图纸（市政局要求时由合格专业人士签署认可）", "提交图纸", "跟进意见和修改", "把批准衔接到您的执照申请"],
+         ["确定涉及哪些部门", "准备申请", "提交并跟进", "跟踪更新日期"]],
+}
+ART = ["business", "entertainment", "advertisement", "engineering", "other"]
+
 UI = {
   "en": dict(lang="en", sfx="", home="./", h="./#", skip="Skip to content", logo_label="Toh’s Sign, home",
              logo_alt="Toh’s Sign Informatic Sdn Bhd and Toh’s Sign Consultancy Sdn Bhd", nav_label="Main", menu="Menu", close="Close",
@@ -332,6 +347,7 @@ UI = {
              wa_head="Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation.",
              crumb="Services", crumb_label="Breadcrumb", of="Service {} of 05", faq_link="Read common questions",
              s_sit="Is this your situation?", s_split="What you do vs what we do", you="You", we="We",
+             ask="Have another question?", fine="Fine of up to",
              s_glance="At a glance", when="When you need it", without="Without it",
              s_docs="Documents to prepare", s_steps="How the process works",
              docs_link="See the documents to prepare",
@@ -352,6 +368,7 @@ UI = {
              wa_head="%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82",
              crumb="服务", crumb_label="页面路径", of="服务 {} / 05", faq_link="查看常见问题",
              s_sit="您是否遇到以下情况？", s_split="您要做的，和我们会做的", you="您", we="我们",
+             ask="还有其他问题？", fine="最高罚款",
              s_glance="重点一览", when="什么时候需要", without="没有执照的后果",
              s_docs="需要准备的文件", s_steps="申请流程",
              docs_link="查看需要准备的文件",
@@ -419,52 +436,64 @@ def build(i, lang):
                 lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
             groups.append(f'<div class="gd-docs-group"><p class="gd-docs-title">{title}</p><ul class="gd-doc-list">{"".join(lis)}</ul></div>')
         steps = "".join(f'<li class="gd-step"><p class="gd-step-title">{t}</p><p class="gd-step-text">{x}</p></li>' for t, x in det["steps"])
-        notes = "".join(f"<li>{x}</li>" for x in det.get("notes", []))
         glance = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in det["glance"])
         when = "".join(f"<li>{x}</li>" for x in det["when"])
+        fine = f'<p class="tk-fine"><span>{u["fine"]}</span><b class="num">{det["fine"]}</b></p>' if det.get("fine") else ""
         detail = f"""
-    <section id="glance" class="section svc-sec" aria-labelledby="h-glance">
+    <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
+    <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <header class="sec-head">
+        <div class="sheet-big">
           <h2 id="h-glance">{u['s_glance']}</h2>
-        </header>
-        <div>
-          <dl class="svc-glance">{glance}<div><dt>{u['when']}</dt><dd><ul class="svc-when">{when}</ul></dd></div></dl>
-          <p class="svc-without"><strong>{u['without']}</strong>{det['without']}</p>
+          <dl>{glance}</dl>
+          <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        </div>
+        <div class="sv-when">
+          <h3>{u['when']}</h3>
+          <ul>{when}</ul>
+          <div class="ticket"><h3>{u['without']}</h3>{fine}<p>{det['without']}</p></div>
         </div>
       </div>
     </section>
 
-    <section id="docs" class="section section-tint svc-sec" aria-labelledby="h-docs">
-      <div class="container">
-        <header class="sec-head">
+    <!-- Documents: ticking an item slides a page into the folder. -->
+    <section id="docs" class="sv-docs" aria-labelledby="h-docs">
+      <div class="container" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">
+        <div class="sv-docs-side">
           <h2 id="h-docs">{u['s_docs']}</h2>
-          <p class="svc-sec-note">{u['docs_lead']}</p>
-        </header>
-        <div class="gd-docs" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">{"".join(groups)}<div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div><p class="gd-card-text gd-docs-note">{u['docs_note']}</p></div>
+          <p class="sv-note">{u['docs_lead']}</p>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+          <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div>
+          <p class="gd-docs-note">{u['docs_note']}</p>
+        </div>
+        <div class="sv-docs-list">{"".join(groups)}</div>
       </div>
     </section>
 
-    <section id="steps" class="section svc-sec" aria-labelledby="h-steps">
+    <!-- Process: the large number follows the step being read. -->
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-steps-side">
           <h2 id="h-steps">{u['s_steps']}</h2>
-          <p class="svc-sec-note">{u['steps_lead']}</p>
-        </header>
-        <ol class="gd-steps">{steps}</ol>
-        {f'<ul class="gd-notes">{notes}</ul>' if notes else ''}
+          <p class="sv-note">{u['steps_lead']}</p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list">{steps.replace('gd-step', 'sv-step')}</ol>
       </div>
     </section>
 """
     sits = "\n".join(f'          <li>{TICK}<span>{s}</span></li>' for s in d["situations"])
+    know = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in det.get("notes", [])) if det else ""
+    know = f'\n        <ul class="sv-know">{know}</ul>' if know else ""
+    tasks = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in WE[lang][i])
     before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
     faq = "\n".join(
         f'          <details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     data = EN if lang == "en" else ZH
     more = "\n".join(
-        f'          <li><a class="svc-more-link{" is-current" if j == i else ""}" href="{page(s, lang)}"{CUR if j == i else ""}>'
-        f'<span class="svc-more-name">{data[j]["nav"]}</span>{ARROW}</a></li>'
-        for j, s in enumerate(SLUGS))
+        f'          <li><a class="tile" data-service="{s}" href="{page(s, lang)}"><img src="assets/images/art-{ART[j]}.svg" width="400" height="380" alt="" loading="lazy">'
+        f'<span class="tile-name">{data[j]["nav"]}</span>{ARROW}</a></li>'
+        for j, s in enumerate(SLUGS) if j != i)
     flic = "\n".join(f'          <li><a href="{page(s, lang)}"{CUR if j == i else ""}>{data[j]["nav"]}</a></li>' for j, s in enumerate(SLUGS))
     prev_i, next_i = (i - 1) % 5, (i + 1) % 5
 
@@ -490,7 +519,7 @@ def build(i, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=7">
+  <link rel="stylesheet" href="service.css?v=8">
   <link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body class="page-service">
@@ -515,7 +544,7 @@ def build(i, lang):
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" data-service="{slug}">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="svc-hero" data-scene="{slug}" aria-labelledby="svc-title">
       <div class="container">
@@ -534,57 +563,54 @@ def build(i, lang):
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-handle">
+    <!-- The licenses, each as a stamped sheet. -->
+    <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-handle">{d['handle_title']}</h2>
-        </header>
-        <ul class="svc-handle">
+        <h2 id="h-handle">{d['handle_title']}</h2>
+        <ul class="sheets">
 {handle}
         </ul>{guides}
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-sit">
+    <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-sit">{u['s_sit']}</h2>
-        </header>
+        <h2 id="h-sit">{u['s_sit']}</h2>
         <ul class="svc-sits" data-hint="{'Tap what fits you' if lang == 'en' else '点选符合您的情况'}" data-send="{'Send my {n} on WhatsApp' if lang == 'en' else '把选中的 {n} 项发到 WhatsApp'}" data-intro="{'Hi Toh’s Sign, this is my situation' if lang == 'en' else '您好 Toh’s Sign，我的情况是'} ({d['nav']}):">
 {sits}
         </ul>
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-split">
+    <!-- You send one message; we do the list. -->
+    <section class="sv-split" aria-labelledby="h-split">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-split">{u['s_split']}</h2>
-        </header>
-        <div class="svc-split">
-          <div class="svc-you"><p class="svc-who">{u['you']}</p><p>{d['you']}</p></div>
-          <div class="svc-we"><p class="svc-who">{u['we']}</p><p>{d['we']}</p></div>
+        <h2 id="h-split">{u['s_split']}</h2>
+        <div class="phone">
+          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
+          <div class="phone-chat"><p class="phone-msg">{d['you']}</p><p class="phone-who">{u['you']}</p>
+            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt="" loading="lazy"></div>
+            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
         </div>
+        <div class="tasks"><p class="tasks-who">{u['we']}</p><ol>{tasks}</ol></div>
       </div>
     </section>
-
 {detail}
-    <section class="section section-tint svc-sec" aria-labelledby="h-before">
+    <section class="sv-before" aria-labelledby="h-before">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-before">{u['s_before']}</h2>
-        </header>
-        <ol class="svc-notes">
+        <h2 id="h-before">{u['s_before']}</h2>
+        <ol class="stickies">
 {before}
-        </ol>
+        </ol>{know}
       </div>
     </section>
 
-    <section id="faq" class="section svc-sec" aria-labelledby="h-faq">
+    <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-faq-side">
           <h2 id="h-faq">{u['s_faq']}</h2>
-        </header>
+          <div class="sv-ask"><p>{u['ask']}</p><a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{u['wa_btn']}</a></div>
+        </div>
         <div class="svc-faq">
 {faq}
         </div>
@@ -600,13 +626,13 @@ def build(i, lang):
     </section>
 
     <!-- All five services, this one marked. -->
-    <nav class="section svc-more" aria-labelledby="h-more">
+    <nav class="svc-more" aria-labelledby="h-more">
       <div class="container">
         <div class="svc-more-head">
           <h2 id="h-more" class="svc-more-title">{u['more']}</h2>
           <a class="link-arrow svc-back" href="{u['h']}services">{BACK}<span>{u['back']}</span></a>
         </div>
-        <ol class="svc-more-list">
+        <ol class="tiles">
 {more}
         </ol>
       </div>
@@ -640,7 +666,7 @@ def build(i, lang):
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=1" defer></script>
+  <script src="service.js?v=2" defer></script>
   <script src="guide.js?v=3" defer></script>
 </body>
 </html>

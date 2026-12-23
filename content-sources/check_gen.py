@@ -78,7 +78,7 @@ T = {
 
 for lang, t in T.items():
     shell = (OUT / f"service-business{t['sfx']}.html").read_text(encoding="utf-8")
-    head, rest = shell.split('  <main id="main">', 1)
+    head, rest = re.split(r'  <main id="main"[^>]*>', shell, maxsplit=1)
     foot = rest.split("  </main>", 1)[1]
     head = re.sub(r"<title>.*?</title>", f"<title>{t['title']}{t['sfx_title']}</title>", head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + t["desc"], head)

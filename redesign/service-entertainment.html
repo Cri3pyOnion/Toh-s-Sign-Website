@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=7">
+  <link rel="stylesheet" href="service.css?v=8">
   <link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body class="page-service">
@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" data-service="entertainment">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="svc-hero" data-scene="entertainment" aria-labelledby="svc-title">
       <div class="container">
@@ -68,12 +68,11 @@
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-handle">
+    <!-- The licenses, each as a stamped sheet. -->
+    <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-handle">Licenses we handle</h2>
-        </header>
-        <ul class="svc-handle">
+        <h2 id="h-handle">Licenses we handle</h2>
+        <ul class="sheets">
           <li><span class="svc-term">Liquor license</span><span class="svc-desc">for selling alcohol on-premise or off-premise</span></li>
           <li><span class="svc-term">Entertainment license</span><span class="svc-desc">public entertainment at the premise</span></li>
           <li><span class="svc-term">Music license</span><span class="svc-desc">for playing or performing music in your outlet</span></li>
@@ -83,11 +82,9 @@
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-sit">
+    <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-sit">Is this your situation?</h2>
-        </header>
+        <h2 id="h-sit">Is this your situation?</h2>
         <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send my {n} on WhatsApp" data-intro="Hi Toh’s Sign, this is my situation (Entertainment and liquor license):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re opening a bar, pub, lounge or restaurant that serves alcohol</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You want live band, DJ or karaoke at your outlet</span></li>
@@ -98,70 +95,80 @@
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-split">
+    <!-- You send one message; we do the list. -->
+    <section class="sv-split" aria-labelledby="h-split">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-split">What you do vs what we do</h2>
-        </header>
-        <div class="svc-split">
-          <div class="svc-you"><p class="svc-who">You</p><p>Tell us your concept, opening hours and premise address.</p></div>
-          <div class="svc-we"><p class="svc-who">We</p><p>We check whether the premise suits the activity, identify which licenses apply, prepare the applications and supporting documents, submit them, follow up with the authorities, and handle renewals.</p></div>
+        <h2 id="h-split">What you do vs what we do</h2>
+        <div class="phone">
+          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
+          <div class="phone-chat"><p class="phone-msg">Tell us your concept, opening hours and premise address.</p><p class="phone-who">You</p>
+            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"></div>
+            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
         </div>
+        <div class="tasks"><p class="tasks-who">We</p><ol><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Check the premise suits the activity</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Identify which licenses apply</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Prepare the applications and supporting documents</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Submit and follow up with the authorities</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Handle renewals</span></li></ol></div>
       </div>
     </section>
 
-
-    <section id="glance" class="section svc-sec" aria-labelledby="h-glance">
+    <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
+    <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <header class="sec-head">
+        <div class="sheet-big">
           <h2 id="h-glance">At a glance</h2>
-        </header>
-        <div>
-          <dl class="svc-glance"><div><dt>Malay name</dt><dd>Lesen Hiburan (entertainment) and Lesen Minuman Keras (liquor)</dd></div><div><dt>Entertainment</dt><dd>Issued by DBKL in Kuala Lumpur, and by your local council in Selangor</dd></div><div><dt>Liquor</dt><dd>Decided by the Excise Licensing Board for your area. You apply through DBKL in Kuala Lumpur, or for Klang at the District and Land Office</dd></div><div><dt>Also involved</dt><dd>Customs and the police for liquor, and PUSPAL for foreign artists</dd></div><div><dt>When you need it</dt><dd><ul class="svc-when"><li>You plan live music, singing, dancing, games, screenings or a short event the public can attend</li><li>You are opening a new venue. In Kuala Lumpur the premise must already have its business license</li><li>You sell or serve alcohol in a restaurant, pub, bar or café, by retail or by wholesale</li><li>You serve alcohol at a one-off event in Kuala Lumpur, which needs a temporary license</li><li>The business is moving or changing hands</li></ul></dd></div></dl>
-          <p class="svc-without"><strong>Without it</strong>In Kuala Lumpur, entertainment without a license can bring a fine of RM10,000 to RM50,000, up to five years in jail, or both. Selling liquor without a license can bring a fine of up to RM50,000.</p>
+          <dl><div><dt>Malay name</dt><dd>Lesen Hiburan (entertainment) and Lesen Minuman Keras (liquor)</dd></div><div><dt>Entertainment</dt><dd>Issued by DBKL in Kuala Lumpur, and by your local council in Selangor</dd></div><div><dt>Liquor</dt><dd>Decided by the Excise Licensing Board for your area. You apply through DBKL in Kuala Lumpur, or for Klang at the District and Land Office</dd></div><div><dt>Also involved</dt><dd>Customs and the police for liquor, and PUSPAL for foreign artists</dd></div></dl>
+          <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        </div>
+        <div class="sv-when">
+          <h3>When you need it</h3>
+          <ul><li>You plan live music, singing, dancing, games, screenings or a short event the public can attend</li><li>You are opening a new venue. In Kuala Lumpur the premise must already have its business license</li><li>You sell or serve alcohol in a restaurant, pub, bar or café, by retail or by wholesale</li><li>You serve alcohol at a one-off event in Kuala Lumpur, which needs a temporary license</li><li>The business is moving or changing hands</li></ul>
+          <div class="ticket"><h3>Without it</h3><p class="tk-fine"><span>Fine of up to</span><b class="num">RM50,000</b></p><p>In Kuala Lumpur, entertainment without a license can bring a fine of RM10,000 to RM50,000, up to five years in jail, or both. Selling liquor without a license can bring a fine of up to RM50,000.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="docs" class="section section-tint svc-sec" aria-labelledby="h-docs">
-      <div class="container">
-        <header class="sec-head">
+    <!-- Documents: ticking an item slides a page into the folder. -->
+    <section id="docs" class="sv-docs" aria-labelledby="h-docs">
+      <div class="container" data-docs data-intro="Hi Toh’s Sign, I’m asking about: Entertainment and liquor license." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready">
+        <div class="sv-docs-side">
           <h2 id="h-docs">Documents to prepare</h2>
-          <p class="svc-sec-note">Requirements differ by council and by trade. We confirm your exact list in the free consultation.</p>
-        </header>
-        <div class="gd-docs" data-docs data-intro="Hi Toh’s Sign, I’m asking about: Entertainment and liquor license." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready"><div class="gd-docs-group"><p class="gd-docs-title">Entertainment license</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Valid business license for the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Completed application form, IC copy and passport photos of the applicant</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">SSM and company registration papers</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Proof you may use the premise, such as the tenancy agreement with the owner’s consent</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Location plan, floor sketch plan, and photos inside and outside</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">For a stage or tent: structure plan and an engineer’s certificate</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">For shows: organiser and performer list, synopsis and song list</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">For foreign artists in Kuala Lumpur: PUSPAL approval first</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Liquor license</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Copy of the business license for the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">IC copy and passport photos of the applicant. DBKL asks for four photos</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">SSM and company documents. DBKL asks for Forms 24 and 49 for companies</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Photos of the premise inside and outside, including where the liquor is sold</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">Kuala Lumpur: twelve newspaper cuttings of your application notice, and an A0 notice shown at the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-14"><label for="doc-14">Klang: an 8 ft x 4 ft notice banner at the premise, with the council’s banner permit</label></li></ul></div><div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20entertainment%20or%20liquor%20license.%20My%20outlet%20address%20is%3A%20" rel="noopener" target="_blank">Send this list on WhatsApp</a></div><p class="gd-card-text gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p></div>
+          <p class="sv-note">Requirements differ by council and by trade. We confirm your exact list in the free consultation.</p>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+          <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20entertainment%20or%20liquor%20license.%20My%20outlet%20address%20is%3A%20" rel="noopener" target="_blank">Send this list on WhatsApp</a></div>
+          <p class="gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">Entertainment license</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Valid business license for the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Completed application form, IC copy and passport photos of the applicant</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">SSM and company registration papers</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Proof you may use the premise, such as the tenancy agreement with the owner’s consent</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Location plan, floor sketch plan, and photos inside and outside</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">For a stage or tent: structure plan and an engineer’s certificate</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">For shows: organiser and performer list, synopsis and song list</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">For foreign artists in Kuala Lumpur: PUSPAL approval first</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Liquor license</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Copy of the business license for the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">IC copy and passport photos of the applicant. DBKL asks for four photos</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">SSM and company documents. DBKL asks for Forms 24 and 49 for companies</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Photos of the premise inside and outside, including where the liquor is sold</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">Kuala Lumpur: twelve newspaper cuttings of your application notice, and an A0 notice shown at the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-14"><label for="doc-14">Klang: an 8 ft x 4 ft notice banner at the premise, with the council’s banner permit</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="section svc-sec" aria-labelledby="h-steps">
+    <!-- Process: the large number follows the step being read. -->
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-steps-side">
           <h2 id="h-steps">How the process works</h2>
-          <p class="svc-sec-note">The usual path at the local council. We handle each step for you.</p>
-        </header>
-        <ol class="gd-steps"><li class="gd-step"><p class="gd-step-title">Get the business license first</p><p class="gd-step-text">Both applications ask for a copy of the premise’s business license.</p></li><li class="gd-step"><p class="gd-step-title">Check that the premise qualifies</p><p class="gd-step-text">In Kuala Lumpur, liquor premises must be 100 metres from housing and must not face a school, hospital, police station or place of worship.</p></li><li class="gd-step"><p class="gd-step-title">Give public notice</p><p class="gd-step-text">For liquor, the application is announced in the newspapers and at the premise in Kuala Lumpur, or on a banner in Klang.</p></li><li class="gd-step"><p class="gd-step-title">Submit the application</p><p class="gd-step-text">It goes to DBKL’s licensing counter in Kuala Lumpur, or for liquor in Klang to the District and Land Office.</p></li><li class="gd-step"><p class="gd-step-title">Attend the screening</p><p class="gd-step-text">DBKL’s liquor applicants attend a Customs and police interview within 14 days of applying.</p></li><li class="gd-step"><p class="gd-step-title">Wait for the decision</p><p class="gd-step-text">The Excise Licensing Board decides on liquor, and DBKL on entertainment in Kuala Lumpur. Either may add conditions.</p></li><li class="gd-step"><p class="gd-step-title">Pay, display and renew</p><p class="gd-step-text">The license is issued once the fee is paid. DBKL’s liquor renewals must be filed at least four weeks before expiry.</p></li></ol>
-        <ul class="gd-notes"><li>In Kuala Lumpur the liquor applicant must be 21 or older and non-Muslim.</li><li>Since 1 October 2021, DBKL no longer allows new liquor licenses at sundry shops, convenience stores or Chinese medicine shops. Retail is limited to supermarkets and hypermarkets.</li><li>In Kuala Lumpur, don’t advertise the event or sell tickets before the entertainment license is granted. It is a separate offence.</li><li>Each council publishes its own checklist for entertainment. We’ll confirm the one that applies to your premise.</li></ul>
+          <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Get the business license first</p><p class="sv-step-text">Both applications ask for a copy of the premise’s business license.</p></li><li class="sv-step"><p class="sv-step-title">Check that the premise qualifies</p><p class="sv-step-text">In Kuala Lumpur, liquor premises must be 100 metres from housing and must not face a school, hospital, police station or place of worship.</p></li><li class="sv-step"><p class="sv-step-title">Give public notice</p><p class="sv-step-text">For liquor, the application is announced in the newspapers and at the premise in Kuala Lumpur, or on a banner in Klang.</p></li><li class="sv-step"><p class="sv-step-title">Submit the application</p><p class="sv-step-text">It goes to DBKL’s licensing counter in Kuala Lumpur, or for liquor in Klang to the District and Land Office.</p></li><li class="sv-step"><p class="sv-step-title">Attend the screening</p><p class="sv-step-text">DBKL’s liquor applicants attend a Customs and police interview within 14 days of applying.</p></li><li class="sv-step"><p class="sv-step-title">Wait for the decision</p><p class="sv-step-text">The Excise Licensing Board decides on liquor, and DBKL on entertainment in Kuala Lumpur. Either may add conditions.</p></li><li class="sv-step"><p class="sv-step-title">Pay, display and renew</p><p class="sv-step-text">The license is issued once the fee is paid. DBKL’s liquor renewals must be filed at least four weeks before expiry.</p></li></ol>
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-before">
+    <section class="sv-before" aria-labelledby="h-before">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-before">Check this before you start</h2>
-        </header>
-        <ol class="svc-notes">
+        <h2 id="h-before">Check this before you start</h2>
+        <ol class="stickies">
           <li><p>Entertainment and liquor outlets are more sensitive to location than normal shops, so check the address before signing.</p></li>
           <li><p>Business license, signboard, liquor and entertainment are separate applications. One doesn’t cover the others.</p></li>
           <li><p>Your concept (bar vs restaurant, live music vs background music) affects which licenses you need.</p></li>
         </ol>
+        <ul class="sv-know"><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>In Kuala Lumpur the liquor applicant must be 21 or older and non-Muslim.</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Since 1 October 2021, DBKL no longer allows new liquor licenses at sundry shops, convenience stores or Chinese medicine shops. Retail is limited to supermarkets and hypermarkets.</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>In Kuala Lumpur, don’t advertise the event or sell tickets before the entertainment license is granted. It is a separate offence.</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Each council publishes its own checklist for entertainment. We’ll confirm the one that applies to your premise.</span></li></ul>
       </div>
     </section>
 
-    <section id="faq" class="section svc-sec" aria-labelledby="h-faq">
+    <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-faq-side">
           <h2 id="h-faq">Common questions</h2>
-        </header>
+          <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20entertainment%20or%20liquor%20license.%20My%20outlet%20address%20is%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
+        </div>
         <div class="svc-faq">
           <details class="svc-q"><summary><span>I have a business license. Can I sell alcohol?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Not with that alone. Selling alcohol needs its own liquor license.</p></details>
           <details class="svc-q"><summary><span>Do I need a license just to play background music?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Playing music in a commercial premise may require a music license, depending on how it’s used.</p></details>
@@ -181,18 +188,17 @@
     </section>
 
     <!-- All five services, this one marked. -->
-    <nav class="section svc-more" aria-labelledby="h-more">
+    <nav class="svc-more" aria-labelledby="h-more">
       <div class="container">
         <div class="svc-more-head">
           <h2 id="h-more" class="svc-more-title">More services</h2>
           <a class="link-arrow svc-back" href="./#services"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>All services</span></a>
         </div>
-        <ol class="svc-more-list">
-          <li><a class="svc-more-link" href="service-business.html"><span class="svc-more-name">Business and factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link is-current" href="service-entertainment.html" aria-current="page"><span class="svc-more-name">Entertainment and liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-advertisement.html"><span class="svc-more-name">Advertisement and outdoor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-engineering.html"><span class="svc-more-name">Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-compliance.html"><span class="svc-more-name">Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+        <ol class="tiles">
+          <li><a class="tile" data-service="business" href="service-business.html"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Business and factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="service-advertisement.html"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Advertisement and outdoor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="service-engineering.html"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="service-compliance.html"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ol>
       </div>
     </nav>
@@ -229,7 +235,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=1" defer></script>
+  <script src="service.js?v=2" defer></script>
   <script src="guide.js?v=3" defer></script>
 </body>
 </html>

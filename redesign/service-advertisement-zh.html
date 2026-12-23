@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=7">
+  <link rel="stylesheet" href="service.css?v=8">
   <link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body class="page-service">
@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" data-service="advertisement">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="svc-hero" data-scene="advertisement" aria-labelledby="svc-title">
       <div class="container">
@@ -68,12 +68,11 @@
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-handle">
+    <!-- The licenses, each as a stamped sheet. -->
+    <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-handle">我们办理的执照</h2>
-        </header>
-        <ul class="svc-handle">
+        <h2 id="h-handle">我们办理的执照</h2>
+        <ul class="sheets">
           <li><span class="svc-term">永久招牌</span><span class="svc-desc">招牌、墙面招牌、高空招牌、广告牌、LED 屏幕、立柱招牌、路牌、围板广告</span></li>
           <li><span class="svc-term">临时广告</span><span class="svc-desc">横幅、小旗、巨型横幅</span></li>
           <li><span class="svc-term">户外使用与活动</span><span class="svc-desc">摆桌、停车位、帐篷、封路、户外及商场活动执照</span></li>
@@ -82,11 +81,9 @@
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-sit">
+    <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-sit">您是否遇到以下情况？</h2>
-        </header>
+        <h2 id="h-sit">您是否遇到以下情况？</h2>
         <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是 (广告与户外广告许可证):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您准备开新店，需要招牌执照</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您想更换、增加或放大招牌</span></li>
@@ -98,70 +95,80 @@
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-split">
+    <!-- You send one message; we do the list. -->
+    <section class="sv-split" aria-labelledby="h-split">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-split">您要做的，和我们会做的</h2>
-        </header>
-        <div class="svc-split">
-          <div class="svc-you"><p class="svc-who">您</p><p>把招牌设计、场所照片和位置发给我们。</p></div>
-          <div class="svc-we"><p class="svc-who">我们</p><p>我们按市政局的要求检查设计、建议修改、按需安排图纸、提交并跟进，以及处理更新。</p></div>
+        <h2 id="h-split">您要做的，和我们会做的</h2>
+        <div class="phone">
+          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
+          <div class="phone-chat"><p class="phone-msg">把招牌设计、场所照片和位置发给我们。</p><p class="phone-who">您</p>
+            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"></div>
+            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
         </div>
+        <div class="tasks"><p class="tasks-who">我们</p><ol><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>按市政局的要求检查设计</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>建议修改</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>按需安排图纸</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>提交并跟进</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>处理更新</span></li></ol></div>
       </div>
     </section>
 
-
-    <section id="glance" class="section svc-sec" aria-labelledby="h-glance">
+    <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
+    <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <header class="sec-head">
+        <div class="sheet-big">
           <h2 id="h-glance">重点一览</h2>
-        </header>
-        <div>
-          <dl class="svc-glance"><div><dt>马来文名称</dt><dd>Lesen Iklan（广告执照）</dd></div><div><dt>审批机构</dt><dd>所属市政局的执照部门</dd></div><div><dt>事先审核</dt><dd>国家语文出版局（DBP）审核文字，执照则由市政局决定</dd></div><div><dt>大型结构</dt><dd>另须工程师认证的结构图，并可能涉及市政局的建筑及规划部门</dd></div><div><dt>八打灵再也</dt><dd>店铺招牌属于综合营业执照的一部分，不单独申请</dd></div><div><dt>什么时候需要</dt><dd><ul class="svc-when"><li>为营业场所安装招牌</li><li>安装广告牌、LED 屏幕或其他户外展示</li><li>悬挂临时横幅或其他短期展示</li><li>更改已获批招牌的设计（八打灵再也及瓜拉冷岳）</li><li>在吉隆坡为活动封路，须另外申请准证</li></ul></dd></div></dl>
-          <p class="svc-without"><strong>没有执照的后果</strong>市政局条例禁止无执照展示广告。违反执照条件时，市政局也可取消执照，八打灵再也的条件已列明这一点。</p>
+          <dl><div><dt>马来文名称</dt><dd>Lesen Iklan（广告执照）</dd></div><div><dt>审批机构</dt><dd>所属市政局的执照部门</dd></div><div><dt>事先审核</dt><dd>国家语文出版局（DBP）审核文字，执照则由市政局决定</dd></div><div><dt>大型结构</dt><dd>另须工程师认证的结构图，并可能涉及市政局的建筑及规划部门</dd></div><div><dt>八打灵再也</dt><dd>店铺招牌属于综合营业执照的一部分，不单独申请</dd></div></dl>
+          <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        </div>
+        <div class="sv-when">
+          <h3>什么时候需要</h3>
+          <ul><li>为营业场所安装招牌</li><li>安装广告牌、LED 屏幕或其他户外展示</li><li>悬挂临时横幅或其他短期展示</li><li>更改已获批招牌的设计（八打灵再也及瓜拉冷岳）</li><li>在吉隆坡为活动封路，须另外申请准证</li></ul>
+          <div class="ticket"><h3>没有执照的后果</h3><p>市政局条例禁止无执照展示广告。违反执照条件时，市政局也可取消执照，八打灵再也的条件已列明这一点。</p></div>
         </div>
       </div>
     </section>
 
-    <section id="docs" class="section section-tint svc-sec" aria-labelledby="h-docs">
-      <div class="container">
-        <header class="sec-head">
+    <!-- Documents: ticking an item slides a page into the folder. -->
+    <section id="docs" class="sv-docs" aria-labelledby="h-docs">
+      <div class="container" data-docs data-intro="您好 Toh’s Sign，我想咨询：广告与户外广告许可证。" data-have="我已经准备好：" data-missing="我还需要协助：" data-count-text="已准备 {n} / {t} 项">
+        <div class="sv-docs-side">
           <h2 id="h-docs">需要准备的文件</h2>
-          <p class="svc-sec-note">各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。</p>
-        </header>
-        <div class="gd-docs" data-docs data-intro="您好 Toh’s Sign，我想咨询：广告与户外广告许可证。" data-have="我已经准备好：" data-missing="我还需要协助：" data-count-text="已准备 {n} / {t} 项"><div class="gd-docs-group"><p class="gd-docs-title">店铺招牌</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">SSM 注册文件，列明业主或董事资料</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">申请人身份证或护照副本</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">经 DBP 审核的彩色招牌设计图</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">安装位置的照片及位置图</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">吉隆坡：场所的有效营业执照副本</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">八打灵再也：已盖印花的租约、附尺寸的平面图，以及场所内外照片</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">所属行业的主管部门批准，例如诊所、补习中心、托儿所或货币兑换商</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">广告牌与 LED 屏幕</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">店铺招牌所需的全部文件</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">吉隆坡：经宣誓官认证的地契副本，以及最新的地税或门牌税收据</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">吉隆坡：经合格工程师认证的结构图</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">场地的同意书或租约</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">吉隆坡：长度 40 尺或以上的结构，须有公共责任保险</label></li></ul></div><div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%8B%9B%E7%89%8C%E6%88%96%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%EF%BC%8C%E6%88%91%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8F%91%E9%80%81%E6%8B%9B%E7%89%8C%E8%AE%BE%E8%AE%A1%E3%80%82" rel="noopener" target="_blank">用 WhatsApp 发送这份清单</a></div><p class="gd-card-text gd-docs-note">勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。</p></div>
+          <p class="sv-note">各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。</p>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+          <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%8B%9B%E7%89%8C%E6%88%96%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%EF%BC%8C%E6%88%91%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8F%91%E9%80%81%E6%8B%9B%E7%89%8C%E8%AE%BE%E8%AE%A1%E3%80%82" rel="noopener" target="_blank">用 WhatsApp 发送这份清单</a></div>
+          <p class="gd-docs-note">勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。</p>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">店铺招牌</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">SSM 注册文件，列明业主或董事资料</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">申请人身份证或护照副本</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">经 DBP 审核的彩色招牌设计图</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">安装位置的照片及位置图</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">吉隆坡：场所的有效营业执照副本</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">八打灵再也：已盖印花的租约、附尺寸的平面图，以及场所内外照片</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">所属行业的主管部门批准，例如诊所、补习中心、托儿所或货币兑换商</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">广告牌与 LED 屏幕</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">店铺招牌所需的全部文件</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">吉隆坡：经宣誓官认证的地契副本，以及最新的地税或门牌税收据</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">吉隆坡：经合格工程师认证的结构图</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">场地的同意书或租约</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">吉隆坡：长度 40 尺或以上的结构，须有公共责任保险</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="section svc-sec" aria-labelledby="h-steps">
+    <!-- Process: the large number follows the step being read. -->
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-steps-side">
           <h2 id="h-steps">申请流程</h2>
-          <p class="svc-sec-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-        </header>
-        <ol class="gd-steps"><li class="gd-step"><p class="gd-step-title">检查文字</p><p class="gd-step-text">国文（马来文）在大小、颜色及位置上必须最显眼。已注册的商标及公司名称可保持原样。</p></li><li class="gd-step"><p class="gd-step-title">取得 DBP 审核</p><p class="gd-step-text">设计图通过网上提交给 DBP。DBP 只审核语文。</p></li><li class="gd-step"><p class="gd-step-title">准备文件</p><p class="gd-step-text">广告牌及 LED 屏幕另须工程师认证的结构图。</p></li><li class="gd-step"><p class="gd-step-title">向市政局申请</p><p class="gd-step-text">吉隆坡及八打灵再也通过 eLesen 系统网上申请。</p></li><li class="gd-step"><p class="gd-step-title">缴费并领取执照</p><p class="gd-step-text">获批后，先缴付费用及押金（如有），才发出执照。</p></li><li class="gd-step"><p class="gd-step-title">准时更新</p><p class="gd-step-text">我们会记录您的更新日期并提醒您。</p></li></ol>
-        <ul class="gd-notes"><li>DBKL 不允许在吉隆坡任何地方悬挂商业布条（bunting）。</li><li>在吉隆坡，横幅不可悬挂在树木、灯柱或天桥之间。</li><li>在八打灵再也，招牌上的马来文字体必须比其他语文大 30%。</li></ul>
+          <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">检查文字</p><p class="sv-step-text">国文（马来文）在大小、颜色及位置上必须最显眼。已注册的商标及公司名称可保持原样。</p></li><li class="sv-step"><p class="sv-step-title">取得 DBP 审核</p><p class="sv-step-text">设计图通过网上提交给 DBP。DBP 只审核语文。</p></li><li class="sv-step"><p class="sv-step-title">准备文件</p><p class="sv-step-text">广告牌及 LED 屏幕另须工程师认证的结构图。</p></li><li class="sv-step"><p class="sv-step-title">向市政局申请</p><p class="sv-step-text">吉隆坡及八打灵再也通过 eLesen 系统网上申请。</p></li><li class="sv-step"><p class="sv-step-title">缴费并领取执照</p><p class="sv-step-text">获批后，先缴付费用及押金（如有），才发出执照。</p></li><li class="sv-step"><p class="sv-step-title">准时更新</p><p class="sv-step-text">我们会记录您的更新日期并提醒您。</p></li></ol>
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-before">
+    <section class="sv-before" aria-labelledby="h-before">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-before">开始之前请注意</h2>
-        </header>
-        <ol class="svc-notes">
+        <h2 id="h-before">开始之前请注意</h2>
+        <ol class="stickies">
           <li><p>先获批准再安装。拆除或重做招牌的成本更高。</p></li>
           <li><p>招牌的文字、语言、尺寸和位置，市政局都会审查。</p></li>
           <li><p>大型招牌和 LED 屏幕可能需要结构图。</p></li>
         </ol>
+        <ul class="sv-know"><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>DBKL 不允许在吉隆坡任何地方悬挂商业布条（bunting）。</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>在吉隆坡，横幅不可悬挂在树木、灯柱或天桥之间。</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>在八打灵再也，招牌上的马来文字体必须比其他语文大 30%。</span></li></ul>
       </div>
     </section>
 
-    <section id="faq" class="section svc-sec" aria-labelledby="h-faq">
+    <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-faq-side">
           <h2 id="h-faq">常见问题</h2>
-        </header>
+          <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%8B%9B%E7%89%8C%E6%88%96%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%EF%BC%8C%E6%88%91%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8F%91%E9%80%81%E6%8B%9B%E7%89%8C%E8%AE%BE%E8%AE%A1%E3%80%82" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
+        </div>
         <div class="svc-faq">
           <details class="svc-q"><summary><span>小店招牌也需要执照吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在大多数市政局，需要，包括一般的店面招牌。</p></details>
           <details class="svc-q"><summary><span>市政局为什么会拒绝招牌设计？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>常见原因有尺寸、文字或语言、位置，或缺少房东或大厦管理层的同意。</p></details>
@@ -182,18 +189,17 @@
     </section>
 
     <!-- All five services, this one marked. -->
-    <nav class="section svc-more" aria-labelledby="h-more">
+    <nav class="svc-more" aria-labelledby="h-more">
       <div class="container">
         <div class="svc-more-head">
           <h2 id="h-more" class="svc-more-title">其他服务</h2>
           <a class="link-arrow svc-back" href="zh.html#services"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>全部服务</span></a>
         </div>
-        <ol class="svc-more-list">
-          <li><a class="svc-more-link" href="service-business-zh.html"><span class="svc-more-name">营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-entertainment-zh.html"><span class="svc-more-name">娱乐及酒类经营许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link is-current" href="service-advertisement-zh.html" aria-current="page"><span class="svc-more-name">广告与户外广告许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-engineering-zh.html"><span class="svc-more-name">工程与建筑制图服务</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-compliance-zh.html"><span class="svc-more-name">监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+        <ol class="tiles">
+          <li><a class="tile" data-service="business" href="service-business-zh.html"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="service-entertainment-zh.html"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">娱乐及酒类经营许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="service-engineering-zh.html"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">工程与建筑制图服务</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="service-compliance-zh.html"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ol>
       </div>
     </nav>
@@ -230,7 +236,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=1" defer></script>
+  <script src="service.js?v=2" defer></script>
   <script src="guide.js?v=3" defer></script>
 </body>
 </html>

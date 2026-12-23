@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=7">
+  <link rel="stylesheet" href="service.css?v=8">
   <link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body class="page-service">
@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" data-service="business">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="svc-hero" data-scene="business" aria-labelledby="svc-title">
       <div class="container">
@@ -68,12 +68,11 @@
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-handle">
+    <!-- The licenses, each as a stamped sheet. -->
+    <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-handle">Licenses we handle</h2>
-        </header>
-        <ul class="svc-handle">
+        <h2 id="h-handle">Licenses we handle</h2>
+        <ul class="sheets">
           <li><span class="svc-term">Business premise license</span><span class="svc-desc">shop units, offices, stores</span></li>
           <li><span class="svc-term">Factory license</span><span class="svc-desc">manufacturing, processing, workshop, warehouse</span></li>
           <li><span class="svc-term">License renewal</span></li>
@@ -82,11 +81,9 @@
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-sit">
+    <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-sit">Is this your situation?</h2>
-        </header>
+        <h2 id="h-sit">Is this your situation?</h2>
         <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send my {n} on WhatsApp" data-intro="Hi Toh’s Sign, this is my situation (Business and factory license):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re opening a new shop or office and don’t know which license applies</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’ve found a unit but aren’t sure your business can operate there</span></li>
@@ -98,70 +95,80 @@
       </div>
     </section>
 
-    <section class="section svc-sec" aria-labelledby="h-split">
+    <!-- You send one message; we do the list. -->
+    <section class="sv-split" aria-labelledby="h-split">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-split">What you do vs what we do</h2>
-        </header>
-        <div class="svc-split">
-          <div class="svc-you"><p class="svc-who">You</p><p>Send us the premise address, your business activity and basic documents.</p></div>
-          <div class="svc-we"><p class="svc-who">We</p><p>We check the premise, prepare the application, submit it to the council, follow up with officers, coordinate inspections and other required approvals, and remind you when it’s time to renew.</p></div>
+        <h2 id="h-split">What you do vs what we do</h2>
+        <div class="phone">
+          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
+          <div class="phone-chat"><p class="phone-msg">Send us the premise address, your business activity and basic documents.</p><p class="phone-who">You</p>
+            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"></div>
+            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
         </div>
+        <div class="tasks"><p class="tasks-who">We</p><ol><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Check the premise</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Prepare the application</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Submit it to the council</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Follow up with officers</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Coordinate inspections and other approvals</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Remind you when it’s time to renew</span></li></ol></div>
       </div>
     </section>
 
-
-    <section id="glance" class="section svc-sec" aria-labelledby="h-glance">
+    <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
+    <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <header class="sec-head">
+        <div class="sheet-big">
           <h2 id="h-glance">At a glance</h2>
-        </header>
-        <div>
-          <dl class="svc-glance"><div><dt>Malay name</dt><dd>Lesen Premis Perniagaan. With the signboard included it is a composite license, Lesen Komposit</dd></div><div><dt>Issued by</dt><dd>The licensing department of your local council, such as DBKL, MBPJ, MBSA or MBSJ</dd></div><div><dt>Factories</dt><dd>The same council license, under its manufacturing or industrial category</dd></div><div><dt>Also involved</dt><dd>SSM, Dewan Bahasa dan Pustaka (signboard wording), the council’s planning and building departments and, for some trades, Bomba or the Department of Environment</dd></div><div><dt>When you need it</dt><dd><ul class="svc-when"><li>Before you start trading or manufacturing at a premise</li><li>When you open another outlet or move to a new address</li><li>When you add a new business activity</li><li>When the company name, ownership or signboard changes</li><li>Every time the license is due for renewal. In Kuala Lumpur, apply within the 60 days before it expires</li></ul></dd></div></dl>
-          <p class="svc-without"><strong>Without it</strong>In Kuala Lumpur, running a business from a premise without a license can bring a fine of up to RM2,000, up to one year in jail, or both, plus up to RM200 a day if it continues after conviction.</p>
+          <dl><div><dt>Malay name</dt><dd>Lesen Premis Perniagaan. With the signboard included it is a composite license, Lesen Komposit</dd></div><div><dt>Issued by</dt><dd>The licensing department of your local council, such as DBKL, MBPJ, MBSA or MBSJ</dd></div><div><dt>Factories</dt><dd>The same council license, under its manufacturing or industrial category</dd></div><div><dt>Also involved</dt><dd>SSM, Dewan Bahasa dan Pustaka (signboard wording), the council’s planning and building departments and, for some trades, Bomba or the Department of Environment</dd></div></dl>
+          <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        </div>
+        <div class="sv-when">
+          <h3>When you need it</h3>
+          <ul><li>Before you start trading or manufacturing at a premise</li><li>When you open another outlet or move to a new address</li><li>When you add a new business activity</li><li>When the company name, ownership or signboard changes</li><li>Every time the license is due for renewal. In Kuala Lumpur, apply within the 60 days before it expires</li></ul>
+          <div class="ticket"><h3>Without it</h3><p class="tk-fine"><span>Fine of up to</span><b class="num">RM2,000</b></p><p>In Kuala Lumpur, running a business from a premise without a license can bring a fine of up to RM2,000, up to one year in jail, or both, plus up to RM200 a day if it continues after conviction.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="docs" class="section section-tint svc-sec" aria-labelledby="h-docs">
-      <div class="container">
-        <header class="sec-head">
+    <!-- Documents: ticking an item slides a page into the folder. -->
+    <section id="docs" class="sv-docs" aria-labelledby="h-docs">
+      <div class="container" data-docs data-intro="Hi Toh’s Sign, I’m asking about: Business and factory license." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready">
+        <div class="sv-docs-side">
           <h2 id="h-docs">Documents to prepare</h2>
-          <p class="svc-sec-note">Requirements differ by council and by trade. We confirm your exact list in the free consultation.</p>
-        </header>
-        <div class="gd-docs" data-docs data-intro="Hi Toh’s Sign, I’m asking about: Business and factory license." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready"><div class="gd-docs-group"><p class="gd-docs-title">About you and your business</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Copy of the IC (or passport) of the owner or directors</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">SSM registration documents showing the business and its owners or directors</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Passport-size photo of the applicant (Shah Alam and Subang Jaya)</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">About the premise</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Colour photos of the premise, outside and inside. DBKL asks for two of each, 4R size</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Tenancy agreement, or proof of ownership (Selangor councils)</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Floor plan with measurements (Selangor councils)</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Location plan, and the building’s CF or CCC (Shah Alam and Subang Jaya)</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">Latest assessment tax bill and receipt (Shah Alam)</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Approval for any partitions, awnings or renovations (Petaling Jaya, Shah Alam and Subang Jaya)</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">About your signboard</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">Colour signboard design with measurements, verified by Dewan Bahasa dan Pustaka</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">Photo of where the signboard will go</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Only for some trades and factories</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Approval from the agency for your trade, such as a clinic, tuition centre, nursery or money changer</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">Bomba or Department of Environment letters, if you store or process flammable or hazardous materials</label></li><li class="gd-doc"><input type="checkbox" id="doc-14"><label for="doc-14">Development Order in Kuala Lumpur, for lot land, detached buildings or a change of use</label></li><li class="gd-doc"><input type="checkbox" id="doc-15"><label for="doc-15">Waste contractor’s appointment letter in Petaling Jaya, for making, processing or packing</label></li></ul></div><div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20business%20or%20factory%20license.%20My%20premise%20address%20is%3A%20" rel="noopener" target="_blank">Send this list on WhatsApp</a></div><p class="gd-card-text gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p></div>
+          <p class="sv-note">Requirements differ by council and by trade. We confirm your exact list in the free consultation.</p>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+          <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20business%20or%20factory%20license.%20My%20premise%20address%20is%3A%20" rel="noopener" target="_blank">Send this list on WhatsApp</a></div>
+          <p class="gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">About you and your business</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Copy of the IC (or passport) of the owner or directors</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">SSM registration documents showing the business and its owners or directors</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Passport-size photo of the applicant (Shah Alam and Subang Jaya)</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">About the premise</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Colour photos of the premise, outside and inside. DBKL asks for two of each, 4R size</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Tenancy agreement, or proof of ownership (Selangor councils)</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Floor plan with measurements (Selangor councils)</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Location plan, and the building’s CF or CCC (Shah Alam and Subang Jaya)</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">Latest assessment tax bill and receipt (Shah Alam)</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Approval for any partitions, awnings or renovations (Petaling Jaya, Shah Alam and Subang Jaya)</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">About your signboard</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">Colour signboard design with measurements, verified by Dewan Bahasa dan Pustaka</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">Photo of where the signboard will go</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Only for some trades and factories</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Approval from the agency for your trade, such as a clinic, tuition centre, nursery or money changer</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">Bomba or Department of Environment letters, if you store or process flammable or hazardous materials</label></li><li class="gd-doc"><input type="checkbox" id="doc-14"><label for="doc-14">Development Order in Kuala Lumpur, for lot land, detached buildings or a change of use</label></li><li class="gd-doc"><input type="checkbox" id="doc-15"><label for="doc-15">Waste contractor’s appointment letter in Petaling Jaya, for making, processing or packing</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="section svc-sec" aria-labelledby="h-steps">
+    <!-- Process: the large number follows the step being read. -->
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-steps-side">
           <h2 id="h-steps">How the process works</h2>
-          <p class="svc-sec-note">The usual path at the local council. We handle each step for you.</p>
-        </header>
-        <ol class="gd-steps"><li class="gd-step"><p class="gd-step-title">Check the premise</p><p class="gd-step-text">Confirm which council the address falls under, and that the building may be used for your activity.</p></li><li class="gd-step"><p class="gd-step-title">Gather the documents</p><p class="gd-step-text">Collect the items above, including any letter your trade needs, before applying.</p></li><li class="gd-step"><p class="gd-step-title">Submit the application</p><p class="gd-step-text">DBKL and MBPJ take applications online through their eLesen systems. The premise and signboard go in together.</p></li><li class="gd-step"><p class="gd-step-title">The council checks the file</p><p class="gd-step-text">Incomplete applications are sent back. An acknowledgement slip lets you track the case, but it is not a license.</p></li><li class="gd-step"><p class="gd-step-title">Inspection and decision</p><p class="gd-step-text">The council may inspect the premise. A committee then approves, rejects or defers the application.</p></li><li class="gd-step"><p class="gd-step-title">Pay and display</p><p class="gd-step-text">Once approved, pay the license fee and display the license at the premise at all times.</p></li><li class="gd-step"><p class="gd-step-title">Renew on time</p><p class="gd-step-text">We keep track of your renewal date and remind you.</p></li></ol>
-        <ul class="gd-notes"><li>A license covers only the activities printed on it. In Kuala Lumpur, running another activity at the premise is an offence.</li><li>DBKL’s stated reasons for refusal include unapproved renovations, fire-safety shortfalls and noise. It helps to sort these out first.</li><li>In Kuala Lumpur a license is tied to one address and can’t be moved with you.</li></ul>
+          <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Check the premise</p><p class="sv-step-text">Confirm which council the address falls under, and that the building may be used for your activity.</p></li><li class="sv-step"><p class="sv-step-title">Gather the documents</p><p class="sv-step-text">Collect the items above, including any letter your trade needs, before applying.</p></li><li class="sv-step"><p class="sv-step-title">Submit the application</p><p class="sv-step-text">DBKL and MBPJ take applications online through their eLesen systems. The premise and signboard go in together.</p></li><li class="sv-step"><p class="sv-step-title">The council checks the file</p><p class="sv-step-text">Incomplete applications are sent back. An acknowledgement slip lets you track the case, but it is not a license.</p></li><li class="sv-step"><p class="sv-step-title">Inspection and decision</p><p class="sv-step-text">The council may inspect the premise. A committee then approves, rejects or defers the application.</p></li><li class="sv-step"><p class="sv-step-title">Pay and display</p><p class="sv-step-text">Once approved, pay the license fee and display the license at the premise at all times.</p></li><li class="sv-step"><p class="sv-step-title">Renew on time</p><p class="sv-step-text">We keep track of your renewal date and remind you.</p></li></ol>
       </div>
     </section>
 
-    <section class="section section-tint svc-sec" aria-labelledby="h-before">
+    <section class="sv-before" aria-labelledby="h-before">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="h-before">Check this before you start</h2>
-        </header>
-        <ol class="svc-notes">
+        <h2 id="h-before">Check this before you start</h2>
+        <ol class="stickies">
           <li><p>Check the address before signing the tenancy. Not every unit can be licensed for every business.</p></li>
           <li><p>Don’t renovate first. Some layout changes need approval before a license can be issued.</p></li>
           <li><p>A license usually doesn’t transfer to you from the previous tenant.</p></li>
         </ol>
+        <ul class="sv-know"><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>A license covers only the activities printed on it. In Kuala Lumpur, running another activity at the premise is an offence.</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>DBKL’s stated reasons for refusal include unapproved renovations, fire-safety shortfalls and noise. It helps to sort these out first.</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>In Kuala Lumpur a license is tied to one address and can’t be moved with you.</span></li></ul>
       </div>
     </section>
 
-    <section id="faq" class="section svc-sec" aria-labelledby="h-faq">
+    <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <header class="sec-head">
+        <div class="sv-faq-side">
           <h2 id="h-faq">Common questions</h2>
-        </header>
+          <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20business%20or%20factory%20license.%20My%20premise%20address%20is%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
+        </div>
         <div class="svc-faq">
           <details class="svc-q"><summary><span>I already registered with SSM. Do I still need a business license?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Yes. SSM registers your business. The council license allows you to operate at that premise.</p></details>
           <details class="svc-q"><summary><span>Can every shop lot or factory be licensed?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. It depends on the land use and building approval of the unit. That’s why we always check the address first.</p></details>
@@ -182,18 +189,17 @@
     </section>
 
     <!-- All five services, this one marked. -->
-    <nav class="section svc-more" aria-labelledby="h-more">
+    <nav class="svc-more" aria-labelledby="h-more">
       <div class="container">
         <div class="svc-more-head">
           <h2 id="h-more" class="svc-more-title">More services</h2>
           <a class="link-arrow svc-back" href="./#services"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>All services</span></a>
         </div>
-        <ol class="svc-more-list">
-          <li><a class="svc-more-link is-current" href="service-business.html" aria-current="page"><span class="svc-more-name">Business and factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-entertainment.html"><span class="svc-more-name">Entertainment and liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-advertisement.html"><span class="svc-more-name">Advertisement and outdoor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-engineering.html"><span class="svc-more-name">Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="svc-more-link" href="service-compliance.html"><span class="svc-more-name">Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+        <ol class="tiles">
+          <li><a class="tile" data-service="entertainment" href="service-entertainment.html"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Entertainment and liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="service-advertisement.html"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Advertisement and outdoor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="service-engineering.html"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="service-compliance.html"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ol>
       </div>
     </nav>
@@ -230,7 +236,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=1" defer></script>
+  <script src="service.js?v=2" defer></script>
   <script src="guide.js?v=3" defer></script>
 </body>
 </html>

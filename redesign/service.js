@@ -22,6 +22,38 @@
     });
     list.classList.add('is-live'); list.after(bar); update();
   }
+  // Documents: each tick slides a page up out of the folder; when all are ticked the folder is sealed.
+  const docs = document.querySelector('.sv-docs'), folder = docs?.querySelector('.folder');
+  if (folder) {
+    const boxes = [...docs.querySelectorAll('input[type="checkbox"]')], pages = [...folder.querySelectorAll('.pg')];
+    const fill = () => {
+      const part = boxes.filter((b) => b.checked).length / boxes.length;
+      pages.forEach((p, k) => p.style.setProperty('--on', part > 0 && part >= k / pages.length ? 1 : 0));
+      folder.style.setProperty('--fill', part.toFixed(3)); folder.style.setProperty('--full', part === 1 ? 1 : 0);
+    };
+    boxes.forEach((b) => b.addEventListener('change', fill)); fill();
+  }
+
+  // Process: the large number shows the step being read.
+  const stepsBox = document.querySelector('.sv-steps');
+  if (stepsBox) {
+    const list = [...stepsBox.querySelectorAll('.sv-step')], big = stepsBox.querySelector('.sv-big'), digit = big.querySelector('span');
+    let now = -1, queued = false;
+    const read = () => {
+      queued = false;
+      const mid = window.innerHeight * 0.5;
+      const at = Math.max(list.findLastIndex((s) => s.getBoundingClientRect().top < mid), 0);
+      if (at === now) return;
+      now = at;
+      list.forEach((s, k) => s.classList.toggle('is-now', k === at));
+      digit.textContent = at + 1; digit.classList.remove('is-new'); void digit.offsetWidth; digit.classList.add('is-new');
+      big.classList.toggle('is-last', at === list.length - 1);
+    };
+    stepsBox.classList.add('is-live');
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+    read();
+  }
+
   const art = document.querySelector('.svc-art');
   if (art && window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)').matches) {
     window.addEventListener('pointermove', (e) => {

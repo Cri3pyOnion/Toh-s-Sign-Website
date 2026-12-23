@@ -15,6 +15,7 @@ DETAIL["engineering"] = {
         "You want to use the building for a different purpose",  # E5
         "In Shah Alam: partitions, breaking a party wall, awnings, sheds, cabins or a steel mezzanine in existing premises",  # E31
         "You are putting up a billboard or other advertisement structure"],  # E28 E34
+  fine="RM25,000",
   without="Altering a building without the council’s written permission can bring a fine of up to RM25,000, and the court can order it altered or demolished. Plans submitted after the work is done attract 5 to 20 times the normal fees.",  # E4 E8
   docs=[("What you provide", [
           "Copy of the land title, or the sale and purchase agreement",  # E24 E26 E28
@@ -48,6 +49,7 @@ DETAIL["engineering"] = {
    ("完工时", "由您的建筑师或工程师签发完工与合规证书（CCC），而不是由市政局签发")],
   when=["兴建建筑物，或更改现有建筑物", "增建地基、加建楼层，或新建、扩大屋顶", "把建筑物改作其他用途",
         "莎阿南：在现有场所加隔间、打通共用墙，或加建遮阳棚、棚屋、小屋或钢结构夹层", "安装广告牌或其他广告结构"],
+  fine="RM25,000",
   without="未经市政局书面批准就更改建筑物，最高可罚款 RM25,000，法庭也可下令更改或拆除。完工后才补交图纸，费用为正常收费的 5 至 20 倍。",
   docs=[("由您提供", ["地契副本，或买卖合约", "如果您是租户：租约及业主同意书", "业主及租户的公司注册资料", "该场所最新的门牌税收据",
           "建筑物内外的近照，包括要更改的部分", "建筑物的 CF 或 CCC 副本（莎阿南要求）", "吉隆坡的分层产业：JMB 或 MC 的书面同意"]),
@@ -76,6 +78,7 @@ DETAIL["business"] = {
         "When you add a new business activity",  # D11 P11
         "When the company name, ownership or signboard changes",  # D21 P11
         "Every time the license is due for renewal. In Kuala Lumpur, apply within the 60 days before it expires"],  # D22
+  fine="RM2,000",
   without="In Kuala Lumpur, running a business from a premise without a license can bring a fine of up to RM2,000, up to one year in jail, or both, plus up to RM200 a day if it continues after conviction.",  # D18 D25
   docs=[("About you and your business", [
           "Copy of the IC (or passport) of the owner or directors",  # G1
@@ -112,6 +115,7 @@ DETAIL["business"] = {
    ("工厂", "同样由市政局发出，归入制造或工业类别"),
    ("其他相关部门", "SSM、国家语文出版局（招牌文字）、市政局的规划与建筑部门；部分行业还涉及消防局（Bomba）或环境局")],
   when=["在场所开始营业或生产之前", "开设分店或搬迁到新地址时", "增加新的营业项目时", "公司名称、股权或招牌有更改时", "每次执照到期更新时。在吉隆坡，须在到期前 60 天内申请"],
+  fine="RM2,000",
   without="在吉隆坡，无执照经营场所，一经定罪可罚款最高 RM2,000、监禁最长一年，或两者兼施；定罪后仍继续违规，每天可另罚最高 RM200。",
   docs=[("业主与公司资料", ["业主或董事的身份证（或护照）副本", "SSM 注册文件，列明公司资料及业主或董事", "申请人护照型照片（莎阿南及梳邦再也）"]),
         ("场所资料", ["场所内外的彩色照片。DBKL 要求内外各两张，4R 尺寸", "租约或产权证明（雪兰莪市政局）", "附尺寸的平面图（雪兰莪市政局）", "位置图，以及建筑物的 CF 或 CCC（莎阿南及梳邦再也）",
@@ -137,6 +141,7 @@ DETAIL["entertainment"] = {
         "You sell or serve alcohol in a restaurant, pub, bar or café, by retail or by wholesale",  # L1 L12
         "You serve alcohol at a one-off event in Kuala Lumpur, which needs a temporary license",  # L27
         "The business is moving or changing hands"],  # E11 L19
+  fine="RM50,000",
   without="In Kuala Lumpur, entertainment without a license can bring a fine of RM10,000 to RM50,000, up to five years in jail, or both. Selling liquor without a license can bring a fine of up to RM50,000.",  # E4 L11
   docs=[("Entertainment license", [
           "Valid business license for the premise",  # E17
@@ -169,6 +174,7 @@ DETAIL["entertainment"] = {
   glance=[("马来文名称", "Lesen Hiburan（娱乐执照）与 Lesen Minuman Keras（酒类执照）"), ("娱乐执照", "吉隆坡由 DBKL 发出，雪兰莪由所属市政局发出"),
    ("酒类执照", "由所属地区的国产税执照局（Lembaga Pelesenan Eksais）决定。吉隆坡向 DBKL 申请，巴生则向县土地局申请"), ("其他相关部门", "酒类涉及关税局及警方；外国艺人演出涉及 PUSPAL")],
   when=["举办公众可参加的现场音乐、歌唱、舞蹈、游戏、放映或短期活动", "开设新场所。在吉隆坡，场所必须先有营业执照", "在餐厅、酒馆、酒吧或咖啡馆售卖或提供酒类，或零售、批发酒类", "在吉隆坡的一次性活动中提供酒类，须申请临时执照", "生意搬迁或转手时"],
+  fine="RM50,000",
   without="在吉隆坡，无执照举办娱乐活动可罚款 RM10,000 至 RM50,000、监禁最长五年，或两者兼施；无执照售酒可罚款最高 RM50,000。",
   docs=[("娱乐执照", ["场所的有效营业执照", "填妥的申请表格、申请人身份证副本及护照型照片", "SSM 及公司注册文件", "可使用该场所的证明，例如租约及业主同意书", "位置图、平面草图，以及场所内外照片",
           "如搭建舞台或帐篷：结构图及工程师证明", "如属演出：主办方与表演者名单、内容简介及歌单", "吉隆坡的外国艺人演出：须先取得 PUSPAL 批准"]),
