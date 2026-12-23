@@ -17,25 +17,4 @@
       card.addEventListener('pointerleave', () => { card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); });
     });
   }
-
-  // ---------- Scroll reveals ----------
-  if (motionOK && 'IntersectionObserver' in window) {
-    const groups = [['.tm-head'], ['.member'], ['.co-card'], ['.t-join-row'], ['.pager-link']];
-    const targets = [];
-    groups.forEach((sels) => {
-      document.querySelectorAll(sels.join(',')).forEach((el, i) => {
-        el.dataset.reveal = '';
-        el.style.setProperty('--i', Math.min(i, 8));
-        targets.push(el);
-      });
-    });
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    targets.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('is-in');
-      io.observe(el);
-    });
-    document.documentElement.classList.add('reveal-on');
-  }
 }

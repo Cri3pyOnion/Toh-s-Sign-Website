@@ -1,8 +1,6 @@
 // Compliance guides. Without this script the checklist is a plain list and the contents links still work.
 // Wrapped in a block so its names don't clash with main.js.
 {
-  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-
   // ---------- Documents checklist: tick what you have, then send the list on WhatsApp ----------
   const docs = document.querySelector('[data-docs]');
   if (docs) {
@@ -40,26 +38,5 @@
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
     secs.forEach((s) => spy.observe(s));
-  }
-
-  // ---------- Scroll reveals ----------
-  if (motionOK && 'IntersectionObserver' in window) {
-    const groups = [['.gd-sec'], ['.gd-step'], ['.gd-rel li']];
-    const targets = [];
-    groups.forEach((sels) => {
-      document.querySelectorAll(sels.join(',')).forEach((el, i) => {
-        el.dataset.reveal = '';
-        el.style.setProperty('--i', Math.min(i, 6));
-        targets.push(el);
-      });
-    });
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    targets.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('is-in');
-      io.observe(el);
-    });
-    document.documentElement.classList.add('reveal-on');
   }
 }

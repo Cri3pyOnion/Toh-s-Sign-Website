@@ -1,11 +1,8 @@
-/* Toh's Sign · version 3 · minimalist
- * Layout and headline from the original redesign (large "Licensing" over "One-Stop Consultancy",
- * figures, services, why, clients, about, contact); details from version 2 (license list,
- * client groups, group and leadership). Plain presentation: no finder, form, dropdowns,
- * language switch or cookie banner.
- * White page, navy type, one amber action, hairline rules, no illustrations.
- * Motion, all transform/opacity and off under reduced motion: headline rises in on load, sections
- * fade up on scroll, figures count up, rows, links, logos and photos answer the pointer. */
+/* Toh's Sign · version 3
+ * Navy intro and closing bands carry the engraving: the fine line rosette printed on certificates and
+ * licences. Everything between is white or very pale blue, navy type, hairline rules, one amber action.
+ * Motion is deliberately short: the engraving draws itself once, figures count up, hairlines draw as a list
+ * arrives, answers slide open. Text is never hidden while it waits to animate. */
 /* tokens.css and base.css are linked before this file in each page head (not @import, so all three load at once). */
 
 /* ---------- Tokens for this version ---------- */
@@ -104,13 +101,33 @@ h3 { letter-spacing: -0.02em; }
   .mast-row-page .page-back { font-size: var(--text-xs); white-space: nowrap; }
 }
 
+/* ---------- Navy bands and the engraving ---------- */
+/* On navy the same token names take light values, so every component keeps its rules and stays readable. */
+.hero, .svc-hero, .gd-hero, .tm-hero, .svc-cta, .section-field {
+  --color-ink: #fff; --color-ink-2: oklch(91% 0.025 258); --color-muted: oklch(85% 0.035 258); --color-brand: #fff;
+  --color-rule: oklch(100% 0 0 / 0.18); --color-rule-strong: oklch(100% 0 0 / 0.3); --color-paper-2: oklch(100% 0 0 / 0.06);
+  --color-focus: var(--color-focus-on-field);
+  position: relative; isolation: isolate; overflow: clip; color: var(--color-ink);
+  background: radial-gradient(120% 140% at 85% 20%, var(--color-field), var(--color-field-deep));
+}
+@property --engrave { syntax: "<angle>"; inherits: false; initial-value: 400deg; }
+.hero::after, .svc-hero::after, .gd-hero::after, .tm-hero::after, .svc-cta::after, .section-field::after {
+  content: ""; position: absolute; z-index: -1; right: var(--engrave-x, -9rem); top: 50%; width: var(--engrave-size, 46rem); aspect-ratio: 1; margin-top: calc(var(--engrave-size, 46rem) / -2);
+  background: url("assets/images/engraving.svg") center / contain no-repeat; opacity: var(--engrave-ink, 0.7); pointer-events: none;
+  -webkit-mask-image: conic-gradient(from 200deg, #000 calc(var(--engrave) - 40deg), transparent var(--engrave)), linear-gradient(90deg, transparent, #000 var(--engrave-fade, 45%));
+  mask-image: conic-gradient(from 200deg, #000 calc(var(--engrave) - 40deg), transparent var(--engrave)), linear-gradient(90deg, transparent, #000 var(--engrave-fade, 45%));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.hero::after { top: 0; margin-top: -2.5rem; --engrave-x: max(-5rem, calc((100vw - var(--container)) / 2 - 5rem)); --engrave-size: clamp(34rem, 48vw, 44rem); --engrave-ink: 0.85; --engrave-fade: 12%; }
+.svc-cta, .section-field { --engrave-ink: 0.32; --engrave-x: -14rem; }
+.gd-hero { --engrave-ink: 0.4; --engrave-x: -16rem; }
+
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(56px, 8vw, 120px); }
+.hero { padding-top: clamp(64px, 8vw, 120px); }
 .hero-grid { display: block; }
-.hero-eyebrow { margin-bottom: var(--space-lg); }
 .hero-title { max-width: none; display: flex; flex-direction: column; gap: 0.12em; }
 .hero-title .line { display: block; }
-.hero-title-main { display: block; font-size: clamp(3.75rem, 10vw, 9rem); line-height: 0.92; letter-spacing: -0.05em; color: var(--color-brand); }
+.hero-title-main { display: block; font-size: clamp(3.75rem, 9.5vw, 8.5rem); line-height: 0.95; letter-spacing: -0.04em; color: var(--color-brand); }
 .hero-title-sub { display: block; font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-ink); }
 .hero-lead { margin-top: var(--space-lg); max-width: 52ch; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
@@ -118,7 +135,7 @@ h3 { letter-spacing: -0.02em; }
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(64px, 8vw, 112px) 0 0; border-top: 1px solid var(--color-rule); }
 .figure { padding: var(--space-lg) var(--space-lg) var(--space-xl) 0; }
 .figure + .figure { padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
-.figure dd { margin: 0; font-size: clamp(2rem, 3vw + 0.5rem, 3.25rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--color-ink); }
+.figure dd { margin: 0; font-size: clamp(2rem, 3vw + 0.5rem, 3.25rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--color-ink); }
 .figure dt { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- Scope line ---------- */
@@ -129,22 +146,20 @@ h3 { letter-spacing: -0.02em; }
 
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section-pad); }
-.section-tint { background: var(--color-tint); border-top: 4px solid var(--color-accent); }
-.sec-head { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--space-xl); row-gap: var(--space-md); margin-bottom: clamp(40px, 5vw, 72px); }
-.sec-no { grid-row: span 2; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); padding-top: 0.6em; }
-.sec-no::after { content: ""; display: inline-block; vertical-align: middle; width: 32px; height: 1px; margin-left: 12px; background: var(--color-rule-strong); }
-.sec-head h2 { grid-column: 2; }
-.sec-head .lead { grid-column: 2; }
-.sec-cta { margin-top: clamp(40px, 5vw, 64px); padding-left: calc(14rem + var(--space-xl)); }
+.section-tint { background: var(--color-tint); }
+/* Section heading on the left, its one-line summary on the right, sharing a baseline. */
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-md) var(--space-xl); align-items: last baseline; margin-bottom: clamp(40px, 5vw, 72px); }
+.sec-head .lead { font-size: var(--text-lg); }
+.sec-cta { margin-top: clamp(40px, 5vw, 64px); }
 
 /* ---------- Licenses ---------- */
-.licenses { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
-.license { position: relative; display: grid; grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1.25fr) auto; column-gap: var(--space-xl); align-items: baseline; padding: clamp(24px, 2.6vw, 36px) 0; border-bottom: 1px solid var(--color-rule); isolation: isolate; }
-.license::before { content: ""; position: absolute; inset: 0 calc(var(--space-lg) * -1); z-index: -1; background: var(--color-paper-2); border-radius: var(--r-sm); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
-.license:hover::before { opacity: 1; }
-.license-no { font-size: var(--text-sm); color: var(--color-muted); }
-.license-name { font-size: var(--text-title); max-width: 22ch; }
-.license-covers { font-size: var(--text-sm); color: var(--color-muted); max-width: 56ch; }
+.licenses { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule-strong); }
+.license { position: relative; display: grid; grid-template-columns: calc((100% - var(--space-xl)) * 0.5556) minmax(0, 1fr) auto; column-gap: var(--space-xl); align-items: baseline; padding: clamp(28px, 3vw, 44px) 0; isolation: isolate; }
+/* The row's hairline: it draws in when the list arrives, and turns amber from the left on hover. */
+.license::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 0 100% no-repeat, var(--color-rule-strong); transform-origin: 0 50%; transition: background-size 500ms var(--ease-out), height var(--dur-short); }
+.license:hover::after, .license:focus-within::after { background-size: 100% 100%; height: 2px; }
+.license-name { font-size: clamp(1.375rem, 1.1vw + 1rem, 2rem); line-height: 1.15; max-width: 24ch; }
+.license-covers { font-size: var(--text-md); color: var(--color-muted); max-width: 56ch; }
 /* The license name links to its service page and stretches over the whole row;
    "Enquire" sits above it and still opens WhatsApp. */
 .license-link { color: inherit; text-decoration: none; transition: color var(--dur-short); }
@@ -159,12 +174,10 @@ h3 { letter-spacing: -0.02em; }
 
 /* ---------- Why ---------- */
 .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-xl); margin: 0; }
-.why-item { padding: var(--space-lg) 0 var(--space-xl); border-top: 1px solid var(--color-rule-strong); }
-.why-item dt { display: flex; flex-direction: column; gap: var(--space-md); font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
-.why-no { font: 500 var(--text-xs) var(--font-body); color: var(--color-muted); letter-spacing: 0; }
-.why-item dd { margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--color-muted); max-width: 40ch; }
-.why-item { transition: border-color var(--dur-long) var(--ease-out); }
-.why-item:hover { border-top-color: var(--color-ink); }
+.why-item { position: relative; padding: var(--space-lg) 0 var(--space-2xl); }
+.why-item::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-rule-strong); transform-origin: 0 50%; }
+.why-item dt { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: var(--color-brand); }
+.why-item dd { margin: var(--space-sm) 0 0; color: var(--color-ink-2); max-width: 38ch; }
 
 /* ---------- Clients ---------- */
 .client-groups { border-top: 1px solid var(--color-rule); }
@@ -175,8 +188,8 @@ h3 { letter-spacing: -0.02em; }
 .logos li:hover img { transform: scale(1.05); }
 
 /* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: 14rem minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); }
-.about-text { grid-column: 2; display: grid; gap: var(--space-md); align-content: start; color: var(--color-ink-2); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-xl); }
+.about-text { max-width: 60ch; display: grid; gap: var(--space-md); align-content: start; color: var(--color-ink-2); }
 .about-facts { margin: 0; display: grid; gap: 0; }
 .about-facts > div { padding: var(--space-md) 0; border-top: 1px solid var(--color-rule-strong); }
 .about-facts > div:last-child { border-bottom: 1px solid var(--color-rule-strong); }
@@ -198,11 +211,9 @@ h3 { letter-spacing: -0.02em; }
 .person:hover .person-photo img { transform: scale(1.04); }
 .person-name { margin-top: var(--space-sm); font-weight: 600; font-size: var(--text-sm); }
 .person-role { font-size: var(--text-xs); color: var(--color-muted); }
-#team .sec-cta { padding-left: 0; }
 
 /* ---------- Contact ---------- */
-.contact-grid { display: grid; grid-template-columns: 14rem minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
-.contact-info { grid-column: 2; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
 .contact-lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule-strong); }
 .contact-lines li { border-bottom: 1px solid var(--color-rule-strong); }
 .contact-line { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); min-height: 72px; text-decoration: none; color: var(--color-ink); }
@@ -220,7 +231,7 @@ h3 { letter-spacing: -0.02em; }
 :lang(zh) { --font-body: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; --font-display: var(--font-body); }
 html:lang(zh) body { line-height: 1.75; }
 :lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) .hero-title-sub, :lang(zh) .license-name { letter-spacing: 0; }
-.hero-title-main:lang(zh) { letter-spacing: 0.02em; line-height: 1.05; font-weight: 600; }
+.hero-title-main:lang(zh) { letter-spacing: 0.02em; line-height: 1.1; font-weight: 600; }
 :lang(zh) .eyebrow { letter-spacing: 0.04em; }
 
 /* ---------- Footer ---------- */
@@ -260,17 +271,23 @@ html:lang(zh) body { line-height: 1.75; }
   /* Headline rises out of its line, then the rest fades in. */
   .js .hero-title .line > span { animation: rise 1000ms var(--ease-out) both; }
   .js .hero-title .line + .line > span { animation-delay: 110ms; }
-  .js .hero-eyebrow, .js .hero-lead, .js .hero-actions, .js .figures { animation: fade-up 800ms var(--ease-out) both; }
-  .js .hero-eyebrow { animation-delay: 0ms; }
-  .js .hero-lead { animation-delay: 260ms; }
-  .js .hero-actions { animation-delay: 340ms; }
-  .js .figures { animation-delay: 460ms; }
+  /* The engraving is drawn once around the rosette as the page opens. */
+  .hero::after { animation: engrave 2600ms cubic-bezier(0.45, 0, 0.2, 1) 200ms both; }
+  .svc-hero::after, .gd-hero::after, .tm-hero::after { animation: engrave 1500ms cubic-bezier(0.45, 0, 0.2, 1) both; }
+  @keyframes engrave { from { --engrave: 0deg; } }
   @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
 
-  /* Scroll reveals, set up by main.js. */
-  .reveal-on [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
-  .reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
+  /* main.js marks each of these as drawn when it comes into view. Only lines and the engraving wait; text never does. */
+  .license::after { transition: transform 900ms var(--ease-out), background-size 500ms var(--ease-out), height var(--dur-short); }
+  .why-item::before { transition: transform 900ms var(--ease-out); }
+  .license:nth-child(2)::after, .why-item:nth-child(3n + 2)::before { transition-delay: 90ms, 0s, 0s; }
+  .license:nth-child(3)::after, .why-item:nth-child(3n)::before { transition-delay: 180ms, 0s, 0s; }
+  .license:nth-child(4)::after { transition-delay: 270ms, 0s, 0s; }
+  .license:nth-child(5)::after { transition-delay: 360ms, 0s, 0s; }
+  .draw-on .licenses:not(.is-drawn) .license::after, .draw-on .why-grid:not(.is-drawn) .why-item::before { transform: scaleX(0); }
+  .svc-cta::after, .section-field::after { transition: --engrave 1800ms cubic-bezier(0.45, 0, 0.2, 1); }
+  .draw-on :is(.svc-cta, .section-field):not(.is-drawn)::after { --engrave: 0deg; }
 }
 
 /* ---------- Responsive ---------- */
@@ -279,19 +296,15 @@ html:lang(zh) body { line-height: 1.75; }
 }
 @media (max-width: 64rem) {
   .sec-head, .scope-row, .client-group { grid-template-columns: minmax(0, 1fr); }
-  .sec-no { grid-row: auto; padding-top: 0; }
-  .sec-head h2, .sec-head .lead { grid-column: 1; }
-  .sec-cta { padding-left: 0; }
   .scope-row { gap: var(--space-sm); }
   .client-group { gap: var(--space-md); }
-  .license { grid-template-columns: 3rem minmax(0, 1fr) auto; row-gap: var(--space-xs); }
-  .license-covers { grid-column: 2 / 3; grid-row: 2; }
-  .license-ask { grid-column: 3; grid-row: 1; }
+  .license { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-xs); }
+  .license-covers { grid-column: 1; grid-row: 2; }
+  .license-ask { grid-column: 2; grid-row: 1; }
+  .hero::after, .svc-hero::after, .tm-hero::after { --engrave-x: -16rem; --engrave-ink: 0.45; }
   .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-text { grid-column: 1; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-info { grid-column: 1; }
   .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .foot-brand { grid-column: 1 / -1; }
 }
@@ -300,10 +313,10 @@ html:lang(zh) body { line-height: 1.75; }
   .figure, .figure + .figure { padding: var(--space-md) var(--space-md) var(--space-lg) 0; border-left: 0; }
   .figure:nth-child(even) { padding-left: var(--space-md); border-left: 1px solid var(--color-rule); }
   .figure:nth-child(n+3) { border-top: 1px solid var(--color-rule); }
-  .license { grid-template-columns: 2.25rem minmax(0, 1fr); }
-  .license-covers { grid-column: 2; }
-  .license-ask { grid-column: 2; grid-row: 3; justify-self: start; margin-top: calc(var(--space-xs) - 10px); }
-  .license::before { inset: 0 calc(var(--space-sm) * -1); }
+  /* Phones: the engraving sits behind the top right corner, faint enough for the text to stay clear. */
+  .hero::after, .svc-hero::after, .gd-hero::after, .tm-hero::after { top: 0; margin-top: -9rem; --engrave-size: 28rem; --engrave-x: -13rem; --engrave-ink: 0.38; }
+  .license { grid-template-columns: minmax(0, 1fr); }
+  .license-ask { grid-column: 1; grid-row: 3; justify-self: start; margin-top: calc(var(--space-xs) - 10px); }
   .why-grid, .group { grid-template-columns: minmax(0, 1fr); }
   .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }

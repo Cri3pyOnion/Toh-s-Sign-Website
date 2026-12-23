@@ -38,34 +38,13 @@ window.addEventListener('scroll', () => { if (!ticking) { ticking = true; reques
 onScroll();
 
 if (motionOK && 'IntersectionObserver' in window) {
-  // Scroll reveals, staggered within each group.
-  const groups = [
-    ['#services .sec-head'], ['.license'],
-    ['#why .sec-head'], ['.why-item'], ['#why .sec-cta'],
-    ['.clients .sec-head'], ['.client-group'],
-    ['#about .sec-head'], ['.about-text', '.about-facts > div'],
-    ['#team .sec-head'], ['.group-co'], ['.person'],
-    ['#contact .sec-head'], ['.contact-info', '.office'],
-    // Service subpages.
-    ['.svc-sec .sec-head'], ['.svc-handle li'], ['.svc-sits li'], ['.svc-you', '.svc-we'], ['.svc-notes li'], ['.svc-q'],
-  ];
-  const targets = [];
-  groups.forEach((sels) => {
-    document.querySelectorAll(sels.join(',')).forEach((el, i) => {
-      el.dataset.reveal = '';
-      el.style.setProperty('--i', Math.min(i, 8));
-      targets.push(el);
-    });
-  });
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  // Anything already on screen at load shows at once, with no flash.
-  targets.forEach((el) => {
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('is-in');
-    io.observe(el);
-  });
-  document.documentElement.classList.add('reveal-on');
+  // Hairlines and the engraving on navy bands draw once when they come into view. Text is never hidden.
+  const draws = document.querySelectorAll('.licenses, .why-grid, .svc-cta, .section-field');
+  const drawIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-drawn'); drawIO.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -15% 0px' });
+  draws.forEach((el) => drawIO.observe(el));
+  document.documentElement.classList.add('draw-on');
 
   // Figures count up once from zero; screen readers get the final value only.
   const figs = [...document.querySelectorAll('.figure dd')];

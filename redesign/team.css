@@ -5,24 +5,19 @@
 
 /* ---------- Shared ---------- */
 .tm-head { display: grid; gap: var(--space-md); max-width: 48rem; margin-bottom: clamp(40px, 5vw, 64px); }
-.tm-head .eyebrow { color: var(--color-brand); }
-.tm-head .eyebrow::before { content: ""; display: inline-block; vertical-align: middle; width: 24px; height: 2px; margin-right: 10px; background: var(--color-accent); }
 
 /* ---------- Intro ---------- */
-.tm-hero { padding-block: clamp(48px, 7vw, 104px) clamp(40px, 5vw, 72px); }
+.tm-hero { padding-block: clamp(64px, 8vw, 120px); --engrave-x: -16rem; --engrave-ink: 0.3; }
 /* Headline left, introduction right, sitting on the headline’s last line. */
 .tm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-.tm-eyebrow { margin-bottom: var(--space-lg); }
-.tm-title { max-width: none; display: flex; flex-direction: column; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.045em; color: var(--color-brand); }
+.tm-title { max-width: none; display: flex; flex-direction: column; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.04em; color: var(--color-brand); }
 .tm-title .line { display: block; }
 .tm-title .line > span { display: inline; }
-.tm-mark { color: var(--color-ink); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 90% / 100% 0.24em no-repeat; padding-inline: 0.04em; }
+.tm-mark { color: var(--color-ink); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 100% 0.07em no-repeat; padding-inline: 0.04em; }
 .tm-lead { max-width: 46ch; padding-bottom: 0.35em; }
 
 /* ---------- Members ---------- */
 .tm-members { padding-block: clamp(72px, 9vw, 136px); }
-/* Directly under the intro (both white), the intro’s bottom space is enough on its own. */
-.tm-hero + .tm-members { padding-top: clamp(16px, 2vw, 32px); }
 .members { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xl) var(--space-md); list-style: none; margin: 0; padding: 0; }
 .member { scroll-margin-top: calc(var(--nav-h) + 24px); }
 .member-photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--color-paper-3); }
@@ -69,9 +64,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .tm-title .line > span { display: inline-block; animation: rise 1000ms var(--ease-out) both; }
   .js .tm-title .line + .line > span { animation: rise 1000ms var(--ease-out) 120ms both, mark 900ms var(--ease-out) 700ms both; }
-  .js .tm-eyebrow, .js .tm-lead { animation: fade-up 800ms var(--ease-out) both; }
-  .js .tm-lead { animation-delay: 260ms; }
-  @keyframes mark { from { background-size: 0% 0.24em; } }
+  @keyframes mark { from { background-size: 0% 0.07em; } }
 }
 
 /* ---------- Chinese ---------- */

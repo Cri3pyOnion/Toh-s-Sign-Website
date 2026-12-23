@@ -390,13 +390,13 @@ def build(i, lang):
         guides = (f'\n        <div class="svc-guides"><h3 class="svc-guides-title">{title}</h3><p class="svc-guides-sub">{sub}</p>'
                   f'<ul class="svc-guide-list">{items}</ul></div>')
     sits = "\n".join(f'          <li>{TICK}<span>{s}</span></li>' for s in d["situations"])
-    before = "\n".join(f'          <li><span class="svc-note-no num">{n + 1:02d}</span><p>{b}</p></li>' for n, b in enumerate(d["before"]))
+    before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
     faq = "\n".join(
         f'          <details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     data = EN if lang == "en" else ZH
     more = "\n".join(
         f'          <li><a class="svc-more-link{" is-current" if j == i else ""}" href="{page(s, lang)}"{CUR if j == i else ""}>'
-        f'<span class="svc-more-no num">{j + 1:02d}</span><span class="svc-more-name">{data[j]["nav"]}</span>{ARROW}</a></li>'
+        f'<span class="svc-more-name">{data[j]["nav"]}</span>{ARROW}</a></li>'
         for j, s in enumerate(SLUGS))
     flic = "\n".join(f'          <li><a href="{page(s, lang)}"{CUR if j == i else ""}>{data[j]["nav"]}</a></li>' for j, s in enumerate(SLUGS))
     prev_i, next_i = (i - 1) % 5, (i + 1) % 5
@@ -420,10 +420,10 @@ def build(i, lang):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=2">
-  <link rel="stylesheet" href="base.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=49">
-  <link rel="stylesheet" href="service.css?v=4">
+  <link rel="stylesheet" href="tokens.css?v=3">
+  <link rel="stylesheet" href="base.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=50">
+  <link rel="stylesheet" href="service.css?v=5">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -454,9 +454,7 @@ def build(i, lang):
       <div class="container">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
         <div class="svc-hero-grid">
-          <p class="svc-big-no num" aria-hidden="true">{no}</p>
           <div>
-            <p class="eyebrow svc-eyebrow">{u['of'].format(no)}</p>
             <h1 id="svc-title" class="svc-title">{d['h1']}</h1>
             <p class="lead svc-lead">{d['sub']}</p>
             <div class="svc-actions">
@@ -471,7 +469,6 @@ def build(i, lang):
     <section class="section svc-sec" aria-labelledby="h-handle">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-no num" aria-hidden="true">01</p>
           <h2 id="h-handle">{d['handle_title']}</h2>
         </header>
         <ul class="svc-handle">
@@ -483,7 +480,6 @@ def build(i, lang):
     <section class="section section-tint svc-sec" aria-labelledby="h-sit">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-no num" aria-hidden="true">02</p>
           <h2 id="h-sit">{u['s_sit']}</h2>
         </header>
         <ul class="svc-sits">
@@ -495,7 +491,6 @@ def build(i, lang):
     <section class="section svc-sec" aria-labelledby="h-split">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-no num" aria-hidden="true">03</p>
           <h2 id="h-split">{u['s_split']}</h2>
         </header>
         <div class="svc-split">
@@ -508,7 +503,6 @@ def build(i, lang):
     <section class="section section-tint svc-sec" aria-labelledby="h-before">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-no num" aria-hidden="true">04</p>
           <h2 id="h-before">{u['s_before']}</h2>
         </header>
         <ol class="svc-notes">
@@ -520,7 +514,6 @@ def build(i, lang):
     <section id="faq" class="section svc-sec" aria-labelledby="h-faq">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-no num" aria-hidden="true">05</p>
           <h2 id="h-faq">{u['s_faq']}</h2>
         </header>
         <div class="svc-faq">
@@ -577,7 +570,7 @@ def build(i, lang):
     </div>
   </footer>
 
-  <script src="main.js?v=33" defer></script>
+  <script src="main.js?v=34" defer></script>
 </body>
 </html>
 """
