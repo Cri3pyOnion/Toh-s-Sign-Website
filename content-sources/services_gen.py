@@ -422,8 +422,8 @@ def build(i, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=50">
-  <link rel="stylesheet" href="service.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="service.css?v=6">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -445,12 +445,11 @@ def build(i, lang):
         <a class="btn btn-sm btn-ink mast-wa" href="{WA}{u['wa_head']}" rel="noopener" target="_blank">{u['wa_btn']}</a>
       </div>
     </div>
-    <span class="mast-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" aria-labelledby="svc-title">
+    <section class="svc-hero" data-scene="{slug}" aria-labelledby="svc-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
         <div class="svc-hero-grid">
@@ -462,6 +461,7 @@ def build(i, lang):
               <a class="link-arrow" href="#faq"><span>{u['faq_link']}</span>{ARROW}</a>
             </div>
           </div>
+          <img class="svc-art" src="assets/images/art-{'other' if slug == 'compliance' else slug}.svg" width="400" height="380" alt="">
         </div>
       </div>
     </section>
@@ -482,7 +482,7 @@ def build(i, lang):
         <header class="sec-head">
           <h2 id="h-sit">{u['s_sit']}</h2>
         </header>
-        <ul class="svc-sits">
+        <ul class="svc-sits" data-hint="{'Tap what fits you' if lang == 'en' else '点选符合您的情况'}" data-send="{'Send my {n} on WhatsApp' if lang == 'en' else '把选中的 {n} 项发到 WhatsApp'}" data-intro="{'Hi Toh’s Sign, this is my situation' if lang == 'en' else '您好 Toh’s Sign，我的情况是'} ({d['nav']}):">
 {sits}
         </ul>
       </div>
@@ -570,7 +570,8 @@ def build(i, lang):
     </div>
   </footer>
 
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
+  <script src="service.js?v=1" defer></script>
 </body>
 </html>
 """

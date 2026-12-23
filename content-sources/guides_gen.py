@@ -150,9 +150,9 @@ def build(gi, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=50">
-  <link rel="stylesheet" href="service.css?v=5">
-  <link rel="stylesheet" href="guide.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="service.css?v=6">
+  <link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -174,11 +174,10 @@ def build(gi, lang):
         <a class="btn btn-sm btn-ink mast-wa" href="{WA}{u['wa_head']}" rel="noopener" target="_blank">{u['wa_btn']}</a>
       </div>
     </div>
-    <span class="mast-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
-    <section class="gd-hero" aria-labelledby="gd-title">
+    <section class="gd-hero" data-agency="{g['agency'].split(' ')[0]}" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><a href="{parent}">{u['parent']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
         <h1 id="gd-title" class="gd-title">{d['title']}</h1>
@@ -254,7 +253,7 @@ def build(gi, lang):
     </div>
   </footer>
 
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
   <script src="guide.js?v=3" defer></script>
 </body>
 </html>

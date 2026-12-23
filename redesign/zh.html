@@ -8,7 +8,7 @@
   <!-- Security: only this site and Google Fonts may load anything. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000f33">
   <!-- Temporary preview: keep search engines away. Remove when this goes live on tohssign.com. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="alternate" hreflang="en" href="./">
@@ -19,9 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=50">
+  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="home.css?v=1">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">跳至内容</a>
 
   <!-- Masthead: logo left, section links, then language and the one action. -->
@@ -46,12 +47,14 @@
         <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank">WhatsApp 咨询</a>
       </div>
     </div>
-    <span class="mast-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
+    <!-- The stage: one 3D licence stays beside the text from the headline to the last service. It turns over to a
+         new sheet for each service, the stage changes colour with it, and the seal comes down (cert.js, home.js). -->
+    <div class="stage" data-scene="open">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
         <div class="hero-main">
           <h1 id="hero-title" class="hero-title"><span class="line"><span class="hero-title-main">执照之道</span></span> <span class="line"><span class="hero-title-sub">尽在掌握 · 一站式咨询</span></span></h1>
           <p class="lead hero-lead">您值得信赖的执照合作伙伴。自1997年起，我们为您准备、提交并跟进申请，直至获批。</p>
@@ -60,8 +63,56 @@
             <a class="link-arrow" href="#services"><span>查看我们的服务</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
           </div>
         </div>
-      </div>
+        </div>
+      </section>
 
+      <div class="cert" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-title="执照" data-seal="批准"></canvas><img class="cert-still" src="assets/images/licence-still-zh.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <header class="sec-head">
+          <h2 id="services-title">我们的服务</h2>
+          <p class="lead">专属顾问从初步评估到最终获批，全程负责您的申请。</p>
+        </header>
+
+        <ol class="licenses">
+          <li class="license" id="lic-business" data-license="business">
+            <img class="art" src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-business-zh.html">营业执照与工厂许可证</a></h3>
+            <p class="license-covers">适用于商铺、办公场所、零售店及工业厂房运营。</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E8%90%A5%E4%B8%9A%E6%89%A7%E7%85%A7%E7%9A%84%E7%94%B3%E8%AF%B7%E3%80%82"><span>咨询<span class="visually-hidden">营业执照</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-entertainment" data-license="entertainment">
+            <img class="art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></h3>
+            <p class="license-covers">酒牌执照、现场音乐、公共娱乐及活动方案的法律审批。</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%A8%B1%E4%B9%90%E5%8F%8A%E9%85%92%E7%B1%BB%E7%BB%8F%E8%90%A5%E8%AE%B8%E5%8F%AF%E8%AF%81%E7%9A%84%E7%94%B3%E8%AF%B7%E3%80%82"><span>咨询<span class="visually-hidden">娱乐及酒类许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-advertisement" data-license="advertisement">
+            <img class="art" src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-advertisement-zh.html">广告与户外广告许可证</a></h3>
+            <p class="license-covers">招牌、广告牌、LED屏幕、立柱式广告牌及道路封闭许可。</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%B9%BF%E5%91%8A%E4%B8%8E%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E8%AE%B8%E5%8F%AF%E8%AF%81%E7%9A%84%E7%94%B3%E8%AF%B7%E3%80%82"><span>咨询<span class="visually-hidden">广告许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-engineering" data-license="engineering">
+            <img class="art" src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-engineering-zh.html">工程与建筑制图服务</a></h3>
+            <p class="license-covers">翻新、扩建、夹层、隔断、遮阳篷、坡道及排风系统图纸；招牌、广告牌及LED屏幕结构图；以及土地权属转换。</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%B7%A5%E7%A8%8B%E4%B8%8E%E5%BB%BA%E7%AD%91%E5%88%B6%E5%9B%BE%E7%9A%84%E5%AE%A1%E6%89%B9%E3%80%82"><span>咨询<span class="visually-hidden">工程与建筑制图</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-other" data-license="other">
+            <img class="art" src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-compliance-zh.html">监管与行业合规</a></h3>
+            <p class="license-covers">SSM公司注册；MITI、MIDA、MOH（KKM）、DOE 及 DOSH 审批；进出口许可证；商标注册；以及清真（HALAL）、HACCP、GMP 和 MESTI 认证。</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E7%9B%91%E7%AE%A1%E4%B8%8E%E8%A1%8C%E4%B8%9A%E5%90%88%E8%A7%84%E4%BA%8B%E5%AE%9C%EF%BC%88%E5%A6%82%20MIDA%E3%80%81DOE%E3%80%81DOSH%E3%80%81KKM%EF%BC%89%E3%80%82"><span>咨询<span class="visually-hidden">监管与行业合规</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    </div>
+
+    <!-- Track record: one very large figure, the rest beside it. -->
+    <section class="record">
       <div class="container">
         <h2 class="visually-hidden">我们的成绩</h2>
         <dl class="figures">
@@ -77,43 +128,6 @@
       <div class="container scope-row">
         <h2 id="scope-title" class="eyebrow">我们办理的执照与审批</h2>
         <ul class="scope-list"><li>营业执照</li><li>工厂许可证</li><li>酒牌执照</li><li>娱乐执照</li><li>招牌执照</li><li>广告牌及LED屏幕</li><li>建筑图审批</li><li>装修准证</li><li>MIDA</li><li>MITI</li><li>KKM</li><li>DOE</li><li>DOSH</li><li>SSM公司注册</li><li>清真认证</li><li>HACCP 及 GMP</li><li>商标注册</li><li>进出口许可证</li></ul>
-      </div>
-    </section>
-
-    <section id="services" class="section" aria-labelledby="services-title">
-      <div class="container">
-        <header class="sec-head">
-          <h2 id="services-title">我们的服务</h2>
-          <p class="lead">专属顾问从初步评估到最终获批，全程负责您的申请。</p>
-        </header>
-
-        <ol class="licenses">
-          <li class="license" id="lic-business">
-            <h3 class="license-name"><a class="license-link" href="service-business-zh.html">营业执照与工厂许可证</a></h3>
-            <p class="license-covers">适用于商铺、办公场所、零售店及工业厂房运营。</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E8%90%A5%E4%B8%9A%E6%89%A7%E7%85%A7%E7%9A%84%E7%94%B3%E8%AF%B7%E3%80%82"><span>咨询<span class="visually-hidden">营业执照</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-entertainment">
-            <h3 class="license-name"><a class="license-link" href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></h3>
-            <p class="license-covers">酒牌执照、现场音乐、公共娱乐及活动方案的法律审批。</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%A8%B1%E4%B9%90%E5%8F%8A%E9%85%92%E7%B1%BB%E7%BB%8F%E8%90%A5%E8%AE%B8%E5%8F%AF%E8%AF%81%E7%9A%84%E7%94%B3%E8%AF%B7%E3%80%82"><span>咨询<span class="visually-hidden">娱乐及酒类许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-advertisement">
-            <h3 class="license-name"><a class="license-link" href="service-advertisement-zh.html">广告与户外广告许可证</a></h3>
-            <p class="license-covers">招牌、广告牌、LED屏幕、立柱式广告牌及道路封闭许可。</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%B9%BF%E5%91%8A%E4%B8%8E%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E8%AE%B8%E5%8F%AF%E8%AF%81%E7%9A%84%E7%94%B3%E8%AF%B7%E3%80%82"><span>咨询<span class="visually-hidden">广告许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-engineering">
-            <h3 class="license-name"><a class="license-link" href="service-engineering-zh.html">工程与建筑制图服务</a></h3>
-            <p class="license-covers">翻新、扩建、夹层、隔断、遮阳篷、坡道及排风系统图纸；招牌、广告牌及LED屏幕结构图；以及土地权属转换。</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%B7%A5%E7%A8%8B%E4%B8%8E%E5%BB%BA%E7%AD%91%E5%88%B6%E5%9B%BE%E7%9A%84%E5%AE%A1%E6%89%B9%E3%80%82"><span>咨询<span class="visually-hidden">工程与建筑制图</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-other">
-            <h3 class="license-name"><a class="license-link" href="service-compliance-zh.html">监管与行业合规</a></h3>
-            <p class="license-covers">SSM公司注册；MITI、MIDA、MOH（KKM）、DOE 及 DOSH 审批；进出口许可证；商标注册；以及清真（HALAL）、HACCP、GMP 和 MESTI 认证。</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E7%9B%91%E7%AE%A1%E4%B8%8E%E8%A1%8C%E4%B8%9A%E5%90%88%E8%A7%84%E4%BA%8B%E5%AE%9C%EF%BC%88%E5%A6%82%20MIDA%E3%80%81DOE%E3%80%81DOSH%E3%80%81KKM%EF%BC%89%E3%80%82"><span>咨询<span class="visually-hidden">监管与行业合规</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -141,40 +155,20 @@
           <h2 id="clients-title">部分客户</h2>
           <p class="lead">超过200个零售、餐饮、金融及制造业品牌，信赖我们办理执照。</p>
         </header>
-        <div class="client-groups">
-          <section class="client-group" aria-labelledby="cg-luxury">
-            <h3 id="cg-luxury" class="eyebrow">奢侈品与珠宝</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/dior.jpg" width="382" height="108" alt="Dior" loading="lazy"></li>
-              <li><img src="assets/clients/chanel.jpg" width="378" height="242" alt="Chanel" loading="lazy"></li>
-              <li><img src="assets/clients/tiffany.jpg" width="358" height="45" alt="Tiffany &amp; Co." loading="lazy"></li>
-              <li><img src="assets/clients/chow-tai-fook.jpg" width="331" height="190" alt="周大福 Chow Tai Fook" loading="lazy"></li>
-            </ul>
-          </section>
-          <section class="client-group" aria-labelledby="cg-retail">
-            <h3 id="cg-retail" class="eyebrow">零售与生活</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/muji.jpg" width="362" height="243" alt="Muji 无印良品" loading="lazy"></li>
-              <li><img src="assets/clients/hm.jpg" width="385" height="255" alt="H&amp;M" loading="lazy"></li>
-              <li><img src="assets/clients/adidas.jpg" width="344" height="229" alt="adidas" loading="lazy"></li>
-            </ul>
-          </section>
-          <section class="client-group" aria-labelledby="cg-food">
-            <h3 id="cg-food" class="eyebrow">餐饮</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/haidilao.jpg" width="346" height="336" alt="海底捞火锅 Haidilao" loading="lazy"></li>
-              <li><img src="assets/clients/zus-coffee.jpg" width="207" height="332" alt="ZUS Coffee" loading="lazy"></li>
-            </ul>
-          </section>
-          <section class="client-group" aria-labelledby="cg-finance">
-            <h3 id="cg-finance" class="eyebrow">银行与制造业</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/hsbc.jpg" width="336" height="214" alt="汇丰银行 HSBC" loading="lazy"></li>
-              <li><img src="assets/clients/alliance-bank.jpg" width="268" height="318" alt="Alliance Bank" loading="lazy"></li>
-              <li><img src="assets/clients/top-glove.jpg" width="396" height="128" alt="Top Glove" loading="lazy"></li>
-            </ul>
-          </section>
-        </div>
+        <ul class="cloud">
+          <li><img src="assets/clients/dior.jpg" width="382" height="108" alt="Dior" loading="lazy"></li>
+          <li><img src="assets/clients/muji.jpg" width="362" height="243" alt="Muji 无印良品" loading="lazy"></li>
+          <li><img src="assets/clients/zus-coffee.jpg" width="207" height="332" alt="ZUS Coffee" loading="lazy"></li>
+          <li><img src="assets/clients/alliance-bank.jpg" width="268" height="318" alt="Alliance Bank" loading="lazy"></li>
+          <li><img src="assets/clients/chanel.jpg" width="378" height="242" alt="Chanel" loading="lazy"></li>
+          <li><img src="assets/clients/adidas.jpg" width="344" height="229" alt="adidas" loading="lazy"></li>
+          <li><img src="assets/clients/chow-tai-fook.jpg" width="331" height="190" alt="周大福 Chow Tai Fook" loading="lazy"></li>
+          <li><img src="assets/clients/top-glove.jpg" width="396" height="128" alt="Top Glove" loading="lazy"></li>
+          <li><img src="assets/clients/tiffany.jpg" width="358" height="45" alt="Tiffany &amp; Co." loading="lazy"></li>
+          <li><img src="assets/clients/hsbc.jpg" width="336" height="214" alt="汇丰银行 HSBC" loading="lazy"></li>
+          <li><img src="assets/clients/hm.jpg" width="385" height="255" alt="H&amp;M" loading="lazy"></li>
+          <li><img src="assets/clients/haidilao.jpg" width="346" height="336" alt="海底捞火锅 Haidilao" loading="lazy"></li>
+        </ul>
       </div>
     </section>
 
@@ -236,6 +230,7 @@
       </div>
     </section>
 
+    <div class="ending">
     <section id="contact" class="section section-field" aria-labelledby="contact-title">
       <div class="container">
         <header class="sec-head">
@@ -266,6 +261,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="foot">
@@ -299,6 +295,8 @@
   </footer>
 
 
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=1" defer></script>
+  <script src="home.js?v=1" defer></script>
 </body>
 </html>

@@ -19,15 +19,13 @@ if (toggle && menu) {
 // Everything below only adds movement; the page reads the same without it.
 const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
-// Sticky masthead: hides while scrolling down, returns on scroll up; a hairline tracks progress.
+// Sticky masthead: hides while scrolling down, returns on scroll up.
 const mast = document.querySelector('.mast');
 let lastY = window.scrollY;
 let ticking = false;
 const onScroll = () => {
   const y = window.scrollY;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
   if (mast) {
-    mast.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
     const menuOpen = toggle?.getAttribute('aria-expanded') === 'true';
     mast.classList.toggle('is-hidden', motionOK && !menuOpen && y > lastY && y > 160);
   }

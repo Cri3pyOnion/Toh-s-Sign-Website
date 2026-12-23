@@ -19,8 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=50">
-  <link rel="stylesheet" href="service.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="service.css?v=6">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -46,12 +46,11 @@
         <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank">WhatsApp 咨询</a>
       </div>
     </div>
-    <span class="mast-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" aria-labelledby="svc-title">
+    <section class="svc-hero" data-scene="compliance" aria-labelledby="svc-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">监管与行业合规</span></nav>
         <div class="svc-hero-grid">
@@ -63,6 +62,7 @@
               <a class="link-arrow" href="#faq"><span>查看常见问题</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
             </div>
           </div>
+          <img class="svc-art" src="assets/images/art-other.svg" width="400" height="380" alt="">
         </div>
       </div>
     </section>
@@ -92,7 +92,7 @@
         <header class="sec-head">
           <h2 id="h-sit">您是否遇到以下情况？</h2>
         </header>
-        <ul class="svc-sits">
+        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是 (监管与行业合规):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您正在成立公司，需要注册及行业执照</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您进口或出口产品，需要准证或 HS 编码分类</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您生产食品、化妆品、医疗器材或电器产品</span></li>
@@ -199,6 +199,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
+  <script src="service.js?v=1" defer></script>
 </body>
 </html>

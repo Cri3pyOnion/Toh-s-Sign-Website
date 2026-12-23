@@ -1,8 +1,6 @@
-/* Toh's Sign · version 3
- * Navy intro and closing bands carry the engraving: the fine line rosette printed on certificates and
- * licences. Everything between is white or very pale blue, navy type, hairline rules, one amber action.
- * Motion is deliberately short: the engraving draws itself once, figures count up, hairlines draw as a list
- * arrives, answers slide open. Text is never hidden while it waits to animate. */
+/* Toh's Sign · 3D version
+ * Shared parts: tokens in use, buttons, the floating menu bar, page openings, footer. The homepage's own scenes
+ * are in home.css, the 3D licence in cert.js, the five drawings in assets/images/art-*.svg. */
 /* tokens.css and base.css are linked before this file in each page head (not @import, so all three load at once). */
 
 /* ---------- Tokens for this version ---------- */
@@ -48,11 +46,13 @@ h3 { letter-spacing: -0.02em; }
 .link-arrow:hover .ico { transform: translateX(4px); }
 
 /* ---------- Masthead ---------- */
-.mast { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--color-rule); transition: transform var(--dur-long) var(--ease-out); }
-.mast.is-hidden { transform: translateY(-100%); }
+/* A white bar floating over the page. Its negative margin lets the first section run up behind it. */
+.mast { position: sticky; top: 12px; z-index: var(--z-sticky-nav); width: min(100% - 24px, var(--container)); margin: 12px auto calc((var(--nav-h) + 12px) * -1); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-paper) 94%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 14px 34px -18px color-mix(in oklab, var(--color-shadow) 55%, transparent); transition: transform var(--dur-long) var(--ease-out); }
+.mast .container { padding-inline: clamp(18px, 2.4vw, 32px); }
+.svc-hero > .container, .gd-hero > .container, .tm-hero > .container { padding-top: calc(var(--nav-h) + 24px); }
+.mast.is-hidden { transform: translateY(calc(-100% - 24px)); }
 /* Keyboard focus inside the masthead always brings it back into view. */
 .mast:has(:focus-visible) { transform: none; }
-.mast-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); pointer-events: none; }
 .mast-row { display: flex; align-items: center; gap: var(--space-xl); min-height: var(--nav-h); }
 /* The link is 44px tall for touch; the row is taller, so nothing moves. */
 .logo { display: flex; align-items: center; min-height: 44px; flex: none; }
@@ -80,7 +80,7 @@ h3 { letter-spacing: -0.02em; }
   .mast-nav { order: 3; flex: none; }
   .mast-actions { margin-left: auto; }
   .js .menu-toggle { display: inline-flex; align-items: center; }
-  .js .menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 20px; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); box-shadow: 0 24px 40px -24px color-mix(in oklab, var(--color-shadow) 25%, transparent); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
+  .js .menu { position: absolute; top: calc(100% + 8px); left: 0; right: 0; border-radius: 24px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 20px; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); box-shadow: 0 24px 40px -24px color-mix(in oklab, var(--color-shadow) 25%, transparent); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
   .js .menu.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .js .menu > li > a { width: 100%; justify-content: space-between; min-height: 52px; padding: 0 4px; border-radius: 0; border-bottom: 1px solid var(--color-rule); font-size: var(--text-md); color: var(--color-ink); }
   .js .menu > li > a:hover { background: none; }
@@ -103,36 +103,28 @@ h3 { letter-spacing: -0.02em; }
 
 /* ---------- Navy bands and the engraving ---------- */
 /* On navy the same token names take light values, so every component keeps its rules and stays readable. */
-.hero, .svc-hero, .gd-hero, .tm-hero, .svc-cta, .section-field {
+.svc-hero, .gd-hero, .tm-hero, .svc-cta {
   --color-ink: #fff; --color-ink-2: oklch(91% 0.025 258); --color-muted: oklch(85% 0.035 258); --color-brand: #fff;
   --color-rule: oklch(100% 0 0 / 0.18); --color-rule-strong: oklch(100% 0 0 / 0.3); --color-paper-2: oklch(100% 0 0 / 0.06);
   --color-focus: var(--color-focus-on-field);
   position: relative; isolation: isolate; overflow: clip; color: var(--color-ink);
-  background: radial-gradient(120% 140% at 85% 20%, var(--color-field), var(--color-field-deep));
+  background: radial-gradient(50rem 36rem at 84% 30%, oklch(42% 0.15 256 / 0.9), transparent 72%), radial-gradient(40rem 30rem at 0% 0%, oklch(33% 0.12 260 / 0.8), transparent 70%), oklch(18% 0.075 262);
 }
-@property --engrave { syntax: "<angle>"; inherits: false; initial-value: 400deg; }
-.hero::after, .svc-hero::after, .gd-hero::after, .tm-hero::after, .svc-cta::after, .section-field::after {
-  content: ""; position: absolute; z-index: -1; right: var(--engrave-x, -9rem); top: 50%; width: var(--engrave-size, 46rem); aspect-ratio: 1; margin-top: calc(var(--engrave-size, 46rem) / -2);
-  background: url("assets/images/engraving.svg") center / contain no-repeat; opacity: var(--engrave-ink, 0.7); pointer-events: none;
-  -webkit-mask-image: conic-gradient(from 200deg, #000 calc(var(--engrave) - 40deg), transparent var(--engrave)), linear-gradient(90deg, transparent, #000 var(--engrave-fade, 45%));
-  mask-image: conic-gradient(from 200deg, #000 calc(var(--engrave) - 40deg), transparent var(--engrave)), linear-gradient(90deg, transparent, #000 var(--engrave-fade, 45%));
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-.hero::after { top: 0; margin-top: -2.5rem; --engrave-x: max(-5rem, calc((100vw - var(--container)) / 2 - 5rem)); --engrave-size: clamp(34rem, 48vw, 44rem); --engrave-ink: 0.85; --engrave-fade: 12%; }
-.svc-cta, .section-field { --engrave-ink: 0.32; --engrave-x: -14rem; }
-.gd-hero { --engrave-ink: 0.4; --engrave-x: -16rem; }
-
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(64px, 8vw, 120px); }
-.hero-grid { display: block; }
 .hero-title { max-width: none; display: flex; flex-direction: column; gap: 0.12em; }
-.hero-title .line { display: block; }
-.hero-title-main { display: block; font-size: clamp(3.75rem, 9.5vw, 8.5rem); line-height: 0.95; letter-spacing: -0.04em; color: var(--color-brand); }
-.hero-title-sub { display: block; font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; color: var(--color-ink); }
+.hero-title .line, .hero-title-main, .hero-title-sub { display: block; }
+.hero-title-main { font-size: clamp(4rem, 11vw, 11rem); line-height: 0.92; letter-spacing: -0.045em; }
+.hero-title-sub { font-size: clamp(1.625rem, 3.3vw, 3.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+.cert-canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 900ms var(--ease-out); }
+.cert-canvas.is-on { opacity: 1; }
+/* The still picture: reduced motion, data saver, no WebGL or no script. */
+.cert-still { display: none; position: absolute; inset: 0; margin: auto; width: min(100%, 44rem); height: 100%; object-fit: contain; }
+.is-still .cert-still, .no-js .cert-still { display: block; }
+.is-still .cert-canvas, .no-js .cert-canvas { display: none; }
 .hero-lead { margin-top: var(--space-lg); max-width: 52ch; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
 
-.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(64px, 8vw, 112px) 0 0; border-top: 1px solid var(--color-rule); }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--color-rule); }
 .figure { padding: var(--space-lg) var(--space-lg) var(--space-xl) 0; }
 .figure + .figure { padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
 .figure dd { margin: 0; font-size: clamp(2rem, 3vw + 0.5rem, 3.25rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--color-ink); }
@@ -230,8 +222,8 @@ h3 { letter-spacing: -0.02em; }
 /* ---------- Chinese pages ---------- */
 :lang(zh) { --font-body: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; --font-display: var(--font-body); }
 html:lang(zh) body { line-height: 1.75; }
-:lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) .hero-title-sub, :lang(zh) .license-name { letter-spacing: 0; }
-.hero-title-main:lang(zh) { letter-spacing: 0.02em; line-height: 1.1; font-weight: 600; }
+:lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) .license-name { letter-spacing: 0; }
+.hero-title-main:lang(zh) { letter-spacing: 0.02em; line-height: 1.14; font-weight: 600; }
 :lang(zh) .eyebrow { letter-spacing: 0.04em; }
 
 /* ---------- Footer ---------- */
@@ -254,7 +246,7 @@ html:lang(zh) body { line-height: 1.75; }
 .foot-legal { margin-top: clamp(40px, 5vw, 72px); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); color: var(--color-muted); max-width: none; }
 
 /* ---------- Careers and privacy pages ---------- */
-.page-main { padding-block: clamp(56px, 8vw, 120px); }
+.page-main { padding-block: calc(var(--nav-h) + clamp(72px, 9vw, 140px)) clamp(56px, 8vw, 120px); }
 .prose { max-width: 70ch; display: grid; gap: var(--space-md); }
 .prose h1 { font-size: clamp(2.5rem, 4vw + 1rem, 4rem); letter-spacing: -0.04em; line-height: 1.05; margin-bottom: var(--space-xs); }
 .prose h2 { font-size: var(--text-xl); margin-top: var(--space-lg); }
@@ -271,10 +263,6 @@ html:lang(zh) body { line-height: 1.75; }
   /* Headline rises out of its line, then the rest fades in. */
   .js .hero-title .line > span { animation: rise 1000ms var(--ease-out) both; }
   .js .hero-title .line + .line > span { animation-delay: 110ms; }
-  /* The engraving is drawn once around the rosette as the page opens. */
-  .hero::after { animation: engrave 2600ms cubic-bezier(0.45, 0, 0.2, 1) 200ms both; }
-  .svc-hero::after, .gd-hero::after, .tm-hero::after { animation: engrave 1500ms cubic-bezier(0.45, 0, 0.2, 1) both; }
-  @keyframes engrave { from { --engrave: 0deg; } }
   @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
 
@@ -286,8 +274,6 @@ html:lang(zh) body { line-height: 1.75; }
   .license:nth-child(4)::after { transition-delay: 270ms, 0s, 0s; }
   .license:nth-child(5)::after { transition-delay: 360ms, 0s, 0s; }
   .draw-on .licenses:not(.is-drawn) .license::after, .draw-on .why-grid:not(.is-drawn) .why-item::before { transform: scaleX(0); }
-  .svc-cta::after, .section-field::after { transition: --engrave 1800ms cubic-bezier(0.45, 0, 0.2, 1); }
-  .draw-on :is(.svc-cta, .section-field):not(.is-drawn)::after { --engrave: 0deg; }
 }
 
 /* ---------- Responsive ---------- */
@@ -301,7 +287,6 @@ html:lang(zh) body { line-height: 1.75; }
   .license { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-xs); }
   .license-covers { grid-column: 1; grid-row: 2; }
   .license-ask { grid-column: 2; grid-row: 1; }
-  .hero::after, .svc-hero::after, .tm-hero::after { --engrave-x: -16rem; --engrave-ink: 0.45; }
   .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
@@ -313,8 +298,6 @@ html:lang(zh) body { line-height: 1.75; }
   .figure, .figure + .figure { padding: var(--space-md) var(--space-md) var(--space-lg) 0; border-left: 0; }
   .figure:nth-child(even) { padding-left: var(--space-md); border-left: 1px solid var(--color-rule); }
   .figure:nth-child(n+3) { border-top: 1px solid var(--color-rule); }
-  /* Phones: the engraving sits behind the top right corner, faint enough for the text to stay clear. */
-  .hero::after, .svc-hero::after, .gd-hero::after, .tm-hero::after { top: 0; margin-top: -9rem; --engrave-size: 28rem; --engrave-x: -13rem; --engrave-ink: 0.38; }
   .license { grid-template-columns: minmax(0, 1fr); }
   .license-ask { grid-column: 1; grid-row: 3; justify-self: start; margin-top: calc(var(--space-xs) - 10px); }
   .why-grid, .group { grid-template-columns: minmax(0, 1fr); }

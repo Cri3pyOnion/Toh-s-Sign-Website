@@ -14,6 +14,18 @@
 .svc-lead { margin-top: var(--space-lg); max-width: 60ch; }
 .svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
 
+/* Each service opens in its own colour with its own drawing, the same pair it has on the homepage. */
+.svc-hero { transition: none; }
+.svc-hero[data-scene="business"] { background: radial-gradient(44rem 36rem at 78% 50%, #ffe2ae, transparent 72%), #ffbd59; }
+.svc-hero[data-scene="entertainment"] { background: radial-gradient(44rem 36rem at 78% 50%, oklch(56% 0.2 262), transparent 72%), oklch(38% 0.2 265); }
+.svc-hero[data-scene="advertisement"] { background: radial-gradient(44rem 36rem at 78% 50%, #fff, transparent 72%), #bfdcfb; }
+.svc-hero[data-scene="engineering"] { background: linear-gradient(oklch(100% 0 0 / 0.07) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, oklch(100% 0 0 / 0.07) 1px, transparent 1px) 0 0 / 40px 40px, #0c4da6; }
+.svc-hero[data-scene="compliance"] { background: radial-gradient(44rem 36rem at 78% 50%, oklch(46% 0.16 256), transparent 72%), oklch(27% 0.11 260); }
+.svc-hero[data-scene="business"], .svc-hero[data-scene="advertisement"] { --color-ink: oklch(20.7% 0.054 264); --color-ink-2: oklch(28% 0.055 262); --color-muted: oklch(30% 0.055 262); --color-brand: var(--color-field); --color-rule-strong: oklch(20.7% 0.054 264 / 0.4); --color-focus: oklch(20.7% 0.054 264); }
+.svc-hero[data-scene="business"] .btn-primary { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+.svc-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.svc-art { width: 100%; max-width: 32rem; height: auto; justify-self: center; transform: perspective(900px) rotateY(calc(var(--tx, 0) * 22deg)) rotateX(calc(var(--ty, 0) * -18deg)); transition: transform 500ms var(--ease-out); }
+
 /* Section title in the left third, staying in view while its content scrolls on the right. */
 .svc-sec .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-xl); align-items: start; }
 .svc-sec .container > :not(.sec-head) { grid-column: 2; }
@@ -27,9 +39,16 @@
 .svc-desc { font-size: var(--text-sm); color: var(--color-muted); max-width: 48ch; }
 
 /* ---------- Is this your situation? ---------- */
-.svc-sits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); list-style: none; margin: 0; padding: 0; }
-.svc-sits li { display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--r-sm); background: var(--color-paper); color: var(--color-ink); line-height: 1.5; }
-.svc-sits .ico { width: 24px; height: 24px; flex: none; padding: 4px; margin-top: 1px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); stroke-width: 2.5; }
+.svc-sits { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.svc-sits li:not(:has(button)), .svc-sits button { display: flex; align-items: center; gap: 14px; padding: 16px 24px 16px 18px; border: 0; border-radius: 32px; background: #fff; color: var(--color-ink); font: inherit; line-height: 1.4; text-align: left; box-shadow: 0 14px 30px -26px var(--color-shadow); }
+.svc-sits button { cursor: pointer; transition: background-color 250ms, color 250ms, transform 500ms var(--ease-out); }
+.svc-sits button:hover { transform: rotate(-1deg) translateY(-2px); }
+.svc-sits li:nth-child(even) button:hover { transform: rotate(1deg) translateY(-2px); }
+.svc-sits .ico { width: 28px; height: 28px; flex: none; padding: 5px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); stroke-width: 2.5; }
+.svc-sits.is-live .ico { background: transparent; box-shadow: inset 0 0 0 2px var(--color-rule-strong); color: transparent; transition: background-color 250ms, color 250ms, transform 500ms var(--ease-out); }
+.svc-sits button[aria-pressed="true"] { background: var(--color-field); color: #fff; }
+.svc-sits button[aria-pressed="true"] .ico { background: var(--color-accent); box-shadow: none; color: var(--color-accent-ink); transform: scale(1.15) rotate(-8deg); }
+.svc-pick { display: flex; align-items: center; min-height: 48px; margin-top: var(--space-lg); color: var(--color-muted); }
 
 /* ---------- You vs we ---------- */
 .svc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--space-md); }
@@ -80,14 +99,15 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 64rem) {
+  .svc-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-art { max-width: 22rem; }
   .svc-sec .container { grid-template-columns: minmax(0, 1fr); row-gap: clamp(28px, 4vw, 48px); }
   .svc-sec .container > :not(.sec-head) { grid-column: 1; }
   .svc-sec .sec-head { position: static; grid-row: auto; }
   .svc-notes { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
-  .svc-handle, .svc-sits, .svc-split { grid-template-columns: minmax(0, 1fr); }
-  .svc-sits li { padding: var(--space-md); }
+  .svc-handle, .svc-split { grid-template-columns: minmax(0, 1fr); }
   .svc-q summary { font-size: var(--text-md); }
   .svc-more-name { font-size: var(--text-md); }
   .svc-cta-row { align-items: flex-start; }
@@ -112,4 +132,6 @@
   :root { interpolate-size: allow-keywords; }
   .svc-q::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 380ms var(--ease-out), opacity 260ms ease, content-visibility 380ms allow-discrete; }
   .svc-q[open]::details-content { block-size: auto; opacity: 1; }
+  .svc-art { animation: arrive 1100ms var(--ease-out) both; }
+  @keyframes arrive { from { opacity: 0; translate: 60px 30px; rotate: 9deg; } }
 }

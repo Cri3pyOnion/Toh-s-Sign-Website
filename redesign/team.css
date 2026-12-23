@@ -7,7 +7,7 @@
 .tm-head { display: grid; gap: var(--space-md); max-width: 48rem; margin-bottom: clamp(40px, 5vw, 64px); }
 
 /* ---------- Intro ---------- */
-.tm-hero { padding-block: clamp(64px, 8vw, 120px); --engrave-x: -16rem; --engrave-ink: 0.3; }
+.tm-hero { padding-block: clamp(64px, 8vw, 120px); }
 /* Headline left, introduction right, sitting on the headline’s last line. */
 .tm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
 .tm-title { max-width: none; display: flex; flex-direction: column; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.04em; color: var(--color-brand); }

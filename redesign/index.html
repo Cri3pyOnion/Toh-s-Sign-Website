@@ -8,7 +8,7 @@
   <!-- Security: only this site and Google Fonts may load anything. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000f33">
   <!-- Temporary preview: keep search engines away. Remove when this goes live on tohssign.com. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="alternate" hreflang="en" href="./">
@@ -19,9 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=50">
+  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="home.css?v=1">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Masthead: logo left, section links, then the one action. -->
@@ -46,13 +47,14 @@
         <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank">WhatsApp us</a>
       </div>
     </div>
-    <span class="mast-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
-    <!-- Hero: the original's large "Licensing" headline. -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
+    <!-- The stage: one 3D licence stays beside the text from the headline to the last service. It turns over to a
+         new sheet for each service, the stage changes colour with it, and the seal comes down (cert.js, home.js). -->
+    <div class="stage" data-scene="open">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
         <div class="hero-main">
           <h1 id="hero-title" class="hero-title"><span class="line"><span class="hero-title-main">Licensing</span></span> <span class="line"><span class="hero-title-sub">One-Stop Consultancy</span></span></h1>
           <p class="lead hero-lead">Your trusted licensing partner since 1997. We prepare, submit and track your application through to approval.</p>
@@ -63,9 +65,57 @@
             <a class="link-arrow" href="#services"><span>View our services</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
           </div>
         </div>
-      </div>
+        </div>
+      </section>
 
-      <!-- Track record: four figures on hairlines, counting up once. -->
+      <div class="cert" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-title="License" data-seal="APPROVED"></canvas><img class="cert-still" src="assets/images/licence-still-en.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+
+    <!-- Services: the five licenses as numbered rows. -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <div class="container">
+        <header class="sec-head">
+          <h2 id="services-title">Licenses we handle</h2>
+          <p class="lead">One dedicated consultant manages your application from first assessment to approval.</p>
+        </header>
+
+        <ol class="licenses">
+          <li class="license" id="lic-business" data-license="business">
+            <img class="art" src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-business.html">Business and factory license</a></h3>
+            <p class="license-covers">For shop units, offices, retail stores and industrial factory operations.</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20a%20business%20license."><span>Enquire<span class="visually-hidden"> about a business license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-entertainment" data-license="entertainment">
+            <img class="art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-entertainment.html">Entertainment and liquor license</a></h3>
+            <p class="license-covers">For liquor sales, live music, public entertainment and event proposals.</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20an%20entertainment%20license."><span>Enquire<span class="visually-hidden"> about an entertainment license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-advertisement" data-license="advertisement">
+            <img class="art" src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-advertisement.html">Advertisement and outdoor license</a></h3>
+            <p class="license-covers">For signboards, billboards, LED screens, pylon signs and road closures.</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20an%20advertisement%20license."><span>Enquire<span class="visually-hidden"> about an advertisement license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-engineering" data-license="engineering">
+            <img class="art" src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-engineering.html">Engineering and architectural drawings</a></h3>
+            <p class="license-covers">Plans for renovations, extensions, mezzanine floors, partitions, awnings, ramps and exhaust systems; structure drawings for signboards, billboards and LED screens; and land title conversion.</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20engineering%20drawing%20approval."><span>Enquire<span class="visually-hidden"> about engineering drawings</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="lic-other" data-license="other">
+            <img class="art" src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name"><a class="license-link" href="service-compliance.html">Regulatory and industry compliance</a></h3>
+            <p class="license-covers">SSM company registration; MITI, MIDA, MOH (KKM), DOE and DOSH approvals; import and export permits; trademark registration; and HALAL, HACCP, GMP and MESTI certification.</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20agency%20approvals%20(MIDA%2C%20DOE%2C%20DOSH%2C%20KKM)."><span>Enquire<span class="visually-hidden"> about regulatory compliance</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    </div>
+
+    <!-- Track record: one very large figure, the rest beside it. -->
+    <section class="record">
       <div class="container">
         <h2 class="visually-hidden">Our track record</h2>
         <dl class="figures">
@@ -82,44 +132,6 @@
       <div class="container scope-row">
         <h2 id="scope-title" class="eyebrow">Licenses and approvals we handle</h2>
         <ul class="scope-list"><li>Business license</li><li>Factory license</li><li>Liquor license</li><li>Entertainment license</li><li>Signboard license</li><li>Billboards and LED screens</li><li>Building plan approval</li><li>Renovation permits</li><li>MIDA</li><li>MITI</li><li>KKM</li><li>DOE</li><li>DOSH</li><li>SSM registration</li><li>HALAL certification</li><li>HACCP and GMP</li><li>Trademark registration</li><li>Import and export permits</li></ul>
-      </div>
-    </section>
-
-    <!-- Services: the five licenses as numbered rows. -->
-    <section id="services" class="section" aria-labelledby="services-title">
-      <div class="container">
-        <header class="sec-head">
-          <h2 id="services-title">Licenses we handle</h2>
-          <p class="lead">One dedicated consultant manages your application from first assessment to approval.</p>
-        </header>
-
-        <ol class="licenses">
-          <li class="license" id="lic-business" data-license="business">
-            <h3 class="license-name"><a class="license-link" href="service-business.html">Business and factory license</a></h3>
-            <p class="license-covers">For shop units, offices, retail stores and industrial factory operations.</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20a%20business%20license."><span>Enquire<span class="visually-hidden"> about a business license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-entertainment" data-license="entertainment">
-            <h3 class="license-name"><a class="license-link" href="service-entertainment.html">Entertainment and liquor license</a></h3>
-            <p class="license-covers">For liquor sales, live music, public entertainment and event proposals.</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20an%20entertainment%20license."><span>Enquire<span class="visually-hidden"> about an entertainment license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-advertisement" data-license="advertisement">
-            <h3 class="license-name"><a class="license-link" href="service-advertisement.html">Advertisement and outdoor license</a></h3>
-            <p class="license-covers">For signboards, billboards, LED screens, pylon signs and road closures.</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20an%20advertisement%20license."><span>Enquire<span class="visually-hidden"> about an advertisement license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-engineering" data-license="engineering">
-            <h3 class="license-name"><a class="license-link" href="service-engineering.html">Engineering and architectural drawings</a></h3>
-            <p class="license-covers">Plans for renovations, extensions, mezzanine floors, partitions, awnings, ramps and exhaust systems; structure drawings for signboards, billboards and LED screens; and land title conversion.</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20engineering%20drawing%20approval."><span>Enquire<span class="visually-hidden"> about engineering drawings</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-other" data-license="other">
-            <h3 class="license-name"><a class="license-link" href="service-compliance.html">Regulatory and industry compliance</a></h3>
-            <p class="license-covers">SSM company registration; MITI, MIDA, MOH (KKM), DOE and DOSH approvals; import and export permits; trademark registration; and HALAL, HACCP, GMP and MESTI certification.</p>
-            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%2C%20I%E2%80%99d%20like%20to%20ask%20about%20agency%20approvals%20(MIDA%2C%20DOE%2C%20DOSH%2C%20KKM)."><span>Enquire<span class="visually-hidden"> about regulatory compliance</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -151,40 +163,20 @@
           <h2 id="clients-title">Selected clients</h2>
           <p class="lead">More than 200 brands in retail, food, finance and manufacturing trust us with their licenses.</p>
         </header>
-        <div class="client-groups">
-          <section class="client-group" aria-labelledby="cg-luxury">
-            <h3 id="cg-luxury" class="eyebrow">Luxury and jewellery</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/dior.jpg" width="382" height="108" alt="Dior" loading="lazy"></li>
-              <li><img src="assets/clients/chanel.jpg" width="378" height="242" alt="Chanel" loading="lazy"></li>
-              <li><img src="assets/clients/tiffany.jpg" width="358" height="45" alt="Tiffany &amp; Co." loading="lazy"></li>
-              <li><img src="assets/clients/chow-tai-fook.jpg" width="331" height="190" alt="Chow Tai Fook" loading="lazy"></li>
-            </ul>
-          </section>
-          <section class="client-group" aria-labelledby="cg-retail">
-            <h3 id="cg-retail" class="eyebrow">Retail and lifestyle</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/muji.jpg" width="362" height="243" alt="Muji" loading="lazy"></li>
-              <li><img src="assets/clients/hm.jpg" width="385" height="255" alt="H&amp;M" loading="lazy"></li>
-              <li><img src="assets/clients/adidas.jpg" width="344" height="229" alt="adidas" loading="lazy"></li>
-            </ul>
-          </section>
-          <section class="client-group" aria-labelledby="cg-food">
-            <h3 id="cg-food" class="eyebrow">Food and beverage</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/haidilao.jpg" width="346" height="336" alt="Haidilao Hot Pot" loading="lazy"></li>
-              <li><img src="assets/clients/zus-coffee.jpg" width="207" height="332" alt="ZUS Coffee" loading="lazy"></li>
-            </ul>
-          </section>
-          <section class="client-group" aria-labelledby="cg-finance">
-            <h3 id="cg-finance" class="eyebrow">Banking and manufacturing</h3>
-            <ul class="logos">
-              <li><img src="assets/clients/hsbc.jpg" width="336" height="214" alt="HSBC" loading="lazy"></li>
-              <li><img src="assets/clients/alliance-bank.jpg" width="268" height="318" alt="Alliance Bank" loading="lazy"></li>
-              <li><img src="assets/clients/top-glove.jpg" width="396" height="128" alt="Top Glove" loading="lazy"></li>
-            </ul>
-          </section>
-        </div>
+        <ul class="cloud">
+          <li><img src="assets/clients/dior.jpg" width="382" height="108" alt="Dior" loading="lazy"></li>
+          <li><img src="assets/clients/muji.jpg" width="362" height="243" alt="Muji" loading="lazy"></li>
+          <li><img src="assets/clients/zus-coffee.jpg" width="207" height="332" alt="ZUS Coffee" loading="lazy"></li>
+          <li><img src="assets/clients/alliance-bank.jpg" width="268" height="318" alt="Alliance Bank" loading="lazy"></li>
+          <li><img src="assets/clients/chanel.jpg" width="378" height="242" alt="Chanel" loading="lazy"></li>
+          <li><img src="assets/clients/adidas.jpg" width="344" height="229" alt="adidas" loading="lazy"></li>
+          <li><img src="assets/clients/chow-tai-fook.jpg" width="331" height="190" alt="Chow Tai Fook" loading="lazy"></li>
+          <li><img src="assets/clients/top-glove.jpg" width="396" height="128" alt="Top Glove" loading="lazy"></li>
+          <li><img src="assets/clients/tiffany.jpg" width="358" height="45" alt="Tiffany &amp; Co." loading="lazy"></li>
+          <li><img src="assets/clients/hsbc.jpg" width="336" height="214" alt="HSBC" loading="lazy"></li>
+          <li><img src="assets/clients/hm.jpg" width="385" height="255" alt="H&amp;M" loading="lazy"></li>
+          <li><img src="assets/clients/haidilao.jpg" width="346" height="336" alt="Haidilao Hot Pot" loading="lazy"></li>
+        </ul>
       </div>
     </section>
 
@@ -249,6 +241,7 @@
     </section>
 
     <!-- Contact: ways to reach us and the office on the left, the office and hours on the right. -->
+    <div class="ending">
     <section id="contact" class="section section-field" aria-labelledby="contact-title">
       <div class="container">
         <header class="sec-head">
@@ -279,6 +272,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="foot">
@@ -312,6 +306,8 @@
   </footer>
 
 
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=1" defer></script>
+  <script src="home.js?v=1" defer></script>
 </body>
 </html>

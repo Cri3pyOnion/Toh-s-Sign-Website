@@ -19,8 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=50">
-  <link rel="stylesheet" href="service.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="service.css?v=6">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -46,12 +46,11 @@
         <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank">WhatsApp us</a>
       </div>
     </div>
-    <span class="mast-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" aria-labelledby="svc-title">
+    <section class="svc-hero" data-scene="entertainment" aria-labelledby="svc-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Entertainment and liquor license</span></nav>
         <div class="svc-hero-grid">
@@ -63,6 +62,7 @@
               <a class="link-arrow" href="#faq"><span>Read common questions</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
             </div>
           </div>
+          <img class="svc-art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="">
         </div>
       </div>
     </section>
@@ -87,7 +87,7 @@
         <header class="sec-head">
           <h2 id="h-sit">Is this your situation?</h2>
         </header>
-        <ul class="svc-sits">
+        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send my {n} on WhatsApp" data-intro="Hi Toh’s Sign, this is my situation (Entertainment and liquor license):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re opening a bar, pub, lounge or restaurant that serves alcohol</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You want live band, DJ or karaoke at your outlet</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re playing music in your café, gym or shop</span></li>
@@ -193,6 +193,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
+  <script src="service.js?v=1" defer></script>
 </body>
 </html>
