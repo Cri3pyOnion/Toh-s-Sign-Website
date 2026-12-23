@@ -87,7 +87,7 @@ for lang, t in T.items():
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
-    foot = re.sub(r'  <script src="(?:guide|folio|cert)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=2" defer></script>\n</body>')
+    foot = re.sub(r'  <script src="(?:guide|folio|cert|home)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=2" defer></script>\n</body>')
     qs = ""
     for n, (name, legend, multi, opts) in enumerate(t["q"], 1):
         kind = "checkbox" if multi else "radio"

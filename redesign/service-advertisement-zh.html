@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="folio.css?v=4">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -49,38 +49,56 @@
   </header>
 
   <main id="main" data-service="advertisement">
-    <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy">
-        <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">广告与户外广告许可证</span></nav>
-        <h1 id="svc-title">招牌与户外广告执照，交给我们办理</h1>
-        <p class="lead">从店面招牌到 LED 屏幕、广告牌、横幅和封路，我们向市政局申请执照，让您的招牌和活动顺利进行。</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%8B%9B%E7%89%8C%E6%88%96%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%EF%BC%8C%E6%88%91%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8F%91%E9%80%81%E6%8B%9B%E7%89%8C%E8%AE%BE%E8%AE%A1%E3%80%82" rel="noopener" target="_blank">WhatsApp 发送您的招牌设计</a>
-          <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+    <!-- The stage: the opening, then every licence, beside one 3D licence that turns to a new sheet for each (cert.js, home.js). -->
+    <div class="stage" data-scene="advertisement">
+      <section class="hero sv-hero" aria-labelledby="svc-title">
+        <div class="container"><div class="hero-main">
+          <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">广告与户外广告许可证</span></nav>
+          <h1 id="svc-title">招牌与户外广告执照，交给我们办理</h1>
+          <p class="lead">从店面招牌到 LED 屏幕、广告牌、横幅和封路，我们向市政局申请执照，让您的招牌和活动顺利进行。</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%8B%9B%E7%89%8C%E6%88%96%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%EF%BC%8C%E6%88%91%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8F%91%E9%80%81%E6%8B%9B%E7%89%8C%E8%AE%BE%E8%AE%A1%E3%80%82" rel="noopener" target="_blank">WhatsApp 发送您的招牌设计</a>
+            <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </div></div>
+      </section>
+      <div class="sheet3d" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-seal="批准" data-name="广告与户外广告许可证" data-look="advertisement" data-art="assets/images/art-advertisement.svg"></canvas><img class="cert-still" src="assets/images/licence-still-zh.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+      <section class="stage-list" aria-labelledby="h-handle">
+        <div class="container">
+          <header class="sec-head"><h2 id="h-handle">我们办理的执照</h2></header>
+          <ol class="licenses">
+          <li class="license" id="c1" data-license="entertainment" data-look="business">
+            <img class="art" src="assets/images/art-l-sign.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">永久招牌</h3>
+            <p class="license-covers">招牌、墙面招牌、高空招牌、广告牌、LED 屏幕、立柱招牌、路牌、围板广告</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A%E6%B0%B8%E4%B9%85%E6%8B%9B%E7%89%8C"><span>咨询<span class="visually-hidden">：永久招牌</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c2" data-license="business" data-look="business">
+            <img class="art" src="assets/images/art-l-banner.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">临时广告</h3>
+            <p class="license-covers">横幅、小旗、巨型横幅</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A%E4%B8%B4%E6%97%B6%E5%B9%BF%E5%91%8A"><span>咨询<span class="visually-hidden">：临时广告</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c3" data-license="environment" data-look="other">
+            <img class="art" src="assets/images/art-l-street.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">户外使用与活动</h3>
+            <p class="license-covers">摆桌、停车位、帐篷、封路、户外及商场活动执照</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A%E6%88%B7%E5%A4%96%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%B4%BB%E5%8A%A8"><span>咨询<span class="visually-hidden">：户外使用与活动</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c4" data-license="engineering" data-look="engineering">
+            <img class="art" src="assets/images/art-w-renew.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">广告执照更新</h3>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%E6%9B%B4%E6%96%B0"><span>咨询<span class="visually-hidden">：广告执照更新</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          </ol>
         </div>
-      </div>
-      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
-      <div class="plate plate3d"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="广告与户外广告许可证" data-look="advertisement" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
-    </section>
+      </section>
+    </div>
 
-    <!-- The licenses, each as a sealed certificate. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
-      <div class="container">
-        <h2 id="h-handle">我们办理的执照</h2>
-        <ul class="certs">
-          <li class="cert" id="c1"><span class="svc-term">永久招牌</span><span class="svc-desc">招牌、墙面招牌、高空招牌、广告牌、LED 屏幕、立柱招牌、路牌、围板广告</span></li>
-          <li class="cert" id="c2"><span class="svc-term">临时广告</span><span class="svc-desc">横幅、小旗、巨型横幅</span></li>
-          <li class="cert" id="c3"><span class="svc-term">户外使用与活动</span><span class="svc-desc">摆桌、停车位、帐篷、封路、户外及商场活动执照</span></li>
-          <li class="cert" id="c4"><span class="svc-term">广告执照更新</span></li>
-        </ul>
-      </div>
-    </section>
-
+    <!-- Picking a line writes it into the message beside it (folio.js). -->
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <div class="sv-sits-side"><h2 id="h-sit">您是否遇到以下情况？</h2></div>
-        <div>        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是（广告与户外广告许可证）：">
+        <div><h2 id="h-sit">您是否遇到以下情况？</h2>        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是（广告与户外广告许可证）：">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您准备开新店，需要招牌执照</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您想更换、增加或放大招牌</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您要安装 LED 屏幕或立柱招牌</span></li>
@@ -114,10 +132,10 @@
         <div class="sv-when">
           <h3>什么时候需要</h3>
           <ul><li>为营业场所安装招牌</li><li>安装广告牌、LED 屏幕或其他户外展示</li><li>悬挂临时横幅或其他短期展示</li><li>更改已获批招牌的设计（八打灵再也及瓜拉冷岳）</li><li>在吉隆坡为活动封路，须另外申请准证</li></ul>
-          <div class="fine"><h3>没有执照的后果</h3><p>市政局条例禁止无执照展示广告。违反执照条件时，市政局也可取消执照，八打灵再也的条件已列明这一点。</p></div>
         </div>
       </div>
     </section>
+    <section class="fine" aria-labelledby="h-without"><div class="container"><h2 id="h-without">没有执照的后果</h2><p>市政局条例禁止无执照展示广告。违反执照条件时，市政局也可取消执照，八打灵再也的条件已列明这一点。</p></div></section>
 
     <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
@@ -135,16 +153,13 @@
       </div>
     </section>
 
-    <!-- Process: the large number follows the step being read. -->
+    <!-- Process: one full sheet of colour per step, each landing on the last. -->
     <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="container">
-        <div class="sv-steps-side">
-          <h2 id="h-steps">申请流程</h2>
-          <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
-        </div>
-        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">检查文字</p><p class="sv-step-text">国文（马来文）在大小、颜色及位置上必须最显眼。已注册的商标及公司名称可保持原样。</p></li><li class="sv-step"><p class="sv-step-title">取得 DBP 审核</p><p class="sv-step-text">设计图通过网上提交给 DBP。DBP 只审核语文。</p></li><li class="sv-step"><p class="sv-step-title">准备文件</p><p class="sv-step-text">广告牌及 LED 屏幕另须工程师认证的结构图。</p></li><li class="sv-step"><p class="sv-step-title">向市政局申请</p><p class="sv-step-text">吉隆坡及八打灵再也通过 eLesen 系统网上申请。</p></li><li class="sv-step"><p class="sv-step-title">缴费并领取执照</p><p class="sv-step-text">获批后，先缴付费用及押金（如有），才发出执照。</p></li><li class="sv-step"><p class="sv-step-title">准时更新</p><p class="sv-step-text">我们会记录您的更新日期并提醒您。</p></li></ol>
+      <div class="container sv-steps-head">
+        <h2 id="h-steps">申请流程</h2>
+        <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
       </div>
+      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">检查文字</h3><p class="sv-step-text">国文（马来文）在大小、颜色及位置上必须最显眼。已注册的商标及公司名称可保持原样。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">取得 DBP 审核</h3><p class="sv-step-text">设计图通过网上提交给 DBP。DBP 只审核语文。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">准备文件</h3><p class="sv-step-text">广告牌及 LED 屏幕另须工程师认证的结构图。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">向市政局申请</h3><p class="sv-step-text">吉隆坡及八打灵再也通过 eLesen 系统网上申请。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">缴费并领取执照</h3><p class="sv-step-text">获批后，先缴付费用及押金（如有），才发出执照。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">准时更新</h3><p class="sv-step-text">我们会记录您的更新日期并提醒您。</p></div></li></ol>
     </section>
 
     <section id="before" class="sv-before" aria-labelledby="h-before">
@@ -232,8 +247,9 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=2" defer></script>
-  <script src="folio.js?v=1" defer></script>
+  <script src="cert.js?v=3" defer></script>
+  <script src="home.js?v=5" defer></script>
+  <script src="folio.js?v=2" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>
 </html>

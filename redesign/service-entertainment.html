@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="folio.css?v=4">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,39 +49,62 @@
   </header>
 
   <main id="main" data-service="entertainment">
-    <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy">
-        <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Entertainment and liquor license</span></nav>
-        <h1 id="svc-title">Entertainment & Liquor License, Handled For You</h1>
-        <p class="lead">For bars, restaurants, karaoke, live music venues and events, we prepare and submit your liquor, entertainment and music applications, and follow up until approval.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20entertainment%20or%20liquor%20license.%20My%20outlet%20address%20is%3A%20" rel="noopener" target="_blank">WhatsApp us your outlet address</a>
-          <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+    <!-- The stage: the opening, then every licence, beside one 3D licence that turns to a new sheet for each (cert.js, home.js). -->
+    <div class="stage" data-scene="entertainment">
+      <section class="hero sv-hero" aria-labelledby="svc-title">
+        <div class="container"><div class="hero-main">
+          <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Entertainment and liquor license</span></nav>
+          <h1 id="svc-title">Entertainment & Liquor License, Handled For You</h1>
+          <p class="lead">For bars, restaurants, karaoke, live music venues and events, we prepare and submit your liquor, entertainment and music applications, and follow up until approval.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20entertainment%20or%20liquor%20license.%20My%20outlet%20address%20is%3A%20" rel="noopener" target="_blank">WhatsApp us your outlet address</a>
+            <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </div></div>
+      </section>
+      <div class="sheet3d" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-seal="APPROVED" data-name="Entertainment and liquor license" data-look="entertainment" data-art="assets/images/art-entertainment.svg"></canvas><img class="cert-still" src="assets/images/licence-still-en.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+      <section class="stage-list" aria-labelledby="h-handle">
+        <div class="container">
+          <header class="sec-head"><h2 id="h-handle">Licenses we handle</h2></header>
+          <ol class="licenses">
+          <li class="license" id="c1" data-license="business" data-look="business">
+            <img class="art" src="assets/images/art-l-bottle.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Liquor license</h3>
+            <p class="license-covers">for selling alcohol on-premise or off-premise</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Liquor%20license"><span>Enquire<span class="visually-hidden"> about: Liquor license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c2" data-license="other" data-look="engineering">
+            <img class="art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Entertainment license</h3>
+            <p class="license-covers">public entertainment at the premise</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Entertainment%20license"><span>Enquire<span class="visually-hidden"> about: Entertainment license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c3" data-license="advertisement" data-look="business">
+            <img class="art" src="assets/images/art-l-music.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Music license</h3>
+            <p class="license-covers">for playing or performing music in your outlet</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Music%20license"><span>Enquire<span class="visually-hidden"> about: Music license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c4" data-license="environment" data-look="other">
+            <img class="art" src="assets/images/art-l-banner.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Event proposals</h3>
+            <p class="license-covers">for public events and performances</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Event%20proposals"><span>Enquire<span class="visually-hidden"> about: Event proposals</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c5" data-license="engineering" data-look="engineering">
+            <img class="art" src="assets/images/art-w-renew.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Renewals and amendments</h3>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Renewals%20and%20amendments"><span>Enquire<span class="visually-hidden"> about: Renewals and amendments</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          </ol>
         </div>
-      </div>
-      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
-      <div class="plate plate3d"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Entertainment and liquor license" data-look="entertainment" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
-    </section>
+      </section>
+    </div>
 
-    <!-- The licenses, each as a sealed certificate. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
-      <div class="container">
-        <h2 id="h-handle">Licenses we handle</h2>
-        <ul class="certs">
-          <li class="cert" id="c1"><span class="svc-term">Liquor license</span><span class="svc-desc">for selling alcohol on-premise or off-premise</span></li>
-          <li class="cert" id="c2"><span class="svc-term">Entertainment license</span><span class="svc-desc">public entertainment at the premise</span></li>
-          <li class="cert" id="c3"><span class="svc-term">Music license</span><span class="svc-desc">for playing or performing music in your outlet</span></li>
-          <li class="cert" id="c4"><span class="svc-term">Event proposals</span><span class="svc-desc">for public events and performances</span></li>
-          <li class="cert" id="c5"><span class="svc-term">Renewals and amendments</span></li>
-        </ul>
-      </div>
-    </section>
-
+    <!-- Picking a line writes it into the message beside it (folio.js). -->
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <div class="sv-sits-side"><h2 id="h-sit">Is this your situation?</h2></div>
-        <div>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Entertainment and liquor license):">
+        <div><h2 id="h-sit">Is this your situation?</h2>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Entertainment and liquor license):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re opening a bar, pub, lounge or restaurant that serves alcohol</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You want live band, DJ or karaoke at your outlet</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re playing music in your café, gym or shop</span></li>
@@ -114,10 +137,10 @@
         <div class="sv-when">
           <h3>When you need it</h3>
           <ul><li>You plan live music, singing, dancing, games, screenings or a short event the public can attend</li><li>You are opening a new venue. In Kuala Lumpur the premise must already have its business license</li><li>You sell or serve alcohol in a restaurant, pub, bar or café, by retail or by wholesale</li><li>You serve alcohol at a one-off event in Kuala Lumpur, which needs a temporary license</li><li>The business is moving or changing hands</li></ul>
-          <div class="fine"><h3>Without it</h3><p class="tk-fine"><span>Fine of up to</span><b class="num">RM50,000</b></p><p>In Kuala Lumpur, entertainment without a license can bring a fine of RM10,000 to RM50,000, up to five years in jail, or both. Selling liquor without a license can bring a fine of up to RM50,000.</p></div>
         </div>
       </div>
     </section>
+    <section class="fine" aria-labelledby="h-without"><div class="container"><h2 id="h-without">Without it</h2><p>In Kuala Lumpur, entertainment without a license can bring a fine of RM10,000 to RM50,000, up to five years in jail, or both. Selling liquor without a license can bring a fine of up to RM50,000.</p><p class="tk-fine"><span>Fine of up to</span><b class="num">RM50,000</b></p></div></section>
 
     <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
@@ -135,16 +158,13 @@
       </div>
     </section>
 
-    <!-- Process: the large number follows the step being read. -->
+    <!-- Process: one full sheet of colour per step, each landing on the last. -->
     <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="container">
-        <div class="sv-steps-side">
-          <h2 id="h-steps">How the process works</h2>
-          <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
-        </div>
-        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Get the business license first</p><p class="sv-step-text">Both applications ask for a copy of the premise’s business license.</p></li><li class="sv-step"><p class="sv-step-title">Check that the premise qualifies</p><p class="sv-step-text">In Kuala Lumpur, liquor premises must be 100 metres from housing and must not face a school, hospital, police station or place of worship.</p></li><li class="sv-step"><p class="sv-step-title">Give public notice</p><p class="sv-step-text">For liquor, the application is announced in the newspapers and at the premise in Kuala Lumpur, or on a banner in Klang.</p></li><li class="sv-step"><p class="sv-step-title">Submit the application</p><p class="sv-step-text">It goes to DBKL’s licensing counter in Kuala Lumpur, or for liquor in Klang to the District and Land Office.</p></li><li class="sv-step"><p class="sv-step-title">Attend the screening</p><p class="sv-step-text">DBKL’s liquor applicants attend a Customs and police interview within 14 days of applying.</p></li><li class="sv-step"><p class="sv-step-title">Wait for the decision</p><p class="sv-step-text">The Excise Licensing Board decides on liquor, and DBKL on entertainment in Kuala Lumpur. Either may add conditions.</p></li><li class="sv-step"><p class="sv-step-title">Pay, display and renew</p><p class="sv-step-text">The license is issued once the fee is paid. DBKL’s liquor renewals must be filed at least four weeks before expiry.</p></li></ol>
+      <div class="container sv-steps-head">
+        <h2 id="h-steps">How the process works</h2>
+        <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
       </div>
+      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">Get the business license first</h3><p class="sv-step-text">Both applications ask for a copy of the premise’s business license.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Check that the premise qualifies</h3><p class="sv-step-text">In Kuala Lumpur, liquor premises must be 100 metres from housing and must not face a school, hospital, police station or place of worship.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Give public notice</h3><p class="sv-step-text">For liquor, the application is announced in the newspapers and at the premise in Kuala Lumpur, or on a banner in Klang.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Submit the application</h3><p class="sv-step-text">It goes to DBKL’s licensing counter in Kuala Lumpur, or for liquor in Klang to the District and Land Office.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Attend the screening</h3><p class="sv-step-text">DBKL’s liquor applicants attend a Customs and police interview within 14 days of applying.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Wait for the decision</h3><p class="sv-step-text">The Excise Licensing Board decides on liquor, and DBKL on entertainment in Kuala Lumpur. Either may add conditions.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Pay, display and renew</h3><p class="sv-step-text">The license is issued once the fee is paid. DBKL’s liquor renewals must be filed at least four weeks before expiry.</p></div></li></ol>
     </section>
 
     <section id="before" class="sv-before" aria-labelledby="h-before">
@@ -231,8 +251,9 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=2" defer></script>
-  <script src="folio.js?v=1" defer></script>
+  <script src="cert.js?v=3" defer></script>
+  <script src="home.js?v=5" defer></script>
+  <script src="folio.js?v=2" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>
 </html>

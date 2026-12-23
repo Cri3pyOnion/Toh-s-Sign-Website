@@ -1,47 +1,6 @@
 /* Homepage, on top of folio.css. The stage (3D licence, its colour changes with each service) opens the page; below it
  * come full-width bands: the record on a certificate, a ruled index, six promises, logos, the firm, the people, amber. */
 .home { overflow-x: clip; }
-/* Text on dark and on light grounds, by scope. */
-.home .stage { --color-ink: #fff; --color-ink-2: oklch(92% 0.025 258); --color-muted: oklch(86% 0.035 258); --color-brand: #fff; --color-rule: oklch(100% 0 0 / 0.18); --color-rule-strong: oklch(100% 0 0 / 0.32); --color-focus: var(--color-focus-on-field); --color-accent: #ffbd59; }
-.home .stage[data-scene="business"], .home .stage[data-scene="advertisement"], .home .stage[data-scene="engineering"] {
-  --color-ink: oklch(20.7% 0.054 264); --color-ink-2: oklch(28% 0.055 262); --color-muted: oklch(33% 0.055 262); --color-brand: var(--color-field); --color-focus: oklch(20.7% 0.054 264);
-  --color-rule: oklch(20.7% 0.054 264 / 0.18); --color-rule-strong: oklch(20.7% 0.054 264 / 0.35);
-}
-
-/* ---------- The stage ---------- */
-.home .stage { --bg: oklch(17% 0.075 262); position: relative; color: var(--color-ink); background: var(--bg); }
-/* The colour change is one screen-sized layer behind the text; text switches at once. (Fading every heading and link by itself made scrolling stutter.) */
-.home .stage::before { content: ""; position: sticky; top: 0; display: block; height: 100svh; margin-bottom: -100svh; background: var(--bg); transition: background-color 500ms var(--ease-out); }
-.home .stage[data-scene="business"] { --bg: #ffbd59; }
-.home .stage[data-scene="entertainment"] { --bg: oklch(38% 0.2 265); }
-.home .stage[data-scene="advertisement"] { --bg: #bfdcfb; }
-.home .stage[data-scene="engineering"] { --bg: #f3f0e6; }
-.home .stage[data-scene="other"] { --bg: oklch(27% 0.11 260); }
-.home .hero, .home #services { background: none; position: relative; isolation: auto; overflow: visible; color: inherit; }
-.home .hero { display: grid; align-items: center; min-height: 100svh; padding-block: calc(var(--nav-h) + 40px) 48px; }
-.home .hero-main, .home #services .sec-head, .home .license { position: relative; z-index: 1; }
-.home .hero-title-sub { color: var(--color-accent); }
-.home .hero-lead { max-width: 32ch; }
-.sheet3d { position: absolute; inset: 0 0 0 44%; pointer-events: none; }
-.cert-pin { position: sticky; top: 0; height: 100svh; }
-.cert-canvas { position: relative; }
-
-.home #services { padding: 0; }
-.home #services .sec-head { display: block; margin: 0; max-width: 34rem; padding: 12vh 0 16vh; }
-.home #services .sec-head h2 { font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1; }
-.home #services .sec-head .lead { margin-top: var(--space-lg); max-width: 26ch; color: var(--color-ink-2); }
-.home .ck-link { margin-top: var(--space-xl); min-height: 56px; padding-inline: 28px; border-color: transparent; background: var(--color-accent); color: oklch(20.7% 0.054 264); }
-.home .stage:not([data-scene="open"]) .ck-link { background: var(--color-ink); color: var(--bg); } /* amber would vanish on the amber stage */
-.home .licenses { border: 0; }
-.home .license { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: var(--space-lg); min-height: 100svh; width: 46%; padding: 0; isolation: auto; }
-.home .license::after { display: none; }
-.home .license-name { max-width: 11ch; font-size: clamp(2.5rem, 5.6vw, 5.75rem); line-height: 0.98; letter-spacing: -0.04em; color: var(--color-brand); }
-.home .license:hover .license-link { color: inherit; }
-.home .license-covers { grid-area: auto; max-width: 40ch; font-size: clamp(1.0625rem, 0.5vw + 0.9rem, 1.3125rem); line-height: 1.5; color: var(--color-ink-2); }
-.home .license-ask { grid-area: auto; justify-self: start; margin: 0; min-height: 52px; padding-inline: 26px; border-radius: 999px; background: var(--color-ink); color: var(--bg); }
-.home .license-ask:hover span { text-decoration: none; }
-.home .art { display: none; }
-
 /* ---------- One heading for every band: large title left, short text right ---------- */
 .home .section { padding-block: var(--band); }
 .home .sec-head { align-items: end; margin-bottom: clamp(36px, 4.4vw, 72px); } .home .sec-head .lead { margin-block: 0; max-width: 40ch; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); line-height: 1.5; color: var(--color-ink-2); }
@@ -116,12 +75,6 @@
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 64rem) {
-  .home .hero { min-height: 0; padding-block: calc(var(--nav-h) + 72px) 8px; }
-  .sheet3d { position: relative; inset: auto; } .cert-pin { position: relative; height: min(122vw, 44rem); }
-  .is-still .cert-pin, .no-js .cert-pin { height: min(110vw, 40rem); }
-  .home #services .sec-head { padding: 40px 0 56px; }
-  .home .license { width: auto; min-height: 0; padding-block: 56px; }
-  .home .art { display: block; width: min(100%, 26rem); height: auto; justify-self: center; } .home #lic-engineering .art { padding: 7%; background: #0c4da6; outline: 1px solid oklch(100% 0 0 / 0.42); outline-offset: -14px; } /* white lines need a dark plate */
   .home #contact::after { content: none; }
   .home .sec-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .home .scope-row { grid-template-columns: minmax(0, 1fr); } .home .scope h2 { max-width: none; } .scope-side { position: static; } .scope-list a:active { color: var(--s-ink); } .scope-list a:active::before { scale: 1; }
@@ -135,10 +88,4 @@
   .vow { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 0 30px; } .vow::before { grid-row: auto; aspect-ratio: 1.9; margin-bottom: 8px; } .vow dd { grid-column: 1; }
   .home .about-text { grid-template-columns: minmax(0, 1fr); } .home .about-facts { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
   .home .contact-lines, .home .office { grid-template-columns: minmax(0, 1fr); } .home .contact-line { grid-template-columns: 5rem minmax(0, 1fr) auto; min-height: 72px; } .home .contact-lines li:last-child { border-bottom: 0; }
-}
-/* Still version on desktop: the finished licence stays beside the headline, each service shows its drawing. */
-@media (min-width: 64.01rem) {
-  .is-still .sheet3d { bottom: auto; height: 100svh; }
-  .is-still .cert-still { width: 82%; margin: auto 0 auto auto; }
-  .is-still .license { width: auto; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); padding-block: 72px; } .is-still .license > * { grid-column: 1; } .is-still #lic-engineering .art { padding: 7%; background: #0c4da6; } .is-still .art { display: block; grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 100%; height: auto; }
 }

@@ -117,7 +117,7 @@ def build(gi, lang):
             lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
         head = f'<p class="gd-docs-title">{title}</p>' if title else ""
         groups.append(f'<div class="gd-docs-group">{head}<ul class="gd-doc-list">{"".join(lis)}</ul></div>')
-    steps = "".join(f'<li class="sv-step"><p class="sv-step-title">{t}</p><p class="sv-step-text">{x}</p></li>' for t, x in d.get("steps", []))
+    steps = "".join(f'<li class="sv-step"><div><h3 class="sv-step-title">{t}</h3><p class="sv-step-text">{x}</p></div></li>' for t, x in d.get("steps", []))
     notes = "".join(f"<li><p>{x}</p></li>" for x in d.get("notes", []))
     notes_html = f"""
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
@@ -153,7 +153,7 @@ def build(gi, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="folio.css?v=4">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -247,7 +247,7 @@ def build(gi, lang):
     </section>
 
     <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <h2 id="h-steps">{u["s"]["steps"]}</h2>
+      <div class="sv-steps-head"><h2 id="h-steps">{u["s"]["steps"]}</h2></div>
       <ol class="sv-step-list">{steps}</ol>
     </section>
 {notes_html}
@@ -311,8 +311,8 @@ def build(gi, lang):
 
   <script src="main.js?v=36" defer></script>
   <script src="guide.js?v=5" defer></script>
-  <script src="cert.js?v=2" defer></script>
-  <script src="folio.js?v=1" defer></script>
+  <script src="cert.js?v=3" defer></script>
+  <script src="folio.js?v=2" defer></script>
 </body>
 </html>
 """

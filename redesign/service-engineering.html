@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="folio.css?v=4">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,38 +49,57 @@
   </header>
 
   <main id="main" data-service="engineering">
-    <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy">
-        <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Engineering and architectural drawings</span></nav>
-        <h1 id="svc-title">Submission Drawings & Plans, Prepared and Submitted For You</h1>
-        <p class="lead">From renovations and mezzanine floors to structural drawings for signboards and LED screens, we prepare the plans and handle the council submission so your premise and signage stay compliant.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20submission%20drawings.%20Here%20is%20my%20renovation%20plan%3A%20" rel="noopener" target="_blank">WhatsApp us your renovation plan</a>
-          <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+    <!-- The stage: the opening, then every licence, beside one 3D licence that turns to a new sheet for each (cert.js, home.js). -->
+    <div class="stage" data-scene="engineering">
+      <section class="hero sv-hero" aria-labelledby="svc-title">
+        <div class="container"><div class="hero-main">
+          <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Engineering and architectural drawings</span></nav>
+          <h1 id="svc-title">Submission Drawings & Plans, Prepared and Submitted For You</h1>
+          <p class="lead">From renovations and mezzanine floors to structural drawings for signboards and LED screens, we prepare the plans and handle the council submission so your premise and signage stay compliant.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20submission%20drawings.%20Here%20is%20my%20renovation%20plan%3A%20" rel="noopener" target="_blank">WhatsApp us your renovation plan</a>
+            <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </div></div>
+      </section>
+      <div class="sheet3d" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-seal="APPROVED" data-name="Engineering and architectural drawings" data-look="engineering" data-art="assets/images/art-engineering.svg"></canvas><img class="cert-still" src="assets/images/licence-still-en.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+      <section class="stage-list" aria-labelledby="h-handle">
+        <div class="container">
+          <header class="sec-head"><h2 id="h-handle">What we handle</h2></header>
+          <ol class="licenses">
+          <li class="license" id="c1" data-license="business" data-look="other">
+            <img class="art" src="assets/images/art-l-roller.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Building works</h3>
+            <p class="license-covers">renovation, extension, mezzanine floor, partition, awning, ramp plan, exhaust fan plan</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Building%20works"><span>Enquire<span class="visually-hidden"> about: Building works</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c2" data-license="advertisement" data-look="business">
+            <img class="art" src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">For any unit type</h3>
+            <p class="license-covers">house, shop unit, factory unit</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20For%20any%20unit%20type"><span>Enquire<span class="visually-hidden"> about: For any unit type</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c3" data-license="entertainment" data-look="advertisement">
+            <img class="art" src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Signage structure</h3>
+            <p class="license-covers">structural drawings for signboards, billboards and LED screens</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Signage%20structure"><span>Enquire<span class="visually-hidden"> about: Signage structure</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c4" data-license="environment" data-look="other">
+            <img class="art" src="assets/images/art-l-land.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Land</h3>
+            <p class="license-covers">land title conversion</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Land"><span>Enquire<span class="visually-hidden"> about: Land</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          </ol>
         </div>
-      </div>
-      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
-      <div class="plate plate3d"><img src="assets/images/art-engineering.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Engineering and architectural drawings" data-look="engineering" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
-    </section>
+      </section>
+    </div>
 
-    <!-- The licenses, each as a sealed certificate. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
-      <div class="container">
-        <h2 id="h-handle">What we handle</h2>
-        <ul class="certs">
-          <li class="cert" id="c1"><span class="svc-term">Building works</span><span class="svc-desc">renovation, extension, mezzanine floor, partition, awning, ramp plan, exhaust fan plan</span></li>
-          <li class="cert" id="c2"><span class="svc-term">For any unit type</span><span class="svc-desc">house, shop unit, factory unit</span></li>
-          <li class="cert" id="c3"><span class="svc-term">Signage structure</span><span class="svc-desc">structural drawings for signboards, billboards and LED screens</span></li>
-          <li class="cert" id="c4"><span class="svc-term">Land</span><span class="svc-desc">land title conversion</span></li>
-        </ul>
-      </div>
-    </section>
-
+    <!-- Picking a line writes it into the message beside it (folio.js). -->
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <div class="sv-sits-side"><h2 id="h-sit">Is this your situation?</h2></div>
-        <div>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Engineering and architectural drawings):">
+        <div><h2 id="h-sit">Is this your situation?</h2>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Engineering and architectural drawings):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You want to renovate, extend or add a mezzanine floor</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Your license application needs layout or submission plans</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>The council has asked for drawings for your signboard or LED screen</span></li>
@@ -113,10 +132,10 @@
         <div class="sv-when">
           <h3>When you need it</h3>
           <ul><li>You are putting up a building, or altering an existing one</li><li>You add foundations, an extra storey, or a new or larger roof</li><li>You want to use the building for a different purpose</li><li>In Shah Alam: partitions, breaking a party wall, awnings, sheds, cabins or a steel mezzanine in existing premises</li><li>You are putting up a billboard or other advertisement structure</li></ul>
-          <div class="fine"><h3>Without it</h3><p class="tk-fine"><span>Fine of up to</span><b class="num">RM25,000</b></p><p>Altering a building without the council’s written permission can bring a fine of up to RM25,000, and the court can order it altered or demolished. Plans submitted after the work is done attract 5 to 20 times the normal fees.</p></div>
         </div>
       </div>
     </section>
+    <section class="fine" aria-labelledby="h-without"><div class="container"><h2 id="h-without">Without it</h2><p>Altering a building without the council’s written permission can bring a fine of up to RM25,000, and the court can order it altered or demolished. Plans submitted after the work is done attract 5 to 20 times the normal fees.</p><p class="tk-fine"><span>Fine of up to</span><b class="num">RM25,000</b></p></div></section>
 
     <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
@@ -134,16 +153,13 @@
       </div>
     </section>
 
-    <!-- Process: the large number follows the step being read. -->
+    <!-- Process: one full sheet of colour per step, each landing on the last. -->
     <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="container">
-        <div class="sv-steps-side">
-          <h2 id="h-steps">How the process works</h2>
-          <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
-        </div>
-        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Check whether approval is needed</p><p class="sv-step-text">Building, altering or changing the use of a premise needs the council’s written permission first.</p></li><li class="sv-step"><p class="sv-step-title">Appoint a qualified person</p><p class="sv-step-text">Plans must be submitted by a professional architect, a professional engineer or a registered building draughtsman.</p></li><li class="sv-step"><p class="sv-step-title">Prepare the drawings</p><p class="sv-step-text">You supply the ownership, tenancy and company papers. The plans and calculations are drawn up and certified, and both of you sign them.</p></li><li class="sv-step"><p class="sv-step-title">Submit to the council</p><p class="sv-step-text">The plans go to the local council, and to other agencies where needed. DBKL takes applications online through OSC 3 Plus.</p></li><li class="sv-step"><p class="sv-step-title">Answer the council’s comments</p><p class="sv-step-text">If the council asks for changes, the plans are amended and resubmitted within the period it sets.</p></li><li class="sv-step"><p class="sv-step-title">Start work properly</p><p class="sv-step-text">Work must start within 12 months of approval, after four days’ written notice to the council, and must follow the approved plans.</p></li><li class="sv-step"><p class="sv-step-title">Finish and certify</p><p class="sv-step-text">Once the building matches the approved plans and is safe, your architect or engineer issues the CCC. Don’t occupy it before then.</p></li></ol>
+      <div class="container sv-steps-head">
+        <h2 id="h-steps">How the process works</h2>
+        <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
       </div>
+      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">Check whether approval is needed</h3><p class="sv-step-text">Building, altering or changing the use of a premise needs the council’s written permission first.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Appoint a qualified person</h3><p class="sv-step-text">Plans must be submitted by a professional architect, a professional engineer or a registered building draughtsman.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Prepare the drawings</h3><p class="sv-step-text">You supply the ownership, tenancy and company papers. The plans and calculations are drawn up and certified, and both of you sign them.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Submit to the council</h3><p class="sv-step-text">The plans go to the local council, and to other agencies where needed. DBKL takes applications online through OSC 3 Plus.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Answer the council’s comments</h3><p class="sv-step-text">If the council asks for changes, the plans are amended and resubmitted within the period it sets.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Start work properly</h3><p class="sv-step-text">Work must start within 12 months of approval, after four days’ written notice to the council, and must follow the approved plans.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Finish and certify</h3><p class="sv-step-text">Once the building matches the approved plans and is safe, your architect or engineer issues the CCC. Don’t occupy it before then.</p></div></li></ol>
     </section>
 
     <section id="before" class="sv-before" aria-labelledby="h-before">
@@ -230,8 +246,9 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=2" defer></script>
-  <script src="folio.js?v=1" defer></script>
+  <script src="cert.js?v=3" defer></script>
+  <script src="home.js?v=5" defer></script>
+  <script src="folio.js?v=2" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>
 </html>

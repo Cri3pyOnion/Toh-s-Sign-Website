@@ -1,6 +1,6 @@
 // A licence sheet in 3D, and an amber seal that stamps it. Plain WebGL, no library.
-// Homepage: one sheet for the opening and one for each service (.license). Subpages: the sheet named on the canvas,
-// then a second one listing what is on the page. Nothing is drawn while the sheet is off screen. Reduced motion, data
+// Homepage and service pages (.stage): one sheet for the opening and one for each .license. Guides and Why us: the sheet
+// named on the canvas, then a second one listing what is on the page. Nothing is drawn while the sheet is off screen. Reduced motion, data
 // saver, very small devices and browsers without WebGL keep the still picture instead (class "is-still").
 {
   const canvas = document.querySelector('.cert-canvas');
@@ -23,7 +23,7 @@
       // ---------- Pictures: the sheet, its foil lines, and the seal's relief ----------
       const NAVY = '#00357a';
       const W = 1024, H = 1434;
-      const fineness = pinned.matches ? 1 : 0.75;   // smaller pictures on phones
+      const fineness = !pinned.matches || document.querySelectorAll('.license').length > 6 ? 0.75 : 1;   // smaller pictures on phones and where there are many
       const page = (w, h, fill) => {
         const c = document.createElement('canvas'); c.width = w * fineness; c.height = h * fineness;
         const x = c.getContext('2d'); x.scale(fineness, fineness); x.fillStyle = fill; x.fillRect(0, 0, w, h); return x;
@@ -103,7 +103,7 @@
       };
       const services = home ? [...document.querySelectorAll('.license')] : [];
       const makers = home
-        ? [opening, ...services.map((s) => () => named(s.querySelector('.license-link').textContent.trim(), s.dataset.license, s.querySelector('.art').getAttribute('src')))]
+        ? [words.name ? () => named(words.name, words.look, words.art) : opening, ...services.map((s) => () => named(s.querySelector('.license-name').textContent.trim(), s.dataset.look, s.querySelector('.art').getAttribute('src')))]
         : [words.name ? () => named(words.name, words.look, box.querySelector('img').getAttribute('src'), words.panel && getComputedStyle(box).backgroundColor) : opening, listed];
 
       const foil = page(W, H, '#000');
@@ -233,10 +233,10 @@
         proj.dist = wide ? 4.85 : Math.max(home && pinned.matches ? 5.15 : 4.6, (home ? 3.5 : 3.1) / a);   // step back on narrow stages so nothing is cut
       };
       // Which sheet is up. The fraction in between is the page turning. Positions are measured only when the page changes size.
-      let marks = [], from = 0;
+      let marks = [], from = 0, span = 1;
       const measure = () => {
         const h = window.innerHeight, top = (e) => e.getBoundingClientRect().top + window.scrollY;
-        marks = services.map(top);
+        marks = services.map(top); span = Math.min(h * 0.7, ...marks.slice(1).map((m, i) => (m - marks[i]) * 0.8));
         const mid = top(canvas) + canvas.clientHeight / 2;
         if (!home) from = Math.max(mid - h * 0.44, h * 0.05);
       };
@@ -244,7 +244,7 @@
       const goal = (y) => {
         const h = window.innerHeight;
         if (!home) return wide ? 0 : share((y - from) / (h * 0.26));
-        return pinned.matches ? marks.reduce((n, m) => n + share((h * 0.9 - m + y) / (h * 0.7)), 0) : 0;
+        return pinned.matches ? marks.reduce((n, m) => n + share((h * 0.55 + span / 2 - m + y) / span), 0) : 0;
       };
       const draw = (now) => {
         raf = seen ? requestAnimationFrame(draw) : 0;

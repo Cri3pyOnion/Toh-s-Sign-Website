@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="folio.css?v=4">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,38 +49,56 @@
   </header>
 
   <main id="main" data-service="business">
-    <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy">
-        <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Business and factory license</span></nav>
-        <h1 id="svc-title">Business & Factory License, Handled For You</h1>
-        <p class="lead">We apply, follow up and renew business premise licenses and factory licenses with the local council on your behalf, for shop units, offices, retail stores and industrial factories.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20business%20or%20factory%20license.%20My%20premise%20address%20is%3A%20" rel="noopener" target="_blank">WhatsApp us your premise address</a>
-          <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+    <!-- The stage: the opening, then every licence, beside one 3D licence that turns to a new sheet for each (cert.js, home.js). -->
+    <div class="stage" data-scene="business">
+      <section class="hero sv-hero" aria-labelledby="svc-title">
+        <div class="container"><div class="hero-main">
+          <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Business and factory license</span></nav>
+          <h1 id="svc-title">Business & Factory License, Handled For You</h1>
+          <p class="lead">We apply, follow up and renew business premise licenses and factory licenses with the local council on your behalf, for shop units, offices, retail stores and industrial factories.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20business%20or%20factory%20license.%20My%20premise%20address%20is%3A%20" rel="noopener" target="_blank">WhatsApp us your premise address</a>
+            <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </div></div>
+      </section>
+      <div class="sheet3d" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-seal="APPROVED" data-name="Business and factory license" data-look="business" data-art="assets/images/art-business.svg"></canvas><img class="cert-still" src="assets/images/licence-still-en.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+      <section class="stage-list" aria-labelledby="h-handle">
+        <div class="container">
+          <header class="sec-head"><h2 id="h-handle">Licenses we handle</h2></header>
+          <ol class="licenses">
+          <li class="license" id="c1" data-license="entertainment" data-look="business">
+            <img class="art" src="assets/images/art-l-company.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Business premise license</h3>
+            <p class="license-covers">shop units, offices, stores</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Business%20premise%20license"><span>Enquire<span class="visually-hidden"> about: Business premise license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c2" data-license="advertisement" data-look="business">
+            <img class="art" src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Factory license</h3>
+            <p class="license-covers">manufacturing, processing, workshop, warehouse</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Factory%20license"><span>Enquire<span class="visually-hidden"> about: Factory license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c3" data-license="environment" data-look="other">
+            <img class="art" src="assets/images/art-w-renew.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">License renewal</h3>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20License%20renewal"><span>Enquire<span class="visually-hidden"> about: License renewal</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c4" data-license="engineering" data-look="engineering">
+            <img class="art" src="assets/images/art-l-edit.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">License amendment</h3>
+            <p class="license-covers">change of business activity, owner or premise details</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20License%20amendment"><span>Enquire<span class="visually-hidden"> about: License amendment</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          </ol>
         </div>
-      </div>
-      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
-      <div class="plate plate3d"><img src="assets/images/art-business.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Business and factory license" data-look="business" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
-    </section>
+      </section>
+    </div>
 
-    <!-- The licenses, each as a sealed certificate. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
-      <div class="container">
-        <h2 id="h-handle">Licenses we handle</h2>
-        <ul class="certs">
-          <li class="cert" id="c1"><span class="svc-term">Business premise license</span><span class="svc-desc">shop units, offices, stores</span></li>
-          <li class="cert" id="c2"><span class="svc-term">Factory license</span><span class="svc-desc">manufacturing, processing, workshop, warehouse</span></li>
-          <li class="cert" id="c3"><span class="svc-term">License renewal</span></li>
-          <li class="cert" id="c4"><span class="svc-term">License amendment</span><span class="svc-desc">change of business activity, owner or premise details</span></li>
-        </ul>
-      </div>
-    </section>
-
+    <!-- Picking a line writes it into the message beside it (folio.js). -->
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <div class="sv-sits-side"><h2 id="h-sit">Is this your situation?</h2></div>
-        <div>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Business and factory license):">
+        <div><h2 id="h-sit">Is this your situation?</h2>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Business and factory license):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re opening a new shop or office and don’t know which license applies</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’ve found a unit but aren’t sure your business can operate there</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re moving into a factory and the previous tenant’s license can’t be used</span></li>
@@ -114,10 +132,10 @@
         <div class="sv-when">
           <h3>When you need it</h3>
           <ul><li>Before you start trading or manufacturing at a premise</li><li>When you open another outlet or move to a new address</li><li>When you add a new business activity</li><li>When the company name, ownership or signboard changes</li><li>Every time the license is due for renewal. In Kuala Lumpur, apply within the 60 days before it expires</li></ul>
-          <div class="fine"><h3>Without it</h3><p class="tk-fine"><span>Fine of up to</span><b class="num">RM2,000</b></p><p>In Kuala Lumpur, running a business from a premise without a license can bring a fine of up to RM2,000, up to one year in jail, or both, plus up to RM200 a day if it continues after conviction.</p></div>
         </div>
       </div>
     </section>
+    <section class="fine" aria-labelledby="h-without"><div class="container"><h2 id="h-without">Without it</h2><p>In Kuala Lumpur, running a business from a premise without a license can bring a fine of up to RM2,000, up to one year in jail, or both, plus up to RM200 a day if it continues after conviction.</p><p class="tk-fine"><span>Fine of up to</span><b class="num">RM2,000</b></p></div></section>
 
     <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
@@ -135,16 +153,13 @@
       </div>
     </section>
 
-    <!-- Process: the large number follows the step being read. -->
+    <!-- Process: one full sheet of colour per step, each landing on the last. -->
     <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="container">
-        <div class="sv-steps-side">
-          <h2 id="h-steps">How the process works</h2>
-          <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
-        </div>
-        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Check the premise</p><p class="sv-step-text">Confirm which council the address falls under, and that the building may be used for your activity.</p></li><li class="sv-step"><p class="sv-step-title">Gather the documents</p><p class="sv-step-text">Collect the items above, including any letter your trade needs, before applying.</p></li><li class="sv-step"><p class="sv-step-title">Submit the application</p><p class="sv-step-text">DBKL and MBPJ take applications online through their eLesen systems. The premise and signboard go in together.</p></li><li class="sv-step"><p class="sv-step-title">The council checks the file</p><p class="sv-step-text">Incomplete applications are sent back. An acknowledgement slip lets you track the case, but it is not a license.</p></li><li class="sv-step"><p class="sv-step-title">Inspection and decision</p><p class="sv-step-text">The council may inspect the premise. A committee then approves, rejects or defers the application.</p></li><li class="sv-step"><p class="sv-step-title">Pay and display</p><p class="sv-step-text">Once approved, pay the license fee and display the license at the premise at all times.</p></li><li class="sv-step"><p class="sv-step-title">Renew on time</p><p class="sv-step-text">We keep track of your renewal date and remind you.</p></li></ol>
+      <div class="container sv-steps-head">
+        <h2 id="h-steps">How the process works</h2>
+        <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
       </div>
+      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">Check the premise</h3><p class="sv-step-text">Confirm which council the address falls under, and that the building may be used for your activity.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Gather the documents</h3><p class="sv-step-text">Collect the items above, including any letter your trade needs, before applying.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Submit the application</h3><p class="sv-step-text">DBKL and MBPJ take applications online through their eLesen systems. The premise and signboard go in together.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">The council checks the file</h3><p class="sv-step-text">Incomplete applications are sent back. An acknowledgement slip lets you track the case, but it is not a license.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Inspection and decision</h3><p class="sv-step-text">The council may inspect the premise. A committee then approves, rejects or defers the application.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Pay and display</h3><p class="sv-step-text">Once approved, pay the license fee and display the license at the premise at all times.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Renew on time</h3><p class="sv-step-text">We keep track of your renewal date and remind you.</p></div></li></ol>
     </section>
 
     <section id="before" class="sv-before" aria-labelledby="h-before">
@@ -232,8 +247,9 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=2" defer></script>
-  <script src="folio.js?v=1" defer></script>
+  <script src="cert.js?v=3" defer></script>
+  <script src="home.js?v=5" defer></script>
+  <script src="folio.js?v=2" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>
 </html>

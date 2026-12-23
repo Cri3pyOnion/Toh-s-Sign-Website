@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=3">
+  <link rel="stylesheet" href="folio.css?v=4">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,44 +49,87 @@
   </header>
 
   <main id="main" data-service="compliance">
-    <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy">
-        <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Regulatory and industry compliance</span></nav>
-        <h1 id="svc-title">Regulatory Approvals & Certifications, Handled For You</h1>
-        <p class="lead">Company registration, ministry approvals, import and export permits, trademarks and industry certifications. We deal with the agencies so you can focus on your business.</p>
-        <div class="svc-actions">
-          <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20regulatory%20approvals.%20My%20business%20type%20is%3A%20" rel="noopener" target="_blank">WhatsApp us your business type</a>
-          <a class="link-arrow" href="#faq"><span>Read common questions</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+    <!-- The stage: the opening, then every licence, beside one 3D licence that turns to a new sheet for each (cert.js, home.js). -->
+    <div class="stage" data-scene="other">
+      <section class="hero sv-hero" aria-labelledby="svc-title">
+        <div class="container"><div class="hero-main">
+          <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Regulatory and industry compliance</span></nav>
+          <h1 id="svc-title">Regulatory Approvals & Certifications, Handled For You</h1>
+          <p class="lead">Company registration, ministry approvals, import and export permits, trademarks and industry certifications. We deal with the agencies so you can focus on your business.</p>
+          <div class="svc-actions">
+            <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20regulatory%20approvals.%20My%20business%20type%20is%3A%20" rel="noopener" target="_blank">WhatsApp us your business type</a>
+            <a class="link-arrow" href="#faq"><span>Read common questions</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+        </div></div>
+      </section>
+      <div class="sheet3d" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-seal="APPROVED" data-name="Regulatory and industry compliance" data-look="other" data-art="assets/images/art-other.svg"></canvas><img class="cert-still" src="assets/images/licence-still-en.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
+      <section class="stage-list" aria-labelledby="h-handle">
+        <div class="container">
+          <header class="sec-head"><h2 id="h-handle">What we handle</h2></header>
+          <ol class="licenses">
+          <li class="license" id="c1" data-license="business" data-look="business">
+            <img class="art" src="assets/images/art-l-company.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Company & trade</h3>
+            <p class="license-covers">SSM registration (Sdn Bhd, sole proprietorship, partnership), trademark registration, KPDN retail and wholesale (WRT) licenses</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Company%20%26%20trade"><span>Enquire<span class="visually-hidden"> about: Company & trade</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c2" data-license="advertisement" data-look="business">
+            <img class="art" src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Ministries & investment</h3>
+            <p class="license-covers">MITI, MIDA, MOF, MOTAC</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Ministries%20%26%20investment"><span>Enquire<span class="visually-hidden"> about: Ministries & investment</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c3" data-license="environment" data-look="other">
+            <img class="art" src="assets/images/art-l-health.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Health & food</h3>
+            <p class="license-covers">MOH (KKM), NPRA, FoSIM, food handling certificate</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Health%20%26%20food"><span>Enquire<span class="visually-hidden"> about: Health & food</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c4" data-license="engineering" data-look="engineering">
+            <img class="art" src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Certifications</h3>
+            <p class="license-covers">HALAL, HACCP, GMP, MESTI</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Certifications"><span>Enquire<span class="visually-hidden"> about: Certifications</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c5" data-license="entertainment" data-look="business">
+            <img class="art" src="assets/images/art-l-truck.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Import, export & customs</h3>
+            <p class="license-covers">import and export permits, MAQIS, LMW, RMK, HS code, duty-free</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Import%2C%20export%20%26%20customs"><span>Enquire<span class="visually-hidden"> about: Import, export & customs</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c6" data-license="business" data-look="engineering">
+            <img class="art" src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Environment & safety</h3>
+            <p class="license-covers">DOE, DOSH (JKKP), fire extinguisher, pest control</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Environment%20%26%20safety"><span>Enquire<span class="visually-hidden"> about: Environment & safety</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c7" data-license="advertisement" data-look="advertisement">
+            <img class="art" src="assets/images/art-w-check.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Industry boards</h3>
+            <p class="license-covers">DVS (meat, dairy, pet industry), MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Industry%20boards"><span>Enquire<span class="visually-hidden"> about: Industry boards</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c8" data-license="other" data-look="business">
+            <img class="art" src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Utilities & construction</h3>
+            <p class="license-covers">TNB, Air Selangor, CIDB</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Utilities%20%26%20construction"><span>Enquire<span class="visually-hidden"> about: Utilities & construction</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          <li class="license" id="c9" data-license="environment" data-look="other">
+            <img class="art" src="assets/images/art-w-docs.svg" width="400" height="380" alt="" loading="lazy">
+            <h3 class="license-name svc-term">Others</h3>
+            <p class="license-covers">KDN printing license, Dewan Bahasa dan Pustaka</p>
+            <a class="license-ask" rel="noopener" target="_blank" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20to%20ask%20about%3A%20Others"><span>Enquire<span class="visually-hidden"> about: Others</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </li>
+          </ol>
         </div>
-      </div>
-      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
-      <div class="plate plate3d"><img src="assets/images/art-other.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Regulatory and industry compliance" data-look="other" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
-    </section>
-
-    <!-- The licenses, each as a sealed certificate. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
-      <div class="container">
-        <h2 id="h-handle">What we handle</h2>
-        <ul class="certs">
-          <li class="cert" id="c1"><span class="svc-term">Company & trade</span><span class="svc-desc">SSM registration (Sdn Bhd, sole proprietorship, partnership), trademark registration, KPDN retail and wholesale (WRT) licenses</span></li>
-          <li class="cert" id="c2"><span class="svc-term">Ministries & investment</span><span class="svc-desc">MITI, MIDA, MOF, MOTAC</span></li>
-          <li class="cert" id="c3"><span class="svc-term">Health & food</span><span class="svc-desc">MOH (KKM), NPRA, FoSIM, food handling certificate</span></li>
-          <li class="cert" id="c4"><span class="svc-term">Certifications</span><span class="svc-desc">HALAL, HACCP, GMP, MESTI</span></li>
-          <li class="cert" id="c5"><span class="svc-term">Import, export & customs</span><span class="svc-desc">import and export permits, MAQIS, LMW, RMK, HS code, duty-free</span></li>
-          <li class="cert" id="c6"><span class="svc-term">Environment & safety</span><span class="svc-desc">DOE, DOSH (JKKP), fire extinguisher, pest control</span></li>
-          <li class="cert" id="c7"><span class="svc-term">Industry boards</span><span class="svc-desc">DVS (meat, dairy, pet industry), MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST</span></li>
-          <li class="cert" id="c8"><span class="svc-term">Utilities & construction</span><span class="svc-desc">TNB, Air Selangor, CIDB</span></li>
-          <li class="cert" id="c9"><span class="svc-term">Others</span><span class="svc-desc">KDN printing license, Dewan Bahasa dan Pustaka</span></li>
-        </ul>
-        <div class="svc-guides"><h3 class="svc-guides-title">Detailed guides</h3><p class="svc-guides-sub">Step-by-step guides for the approvals we’re asked about most.</p><ul class="tiles"><li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence.html"><span class="plate"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="engineering" href="guide-mida-machinery-exemption.html"><span class="plate"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA · Customs</span>Machinery import duty and sales tax exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin.html"><span class="plate"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MITI</span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="compliance" href="guide-dosh-workplace.html"><span class="plate"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant.html"><span class="plate"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="business" href="guide-dosh-cf-lifting.html"><span class="plate"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="environment" href="guide-doe-environmental.html"><span class="plate"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOE</span>DOE Written Notification and environmental approvals</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div>
-      </div>
-    </section>
-
+      </section>
+    </div>
+    <section class="svc-guides"><div class="container"><h2 class="svc-guides-title">Detailed guides</h2><p class="svc-guides-sub">Step-by-step guides for the approvals we’re asked about most.</p><ul class="tiles"><li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence.html"><span class="plate"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="engineering" href="guide-mida-machinery-exemption.html"><span class="plate"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA · Customs</span>Machinery import duty and sales tax exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin.html"><span class="plate"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MITI</span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="compliance" href="guide-dosh-workplace.html"><span class="plate"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant.html"><span class="plate"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="business" href="guide-dosh-cf-lifting.html"><span class="plate"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a class="tile" data-service="environment" href="guide-doe-environmental.html"><span class="plate"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOE</span>DOE Written Notification and environmental approvals</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div></section>
+    <!-- Picking a line writes it into the message beside it (folio.js). -->
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <div class="sv-sits-side"><h2 id="h-sit">Is this your situation?</h2></div>
-        <div>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Regulatory and industry compliance):">
+        <div><h2 id="h-sit">Is this your situation?</h2>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Regulatory and industry compliance):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re starting a company and need registration plus industry licenses</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You import or export products and need permits or HS code classification</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You manufacture food, cosmetics, medical devices or electrical products</span></li>
@@ -192,8 +235,9 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=2" defer></script>
-  <script src="folio.js?v=1" defer></script>
+  <script src="cert.js?v=3" defer></script>
+  <script src="home.js?v=5" defer></script>
+  <script src="folio.js?v=2" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>
 </html>
