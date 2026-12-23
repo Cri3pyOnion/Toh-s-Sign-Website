@@ -86,8 +86,10 @@ for lang, t in T.items():
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + t["desc"], head)
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
+    head = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", head)
+    head = head.replace("</head>", '  <link rel="stylesheet" href="check.css?v=3">\n</head>')
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
-    foot = re.sub(r'  <script src="(?:guide|folio|cert|home)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=2" defer></script>\n</body>')
+    foot = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=3" defer></script>\n</body>')
     qs = ""
     for n, (name, legend, multi, opts) in enumerate(t["q"], 1):
         kind = "checkbox" if multi else "radio"
@@ -97,13 +99,13 @@ for lang, t in T.items():
     rs = ""
     for rule, art, name, why, page, anchor in t["r"]:
         href = f"{page}{t['sfx']}.html" + (f"#{anchor}" if anchor else "")
-        rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><div class="plate"><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy"></div>'
+        rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
                f'<h3><a href="{href}">{name}</a></h3><p>{why}</p><span class="ck-more" aria-hidden="true">{t["read"]}{ARROW}</span></li>\n')
     st = "".join(f'<p data-stage="{k}" hidden>{x}</p>' for k, x in t["st"])
     svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for _r, _a, n, _w, p, _d in t["r"] if p.startswith("service"))
     main = f"""  <main id="main">
     <!-- Four questions, one at a time (check.js). Everything shown is written here; the script only shows and hides. -->
-    <section class="ck on-navy" aria-labelledby="ck-title">
+    <section class="ck" data-scene="open" aria-labelledby="ck-title">
       <div class="container">
         <header class="ck-head">
           <h1 id="ck-title">{t['h1']}</h1>

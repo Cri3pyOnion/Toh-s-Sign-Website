@@ -26,7 +26,7 @@
       const fineness = !pinned.matches || document.querySelectorAll('.license').length > 6 ? 0.75 : 1;   // smaller pictures on phones and where there are many
       const page = (w, h, fill) => {
         const c = document.createElement('canvas'); c.width = w * fineness; c.height = h * fineness;
-        const x = c.getContext('2d'); x.scale(fineness, fineness); x.fillStyle = fill; x.fillRect(0, 0, w, h); return x;
+        const x = c.getContext('2d'); if ('wordSpacing' in x) x.wordSpacing = '5px'; x.scale(fineness, fineness); x.fillStyle = fill; x.fillRect(0, 0, w, h); return x;
       };
       const waves = (x, inset) => {   // engraved border: crossing sine lines along each edge
         const edge = (len, put) => {
@@ -103,7 +103,7 @@
       };
       const services = home ? [...document.querySelectorAll('.license')] : [];
       const makers = home
-        ? [words.name ? () => named(words.name, words.look, words.art) : opening, ...services.map((s) => () => named(s.querySelector('.license-name').textContent.trim(), s.dataset.look, s.querySelector('.art').getAttribute('src')))]
+        ? [words.name ? () => named(words.name, words.look, words.art) : opening, ...services.map((s) => () => named(s.querySelector('.license-name').textContent.trim(), s.dataset.look || s.dataset.license, s.querySelector('.art').getAttribute('src')))]
         : [words.name ? () => named(words.name, words.look, box.querySelector('img').getAttribute('src'), words.panel && getComputedStyle(box).backgroundColor) : opening, listed];
 
       const foil = page(W, H, '#000');

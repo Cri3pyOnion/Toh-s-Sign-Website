@@ -18,9 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="service.css?v=13">
+  <link rel="stylesheet" href="guide.css?v=8">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,35 +50,26 @@
   </header>
 
   <main id="main" data-service="engineering">
-    <!-- Opening: the title across the page, then the drawing as a wide plate. -->
-    <section class="gd-open" aria-labelledby="gd-title">
+    <section class="svc-hero" data-scene="engineering" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><a href="service-compliance.html">Regulatory and industry compliance</a><span aria-hidden="true">/</span><span aria-current="page">Machinery import duty and sales tax exemption</span></nav>
-        <div class="gd-open-row">
-          <h1 id="gd-title">Machinery Import Duty & Sales Tax Exemption, Handled For You</h1>
-          <div><p class="lead">Manufacturers can claim exemption from import duty and sales tax on qualifying machinery. It starts with MIDA’s confirmation letter (SPM) and finishes with Customs. Both applications have to be made before you buy or import.</p>
+        <div class="svc-hero-grid">
+          <div>
+            <h1 id="gd-title" class="svc-title gd-title">Machinery Import Duty & Sales Tax Exemption, Handled For You</h1>
+            <p class="lead svc-lead">Manufacturers can claim exemption from import duty and sales tax on qualifying machinery. It starts with MIDA’s confirmation letter (SPM) and finishes with Customs. Both applications have to be made before you buy or import.</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20import%20duty%20and%20sales%20tax%20exemption%20for%20machinery.%20Here%20is%20my%20machinery%20list%3A%20" rel="noopener" target="_blank">WhatsApp us your machinery list</a>
               <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div></div>
+            </div>
+          </div>
+          <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+          <div class="svc-3d plate3d"><img class="svc-art" src="assets/images/art-g-machinery.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Machinery import duty and sales tax exemption" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
         </div>
       </div>
-      <div class="plate plate3d gd-panorama"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Machinery import duty and sales tax exemption" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
     </section>
 
-    <!-- Contents and contact stay beside the text on wide screens. -->
-    <div class="container gd-layout">
-    <aside class="gd-side"><div>
-      <nav class="gd-toc" aria-label="On this page"><ol><li><a href="#what">What it is</a></li><li><a href="#who">Who needs it</a></li><li><a href="#help">How we help</a></li><li><a href="#docs">Documents to prepare</a></li><li><a href="#steps">How the process works</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
-      <div class="sv-talk">
-        <p class="sv-talk-title">Talk to us about this</p>
-        <p>Tell us your situation and we’ll tell you what applies.</p>
-        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Free first consultation</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>One consultant from start to finish</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>We keep track of your renewals</span></li></ul>
-        <a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20import%20duty%20and%20sales%20tax%20exemption%20for%20machinery.%20Here%20is%20my%20machinery%20list%3A%20" rel="noopener" target="_blank">WhatsApp us your machinery list</a>
-        <a class="btn" href="tel:+60391082871">Call 03-9108 2871</a>
-      </div>
-    </div></aside>
-    <div class="gd-read">
+    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <nav class="gd-toc" aria-label="On this page"><ol><li><a href="#what">What it is</a></li><li><a href="#who">Who needs it</a></li><li><a href="#help">How we help</a></li><li><a href="#docs">Documents to prepare</a></li><li><a href="#steps">How the process works</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
       <div class="container">
@@ -95,42 +87,51 @@
     </section>
 
     <section id="help" class="sv-help" aria-labelledby="h-help">
-      <div class="cert">
+      <div class="container">
         <h2 id="h-help">How we help</h2>
-        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Getting your Manufacturing Licence or ICA10 letter in place first, if you don’t have one</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Preparing the SPM application and supporting documents on InvestMalaysia</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Preparing the Customs machinery list (Appendix I, SPM1) and covering letter</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Filing the sales tax exemption on MySST</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Following up until Customs issues the permission letter and exemption certificate</span></li></ul>
-        <img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        <div class="tasks"><ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Getting your Manufacturing Licence or ICA10 letter in place first, if you don’t have one</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Preparing the SPM application and supporting documents on InvestMalaysia</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Preparing the Customs machinery list (Appendix I, SPM1) and covering letter</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Filing the sales tax exemption on MySST</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Following up until Customs issues the permission letter and exemption certificate</span></li></ul></div>
+        <div class="sv-talk">
+          <p class="sv-talk-title">Talk to us about this</p>
+          <p>Tell us your situation and we’ll tell you what applies.</p>
+          <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Free first consultation</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>One consultant from start to finish</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>We keep track of your renewals</span></li></ul>
+          <a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20import%20duty%20and%20sales%20tax%20exemption%20for%20machinery.%20Here%20is%20my%20machinery%20list%3A%20" rel="noopener" target="_blank">WhatsApp us your machinery list</a>
+          <a class="btn" href="tel:+60391082871">Call 03-9108 2871</a>
+        </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
+    <!-- Documents: ticking an item slides a page into the folder. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="Hi Toh’s Sign, I’m asking about: Machinery import duty and sales tax exemption." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready">
-        <div class="sv-docs-head">
+        <div class="sv-docs-side">
           <h2 id="h-docs">Documents to prepare</h2>
-        </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Manufacturing Licence or ICA10 exemption letter</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Business premise licence from your local council (if you are ICA-exempt)</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Latest SSM company profile</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Manufacturing process flow chart</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Factory layout plan showing where the machines will go</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Copies of any previous SPM letters</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Sales tax registration approval, if you are registered</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">Full details of each machine for the Customs machinery list (SPM1)</label></li></ul></div></div>
-        <div class="sv-docs-done">
-          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20import%20duty%20and%20sales%20tax%20exemption%20for%20machinery.%20Here%20is%20my%20machinery%20list%3A%20" rel="noopener" target="_blank">Send this list on WhatsApp</a></div>
           <p class="gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p>
         </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Manufacturing Licence or ICA10 exemption letter</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Business premise licence from your local council (if you are <span class="nb">ICA-exempt</span>)</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Latest SSM company profile</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Manufacturing process flow chart</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Factory layout plan showing where the machines will go</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Copies of any previous SPM letters</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Sales tax registration approval, if you are registered</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">Full details of each machine for the Customs machinery list (SPM1)</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="sv-steps-head"><h2 id="h-steps">How the process works</h2></div>
-      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">Apply to MIDA for the SPM</h3><p class="sv-step-text">Before you import or buy, apply online to MIDA. The confirmation letter is downloaded from the portal.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Import duty: State Customs</h3><p class="sv-step-text">Submit a covering letter, the SPM and the machinery list (SPM1) to your State Customs Control Station (Industrial Section). Customs issues a permission letter.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Sales tax: MySST</h3><p class="sv-step-text">Apply online through MySST. Customs issues a sales tax exemption certificate.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Clear the machinery</h3><p class="sv-step-text">At import, present Customs’ permission letter to the Customs Import/Export and Border Control Branch for clearance.</p></div></li></ol>
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+      <div class="container">
+        <div class="sv-steps-side">
+          <h2 id="h-steps">How the process works</h2>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Apply to MIDA for the SPM</p><p class="sv-step-text">Before you import or buy, apply online to MIDA. The confirmation letter is downloaded from the portal.</p></li><li class="sv-step"><p class="sv-step-title">Import duty: State Customs</p><p class="sv-step-text">Submit a covering letter, the SPM and the machinery list (SPM1) to your State Customs Control Station (Industrial Section). Customs issues a permission letter.</p></li><li class="sv-step"><p class="sv-step-title">Sales tax: MySST</p><p class="sv-step-text">Apply online through MySST. Customs issues a sales tax exemption certificate.</p></li><li class="sv-step"><p class="sv-step-title">Clear the machinery</p><p class="sv-step-text">At import, present Customs’ permission letter to the Customs Import/Export and Border Control Branch for clearance.</p></li></ol>
+      </div>
     </section>
 
     <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <h2 id="h-faq">Common questions</h2>
+        <div class="sv-faq-side">
+          <h2 id="h-faq">Common questions</h2>
+          <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20import%20duty%20and%20sales%20tax%20exemption%20for%20machinery.%20Here%20is%20my%20machinery%20list%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
+        </div>
         <div class="svc-faq"><details class="svc-q"><summary><span>Can we apply after the machines arrive?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. The SPM application and the request for Customs’ permission must both be made before you import or buy.</p></details><details class="svc-q"><summary><span>Is the SPM itself the exemption?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. It is MIDA’s confirmation. The exemption is granted by Customs, through a permission letter for import duty and an exemption certificate for sales tax.</p></details><details class="svc-q"><summary><span>Is everything filed on MySST?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Only the sales tax part. The import duty part goes to your State Customs Control Station.</p></details><details class="svc-q"><summary><span>Do we need a bank guarantee?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>The self-declaration mechanism lets the goods be cleared without a bank guarantee.</p></details><details class="svc-q"><summary><span>Does this cover raw materials?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. Raw materials and components have a separate MIDA application.</p></details><details class="svc-q"><summary><span>Not sure of a machine’s HS code?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Customs issues formal rulings on tariff classification when you apply for one.</p></details></div>
-        <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20an%20import%20duty%20and%20sales%20tax%20exemption%20for%20machinery.%20Here%20is%20my%20machinery%20list%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
       </div>
     </section>
-    </div>
-    </div>
 
     <section class="svc-cta" aria-label="WhatsApp us your machinery list">
       <div class="container svc-cta-row">
@@ -146,12 +147,12 @@
           <a class="link-arrow svc-back" href="service-compliance.html"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>Regulatory and industry compliance</span></a>
         </div>
         <ul class="tiles is-3">
-          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence.html"><span class="plate"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin.html"><span class="plate"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MITI</span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace.html"><span class="plate"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant.html"><span class="plate"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting.html"><span class="plate"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="environment" href="guide-doe-environmental.html"><span class="plate"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOE</span>DOE Written Notification and environmental approvals</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence.html"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin.html"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MITI</span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace.html"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant.html"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting.html"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="environment" href="guide-doe-environmental.html"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOE</span>DOE Written Notification and environmental approvals</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul>
       </div>
     </nav>
@@ -190,8 +191,8 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
+  <script src="cert.js?v=4" defer></script>
   <script src="guide.js?v=5" defer></script>
-  <script src="cert.js?v=3" defer></script>
-  <script src="folio.js?v=2" defer></script>
+  <script src="service.js?v=3" defer></script>
 </body>
 </html>

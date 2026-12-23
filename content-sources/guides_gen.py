@@ -76,7 +76,7 @@ LOOK = {
 def tile(o, lang):
     look, art = LOOK[o["slug"]]
     return (f'          <li><a class="tile" data-service="{look}" href="guide-{o["slug"]}{"-zh" if lang == "zh" else ""}.html">'
-            f'<span class="plate"><img src="assets/images/art-g-{art}.svg" width="400" height="380" alt="" loading="lazy"></span>'
+            f'<img src="assets/images/art-g-{art}.svg" width="400" height="380" alt="" loading="lazy">'
             f'<span class="tile-name"><span class="tile-agency">{o["agency"]}</span>{o[lang]["nav"]}</span>{ARROW}</a></li>')
 
 
@@ -117,13 +117,13 @@ def build(gi, lang):
             lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
         head = f'<p class="gd-docs-title">{title}</p>' if title else ""
         groups.append(f'<div class="gd-docs-group">{head}<ul class="gd-doc-list">{"".join(lis)}</ul></div>')
-    steps = "".join(f'<li class="sv-step"><div><h3 class="sv-step-title">{t}</h3><p class="sv-step-text">{x}</p></div></li>' for t, x in d.get("steps", []))
+    steps = "".join(f'<li class="sv-step"><p class="sv-step-title">{t}</p><p class="sv-step-text">{x}</p></li>' for t, x in d.get("steps", []))
     notes = "".join(f"<li><p>{x}</p></li>" for x in d.get("notes", []))
     notes_html = f"""
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
         <h2 id="h-notes">{u["s"]["notes"]}</h2>
-        <ul class="advice">{notes}</ul>
+        <ul class="stickies is-wide">{notes}</ul>
       </div>
     </section>
 """ if notes else ""
@@ -151,9 +151,10 @@ def build(gi, lang):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="service.css?v=13">
+  <link rel="stylesheet" href="guide.css?v=8">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -178,35 +179,26 @@ def build(gi, lang):
   </header>
 
   <main id="main" data-service="{look}">
-    <!-- Opening: the title across the page, then the drawing as a wide plate. -->
-    <section class="gd-open" aria-labelledby="gd-title">
+    <section class="svc-hero" data-scene="{look}" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><a href="{parent}">{u['parent']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
-        <div class="gd-open-row">
-          <h1 id="gd-title">{d['title']}</h1>
-          <div><p class="lead">{d['lead']}</p>
+        <div class="svc-hero-grid">
+          <div>
+            <h1 id="gd-title" class="svc-title gd-title">{d['title']}</h1>
+            <p class="lead svc-lead">{d['lead']}</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
               {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if groups else ''}
-            </div></div>
+            </div>
+          </div>
+          <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+          <div class="svc-3d plate3d"><img class="svc-art" src="assets/images/art-g-{art}.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="{'APPROVED' if lang == 'en' else '批准'}" data-name="{d['nav']}" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
         </div>
       </div>
-      <div class="plate plate3d gd-panorama"><img src="assets/images/art-g-{art}.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="{'APPROVED' if lang == 'en' else '批准'}" data-name="{d['nav']}" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
     </section>
 
-    <!-- Contents and contact stay beside the text on wide screens. -->
-    <div class="container gd-layout">
-    <aside class="gd-side"><div>
-      <nav class="gd-toc" aria-label="{u['toc']}"><ol>{toc}</ol></nav>
-      <div class="sv-talk">
-        <p class="sv-talk-title">{u['card_title']}</p>
-        <p>{u['card_text']}</p>
-        <ul>{points}</ul>
-        <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
-        <a class="btn" href="{tel}">{u['call']}</a>
-      </div>
-    </div></aside>
-    <div class="gd-read">
+    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <nav class="gd-toc" aria-label="{u['toc']}"><ol>{toc}</ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
       <div class="container">
@@ -224,42 +216,51 @@ def build(gi, lang):
     </section>
 
     <section id="help" class="sv-help" aria-labelledby="h-help">
-      <div class="cert">
+      <div class="container">
         <h2 id="h-help">{u["s"]["help"]}</h2>
-        <ul>{helps}</ul>
-        <img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        <div class="tasks"><ul>{helps}</ul></div>
+        <div class="sv-talk">
+          <p class="sv-talk-title">{u['card_title']}</p>
+          <p>{u['card_text']}</p>
+          <ul>{points}</ul>
+          <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
+          <a class="btn" href="{tel}">{u['call']}</a>
+        </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
+    <!-- Documents: ticking an item slides a page into the folder. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">
-        <div class="sv-docs-head">
+        <div class="sv-docs-side">
           <h2 id="h-docs">{u["s"]["docs"]}</h2>
-        </div>
-        <div class="sv-docs-list">{"".join(groups)}</div>
-        <div class="sv-docs-done">
-          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div>
           <p class="gd-docs-note">{u['docs_note']}</p>
         </div>
+        <div class="sv-docs-list">{"".join(groups)}</div>
       </div>
     </section>
 
-    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="sv-steps-head"><h2 id="h-steps">{u["s"]["steps"]}</h2></div>
-      <ol class="sv-step-list">{steps}</ol>
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+      <div class="container">
+        <div class="sv-steps-side">
+          <h2 id="h-steps">{u["s"]["steps"]}</h2>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list">{steps}</ol>
+      </div>
     </section>
 {notes_html}
     <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <h2 id="h-faq">{u["s"]["faq"]}</h2>
+        <div class="sv-faq-side">
+          <h2 id="h-faq">{u["s"]["faq"]}</h2>
+          <div class="sv-ask"><p>{u['ask']}</p><a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{u['wa_btn']}</a></div>
+        </div>
         <div class="svc-faq">{faq}</div>
-        <div class="sv-ask"><p>{u['ask']}</p><a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{u['wa_btn']}</a></div>
       </div>
     </section>
-    </div>
-    </div>
 
     <section class="svc-cta" aria-label="{d['btn']}">
       <div class="container svc-cta-row">
@@ -310,9 +311,9 @@ def build(gi, lang):
   </footer>
 
   <script src="main.js?v=36" defer></script>
+  <script src="cert.js?v=4" defer></script>
   <script src="guide.js?v=5" defer></script>
-  <script src="cert.js?v=3" defer></script>
-  <script src="folio.js?v=2" defer></script>
+  <script src="service.js?v=3" defer></script>
 </body>
 </html>
 """

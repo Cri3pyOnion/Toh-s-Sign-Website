@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="team.css?v=13">
 </head>
 <body class="page-team">
   <a class="skip" href="#main">跳至内容</a>
@@ -49,20 +49,76 @@
   </header>
 
   <main id="main">
-    <section class="tm-open c-royal" aria-labelledby="tm-title"><div class="container"><h1 id="tm-title"><span>每一份执照</span> <span>背后的团队</span></h1><p class="lead">一个团队，一站式服务。自1997年起，我们为马来西亚企业准备、提交并跟进执照申请。认识带领我们的人。</p></div></section>
-    <section class="members c-royal" aria-labelledby="tm-members"><div class="container"><h2 id="tm-members">Toh’s Sign 团队成员</h2><div class="member-grid">
-        <article class="member" id="p-ck-toh"><figure><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="人像：CK Toh"></figure><h3>CK Toh</h3><p>创办人 · 总裁兼人力资源</p></article>
-        <article class="member" id="p-may-lee"><figure><img src="assets/team/may-lee.jpg" width="480" height="797" alt="人像：May Lee"></figure><h3>May Lee</h3><p>总经理</p></article>
-        <article class="member" id="p-chloe"><figure><img src="assets/team/chloe.jpg" width="480" height="797" alt="人像：Chloe"></figure><h3>Chloe</h3><p>客户经理</p></article>
-        <article class="member" id="p-pecky"><figure><img src="assets/team/pecky.jpg" width="480" height="797" alt="人像：Pecky"></figure><h3>Pecky</h3><p>行政顾问</p></article>
-        <article class="member" id="p-mahe-v"><figure><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="人像：Mahe.V"></figure><h3>Mahe.V</h3><p>行政运营经理</p></article>
-        <article class="member" id="p-azir"><figure><img src="assets/team/azir.jpg" width="480" height="797" alt="人像：Azir"></figure><h3>Azir</h3><p>联络经理</p></article>
-      </div></div></section>
-    <section class="duo" aria-labelledby="h-firms"><div class="container duo-head"><h2 id="h-firms">两家公司，一个团队</h2></div><div class="duo-row">
-        <article class="c-amber"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><h3>Toh’s Sign Informatic Sdn Bhd</h3><p>由 CK Toh 于1997年创办。</p><ul><li>营业执照</li><li>广告执照</li><li>娱乐执照</li></ul></article>
-        <article class="c-sky"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"><h3>Toh’s Sign Consultancy Sdn Bhd</h3><p>负责需要专业人员的审批。</p><ul><li>工程及建筑图审批</li><li>卫生部（KKM）及 MOTAC</li><li>MIDA</li><li>行业认证</li></ul></article>
-      </div></section>
-    <section class="svc-cta" aria-labelledby="j-title"><div class="container svc-cta-row"><h2 id="j-title" class="svc-cta-text">想加入我们吗？</h2><p class="lead">我们的团队由顾问、联络专员、客户经理、会计、行政及市场营销人员组成。</p><a class="btn btn-primary" href="careers-zh.html">查看招聘</a></div></section>
+    <!-- Intro: headline on the left, a short introduction on the right; the members follow directly. -->
+    <section class="tm-hero" aria-labelledby="tm-title">
+      <div class="container tm-hero-grid">
+        <div class="tm-hero-copy">
+          <h1 id="tm-title" class="tm-title"><span class="line"><span>每一份执照</span></span> <span class="line"><span class="tm-mark">背后的团队</span></span></h1>
+        </div>
+        <p class="lead tm-lead">一个团队，一站式服务。自1997年起，我们为马来西亚企业准备、提交并跟进执照申请。认识带领我们的人。</p>
+      </div>
+    </section>
+
+    <!-- Members: a plain grid of portraits with name and role. -->
+    <section id="members" class="tm-members" aria-labelledby="mem-title">
+      <div class="container">
+        <header class="tm-head">
+          <h2 id="mem-title">Toh’s Sign 团队成员</h2>
+        </header>
+        <ul class="members">
+          <li class="member" id="p-ck-toh"><div class="member-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh 的照片"></div><p class="member-name">CK Toh</p><p class="member-role">创办人 · 总裁兼人力资源</p></li>
+          <li class="member" id="p-may-lee"><div class="member-photo"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="May Lee 的照片"></div><p class="member-name">May Lee</p><p class="member-role">总经理</p></li>
+          <li class="member" id="p-chloe"><div class="member-photo"><img src="assets/team/chloe.jpg" width="480" height="797" alt="Chloe 的照片"></div><p class="member-name">Chloe</p><p class="member-role">客户经理</p></li>
+          <li class="member" id="p-pecky"><div class="member-photo"><img src="assets/team/pecky.jpg" width="480" height="797" alt="Pecky 的照片"></div><p class="member-name">Pecky</p><p class="member-role">行政顾问</p></li>
+          <li class="member" id="p-mahe-v"><div class="member-photo"><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="Mahe.V 的照片"></div><p class="member-name">Mahe.V</p><p class="member-role">行政运营经理</p></li>
+          <li class="member" id="p-azir"><div class="member-photo"><img src="assets/team/azir.jpg" width="480" height="797" alt="Azir 的照片"></div><p class="member-name">Azir</p><p class="member-role">联络经理</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The two companies, framed like registration certificates. -->
+    <section class="tm-group section-tint" aria-labelledby="grp-title">
+      <div class="container">
+        <header class="tm-head">
+          <h2 id="grp-title">两家公司，一个团队</h2>
+        </header>
+        <div class="co-pair">
+          <article class="co-card">
+            <div class="co-inner">
+              <header class="co-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><p><span class="co-kind">母公司</span><span class="co-est">创立于1997年</span></p></header>
+              <h3 class="co-name">Toh’s Sign Informatic Sdn Bhd</h3>
+              <p class="co-reg"><span>注册号</span> <span class="num">713854-H</span></p>
+              <p class="co-text">由 CK Toh 于1997年创办。</p>
+              <ul class="co-list" aria-label="业务范围"><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>营业执照</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>广告执照</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>娱乐执照</span></li></ul>
+            </div>
+          </article>
+          <article class="co-card">
+            <div class="co-inner">
+              <header class="co-top"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"><p><span class="co-kind">子公司</span><span class="co-est">专门处理复杂事务</span></p></header>
+              <h3 class="co-name">Toh’s Sign Consultancy Sdn Bhd</h3>
+              <p class="co-reg"><span>注册号</span> <span class="num">1563660-H</span></p>
+              <p class="co-text">负责需要专业人员的审批。</p>
+              <ul class="co-list" aria-label="业务范围"><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>工程及建筑图审批</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>卫生部（KKM）及 MOTAC</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>MIDA</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>行业认证</span></li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="t-join" aria-labelledby="j-title">
+      <div class="container t-join-row">
+        <div>
+          <h2 id="j-title">想加入我们吗？</h2>
+          <p>我们的团队由顾问、联络专员、客户经理、会计、行政及市场营销人员组成。</p>
+        </div>
+        <a class="btn btn-ink" href="careers-zh.html">查看招聘</a>
+      </div>
+    </section>
+
+    <nav class="pager container" aria-label="更多关于 Toh’s Sign">
+      <a class="pager-link" href="about-zh.html"><span class="pager-dir">上一页</span><span class="pager-title">关于 Toh’s Sign</span></a>
+      <a class="pager-link pager-next" href="contact-zh.html"><span class="pager-dir">下一页</span><span class="pager-title">联系我们</span></a>
+    </nav>
   </main>
 
   <footer class="foot">
@@ -82,7 +138,7 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">公司</p><ul class="foot-list">
           <li><a href="about-zh.html">关于 Toh’s Sign</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
+          <li><a href="team-zh.html" aria-current="page">我们的团队</a></li>
           <li><a href="careers-zh.html">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
@@ -96,6 +152,6 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="folio.js?v=2" defer></script>
+  <script src="team.js?v=7" defer></script>
 </body>
 </html>

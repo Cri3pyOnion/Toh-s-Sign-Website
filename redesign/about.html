@@ -18,9 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="service.css?v=13">
+  <link rel="stylesheet" href="pages.css?v=3">
 </head>
 <body class="page-about">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,17 +50,29 @@
   </header>
 
   <main id="main">
-    <section class="op op-short about-op" aria-labelledby="ab-title">
-      <div class="op-text c-amber"><h1 id="ab-title">About Toh’s Sign</h1><p class="lead">Founded in 1997 by CK Toh, Toh’s Sign draws on decades of experience to resolve licensing problems quickly, so businesses keep operating smoothly.</p></div>
-      <figure class="op-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"><figcaption>CK Toh · CEO and HR</figcaption></figure>
+    <section class="ab-hero" aria-labelledby="ab-title">
+      <div class="container">
+        <div><h1 id="ab-title">About Toh’s Sign</h1><p class="lead">Founded in 1997 by CK Toh, Toh’s Sign draws on decades of experience to resolve licensing problems quickly, so businesses keep operating smoothly.</p></div>
+        <figure><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"></figure>
+      </div>
+      <p class="ab-year" aria-hidden="true"><span>Since</span>1997</p>
     </section>
-    <section class="story c-sky" aria-label="1997"><div class="container"><p class="story-since">Since</p><p class="story-year num">1997</p><div class="story-text"><p>We believe exceptional teams create extraordinary results. We develop and keep our people through expertise, collaboration and an inclusive, supportive workplace.</p><p>Our subsidiary, Toh’s Sign Consultancy Sdn Bhd, handles complex matters, including engineering and building plan approvals, the Ministry of Health (KKM), the Ministry of Tourism, Arts and Culture (MOTAC), the Malaysian Investment Development Authority (MIDA) and industry certifications, with a solution tailored to every client.</p></div></div></section>
-    <section class="creed" aria-label="Vision, Mission, Promise, Social responsibility"><dl><div class="c-royal"><dt>Vision</dt><dd>To be Malaysia’s leading <span class="nb">one-stop</span> licensing consultancy.</dd></div><div class="c-amber"><dt>Mission</dt><dd><span class="nb">One-stop</span> solutions from consultation to license delivery, with responsive, <span class="nb">customer-focused</span>, high-quality service.</dd></div><div class="c-green"><dt>Promise</dt><dd>We commit only to what we can deliver: direct, fast, reliable and hassle-free.</dd></div><div class="c-sand"><dt>Social responsibility</dt><dd>We help businesses operate compliantly, care for our community and invest in our people, with integrity at every step.</dd></div></dl></section>
-    <section class="firms c-blue" aria-labelledby="h-firms"><div class="container"><h2 id="h-firms">Two companies, one team</h2><div class="firms-row">
-        <article class="cert firm"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><h3>Toh’s Sign Informatic Sdn Bhd</h3><p class="kind">Parent company · Est. 1997</p><p>Reg. no. <b class="num">713854-H</b></p><p>Founded in 1997 by CK Toh. Business, advertisement and entertainment licensing.</p><img class="firm-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></article>
-        <article class="cert firm"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"><h3>Toh’s Sign Consultancy Sdn Bhd</h3><p class="kind">Subsidiary · For complex matters</p><p>Reg. no. <b class="num">1563660-H</b></p><p>Subsidiary for complex matters: engineering and building plan approvals, KKM, MOTAC, MIDA and industry certifications.</p><img class="firm-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></article>
-      </div></div></section>
-    <section class="hand" aria-labelledby="ab-team"><div class="container"><header class="sec-head"><h2 id="ab-team">Group and leadership</h2><p class="lead">Two companies, one team. Meet the people who lead it.</p></header>
+
+    <section class="ab-text"><div class="container"><p>Our subsidiary, Toh’s Sign Consultancy Sdn Bhd, handles complex matters, including engineering and building plan approvals, the Ministry of Health (KKM), the Ministry of Tourism, Arts and Culture (MOTAC), the Malaysian Investment Development Authority (MIDA) and industry certifications, with a solution tailored to every client.</p><p>We believe exceptional teams create extraordinary results. We develop and keep our people through expertise, collaboration and an inclusive, supportive workplace.</p></div></section>
+
+    <section class="ab-facts"><div class="container"><dl><div><dt>Vision</dt><dd>To be Malaysia’s leading <span class="nb">one-stop</span> licensing consultancy.</dd></div><div><dt>Mission</dt><dd><span class="nb">One-stop</span> solutions from consultation to license delivery, with responsive, <span class="nb">customer-focused</span>, <span class="nb">high-quality</span> service.</dd></div><div><dt>Promise</dt><dd>We commit only to what we can deliver: direct, fast, reliable and <span class="nb">hassle-free</span>.</dd></div><div><dt>Social responsibility</dt><dd>We help businesses operate compliantly, care for our community and invest in our people, with integrity at every step.</dd></div></dl></div></section>
+
+    <section class="pg-record" aria-label="Our track record"><div class="container"><dl class="figures">
+          <div class="figure"><dd class="num">28+</dd><dt>Years of licensing consultancy</dt></div>
+          <div class="figure"><dd class="num">317,388+</dd><dt>Approved applications</dt></div>
+          <div class="figure"><dd class="num">200+</dd><dt>Brand partnerships</dt></div>
+          <div class="figure"><dd class="num">89%</dd><dt>Approval rate</dt></div>
+        </dl></div></section>
+
+    <!-- The two companies on licence sheets. -->
+    <section class="ab-cos" aria-labelledby="ab-cos"><div class="container"><h2 id="ab-cos">Two companies, one team</h2><div><article class="ab-co"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">Founded 1997</p><h3>Toh’s Sign Informatic Sdn Bhd</h3><p class="ab-reg">Reg. no. <b class="num">713854-H</b></p><p>Founded in 1997 by CK Toh. Business, advertisement and entertainment licensing.</p></article><article class="ab-co"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">Subsidiary</p><h3>Toh’s Sign Consultancy Sdn Bhd</h3><p class="ab-reg">Reg. no. <b class="num">1563660-H</b></p><p>Subsidiary for complex matters: engineering and building plan approvals, KKM, MOTAC, MIDA and industry certifications.</p></article></div></div></section>
+
+    <section class="ab-team hand" aria-labelledby="ab-team"><div class="container"><h2 id="ab-team">Group and leadership</h2>
       <ul class="people">
           <li class="person"><div class="person-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh" loading="lazy"></div><p class="person-name">CK Toh</p><p class="person-role">CEO and HR</p></li>
           <li class="person"><div class="person-photo"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="May Lee" loading="lazy"></div><p class="person-name">May Lee</p><p class="person-role">General Manager</p></li>
@@ -68,8 +81,7 @@
           <li class="person"><div class="person-photo"><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="Mahe.V" loading="lazy"></div><p class="person-name">Mahe.V</p><p class="person-role">Admin Operations Manager</p></li>
           <li class="person"><div class="person-photo"><img src="assets/team/azir.jpg" width="480" height="797" alt="Azir" loading="lazy"></div><p class="person-name">Azir</p><p class="person-role">Liaison Manager</p></li>
         </ul>
-      <div class="cta-row"><a class="btn btn-primary" href="team.html">Meet the team</a><a class="btn" href="careers.html">Join our team</a></div></div></section>
-    <section class="svc-cta" aria-label="Not sure which license you need?"><div class="container svc-cta-row"><p class="svc-cta-text">Not sure which license you need?</p><div class="cta-row"><a class="btn btn-primary" href="check.html">Take the license check</a><a class="btn" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20feasibility%20check%20for%20my%20license." rel="noopener" target="_blank">Request a feasibility assessment</a></div></div></section>
+      <p class="ab-links"><a class="btn btn-ink" href="team.html">Meet the team</a><a class="btn" href="careers.html">Join our team</a></p></div></section>
   </main>
 
   <footer class="foot">
@@ -103,6 +115,5 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="folio.js?v=2" defer></script>
 </body>
 </html>

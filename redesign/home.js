@@ -1,4 +1,4 @@
-// Homepage and service pages: the stage takes the colour of the licence being read. An observer reports when a service crosses the line
+// Homepage: the stage takes the colour of the service being read. An observer reports when a service crosses the line
 // just below the middle of the screen, so nothing has to be measured while scrolling.
 // The area above the screen counts too, which keeps jumps to a link correct.
 {
@@ -13,6 +13,16 @@
     }, { rootMargin: '200000px 0px -45% 0px' });
     scenes.forEach((s) => eye.observe(s));
   }
+}
+
+// The big curves above About and Contact flatten as they rise. Only while they are near the screen.
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const curves = document.querySelectorAll('.home #about, .home #contact');
+  let queued = false; const near = new Set();
+  const bend = () => { queued = false; near.forEach((c) => c.style.setProperty('--arc', Math.min(Math.max(c.getBoundingClientRect().top / window.innerHeight, 0), 1).toFixed(3))); };
+  const eye = new IntersectionObserver((seen) => { seen.forEach((e) => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); }); bend(); }, { rootMargin: '20% 0px' });
+  curves.forEach((c) => eye.observe(c));
+  window.addEventListener('scroll', () => { if (!queued && near.size) { queued = true; requestAnimationFrame(bend); } }, { passive: true });
 }
 
 // Licenses and approvals: on wide screens the plate beside the list shows the line being pointed at or focused.

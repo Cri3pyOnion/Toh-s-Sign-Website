@@ -389,27 +389,17 @@ def page(slug, lang):
     return f"service-{slug}{UI[lang]['sfx']}.html"
 
 
-# The stage behind each licence, the sheet it is printed on, and its drawing (cert.js, home.js).
-STAGE = {
-    "business": [("entertainment", "business", "l-company"), ("advertisement", "business", "g-factory"), ("environment", "other", "w-renew"), ("engineering", "engineering", "l-edit")],
-    "entertainment": [("business", "business", "l-bottle"), ("other", "engineering", "entertainment"), ("advertisement", "business", "l-music"), ("environment", "other", "l-banner"), ("engineering", "engineering", "w-renew")],
-    "advertisement": [("entertainment", "business", "l-sign"), ("business", "business", "l-banner"), ("environment", "other", "l-street"), ("engineering", "engineering", "w-renew")],
-    "engineering": [("business", "other", "l-roller"), ("advertisement", "business", "business"), ("entertainment", "advertisement", "advertisement"), ("environment", "other", "l-land")],
-    "compliance": [("business", "business", "l-company"), ("advertisement", "business", "g-factory"), ("environment", "other", "l-health"), ("engineering", "engineering", "other"), ("entertainment", "business", "l-truck"),
-                   ("business", "engineering", "g-environment"), ("advertisement", "advertisement", "w-check"), ("other", "business", "g-lifting"), ("environment", "other", "w-docs")],
-}
+def soft(name):
+    """Marks the one place where a Chinese service name may break."""
+    for a, b in (("营业执照与", "工厂许可证"), ("娱乐及酒类", "经营许可证"), ("广告与户外", "广告许可证"), ("工程与建筑", "制图服务"), ("监管与", "行业合规")):
+        name = name.replace(a + b, a + "<wbr>" + b)
+    return name
 
 
-def item(x, n, slug, lang):
-    name, text = x if isinstance(x, tuple) else (x, "")
-    scene, look, art = STAGE[slug][n - 1]
-    ask, about, word = ("Hi Toh’s Sign, I’d like to ask about: ", " about: ", "Enquire") if lang == "en" else ("您好 Toh’s Sign，我想咨询：", "：", "咨询")
-    covers = f'\n            <p class="license-covers">{text}</p>' if text else ""
-    return f"""<li class="license" id="c{n}" data-license="{scene}" data-look="{look}">
-            <img class="art" src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name svc-term">{name}</h3>{covers}
-            <a class="license-ask" rel="noopener" target="_blank" href="{WA}{quote(ask + name, safe='')}"><span>{word}<span class="visually-hidden">{about}{name}</span></span>{ARROW}</a>
-          </li>"""
+def item(x, n):
+    if isinstance(x, tuple):
+        return f'<li id="c{n}"><span class="svc-term">{x[0]}</span> <span class="svc-desc">{x[1]}</span></li>'
+    return f'<li id="c{n}"><span class="svc-term">{x}</span></li>'
 
 
 def build(i, lang):
@@ -428,7 +418,7 @@ def build(i, lang):
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans">中文</a>'
     else:
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a>'
-    handle = "\n".join(f"          {item(x, n, slug, lang)}" for n, x in enumerate(d["handle"], 1))
+    handle = "\n".join(f"          {item(x, n)}" for n, x in enumerate(d["handle"], 1))
     guides = ""
     if slug == "compliance":
         from guides_content import GUIDES
@@ -439,10 +429,10 @@ def build(i, lang):
                  "dosh-cf-pressure-plant": ("entertainment", "pressure"), "dosh-cf-lifting": ("business", "lifting"),
                  "doe-environmental": ("environment", "environment")}
         items = "".join(
-            f'<li><a class="tile" data-service="{looks[g["slug"]][0]}" href="guide-{g["slug"]}{u["sfx"]}.html"><span class="plate"><img src="assets/images/art-g-{looks[g["slug"]][1]}.svg" width="400" height="380" alt="" loading="lazy"></span>'
+            f'<li><a class="tile" data-service="{looks[g["slug"]][0]}" href="guide-{g["slug"]}{u["sfx"]}.html"><img src="assets/images/art-g-{looks[g["slug"]][1]}.svg" width="400" height="380" alt="" loading="lazy">'
             f'<span class="tile-name"><span class="tile-agency">{g["agency"]}</span>{g[lang]["nav"]}</span>{ARROW}</a></li>' for g in GUIDES)
-        guides = (f'    <section class="svc-guides"><div class="container"><h2 class="svc-guides-title">{title}</h2><p class="svc-guides-sub">{sub}</p>'
-                  f'<ul class="tiles">{items}</ul></div></section>')
+        guides = (f'\n        <div class="svc-guides"><h3 class="svc-guides-title">{title}</h3><p class="svc-guides-sub">{sub}</p>'
+                  f'<ul class="tiles">{items}</ul></div>')
     # Documents checklist and process steps, when verified content exists for this service (services_detail.py).
     from services_detail import DETAIL
     from html import escape
@@ -456,7 +446,7 @@ def build(i, lang):
                 n += 1
                 lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
             groups.append(f'<div class="gd-docs-group"><p class="gd-docs-title">{title}</p><ul class="gd-doc-list">{"".join(lis)}</ul></div>')
-        steps = "".join(f'<li class="sv-step"><div><h3 class="sv-step-title">{t}</h3><p class="sv-step-text">{x}</p></div></li>' for t, x in det["steps"])
+        steps = "".join(f'<li class="gd-step"><p class="gd-step-title">{t}</p><p class="gd-step-text">{x}</p></li>' for t, x in det["steps"])
         glance = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in det["glance"])
         when = "".join(f"<li>{x}</li>" for x in det["when"])
         fine = f'<p class="tk-fine"><span>{u["fine"]}</span><b class="num">{det["fine"]}</b></p>' if det.get("fine") else ""
@@ -464,7 +454,7 @@ def build(i, lang):
     <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
     <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <div class="cert sheet-big">
+        <div class="sheet-big">
           <h2 id="h-glance">{u['s_glance']}</h2>
           <dl>{glance}</dl>
           <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
@@ -472,47 +462,48 @@ def build(i, lang):
         <div class="sv-when">
           <h3>{u['when']}</h3>
           <ul>{when}</ul>
+          <div class="ticket"><h3>{u['without']}</h3>{fine}<p>{det['without']}</p></div>
         </div>
       </div>
     </section>
-    <section class="fine" aria-labelledby="h-without"><div class="container"><h2 id="h-without">{u['without']}</h2><p>{det['without']}</p>{fine}</div></section>
 
-    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
+    <!-- Documents: ticking an item slides a page into the folder. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">
-        <div class="sv-docs-head">
+        <div class="sv-docs-side">
           <h2 id="h-docs">{u['s_docs']}</h2>
           <p class="sv-note">{u['docs_lead']}</p>
-        </div>
-        <div class="sv-docs-list">{"".join(groups)}</div>
-        <div class="sv-docs-done">
-          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div>
           <p class="gd-docs-note">{u['docs_note']}</p>
         </div>
+        <div class="sv-docs-list">{"".join(groups)}</div>
       </div>
     </section>
 
-    <!-- Process: one full sheet of colour per step, each landing on the last. -->
-    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="container sv-steps-head">
-        <h2 id="h-steps">{u['s_steps']}</h2>
-        <p class="sv-note">{u['steps_lead']}</p>
+    <!-- Process: the large number follows the step being read. -->
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+      <div class="container">
+        <div class="sv-steps-side">
+          <h2 id="h-steps">{u['s_steps']}</h2>
+          <p class="sv-note">{u['steps_lead']}</p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list">{steps.replace('gd-step', 'sv-step')}</ol>
       </div>
-      <ol class="sv-step-list">{steps}</ol>
     </section>
 """
     sits = "\n".join(f'          <li>{TICK}<span>{s}</span></li>' for s in d["situations"])
     know = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in det.get("notes", [])) if det else ""
     know = f'\n        <ul class="sv-know">{know}</ul>' if know else ""
-    tasks = "".join(f"<li><span>{x}</span>{TICK}</li>" for x in WE[lang][i])
+    tasks = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in WE[lang][i])
     before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
     faq = "\n".join(
         f'          <details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     data = EN if lang == "en" else ZH
     more = "\n".join(
-        f'          <li><a class="tile" data-service="{s}" href="{page(s, lang)}"><span class="plate"><img src="assets/images/art-{ART[j]}.svg" width="400" height="380" alt="" loading="lazy"></span>'
-        f'<span class="tile-name">{data[j]["nav"]}</span>{ARROW}</a></li>'
+        f'          <li><a class="tile" data-service="{s}" href="{page(s, lang)}"><img src="assets/images/art-{ART[j]}.svg" width="400" height="380" alt="" loading="lazy">'
+        f'<span class="tile-name">{soft(data[j]["nav"])}</span>{ARROW}</a></li>'
         for j, s in enumerate(SLUGS) if j != i)
     flic = "\n".join(f'          <li><a href="{page(s, lang)}"{CUR if j == i else ""}>{data[j]["nav"]}</a></li>' for j, s in enumerate(SLUGS))
     prev_i, next_i = (i - 1) % 5, (i + 1) % 5
@@ -537,9 +528,10 @@ def build(i, lang):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="service.css?v=13">
+  <link rel="stylesheet" href="guide.css?v=8">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -564,55 +556,62 @@ def build(i, lang):
   </header>
 
   <main id="main" data-service="{slug}">
-    <!-- The stage: the opening, then every licence, beside one 3D licence that turns to a new sheet for each (cert.js, home.js). -->
-    <div class="stage" data-scene="{ART[i]}">
-      <section class="hero sv-hero" aria-labelledby="svc-title">
-        <div class="container"><div class="hero-main">
-          <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
-          <h1 id="svc-title">{d['h1']}</h1>
-          <p class="lead">{d['sub']}</p>
-          <div class="svc-actions">
-            <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
-            {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if det else f'<a class="link-arrow" href="#faq"><span>{u["faq_link"]}</span>{ARROW}</a>'}
-          </div>
-        </div></div>
-      </section>
-      <div class="sheet3d" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-seal="{'APPROVED' if lang == 'en' else '批准'}" data-name="{d['nav']}" data-look="{ART[i]}" data-art="assets/images/art-{ART[i]}.svg"></canvas><img class="cert-still" src="assets/images/licence-still-{lang}.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
-      <section class="stage-list" aria-labelledby="h-handle">
-        <div class="container">
-          <header class="sec-head"><h2 id="h-handle">{d['handle_title']}</h2></header>
-          <ol class="licenses">
-{handle}
-          </ol>
-        </div>
-      </section>
-    </div>
-{guides}
-    <!-- Picking a line writes it into the message beside it (folio.js). -->
-    <section class="sv-sits" aria-labelledby="h-sit">
+    <!-- Intro: where this page sits, the headline, and the one action. -->
+    <section class="svc-hero" data-scene="{slug}" aria-labelledby="svc-title">
       <div class="container">
-        <div><h2 id="h-sit">{u['s_sit']}</h2>        <ul class="svc-sits" data-hint="{'Tap what fits you' if lang == 'en' else '点选符合您的情况'}" data-send="{'Send on WhatsApp ({n})' if lang == 'en' else '把选中的 {n} 项发到 WhatsApp'}" data-intro="{f"Hi Toh’s Sign, this is my situation ({d['nav']}):" if lang == 'en' else f"您好 Toh’s Sign，我的情况是（{d['nav']}）："}">
-{sits}
-        </ul></div>
+        <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
+        <div class="svc-hero-grid">
+          <div>
+            <h1 id="svc-title" class="svc-title">{d['h1']}</h1>
+            <p class="lead svc-lead">{d['sub']}</p>
+            <div class="svc-actions">
+              <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
+              {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if det else f'<a class="link-arrow" href="#faq"><span>{u["faq_link"]}</span>{ARROW}</a>'}
+            </div>
+          </div>
+          <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+          <div class="svc-3d plate3d"><img class="svc-art" src="assets/images/art-{'other' if slug == 'compliance' else slug}.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="{'APPROVED' if lang == 'en' else '批准'}" data-name="{d['nav']}" data-look="{'other' if slug == 'compliance' else slug}" data-head="#h-handle" data-list=".sheets .svc-term"></canvas></div>
+        </div>
       </div>
     </section>
 
-    <!-- You send three things; we do the list. -->
-    <section class="deal" aria-labelledby="h-split">
-      <div class="deal-you">
-        <h2 id="h-split">{u['s_split']}</h2>
-        <div><p class="deal-who">{u['you']}</p><p class="deal-msg">{d['you']}</p></div>
-        <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt="" loading="lazy"></span></div>
+    <!-- The licenses, each as a stamped sheet. -->
+    <section class="sv-handle" aria-labelledby="h-handle">
+      <div class="container">
+        <h2 id="h-handle">{d['handle_title']}</h2>
+        <ul class="sheets">
+{handle}
+        </ul>{guides}
       </div>
-      <div class="deal-we on-navy">
-        <p class="deal-who">{u['we']}</p><ol>{tasks}</ol>
+    </section>
+
+    <section class="sv-sits" aria-labelledby="h-sit">
+      <div class="container">
+        <h2 id="h-sit">{u['s_sit']}</h2>
+        <ul class="svc-sits" data-hint="{'Tap what fits you' if lang == 'en' else '点选符合您的情况'}" data-send="{'Send my {n} on WhatsApp' if lang == 'en' else '把选中的 {n} 项发到 WhatsApp'}" data-intro="{'Hi Toh’s Sign, this is my situation' if lang == 'en' else '您好 Toh’s Sign，我的情况是'} ({d['nav']}):">
+{sits}
+        </ul>
+      </div>
+    </section>
+
+    <!-- You send one message; we do the list. -->
+    <section class="sv-split" aria-labelledby="h-split">
+      <div class="container">
+        <h2 id="h-split">{u['s_split']}</h2>
+        <div class="phone">
+          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
+          <div class="phone-chat"><p class="phone-msg">{d['you']}</p><p class="phone-who">{u['you']}</p>
+            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt="" loading="lazy"></div>
+            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
+        </div>
+        <div class="tasks"><p class="tasks-who">{u['we']}</p><ol>{tasks}</ol></div>
       </div>
     </section>
 {detail}
     <section id="before" class="sv-before" aria-labelledby="h-before">
       <div class="container">
         <h2 id="h-before">{u['s_before']}</h2>
-        <ol class="advice">
+        <ol class="stickies">
 {before}
         </ol>{know}
       </div>
@@ -679,9 +678,8 @@ def build(i, lang):
   </footer>
 
   <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=3" defer></script>
-  <script src="home.js?v=5" defer></script>
-  <script src="folio.js?v=2" defer></script>
+  <script src="cert.js?v=4" defer></script>
+  <script src="service.js?v=3" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>
 </html>

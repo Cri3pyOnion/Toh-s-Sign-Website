@@ -18,9 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="service.css?v=13">
+  <link rel="stylesheet" href="guide.css?v=8">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -49,35 +50,26 @@
   </header>
 
   <main id="main" data-service="engineering">
-    <!-- Opening: the title across the page, then the drawing as a wide plate. -->
-    <section class="gd-open" aria-labelledby="gd-title">
+    <section class="svc-hero" data-scene="engineering" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><a href="service-compliance-zh.html">监管与行业合规</a><span aria-hidden="true">/</span><span aria-current="page">机械进口税与销售税豁免</span></nav>
-        <div class="gd-open-row">
-          <h1 id="gd-title">机械进口税与<wbr>销售税豁免，<wbr>交给我们办理</h1>
-          <div><p class="lead">制造商可以为符合条件的机械申请豁免进口税和销售税。程序从 MIDA 的确认信（SPM）开始，由海关完成。两项申请都必须在购买或进口之前提出。</p>
+        <div class="svc-hero-grid">
+          <div>
+            <h1 id="gd-title" class="svc-title gd-title">机械进口税与<wbr>销售税豁免，<wbr>交给我们办理</h1>
+            <p class="lead svc-lead">制造商可以为符合条件的机械申请豁免进口税和销售税。程序从 MIDA 的确认信（SPM）开始，由海关完成。两项申请都必须在购买或进口之前提出。</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%9C%BA%E6%A2%B0%E8%BF%9B%E5%8F%A3%E7%A8%8E%E5%92%8C%E9%94%80%E5%94%AE%E7%A8%8E%E8%B1%81%E5%85%8D%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E6%9C%BA%E6%A2%B0%E6%B8%85%E5%8D%95%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的机械清单</a>
               <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div></div>
+            </div>
+          </div>
+          <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+          <div class="svc-3d plate3d"><img class="svc-art" src="assets/images/art-g-machinery.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="机械进口税与销售税豁免" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
         </div>
       </div>
-      <div class="plate plate3d gd-panorama"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="机械进口税与销售税豁免" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
     </section>
 
-    <!-- Contents and contact stay beside the text on wide screens. -->
-    <div class="container gd-layout">
-    <aside class="gd-side"><div>
-      <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
-      <div class="sv-talk">
-        <p class="sv-talk-title">和我们聊聊</p>
-        <p>告诉我们您的情况，我们告诉您需要办什么。</p>
-        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>免费首次咨询</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>一位顾问全程负责</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>我们替您跟进续期</span></li></ul>
-        <a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%9C%BA%E6%A2%B0%E8%BF%9B%E5%8F%A3%E7%A8%8E%E5%92%8C%E9%94%80%E5%94%AE%E7%A8%8E%E8%B1%81%E5%85%8D%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E6%9C%BA%E6%A2%B0%E6%B8%85%E5%8D%95%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的机械清单</a>
-        <a class="btn" href="tel:+60391082871">致电 03-9108 2871</a>
-      </div>
-    </div></aside>
-    <div class="gd-read">
+    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
       <div class="container">
@@ -95,42 +87,51 @@
     </section>
 
     <section id="help" class="sv-help" aria-labelledby="h-help">
-      <div class="cert">
+      <div class="container">
         <h2 id="h-help">我们能帮您什么</h2>
-        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>如果您还没有制造执照或 ICA10 豁免信，先帮您办好</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>在 InvestMalaysia 准备 SPM 申请和证明文件</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>准备海关的机械清单（Appendix I，SPM1）和附函</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>在 MySST 提交销售税豁免申请</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>跟进直到海关发出许可信和豁免证书</span></li></ul>
-        <img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        <div class="tasks"><ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>如果您还没有制造执照或 ICA10 豁免信，先帮您办好</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>在 InvestMalaysia 准备 SPM 申请和证明文件</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>准备海关的机械清单（Appendix I，SPM1）和附函</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>在 MySST 提交销售税豁免申请</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>跟进直到海关发出许可信和豁免证书</span></li></ul></div>
+        <div class="sv-talk">
+          <p class="sv-talk-title">和我们聊聊</p>
+          <p>告诉我们您的情况，我们告诉您需要办什么。</p>
+          <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>免费首次咨询</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>一位顾问全程负责</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>我们替您跟进续期</span></li></ul>
+          <a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%9C%BA%E6%A2%B0%E8%BF%9B%E5%8F%A3%E7%A8%8E%E5%92%8C%E9%94%80%E5%94%AE%E7%A8%8E%E8%B1%81%E5%85%8D%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E6%9C%BA%E6%A2%B0%E6%B8%85%E5%8D%95%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的机械清单</a>
+          <a class="btn" href="tel:+60391082871">致电 03-9108 2871</a>
+        </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
+    <!-- Documents: ticking an item slides a page into the folder. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="您好 Toh’s Sign，我想咨询：机械进口税与销售税豁免。" data-have="我已经准备好：" data-missing="我还需要协助：" data-count-text="已准备 {n} / {t} 项">
-        <div class="sv-docs-head">
+        <div class="sv-docs-side">
           <h2 id="h-docs">需要准备的文件</h2>
-        </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">制造执照或 ICA10 豁免信</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">地方政府发出的营业场所执照（如果您属于 ICA 豁免公司）</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">最新的 SSM 公司资料</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">生产流程图</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">标明机械摆放位置的工厂平面图</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">以往 SPM 信件的副本（如有）</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">销售税注册批准（如已注册）</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">每台机械的完整资料，用于海关机械清单（SPM1）</label></li></ul></div></div>
-        <div class="sv-docs-done">
-          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%9C%BA%E6%A2%B0%E8%BF%9B%E5%8F%A3%E7%A8%8E%E5%92%8C%E9%94%80%E5%94%AE%E7%A8%8E%E8%B1%81%E5%85%8D%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E6%9C%BA%E6%A2%B0%E6%B8%85%E5%8D%95%EF%BC%9A" rel="noopener" target="_blank">用 WhatsApp 发送这份清单</a></div>
           <p class="gd-docs-note">勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。</p>
         </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">制造执照或 ICA10 豁免信</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">地方政府发出的营业场所执照（如果您属于 ICA 豁免公司）</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">最新的 SSM 公司资料</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">生产流程图</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">标明机械摆放位置的工厂平面图</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">以往 SPM 信件的副本（如有）</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">销售税注册批准（如已注册）</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">每台机械的完整资料，用于海关机械清单（SPM1）</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="sv-steps-head"><h2 id="h-steps">申请流程</h2></div>
-      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">向 MIDA 申请 SPM</h3><p class="sv-step-text">在进口或购买之前，先在线向 MIDA 申请。确认信从系统下载。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">进口税：州海关</h3><p class="sv-step-text">把附函、SPM 和机械清单（SPM1）递交给州海关监管站（工业组）。海关发出许可信。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">销售税：MySST</h3><p class="sv-step-text">通过 MySST 在线申请。海关发出销售税豁免证书。</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">机械清关</h3><p class="sv-step-text">进口时，向海关进出口及边境管制组出示海关许可信，办理清关。</p></div></li></ol>
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+      <div class="container">
+        <div class="sv-steps-side">
+          <h2 id="h-steps">申请流程</h2>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">向 MIDA 申请 SPM</p><p class="sv-step-text">在进口或购买之前，先在线向 MIDA 申请。确认信从系统下载。</p></li><li class="sv-step"><p class="sv-step-title">进口税：州海关</p><p class="sv-step-text">把附函、SPM 和机械清单（SPM1）递交给州海关监管站（工业组）。海关发出许可信。</p></li><li class="sv-step"><p class="sv-step-title">销售税：MySST</p><p class="sv-step-text">通过 MySST 在线申请。海关发出销售税豁免证书。</p></li><li class="sv-step"><p class="sv-step-title">机械清关</p><p class="sv-step-text">进口时，向海关进出口及边境管制组出示海关许可信，办理清关。</p></li></ol>
+      </div>
     </section>
 
     <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <h2 id="h-faq">常见问题</h2>
+        <div class="sv-faq-side">
+          <h2 id="h-faq">常见问题</h2>
+          <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%9C%BA%E6%A2%B0%E8%BF%9B%E5%8F%A3%E7%A8%8E%E5%92%8C%E9%94%80%E5%94%AE%E7%A8%8E%E8%B1%81%E5%85%8D%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E6%9C%BA%E6%A2%B0%E6%B8%85%E5%8D%95%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
+        </div>
         <div class="svc-faq"><details class="svc-q"><summary><span>机械到了才申请可以吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不可以。SPM 申请和海关许可申请都必须在进口或购买之前提出。</p></details><details class="svc-q"><summary><span>SPM 本身就是豁免吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。SPM 是 MIDA 的确认信；豁免由海关批准，进口税用许可信，销售税用豁免证书。</p></details><details class="svc-q"><summary><span>所有申请都在 MySST 办理吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>只有销售税部分。进口税部分要递交给您所在州的海关监管站。</p></details><details class="svc-q"><summary><span>需要银行担保吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自我申报机制让货物无须银行担保也能清关。</p></details><details class="svc-q"><summary><span>原料也包括在内吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不包括。原料和零部件另有 MIDA 的申请。</p></details><details class="svc-q"><summary><span>不确定机械的 HS 编码？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>您可以向海关申请税则分类的正式裁定。</p></details></div>
-        <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%9C%BA%E6%A2%B0%E8%BF%9B%E5%8F%A3%E7%A8%8E%E5%92%8C%E9%94%80%E5%94%AE%E7%A8%8E%E8%B1%81%E5%85%8D%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E6%9C%BA%E6%A2%B0%E6%B8%85%E5%8D%95%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
       </div>
     </section>
-    </div>
-    </div>
 
     <section class="svc-cta" aria-label="WhatsApp 发送您的机械清单">
       <div class="container svc-cta-row">
@@ -146,12 +147,12 @@
           <a class="link-arrow svc-back" href="service-compliance-zh.html"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>监管与行业合规</span></a>
         </div>
         <ul class="tiles is-3">
-          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence-zh.html"><span class="plate"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA 制造执照与 ICA10 豁免信</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin-zh.html"><span class="plate"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MITI</span>原产地证明（MITI）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace-zh.html"><span class="plate"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 职场责任与 MyKKP 通报</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant-zh.html"><span class="plate"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：锅炉与压力容器</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting-zh.html"><span class="plate"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：电梯、起重机与汽车升降机</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="environment" href="guide-doe-environmental-zh.html"><span class="plate"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOE</span>DOE 书面通知与环境审批</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence-zh.html"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA 制造执照与 ICA10 豁免信</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin-zh.html"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MITI</span>原产地证明（MITI）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace-zh.html"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 职场责任与 MyKKP 通报</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant-zh.html"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：锅炉与压力容器</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting-zh.html"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：电梯、起重机与汽车升降机</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="environment" href="guide-doe-environmental-zh.html"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOE</span>DOE 书面通知与环境审批</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul>
       </div>
     </nav>
@@ -190,8 +191,8 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
+  <script src="cert.js?v=4" defer></script>
   <script src="guide.js?v=5" defer></script>
-  <script src="cert.js?v=3" defer></script>
-  <script src="folio.js?v=2" defer></script>
+  <script src="service.js?v=3" defer></script>
 </body>
 </html>

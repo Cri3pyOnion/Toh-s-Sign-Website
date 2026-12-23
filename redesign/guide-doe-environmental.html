@@ -18,9 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=53">
-  <link rel="stylesheet" href="folio.css?v=4">
+  <link rel="stylesheet" href="base.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="service.css?v=13">
+  <link rel="stylesheet" href="guide.css?v=8">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,35 +50,26 @@
   </header>
 
   <main id="main" data-service="environment">
-    <!-- Opening: the title across the page, then the drawing as a wide plate. -->
-    <section class="gd-open" aria-labelledby="gd-title">
+    <section class="svc-hero" data-scene="environment" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><a href="service-compliance.html">Regulatory and industry compliance</a><span aria-hidden="true">/</span><span aria-current="page">DOE Written Notification and environmental approvals</span></nav>
-        <div class="gd-open-row">
-          <h1 id="gd-title">DOE Written Notification & Environmental Approvals, Handled For You</h1>
-          <div><p class="lead">Factories that create air emissions, discharge industrial effluent or generate scheduled waste have duties with the Department of Environment. We check what your plans trigger, prepare the filings with your Professional Engineer and keep the paperwork in order afterwards.</p>
+        <div class="svc-hero-grid">
+          <div>
+            <h1 id="gd-title" class="svc-title gd-title">DOE Written Notification & Environmental Approvals, Handled For You</h1>
+            <p class="lead svc-lead">Factories that create air emissions, discharge industrial effluent or generate scheduled waste have duties with the Department of Environment. We check what your plans trigger, prepare the filings with your Professional Engineer and keep the paperwork in order afterwards.</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20DOE%20approvals%20for%20my%20factory.%20Our%20activity%20and%20the%20equipment%20we%E2%80%99re%20adding%20are%3A%20" rel="noopener" target="_blank">WhatsApp us about your factory</a>
               <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div></div>
+            </div>
+          </div>
+          <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+          <div class="svc-3d plate3d"><img class="svc-art" src="assets/images/art-g-environment.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="DOE Written Notification and environmental approvals" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
         </div>
       </div>
-      <div class="plate plate3d gd-panorama"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="DOE Written Notification and environmental approvals" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
     </section>
 
-    <!-- Contents and contact stay beside the text on wide screens. -->
-    <div class="container gd-layout">
-    <aside class="gd-side"><div>
-      <nav class="gd-toc" aria-label="On this page"><ol><li><a href="#what">What it is</a></li><li><a href="#who">Who needs it</a></li><li><a href="#help">How we help</a></li><li><a href="#docs">Documents to prepare</a></li><li><a href="#steps">How the process works</a></li><li><a href="#notes">Good to know</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
-      <div class="sv-talk">
-        <p class="sv-talk-title">Talk to us about this</p>
-        <p>Tell us your situation and we’ll tell you what applies.</p>
-        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Free first consultation</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>One consultant from start to finish</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>We keep track of your renewals</span></li></ul>
-        <a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20DOE%20approvals%20for%20my%20factory.%20Our%20activity%20and%20the%20equipment%20we%E2%80%99re%20adding%20are%3A%20" rel="noopener" target="_blank">WhatsApp us about your factory</a>
-        <a class="btn" href="tel:+60391082871">Call 03-9108 2871</a>
-      </div>
-    </div></aside>
-    <div class="gd-read">
+    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <nav class="gd-toc" aria-label="On this page"><ol><li><a href="#what">What it is</a></li><li><a href="#who">Who needs it</a></li><li><a href="#help">How we help</a></li><li><a href="#docs">Documents to prepare</a></li><li><a href="#steps">How the process works</a></li><li><a href="#notes">Good to know</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
       <div class="container">
@@ -95,49 +87,58 @@
     </section>
 
     <section id="help" class="sv-help" aria-labelledby="h-help">
-      <div class="cert">
+      <div class="container">
         <h2 id="h-help">How we help</h2>
-        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Checking whether your planned work needs a Written Notification</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Working with your Professional Engineer on the filing</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Registering your industry, emission sources and stacks in DOE’s CARNotification system</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Filing the Written Notification and tracking it until DOE issues its letter</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Filing the Written Declaration and as-built drawings on time</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Setting up eSWIS and keeping scheduled waste records in order</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Industrial effluent notification and the treatment system declaration</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Pointing you to a registered EIA consultant when your activity is in the EIA Order</span></li></ul>
-        <img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
+        <div class="tasks"><ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Checking whether your planned work needs a Written Notification</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Working with your Professional Engineer on the filing</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Registering your industry, emission sources and stacks in DOE’s CARNotification system</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Filing the Written Notification and tracking it until DOE issues its letter</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Filing the Written Declaration and <span class="nb">as-built</span> drawings on time</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Setting up eSWIS and keeping scheduled waste records in order</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Industrial effluent notification and the treatment system declaration</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Pointing you to a registered EIA consultant when your activity is in the EIA Order</span></li></ul></div>
+        <div class="sv-talk">
+          <p class="sv-talk-title">Talk to us about this</p>
+          <p>Tell us your situation and we’ll tell you what applies.</p>
+          <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Free first consultation</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>One consultant from start to finish</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>We keep track of your renewals</span></li></ul>
+          <a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20DOE%20approvals%20for%20my%20factory.%20Our%20activity%20and%20the%20equipment%20we%E2%80%99re%20adding%20are%3A%20" rel="noopener" target="_blank">WhatsApp us about your factory</a>
+          <a class="btn" href="tel:+60391082871">Call 03-9108 2871</a>
+        </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
+    <!-- Documents: ticking an item slides a page into the folder. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="Hi Toh’s Sign, I’m asking about: DOE Written Notification and environmental approvals." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready">
-        <div class="sv-docs-head">
+        <div class="sv-docs-side">
           <h2 id="h-docs">Documents to prepare</h2>
-        </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">Written Notification</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Details of each emission source and its control equipment</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Ducting, fan and motor details</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Chimney design</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Performance monitoring plan</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Plans and drawings</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Declaration naming the Professional Engineer (with practising certificate) and the occupier</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Written Declaration</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Declaration form signed and stamped by the Professional Engineer</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">As-built drawings of the air pollution control system</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Industrial effluent and scheduled waste</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Industrial effluent notification</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">Written declaration for the effluent treatment system, with as-built drawings</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">Information on new scheduled waste categories and quantities</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Scheduled waste inventory, kept for three years</label></li></ul></div></div>
-        <div class="sv-docs-done">
-          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20DOE%20approvals%20for%20my%20factory.%20Our%20activity%20and%20the%20equipment%20we%E2%80%99re%20adding%20are%3A%20" rel="noopener" target="_blank">Send this list on WhatsApp</a></div>
           <p class="gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p>
         </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">Written Notification</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">Details of each emission source and its control equipment</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Ducting, fan and motor details</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Chimney design</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Performance monitoring plan</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Plans and drawings</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Declaration naming the Professional Engineer (with practising certificate) and the occupier</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Written Declaration</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Declaration form signed and stamped by the Professional Engineer</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8"><span class="nb">As-built</span> drawings of the air pollution control system</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Industrial effluent and scheduled waste</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Industrial effluent notification</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">Written declaration for the effluent treatment system, with <span class="nb">as-built</span> drawings</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">Information on new scheduled waste categories and quantities</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Scheduled waste inventory, kept for three years</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
-      <div class="sv-steps-head"><h2 id="h-steps">How the process works</h2></div>
-      <ol class="sv-step-list"><li class="sv-step"><div><h3 class="sv-step-title">Appoint a Professional Engineer</h3><p class="sv-step-text">The owner or occupier appoints a PE to design and supervise the air pollution control system.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Register in CARNotification</h3><p class="sv-step-text">Register the industry, its emission sources and stacks in DOE’s online system.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Submit the Written Notification</h3><p class="sv-step-text">Online, at least 30 days before the work starts.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">DOE’s letter</h3><p class="sv-step-text">DOE processes the notification, and the letter is downloaded from the system.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Build and commission</h3><p class="sv-step-text">Under the PE’s supervision, then operate the control system under a competent person.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Submit the Written Declaration</h3><p class="sv-step-text">Within 30 days after operations start, with as-built drawings of the control system.</p></div></li><li class="sv-step"><div><h3 class="sv-step-title">Keep it up</h3><p class="sv-step-text">Keep records for at least three years, report any control system failure to DOE within one hour, and do periodic monitoring where the Regulations require it.</p></div></li></ol>
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+      <div class="container">
+        <div class="sv-steps-side">
+          <h2 id="h-steps">How the process works</h2>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Appoint a Professional Engineer</p><p class="sv-step-text">The owner or occupier appoints a PE to design and supervise the air pollution control system.</p></li><li class="sv-step"><p class="sv-step-title">Register in CARNotification</p><p class="sv-step-text">Register the industry, its emission sources and stacks in DOE’s online system.</p></li><li class="sv-step"><p class="sv-step-title">Submit the Written Notification</p><p class="sv-step-text">Online, at least 30 days before the work starts.</p></li><li class="sv-step"><p class="sv-step-title">DOE’s letter</p><p class="sv-step-text">DOE processes the notification, and the letter is downloaded from the system.</p></li><li class="sv-step"><p class="sv-step-title">Build and commission</p><p class="sv-step-text">Under the PE’s supervision, then operate the control system under a competent person.</p></li><li class="sv-step"><p class="sv-step-title">Submit the Written Declaration</p><p class="sv-step-text">Within 30 days after operations start, with <span class="nb">as-built</span> drawings of the control system.</p></li><li class="sv-step"><p class="sv-step-title">Keep it up</p><p class="sv-step-text">Keep records for at least three years, report any control system failure to DOE within one hour, and do periodic monitoring where the Regulations require it.</p></li></ol>
+      </div>
     </section>
 
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
         <h2 id="h-notes">Good to know</h2>
-        <ul class="advice"><li><p>Scheduled waste is classified by the actual waste, not by a general label.</p></li><li><p>Workplace noise exposure is a DOSH matter, under the OSH (Noise Exposure) Regulations 2019. DOE deals with environmental noise at the boundary.</p></li></ul>
+        <ul class="stickies is-wide"><li><p>Scheduled waste is classified by the actual waste, not by a general label.</p></li><li><p>Workplace noise exposure is a DOSH matter, under the OSH (Noise Exposure) Regulations 2019. DOE deals with environmental noise at the boundary.</p></li></ul>
       </div>
     </section>
 
     <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <h2 id="h-faq">Common questions</h2>
-        <div class="svc-faq"><details class="svc-q"><summary><span>How early must we notify DOE?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>At least 30 days before the work starts.</p></details><details class="svc-q"><summary><span>Do we need a Professional Engineer?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Yes. The owner or occupier must appoint a PE to design and supervise the air pollution control system, and the PE signs the Written Declaration.</p></details><details class="svc-q"><summary><span>When is the Written Declaration due?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Within 30 days after operations at the premises start, together with as-built drawings of the control system.</p></details><details class="svc-q"><summary><span>Is SW 311 the code for paint waste?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. SW 311 is waste oil or oily sludge. Paint and ink wastes fall under SW 416, SW 417 or SW 418, depending on the waste.</p></details><details class="svc-q"><summary><span>How long can we keep scheduled waste on site?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Up to 180 days after it is generated, as long as no more than 20 tonnes is stored. More than 20 tonnes needs DOE’s written permission.</p></details><details class="svc-q"><summary><span>Do we have to stack-test every year?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Only where the Regulations require periodic monitoring. It is then yearly by default, and new facilities do the first test between three and six months after starting operation.</p></details></div>
-        <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20DOE%20approvals%20for%20my%20factory.%20Our%20activity%20and%20the%20equipment%20we%E2%80%99re%20adding%20are%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
+        <div class="sv-faq-side">
+          <h2 id="h-faq">Common questions</h2>
+          <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20DOE%20approvals%20for%20my%20factory.%20Our%20activity%20and%20the%20equipment%20we%E2%80%99re%20adding%20are%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
+        </div>
+        <div class="svc-faq"><details class="svc-q"><summary><span>How early must we notify DOE?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>At least 30 days before the work starts.</p></details><details class="svc-q"><summary><span>Do we need a Professional Engineer?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Yes. The owner or occupier must appoint a PE to design and supervise the air pollution control system, and the PE signs the Written Declaration.</p></details><details class="svc-q"><summary><span>When is the Written Declaration due?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Within 30 days after operations at the premises start, together with <span class="nb">as-built</span> drawings of the control system.</p></details><details class="svc-q"><summary><span>Is SW 311 the code for paint waste?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. SW 311 is waste oil or oily sludge. Paint and ink wastes fall under SW 416, SW 417 or SW 418, depending on the waste.</p></details><details class="svc-q"><summary><span>How long can we keep scheduled waste on site?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Up to 180 days after it is generated, as long as no more than 20 tonnes is stored. More than 20 tonnes needs DOE’s written permission.</p></details><details class="svc-q"><summary><span>Do we have to <span class="nb">stack-test</span> every year?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Only where the Regulations require periodic monitoring. It is then yearly by default, and new facilities do the first test between three and six months after starting operation.</p></details></div>
       </div>
     </section>
-    </div>
-    </div>
 
     <section class="svc-cta" aria-label="WhatsApp us about your factory">
       <div class="container svc-cta-row">
@@ -153,12 +154,12 @@
           <a class="link-arrow svc-back" href="service-compliance.html"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>Regulatory and industry compliance</span></a>
         </div>
         <ul class="tiles is-3">
-          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence.html"><span class="plate"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="engineering" href="guide-mida-machinery-exemption.html"><span class="plate"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA · Customs</span>Machinery import duty and sales tax exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin.html"><span class="plate"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MITI</span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace.html"><span class="plate"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant.html"><span class="plate"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting.html"><span class="plate"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence.html"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="guide-mida-machinery-exemption.html"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MIDA · Customs</span>Machinery import duty and sales tax exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="guide-certificate-of-origin.html"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MITI</span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace.html"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant.html"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting.html"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul>
       </div>
     </nav>
@@ -197,8 +198,8 @@
   </footer>
 
   <script src="main.js?v=36" defer></script>
+  <script src="cert.js?v=4" defer></script>
   <script src="guide.js?v=5" defer></script>
-  <script src="cert.js?v=3" defer></script>
-  <script src="folio.js?v=2" defer></script>
+  <script src="service.js?v=3" defer></script>
 </body>
 </html>
