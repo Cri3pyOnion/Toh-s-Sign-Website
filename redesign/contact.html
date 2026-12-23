@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=10">
-  <link rel="stylesheet" href="pages.css?v=2">
+  <link rel="stylesheet" href="service.css?v=12">
+  <link rel="stylesheet" href="bento.css?v=2">
 </head>
 <body class="page-contact">
   <a class="skip" href="#main">Skip to content</a>
@@ -50,53 +50,39 @@
   </header>
 
   <main id="main">
-    <section class="ct-hero" aria-labelledby="ct-title">
-      <div class="container">
-        <h1 id="ct-title">Contact us</h1>
-        <p class="lead">Your first consultation is free of charge.</p>
-        <a class="ct-number" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank"><span>WhatsApp</span><b class="num">016-439 7178</b></a>
-        <p class="ct-now" hidden data-open="Open now" data-closed="Closed now" data-tz="Malaysian time"></p>
+    <div class="bento">
+      <!-- The chat asks one question at a time and writes the WhatsApp message (contact.js). -->
+      <section class="box b8 c-royal is-chat" aria-labelledby="ct-title"><div class="box-in">
+        <div><h1 id="ct-title">Tell us what you need</h1><p>Answer three quick questions and your WhatsApp message writes itself. Nothing is sent until you press send there.</p></div>
+        <form class="chat">
+          <div class="turn" role="radiogroup" aria-labelledby="q0"><p class="bubble" id="q0">Hi! Your first consultation is free. What do you need help with?</p><div class="turn-pick"><label class="ct-pill"><input type="radio" name="topic" value="Business or factory license"><span>Business or factory license</span></label><label class="ct-pill"><input type="radio" name="topic" value="Entertainment or liquor license"><span>Entertainment or liquor license</span></label><label class="ct-pill"><input type="radio" name="topic" value="Signboard or advertisement"><span>Signboard or advertisement</span></label><label class="ct-pill"><input type="radio" name="topic" value="Drawings and plan approval"><span>Drawings and plan approval</span></label><label class="ct-pill"><input type="radio" name="topic" value="MIDA, MITI, DOSH or DOE"><span>MIDA, MITI, DOSH or DOE</span></label><label class="ct-pill"><input type="radio" name="topic" value="Not sure yet"><span>Not sure yet</span></label><button class="turn-edit" type="button">Change</button></div></div>
+          <div class="turn" role="radiogroup" hidden aria-labelledby="q1"><p class="bubble" id="q1">Where is it?</p><div class="turn-pick"><label class="ct-pill"><input type="radio" name="place" value="Kuala Lumpur"><span>Kuala Lumpur</span></label><label class="ct-pill"><input type="radio" name="place" value="Selangor"><span>Selangor</span></label><label class="ct-pill"><input type="radio" name="place" value="Another state"><span>Another state</span></label><button class="turn-edit" type="button">Change</button></div></div>
+          <div class="turn" role="radiogroup" hidden aria-labelledby="q2"><p class="bubble" id="q2">How far along are you?</p><div class="turn-pick"><label class="ct-pill"><input type="radio" name="stage" value="Still planning"><span>Still planning</span></label><label class="ct-pill"><input type="radio" name="stage" value="Ready to apply"><span>Ready to apply</span></label><label class="ct-pill"><input type="radio" name="stage" value="Already open"><span>Already open</span></label><label class="ct-pill"><input type="radio" name="stage" value="Rejected or got a notice"><span>Rejected or got a notice</span></label><label class="ct-pill"><input type="radio" name="stage" value="Renewing"><span>Renewing</span></label><button class="turn-edit" type="button">Change</button></div></div>
+          <div class="turn" hidden><label class="bubble" for="ct-more">Anything else we should know? You can leave this empty.</label><textarea id="ct-more" name="more" rows="2" maxlength="400" placeholder="For example: a café in Cheras, opening in March"></textarea></div>
+          <div class="composer"><p class="visually-hidden">Your message</p><p class="ct-preview" data-parts="Hi Toh’s Sign, I’d like a free consultation.|About: |Location: |Stage: |Details: ">Hi Toh’s Sign, I’d like a free consultation.</p><a class="btn btn-primary ct-go" href="https://wa.me/60164397178" rel="noopener" target="_blank">Open in WhatsApp</a></div>
+        </form></div></section>
+      <div class="ct-side">
+        <div class="box is-way ct-now" data-open="Open now" data-closed="Closed now"><div class="box-in"><span class="num"><i class="ct-dot"></i><span class="ct-time">Monday to Friday</span> <span class="ct-tz" hidden>Malaysian time</span></span><b class="ct-state">8:30 am to 6:00 pm</b></div></div>
+        <a class="box c-amber is-way is-wa" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank"><div class="box-in"><span>WhatsApp</span><b class="num">016-439 7178</b><div class="ct-qr"><img src="assets/images/qr-whatsapp.svg" width="116" height="116" alt=""><p>On a computer? Scan this with your phone.</p></div></div><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+        <a class="box c-field is-way" href="tel:+60391082871"><div class="box-in"><span>Call</span><b class="num">03-9108 2871</b></div><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+        <a class="box c-sky is-way" href="mailto:info@tohssign.my"><div class="box-in"><span>Email</span><b>info@tohssign.my</b></div><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
       </div>
-    </section>
-
-    <div class="ct-ways"><div class="container">
-      <a class="ct-way" href="tel:+60391082871"><span>Call</span><b class="num">03-9108 2871</b><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-      <a class="ct-way" href="mailto:info@tohssign.my"><span>Email</span><b>info@tohssign.my</b><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-    </div></div>
-
-    <!-- Message builder: composes the WhatsApp text from the choices (contact.js). -->
-    <section class="ct-build" aria-labelledby="ct-build" hidden>
-      <div class="container">
-        <form>
-          <h2 id="ct-build">Start your message</h2><p class="ct-lead">Pick what fits and we’ll open WhatsApp with the message ready. Nothing is sent until you press send there.</p>
-          <fieldset><legend>What is it about?</legend><div><label class="ct-pill"><input type="radio" name="topic" value="Business or factory license"><span>Business or factory license</span></label><label class="ct-pill"><input type="radio" name="topic" value="Entertainment or liquor license"><span>Entertainment or liquor license</span></label><label class="ct-pill"><input type="radio" name="topic" value="Signboard or advertisement"><span>Signboard or advertisement</span></label><label class="ct-pill"><input type="radio" name="topic" value="Drawings and plan approval"><span>Drawings and plan approval</span></label><label class="ct-pill"><input type="radio" name="topic" value="MIDA, MITI, DOSH or DOE"><span>MIDA, MITI, DOSH or DOE</span></label><label class="ct-pill"><input type="radio" name="topic" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-          <fieldset><legend>Where is it?</legend><div><label class="ct-pill"><input type="radio" name="place" value="Kuala Lumpur"><span>Kuala Lumpur</span></label><label class="ct-pill"><input type="radio" name="place" value="Selangor"><span>Selangor</span></label><label class="ct-pill"><input type="radio" name="place" value="Another state"><span>Another state</span></label></div></fieldset>
-          <fieldset><legend>Where are you now?</legend><div><label class="ct-pill"><input type="radio" name="stage" value="Still planning"><span>Still planning</span></label><label class="ct-pill"><input type="radio" name="stage" value="Ready to apply"><span>Ready to apply</span></label><label class="ct-pill"><input type="radio" name="stage" value="Already open"><span>Already open</span></label><label class="ct-pill"><input type="radio" name="stage" value="Rejected or got a notice"><span>Rejected or got a notice</span></label><label class="ct-pill"><input type="radio" name="stage" value="Renewing"><span>Renewing</span></label></div></fieldset>
-          <label class="ct-more"><span>Anything else? (optional)</span><textarea name="more" rows="3" maxlength="400" placeholder="For example: a café in Cheras, opening in March"></textarea></label>
-        </form>
-        <div class="phone">
-          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
-          <div class="phone-chat"><p class="visually-hidden">Your message</p><p class="ct-preview" data-parts="Hi Toh’s Sign, I’d like a free consultation.|About: |Location: |Stage: |Details: "></p><a class="btn btn-primary ct-go" href="https://wa.me/60164397178" rel="noopener" target="_blank">Open in WhatsApp</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ct-office" aria-labelledby="ct-office">
-      <div class="container">
-        <a class="ct-map" href="https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur" rel="noopener" target="_blank" aria-label="Open in Google Maps"><img src="assets/images/art-w-map.svg" width="400" height="380" alt="" loading="lazy"></a>
-        <div><h2 id="ct-office">Visit our office</h2><address>
+      <section class="box b7 is-ready" aria-labelledby="ct-ready"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-docs.svg" width="400" height="380" alt="" loading="lazy"><div><h2 id="ct-ready">Have these ready if you can</h2>
+        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Your SSM registration</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>The address of the premises</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>A floor plan or a few photos</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Any letter or notice you have received</span></li></ul><p>You can message us without them too. For the full list, open a checklist:</p><div class="ready-links"><a class="btn" href="service-business.html#docs">Business</a><a class="btn" href="service-entertainment.html#docs">Entertainment</a><a class="btn" href="service-advertisement.html#docs">Advertisement</a><a class="btn" href="service-engineering.html#docs">Engineering</a></div></div></div></section>
+      <section class="box b5 c-navy is-week" aria-labelledby="ct-hours"><div class="box-in"><h2 id="ct-hours">Opening hours</h2>
+        <ol class="week" aria-hidden="true"><li><i></i><span>Mon</span></li><li><i></i><span>Tue</span></li><li><i></i><span>Wed</span></li><li><i></i><span>Thu</span></li><li><i></i><span>Fri</span></li><li><i></i><span>Sat</span></li><li><i></i><span>Sun</span></li></ol><dl class="hours" aria-label="Opening hours">
+                <div><dt>Monday to Friday</dt><dd class="num">8:30 am to 6:00 pm</dd></div>
+                <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
+              </dl></div></section>
+      <a class="box b8 is-map" href="https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur" rel="noopener" target="_blank"><img src="assets/images/art-w-map.svg" width="400" height="380" alt="" loading="lazy"><span>Open in Google Maps</span></a>
+      <section class="box c-sand is-office" aria-labelledby="ct-office"><div class="box-in"><h2 id="ct-office">Visit our office</h2><address>
                 B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
                 Centre Point Medan, Jln 3/144a,<br>
                 Taman Connaught, 56000 Cheras,<br>
                 Kuala Lumpur
-              </address><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur" rel="noopener" target="_blank">Open in Google Maps</a><h3>Opening hours</h3><dl class="hours" aria-label="Opening hours">
-                <div><dt>Monday to Friday</dt><dd class="num">8:30 am to 6:00 pm</dd></div>
-                <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
-              </dl></div>
-      </div>
-    </section>
-
-    <section class="pg-end"><div class="container"><p>Not sure which license you need?</p><a class="btn btn-ink" href="check.html">Take the license check</a></div></section>
+              </address></div></section>
+      <section class="box b12 c-amber is-ask"><div class="box-in"><h2>Not sure which license you need?</h2><a class="btn btn-ink" href="check.html">Take the license check</a></div></section>
+    </div>
   </main>
 
   <footer class="foot">
@@ -130,6 +116,6 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="contact.js?v=1" defer></script>
+  <script src="contact.js?v=3" defer></script>
 </body>
 </html>

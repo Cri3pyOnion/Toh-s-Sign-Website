@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=10">
-  <link rel="stylesheet" href="pages.css?v=2">
+  <link rel="stylesheet" href="service.css?v=12">
+  <link rel="stylesheet" href="bento.css?v=2">
 </head>
 <body class="page-why">
   <a class="skip" href="#main">跳至内容</a>
@@ -50,32 +50,27 @@
   </header>
 
   <main id="main">
-    <section class="wy-hero" aria-labelledby="wy-title">
-      <div class="container"><h1 id="wy-title">我们对每位客户的承诺</h1><p class="lead">从评估到续期，流程透明、风险可控。</p></div>
-    </section>
-
-    <!-- Six promises, one scene each. -->
-    <div class="wy-body"><div class="container"><ol class="wy-list">
-        <li class="wy" data-service="engineering"><img src="assets/images/art-w-talk.svg" width="400" height="380" alt="" loading="lazy"><div><h2>首次咨询免费</h2><p>免费评估您的情况，在您决定之前，坦白告诉您是否符合资格。</p><a class="link-arrow" href="check-zh.html"><span>测试您需要哪种执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></li>
-        <li class="wy" data-service="business"><img src="assets/images/art-w-check.svg" width="400" height="380" alt="" loading="lazy"><div><h2>先评估，再提交</h2><p>提交前先评估审批通过率，确保申请从第一天起就符合规定。</p><a class="link-arrow" href="service-business-zh.html#before"><span>看看应先检查什么</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></li>
-        <li class="wy" data-service="entertainment"><img src="assets/images/art-w-one.svg" width="400" height="380" alt="" loading="lazy"><div><h2>一位顾问，全程负责</h2><p>同一位顾问从头到尾跟进您的案件，并通过 WhatsApp 随时汇报进度。</p><a class="link-arrow" href="team-zh.html"><span>认识我们的团队</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></li>
-        <li class="wy" data-service="advertisement"><img src="assets/images/art-w-docs.svg" width="400" height="380" alt="" loading="lazy"><div><h2>为您的执照量身准备文件</h2><p>每份申请均根据您的执照类别和行业专门准备。</p><a class="link-arrow" href="service-business-zh.html#docs"><span>查看文件清单</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></li>
-        <li class="wy" data-service="sand"><img src="assets/images/art-w-early.svg" width="400" height="380" alt="" loading="lazy"><div><h2>问题提早指出</h2><p>提交前指出潜在障碍，避免被拒和重新提交。</p><a class="link-arrow" href="service-business-zh.html#faq"><span>阅读常见问题</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></li>
-        <li class="wy" data-service="environment"><img src="assets/images/art-w-renew.svg" width="400" height="380" alt="" loading="lazy"><div><h2>续期我们帮您记着</h2><p>执照获批后，我们为您跟进续期日期与合规事项。</p><a class="link-arrow" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>请我们跟进您的续期</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></li>
-        </ol></div></div>
-
-    <!-- The path of a case; the line draws itself while scrolling. -->
-    <section class="wy-flow" aria-labelledby="wy-flow"><div class="container"><h2 id="wy-flow">从第一条信息到续期</h2><ol><li><span>免费咨询</span></li><li><span>评估获批机会</span></li><li><span>准备文件</span></li><li><span>提交并跟进</span></li><li><span>获批</span></li><li><span>续期提醒</span></li></ol></div></section>
-
-    <section class="pg-record" aria-label="我们的成绩"><div class="container"><dl class="figures">
+    <!-- One bento grid: the title, six promises, the path of a case, the numbers, the clients. -->
+    <div class="bento">
+      <section class="box b8 c-royal is-title" aria-labelledby="wy-title"><div class="box-in"><div><h1 id="wy-title">我们对每位客户的承诺</h1><p>从评估到续期，流程透明、风险可控。</p></div></div></section>
+      <section class="box c-amber is-ask"><div class="box-in"><img class="box-art" src="assets/images/art-other.svg" width="400" height="380" alt=""><div><h2>不确定需要哪种执照？</h2><a class="btn btn-ink" href="check-zh.html">做执照测试</a><a class="btn" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%BA%E6%88%91%E7%9A%84%E6%89%A7%E7%85%A7%E7%94%B3%E8%AF%B7%E5%81%9A%E4%B8%80%E6%AC%A1%E5%85%8D%E8%B4%B9%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%AF%84%E4%BC%B0%E3%80%82" rel="noopener" target="_blank">申请可行性评估</a></div></div></section>
+      <section class="box b4 c-blue"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-talk.svg" width="400" height="380" alt="" loading="lazy"><div><h2>首次咨询免费</h2><p>免费评估您的情况，在您决定之前，坦白告诉您是否符合资格。</p><a class="link-arrow" href="check-zh.html"><span>测试您需要哪种执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></div></section>
+      <section class="box b4 c-amber"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-check.svg" width="400" height="380" alt="" loading="lazy"><div><h2>先评估，再提交</h2><p>提交前先评估审批通过率，确保申请从第一天起就符合规定。</p><a class="link-arrow" href="service-business-zh.html#before"><span>看看应先检查什么</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></div></section>
+      <section class="box b4 c-royal"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-one.svg" width="400" height="380" alt="" loading="lazy"><div><h2>一位顾问，全程负责</h2><p>同一位顾问从头到尾跟进您的案件，并通过 WhatsApp 随时汇报进度。</p><a class="link-arrow" href="team-zh.html"><span>认识我们的团队</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></div></section>
+      <section class="box b7 c-sky"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-docs.svg" width="400" height="380" alt="" loading="lazy"><div><h2>为您的执照量身准备文件</h2><p>每份申请均根据您的执照类别和行业专门准备。</p><a class="link-arrow" href="service-business-zh.html#docs"><span>查看文件清单</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></div></section>
+      <section class="box b5 c-sand"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-early.svg" width="400" height="380" alt="" loading="lazy"><div><h2>问题提早指出</h2><p>提交前指出潜在障碍，避免被拒和重新提交。</p><a class="link-arrow" href="service-business-zh.html#faq"><span>阅读常见问题</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></div></section>
+      <section class="box b5 c-green"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-renew.svg" width="400" height="380" alt="" loading="lazy"><div><h2>续期我们帮您记着</h2><p>执照获批后，我们为您跟进续期日期与合规事项。</p><a class="link-arrow" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>请我们跟进您的续期</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></div></div></section>
+      <section class="box b7" aria-labelledby="wy-flow"><div class="box-in is-side"><h2 id="wy-flow">从第一条信息到续期</h2><ol class="flow"><li>免费咨询</li><li>评估获批机会</li><li>准备文件</li><li>提交并跟进</li><li>获批</li><li>续期提醒</li></ol></div></section>
+    </div>
+    <section class="record" aria-label="我们的成绩"><div class="container"><dl class="figures">
           <div class="figure"><dd class="num">28+</dd><dt>年执照咨询经验</dt></div>
           <div class="figure"><dd class="num">317,388+</dd><dt>成功获批案例</dt></div>
           <div class="figure"><dd class="num">200+</dd><dt>合作品牌</dt></div>
           <div class="figure"><dd class="num">89%</dd><dt>批准率</dt></div>
         </dl></div></section>
-
-    <section class="pg-clients" aria-labelledby="wy-clients"><div class="container"><h2 id="wy-clients">部分客户</h2><p class="lead">超过200个零售、餐饮、金融及制造业品牌，信赖我们办理执照。</p>
-      <ul class="cloud">
+    <div class="bento">
+      <section class="box b12 is-clients" aria-labelledby="wy-clients"><div class="box-in"><div><h2 id="wy-clients">部分客户</h2><p>超过200个零售、餐饮、金融及制造业品牌，信赖我们办理执照。</p></div>
+        <ul class="cloud">
           <li><img src="assets/clients/dior.jpg" width="382" height="108" alt="Dior" loading="lazy"></li>
           <li><img src="assets/clients/muji.jpg" width="362" height="243" alt="Muji 无印良品" loading="lazy"></li>
           <li><img src="assets/clients/zus-coffee.jpg" width="207" height="332" alt="ZUS Coffee" loading="lazy"></li>
@@ -89,8 +84,7 @@
           <li><img src="assets/clients/hm.jpg" width="385" height="255" alt="H&amp;M" loading="lazy"></li>
           <li><img src="assets/clients/haidilao.jpg" width="346" height="336" alt="海底捞火锅 Haidilao" loading="lazy"></li>
         </ul></div></section>
-
-    <section class="pg-end"><div class="container"><p>不确定需要哪种执照？</p><a class="btn btn-ink" href="check-zh.html">做执照测试</a><a class="btn" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%BA%E6%88%91%E7%9A%84%E6%89%A7%E7%85%A7%E7%94%B3%E8%AF%B7%E5%81%9A%E4%B8%80%E6%AC%A1%E5%85%8D%E8%B4%B9%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%AF%84%E4%BC%B0%E3%80%82" rel="noopener" target="_blank">申请可行性评估</a></div></section>
+    </div>
   </main>
 
   <footer class="foot">

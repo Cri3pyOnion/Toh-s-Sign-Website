@@ -523,8 +523,9 @@ def build(i, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=10">
+  <link rel="stylesheet" href="service.css?v=12">
   <link rel="stylesheet" href="guide.css?v=7">
+  <link rel="stylesheet" href="bento.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>

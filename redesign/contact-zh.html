@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=10">
-  <link rel="stylesheet" href="pages.css?v=2">
+  <link rel="stylesheet" href="service.css?v=12">
+  <link rel="stylesheet" href="bento.css?v=2">
 </head>
 <body class="page-contact">
   <a class="skip" href="#main">跳至内容</a>
@@ -50,53 +50,39 @@
   </header>
 
   <main id="main">
-    <section class="ct-hero" aria-labelledby="ct-title">
-      <div class="container">
-        <h1 id="ct-title">联系我们</h1>
-        <p class="lead">首次咨询免费。</p>
-        <a class="ct-number" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>WhatsApp</span><b class="num">016-439 7178</b></a>
-        <p class="ct-now" hidden data-open="营业中" data-closed="现已休息" data-tz="马来西亚时间"></p>
+    <div class="bento">
+      <!-- The chat asks one question at a time and writes the WhatsApp message (contact.js). -->
+      <section class="box b8 c-royal is-chat" aria-labelledby="ct-title"><div class="box-in">
+        <div><h1 id="ct-title">告诉我们您的需求</h1><p>回答三个简单问题，WhatsApp 信息就会自动写好。您在 WhatsApp 按下发送之前，不会发出任何内容。</p></div>
+        <form class="chat">
+          <div class="turn" role="radiogroup" aria-labelledby="q0"><p class="bubble" id="q0">您好！首次咨询免费。您需要什么帮助？</p><div class="turn-pick"><label class="ct-pill"><input type="radio" name="topic" value="营业执照或工厂许可证"><span>营业执照或工厂许可证</span></label><label class="ct-pill"><input type="radio" name="topic" value="娱乐或酒类执照"><span>娱乐或酒类执照</span></label><label class="ct-pill"><input type="radio" name="topic" value="招牌或广告"><span>招牌或广告</span></label><label class="ct-pill"><input type="radio" name="topic" value="图纸与建筑图审批"><span>图纸与建筑图审批</span></label><label class="ct-pill"><input type="radio" name="topic" value="MIDA、MITI、DOSH 或 DOE"><span>MIDA、MITI、DOSH 或 DOE</span></label><label class="ct-pill"><input type="radio" name="topic" value="还不确定"><span>还不确定</span></label><button class="turn-edit" type="button">更改</button></div></div>
+          <div class="turn" role="radiogroup" hidden aria-labelledby="q1"><p class="bubble" id="q1">地点在哪里？</p><div class="turn-pick"><label class="ct-pill"><input type="radio" name="place" value="吉隆坡"><span>吉隆坡</span></label><label class="ct-pill"><input type="radio" name="place" value="雪兰莪"><span>雪兰莪</span></label><label class="ct-pill"><input type="radio" name="place" value="其他州属"><span>其他州属</span></label><button class="turn-edit" type="button">更改</button></div></div>
+          <div class="turn" role="radiogroup" hidden aria-labelledby="q2"><p class="bubble" id="q2">您目前在哪个阶段？</p><div class="turn-pick"><label class="ct-pill"><input type="radio" name="stage" value="还在计划"><span>还在计划</span></label><label class="ct-pill"><input type="radio" name="stage" value="准备申请"><span>准备申请</span></label><label class="ct-pill"><input type="radio" name="stage" value="已经营业"><span>已经营业</span></label><label class="ct-pill"><input type="radio" name="stage" value="被拒或收到通知"><span>被拒或收到通知</span></label><label class="ct-pill"><input type="radio" name="stage" value="续期"><span>续期</span></label><button class="turn-edit" type="button">更改</button></div></div>
+          <div class="turn" hidden><label class="bubble" for="ct-more">还有什么想告诉我们的吗？可以留空。</label><textarea id="ct-more" name="more" rows="2" maxlength="400" placeholder="例如：蕉赖的咖啡馆，三月开业"></textarea></div>
+          <div class="composer"><p class="visually-hidden">您的信息</p><p class="ct-preview" data-parts="您好 Toh’s Sign，我想预约免费咨询。|咨询：|地点：|阶段：|详情：">您好 Toh’s Sign，我想预约免费咨询。</p><a class="btn btn-primary ct-go" href="https://wa.me/60164397178" rel="noopener" target="_blank">在 WhatsApp 打开</a></div>
+        </form></div></section>
+      <div class="ct-side">
+        <div class="box is-way ct-now" data-open="营业中" data-closed="现已休息"><div class="box-in"><span class="num"><i class="ct-dot"></i><span class="ct-time">星期一至星期五</span> <span class="ct-tz" hidden>马来西亚时间</span></span><b class="ct-state">上午 8:30 至下午 6:00</b></div></div>
+        <a class="box c-amber is-way is-wa" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><div class="box-in"><span>WhatsApp</span><b class="num">016-439 7178</b><div class="ct-qr"><img src="assets/images/qr-whatsapp.svg" width="116" height="116" alt=""><p>正在使用电脑？用手机扫描此码。</p></div></div><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+        <a class="box c-field is-way" href="tel:+60391082871"><div class="box-in"><span>致电</span><b class="num">03-9108 2871</b></div><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+        <a class="box c-sky is-way" href="mailto:info@tohssign.my"><div class="box-in"><span>电子邮件</span><b>info@tohssign.my</b></div><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
       </div>
-    </section>
-
-    <div class="ct-ways"><div class="container">
-      <a class="ct-way" href="tel:+60391082871"><span>致电</span><b class="num">03-9108 2871</b><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-      <a class="ct-way" href="mailto:info@tohssign.my"><span>电子邮件</span><b>info@tohssign.my</b><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-    </div></div>
-
-    <!-- Message builder: composes the WhatsApp text from the choices (contact.js). -->
-    <section class="ct-build" aria-labelledby="ct-build" hidden>
-      <div class="container">
-        <form>
-          <h2 id="ct-build">开始您的信息</h2><p class="ct-lead">选择符合的项目，我们会打开 WhatsApp 并备好信息。您在 WhatsApp 按下发送之前，不会发出任何内容。</p>
-          <fieldset><legend>您想咨询什么？</legend><div><label class="ct-pill"><input type="radio" name="topic" value="营业执照或工厂许可证"><span>营业执照或工厂许可证</span></label><label class="ct-pill"><input type="radio" name="topic" value="娱乐或酒类执照"><span>娱乐或酒类执照</span></label><label class="ct-pill"><input type="radio" name="topic" value="招牌或广告"><span>招牌或广告</span></label><label class="ct-pill"><input type="radio" name="topic" value="图纸与建筑图审批"><span>图纸与建筑图审批</span></label><label class="ct-pill"><input type="radio" name="topic" value="MIDA、MITI、DOSH 或 DOE"><span>MIDA、MITI、DOSH 或 DOE</span></label><label class="ct-pill"><input type="radio" name="topic" value="还不确定"><span>还不确定</span></label></div></fieldset>
-          <fieldset><legend>地点在哪里？</legend><div><label class="ct-pill"><input type="radio" name="place" value="吉隆坡"><span>吉隆坡</span></label><label class="ct-pill"><input type="radio" name="place" value="雪兰莪"><span>雪兰莪</span></label><label class="ct-pill"><input type="radio" name="place" value="其他州属"><span>其他州属</span></label></div></fieldset>
-          <fieldset><legend>您目前在哪个阶段？</legend><div><label class="ct-pill"><input type="radio" name="stage" value="还在计划"><span>还在计划</span></label><label class="ct-pill"><input type="radio" name="stage" value="准备申请"><span>准备申请</span></label><label class="ct-pill"><input type="radio" name="stage" value="已经营业"><span>已经营业</span></label><label class="ct-pill"><input type="radio" name="stage" value="被拒或收到通知"><span>被拒或收到通知</span></label><label class="ct-pill"><input type="radio" name="stage" value="续期"><span>续期</span></label></div></fieldset>
-          <label class="ct-more"><span>还有其他资料吗？（选填）</span><textarea name="more" rows="3" maxlength="400" placeholder="例如：蕉赖的咖啡馆，三月开业"></textarea></label>
-        </form>
-        <div class="phone">
-          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
-          <div class="phone-chat"><p class="visually-hidden">您的信息</p><p class="ct-preview" data-parts="您好 Toh’s Sign，我想预约免费咨询。|咨询：|地点：|阶段：|详情："></p><a class="btn btn-primary ct-go" href="https://wa.me/60164397178" rel="noopener" target="_blank">在 WhatsApp 打开</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ct-office" aria-labelledby="ct-office">
-      <div class="container">
-        <a class="ct-map" href="https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur" rel="noopener" target="_blank" aria-label="在 Google 地图打开"><img src="assets/images/art-w-map.svg" width="400" height="380" alt="" loading="lazy"></a>
-        <div><h2 id="ct-office">到访办公室</h2><address lang="en">
+      <section class="box b7 is-ready" aria-labelledby="ct-ready"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-docs.svg" width="400" height="380" alt="" loading="lazy"><div><h2 id="ct-ready">方便的话，请先准备</h2>
+        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>SSM 注册资料</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>营业场所地址</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>平面图或几张照片</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您收到的任何信函或通知</span></li></ul><p>没有这些也可以联系我们。完整清单请看：</p><div class="ready-links"><a class="btn" href="service-business-zh.html#docs">营业执照</a><a class="btn" href="service-entertainment-zh.html#docs">娱乐执照</a><a class="btn" href="service-advertisement-zh.html#docs">广告执照</a><a class="btn" href="service-engineering-zh.html#docs">工程图纸</a></div></div></div></section>
+      <section class="box b5 c-navy is-week" aria-labelledby="ct-hours"><div class="box-in"><h2 id="ct-hours">营业时间</h2>
+        <ol class="week" aria-hidden="true"><li><i></i><span>一</span></li><li><i></i><span>二</span></li><li><i></i><span>三</span></li><li><i></i><span>四</span></li><li><i></i><span>五</span></li><li><i></i><span>六</span></li><li><i></i><span>日</span></li></ol><dl class="hours" aria-label="营业时间">
+                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
+                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
+              </dl></div></section>
+      <a class="box b8 is-map" href="https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur" rel="noopener" target="_blank"><img src="assets/images/art-w-map.svg" width="400" height="380" alt="" loading="lazy"><span>在 Google 地图打开</span></a>
+      <section class="box c-sand is-office" aria-labelledby="ct-office"><div class="box-in"><h2 id="ct-office">到访办公室</h2><address lang="en">
                 B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
                 Centre Point Medan, Jln 3/144a,<br>
                 Taman Connaught, 56000 Cheras,<br>
                 Kuala Lumpur
-              </address><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur" rel="noopener" target="_blank">在 Google 地图打开</a><h3>营业时间</h3><dl class="hours" aria-label="营业时间">
-                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
-                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
-              </dl></div>
-      </div>
-    </section>
-
-    <section class="pg-end"><div class="container"><p>不确定需要哪种执照？</p><a class="btn btn-ink" href="check-zh.html">做执照测试</a></div></section>
+              </address></div></section>
+      <section class="box b12 c-amber is-ask"><div class="box-in"><h2>不确定需要哪种执照？</h2><a class="btn btn-ink" href="check-zh.html">做执照测试</a></div></section>
+    </div>
   </main>
 
   <footer class="foot">
@@ -130,6 +116,6 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="contact.js?v=1" defer></script>
+  <script src="contact.js?v=3" defer></script>
 </body>
 </html>

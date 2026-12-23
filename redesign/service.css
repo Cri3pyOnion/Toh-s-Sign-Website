@@ -49,12 +49,12 @@ main[data-service] h2 { max-width: 16ch; font-size: clamp(2.25rem, 4.8vw, 4.5rem
   .sheets:is(:has(> :nth-child(6):last-child), :has(> :nth-child(9):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheets:has(> :nth-child(9):last-child) li { min-height: 15.5rem; }
 }
-.sheets li { --tilt: -2deg; position: relative; display: flex; flex-direction: column; min-height: clamp(17rem, 25vw, 23rem); padding: 44px 36px 36px; background: linear-gradient(160deg, #fffdf6, #f1ecdf); box-shadow: 0 34px 50px -36px oklch(20% 0.05 264 / 0.7), 0 2px 6px oklch(20% 0.05 264 / 0.08); rotate: var(--tilt); transition: rotate 600ms var(--ease-out), translate 600ms var(--ease-out); }
+.sheets li { container-type: inline-size; --tilt: -2deg; position: relative; display: flex; flex-direction: column; min-height: clamp(17rem, 25vw, 23rem); padding: 44px 36px 36px; background: linear-gradient(160deg, #fffdf6, #f1ecdf); box-shadow: 0 34px 50px -36px oklch(20% 0.05 264 / 0.7), 0 2px 6px oklch(20% 0.05 264 / 0.08); rotate: var(--tilt); transition: rotate 600ms var(--ease-out), translate 600ms var(--ease-out); }
 .sheets li:nth-child(even) { --tilt: 1.8deg; translate: 0 18px; } .sheets li:nth-child(3n) { --tilt: 1deg; }
 .sheets li:hover { rotate: 0deg; translate: 0 -8px; z-index: 1; }
 .sheets li::before { content: ""; position: absolute; inset: 14px; border: 2px solid var(--color-accent); outline: 1px solid oklch(34.5% 0.128 258 / 0.35); outline-offset: -8px; pointer-events: none; }
 .sheets li::after { content: ""; position: absolute; right: 28px; bottom: 26px; width: 78px; height: 78px; background: url("assets/images/seal.svg") center / contain no-repeat; filter: drop-shadow(0 6px 6px oklch(30% 0.06 60 / 0.3)); }
-.svc-term { font-size: clamp(1.375rem, 1.7vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; color: var(--color-field); }
+.svc-term { font-size: clamp(1.1875rem, 11cqi, 1.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; color: var(--color-field); }
 .svc-desc { margin-top: 10px; padding-bottom: 84px; color: var(--color-ink-2); line-height: 1.45; }
 
 /* ---------- Is this your situation? ---------- */
@@ -184,9 +184,9 @@ main[data-service] h2 { max-width: 16ch; font-size: clamp(2.25rem, 4.8vw, 4.5rem
 .tiles.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tiles.is-3 .tile-name { max-width: 20ch; }
 .tile-agency { display: block; margin-bottom: 6px; font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--s-soft); }
-.tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 100%; min-height: clamp(18rem, 26vw, 24rem); padding: 26px; border-radius: 34px; overflow: clip; background: var(--s); color: var(--s-ink); text-decoration: none; }
+.tile { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 100%; min-height: clamp(18rem, 26vw, 24rem); padding: 26px; border-radius: 34px; overflow: clip; background: var(--s); color: var(--s-ink); text-decoration: none; }
 .tile img { width: 100%; height: auto; transition: transform 800ms var(--ease-out); } .tile:hover img { transform: scale(1.07) rotate(-2deg); }
-.tile-name { max-width: 12ch; margin-right: 30px; font-size: clamp(1.25rem, 1.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+.tile-name { max-width: 12ch; margin-right: 30px; font-size: clamp(0.875rem, 8.6cqi, 1.625rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
 .tile .ico { position: absolute; right: 24px; bottom: 26px; width: 24px; height: 24px; transition: transform 500ms var(--ease-out); } .tile:hover .ico { transform: translateX(5px); }
 
 /* ---------- Common questions ---------- */
@@ -235,7 +235,7 @@ main[data-service]:lang(zh) h2 { letter-spacing: 0; line-height: 1.2; }
   .sheet-big { margin-inline: -4px; padding: 52px 38px 128px; }
   .ticket { padding: 26px 22px 28px 50px; }
   .sv-docs .gd-doc { padding: 16px 18px; }
-  .tile { min-height: 0; padding: 18px; border-radius: 26px; } .tile .ico { display: none; }
+  .tile { min-height: 0; padding: 18px; border-radius: 26px; } .tile .ico { display: none; } .tile-name { margin-right: 0; }
   .svc-cta-row { align-items: flex-start; }
 }
 
