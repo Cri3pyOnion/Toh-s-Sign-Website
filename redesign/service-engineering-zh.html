@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -51,7 +51,7 @@
   <main id="main" data-service="engineering">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="op-text on-navy">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">工程与建筑制图服务</span></nav>
         <h1 id="svc-title">申请图纸与图则，由我们准备并提交</h1>
         <p class="lead">从装修、夹层到招牌和 LED 屏幕的结构图，我们准备图则并处理市政局的提交，让您的场所和招牌保持合规。</p>
@@ -60,7 +60,8 @@
           <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
-      <div class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt=""></div>
+      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+      <div class="plate plate3d"><img src="assets/images/art-engineering.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="工程与建筑制图服务" data-look="engineering" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
     </section>
 
     <!-- The licenses, each as a sealed certificate. -->
@@ -96,7 +97,7 @@
         <div><p class="deal-who">您</p><p class="deal-msg">告诉我们您的想法、目前的格局和场所资料。</p></div>
         <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"></span></div>
       </div>
-      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="deal-we on-navy">
         <p class="deal-who">我们</p><ol><li><span>准备所需图纸（市政局要求时由合格专业人士签署认可）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>提交图纸</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>跟进意见和修改</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>把批准衔接到您的执照申请</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
@@ -139,7 +140,7 @@
         <div class="sv-steps-side">
           <h2 id="h-steps">申请流程</h2>
           <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">确认是否需要批准</p><p class="sv-step-text">兴建、更改建筑物或改变用途，都必须先取得市政局的书面批准。</p></li><li class="sv-step"><p class="sv-step-title">委任合格人士</p><p class="sv-step-text">图纸必须由专业建筑师、专业工程师或注册建筑绘图员呈交。</p></li><li class="sv-step"><p class="sv-step-title">准备图纸</p><p class="sv-step-text">您提供产权、租约及公司文件；图纸与计算书由合格人士绘制并认证，双方签署。</p></li><li class="sv-step"><p class="sv-step-title">呈交市政局</p><p class="sv-step-text">图纸呈交地方政府，并按需要呈交其他部门。DBKL 通过 OSC 3 Plus 系统接受网上申请。</p></li><li class="sv-step"><p class="sv-step-title">回应市政局意见</p><p class="sv-step-text">如市政局要求修改，须在指定期限内修改图纸并重新呈交。</p></li><li class="sv-step"><p class="sv-step-title">依规定开工</p><p class="sv-step-text">获批后 12 个月内必须开工，开工前四天书面通知市政局，并按获批图纸施工。</p></li><li class="sv-step"><p class="sv-step-title">完工与认证</p><p class="sv-step-text">工程符合获批图纸并且安全后，由建筑师或工程师签发 CCC。取得 CCC 前请勿使用。</p></li></ol>
       </div>
@@ -229,6 +230,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

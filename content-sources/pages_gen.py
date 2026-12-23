@@ -106,10 +106,11 @@ for z, t in T.items():
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
         if name == "contact":  # the one subpage that keeps the box layout
-            h = h.replace('  <link rel="stylesheet" href="folio.css?v=1">', '  <link rel="stylesheet" href="service.css?v=12">\n  <link rel="stylesheet" href="bento.css?v=2">')
+            assert '  <link rel="stylesheet" href="folio.css?v=2">' in h
+            h = h.replace('  <link rel="stylesheet" href="folio.css?v=2">', '  <link rel="stylesheet" href="service.css?v=12">\n  <link rel="stylesheet" href="bento.css?v=2">')
         h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
-        drop = {"contact": "guide|folio", "privacy": "folio"}.get(name, "guide")  # guide.js marks the contents list, folio.js moves the rest
+        drop = {"contact": "guide|folio|cert", "privacy": "folio|cert", "why": "guide"}.get(name, "guide|cert")  # cert.js is the 3D licence; guide.js marks the contents list, folio.js moves the rest
         f = re.sub(rf'  <script src="(?:{drop})\.js[^\n]*\n', "", f)
         if name in ("careers", "privacy"):  # these two also carry the office address
             f = f.replace('          <p class="foot-contact">', "          " + FOOT_ADDRESS + '\n          <p class="foot-contact">')
@@ -131,12 +132,11 @@ for z, t in T.items():
         scenes += f'''
         <section class="promise"><div class="plate" data-service="{look}"><img src="assets/images/art-w-{art}.svg" width="400" height="380" alt="" loading="lazy"></div><div class="promise-text"><h2>{dt}</h2><p>{dd}</p>{link}</div></section>'''
     flow = "".join(f"<li>{x}</li>" for x in t["flow"])
-    ROS = '<i class="rosette" aria-hidden="true"></i>'
     page("why", t["why_desc"], f'''  <main id="main">
-    <section class="wy-open on-navy" aria-labelledby="wy-title">{ROS}
+    <section class="wy-open on-navy" aria-labelledby="wy-title">
       <div class="container"><div><h1 id="wy-title">{one(r'id="why-title">(.*?)</h2>', why)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', why)}</p>
         <div class="svc-actions"><a class="btn btn-primary" {ask} rel="noopener" target="_blank">{ask_txt}</a></div></div>
-        <img src="assets/images/licence-still-{'zh' if z else 'en'}.webp" width="1000" height="1000" alt=""></div>
+        <div class="plate3d wy-cert"><img src="assets/images/licence-still-{'zh' if z else 'en'}.webp" width="1000" height="1000" alt=""><canvas class="cert-canvas" aria-hidden="true" data-title="{'执照' if z else 'License'}" data-seal="{'批准' if z else 'APPROVED'}" data-head="#wy-title" data-list=".promise h2"></canvas></div></div>
     </section>
     <!-- Six promises: one tall picture that changes as they pass (folio.js). -->
     <div class="swap"><div class="swap-stage" aria-hidden="true"></div><div>{scenes}
@@ -169,11 +169,11 @@ for z, t in T.items():
     ceo = one(r'<p class="person-role">(.*?)</p>', ppl)
     page("about", t["about_desc"], f'''  <main id="main">
     <section class="op op-short about-op" aria-labelledby="ab-title">
-      <div class="op-text on-navy">{ROS}<h1 id="ab-title">{one(r'id="about-title">(.*?)</h2>', ab)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', ab)}</p></div>
+      <div class="op-text on-navy"><h1 id="ab-title">{one(r'id="about-title">(.*?)</h2>', ab)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', ab)}</p></div>
       <figure class="op-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"><figcaption>CK Toh · {ceo}</figcaption></figure>
     </section>
     <section class="story" aria-label="1997"><div class="container"><p class="story-since">{t['since']}</p><p class="story-year num">1997</p><div class="story-text"><p>{paras[1]}</p><p>{paras[0].replace("其子公司", "我们的子公司")}</p></div></div></section>
-    <section class="creed on-navy">{ROS}<div class="container"><dl>{fact_html}</dl></div></section>
+    <section class="creed on-navy"><div class="container"><dl>{fact_html}</dl></div></section>
     <section class="firms" aria-labelledby="h-firms"><div class="container"><h2 id="h-firms">{m['two']}</h2><div class="firms-row">{firms}
       </div></div></section>
     <section class="crew" aria-labelledby="ab-team"><div class="container crew-head"><h2 id="ab-team">{one(r'id="team-title">(.*?)</h2>', team)}</h2><div class="cta-row"><a class="btn btn-ink" href="team{z}.html">{t['meet']}</a><a class="btn" href="careers{z}.html">{t['join']}</a></div></div>

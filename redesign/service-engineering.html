@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +51,7 @@
   <main id="main" data-service="engineering">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="op-text on-navy">
         <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Engineering and architectural drawings</span></nav>
         <h1 id="svc-title">Submission Drawings & Plans, Prepared and Submitted For You</h1>
         <p class="lead">From renovations and mezzanine floors to structural drawings for signboards and LED screens, we prepare the plans and handle the council submission so your premise and signage stay compliant.</p>
@@ -60,7 +60,8 @@
           <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
-      <div class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt=""></div>
+      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+      <div class="plate plate3d"><img src="assets/images/art-engineering.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="APPROVED" data-name="Engineering and architectural drawings" data-look="engineering" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
     </section>
 
     <!-- The licenses, each as a sealed certificate. -->
@@ -96,7 +97,7 @@
         <div><p class="deal-who">You</p><p class="deal-msg">Share your idea, the current layout and premise details.</p></div>
         <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"></span></div>
       </div>
-      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="deal-we on-navy">
         <p class="deal-who">We</p><ol><li><span>Prepare the drawings, endorsed by qualified professionals where the council requires it</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Submit them</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Follow up on comments and amendments</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Connect the approval to your license application</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
@@ -139,7 +140,7 @@
         <div class="sv-steps-side">
           <h2 id="h-steps">How the process works</h2>
           <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
-          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Check whether approval is needed</p><p class="sv-step-text">Building, altering or changing the use of a premise needs the council’s written permission first.</p></li><li class="sv-step"><p class="sv-step-title">Appoint a qualified person</p><p class="sv-step-text">Plans must be submitted by a professional architect, a professional engineer or a registered building draughtsman.</p></li><li class="sv-step"><p class="sv-step-title">Prepare the drawings</p><p class="sv-step-text">You supply the ownership, tenancy and company papers. The plans and calculations are drawn up and certified, and both of you sign them.</p></li><li class="sv-step"><p class="sv-step-title">Submit to the council</p><p class="sv-step-text">The plans go to the local council, and to other agencies where needed. DBKL takes applications online through OSC 3 Plus.</p></li><li class="sv-step"><p class="sv-step-title">Answer the council’s comments</p><p class="sv-step-text">If the council asks for changes, the plans are amended and resubmitted within the period it sets.</p></li><li class="sv-step"><p class="sv-step-title">Start work properly</p><p class="sv-step-text">Work must start within 12 months of approval, after four days’ written notice to the council, and must follow the approved plans.</p></li><li class="sv-step"><p class="sv-step-title">Finish and certify</p><p class="sv-step-text">Once the building matches the approved plans and is safe, your architect or engineer issues the CCC. Don’t occupy it before then.</p></li></ol>
       </div>
@@ -229,6 +230,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

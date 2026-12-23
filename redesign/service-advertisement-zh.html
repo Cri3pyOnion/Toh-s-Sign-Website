@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -51,7 +51,7 @@
   <main id="main" data-service="advertisement">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="op-text on-navy">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">广告与户外广告许可证</span></nav>
         <h1 id="svc-title">招牌与户外广告执照，交给我们办理</h1>
         <p class="lead">从店面招牌到 LED 屏幕、广告牌、横幅和封路，我们向市政局申请执照，让您的招牌和活动顺利进行。</p>
@@ -60,7 +60,8 @@
           <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
-      <div class="plate"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt=""></div>
+      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+      <div class="plate plate3d"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="广告与户外广告许可证" data-look="advertisement" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
     </section>
 
     <!-- The licenses, each as a sealed certificate. -->
@@ -97,7 +98,7 @@
         <div><p class="deal-who">您</p><p class="deal-msg">把招牌设计、场所照片和位置发给我们。</p></div>
         <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"></span></div>
       </div>
-      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="deal-we on-navy">
         <p class="deal-who">我们</p><ol><li><span>按市政局的要求检查设计</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>建议修改</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>按需安排图纸</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>提交并跟进</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>处理更新</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
@@ -140,7 +141,7 @@
         <div class="sv-steps-side">
           <h2 id="h-steps">申请流程</h2>
           <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">检查文字</p><p class="sv-step-text">国文（马来文）在大小、颜色及位置上必须最显眼。已注册的商标及公司名称可保持原样。</p></li><li class="sv-step"><p class="sv-step-title">取得 DBP 审核</p><p class="sv-step-text">设计图通过网上提交给 DBP。DBP 只审核语文。</p></li><li class="sv-step"><p class="sv-step-title">准备文件</p><p class="sv-step-text">广告牌及 LED 屏幕另须工程师认证的结构图。</p></li><li class="sv-step"><p class="sv-step-title">向市政局申请</p><p class="sv-step-text">吉隆坡及八打灵再也通过 eLesen 系统网上申请。</p></li><li class="sv-step"><p class="sv-step-title">缴费并领取执照</p><p class="sv-step-text">获批后，先缴付费用及押金（如有），才发出执照。</p></li><li class="sv-step"><p class="sv-step-title">准时更新</p><p class="sv-step-text">我们会记录您的更新日期并提醒您。</p></li></ol>
       </div>
@@ -231,6 +232,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -51,7 +51,7 @@
   <main id="main" data-service="compliance">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="op-text on-navy">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">监管与行业合规</span></nav>
         <h1 id="svc-title">监管审批与认证，交给我们办理</h1>
         <p class="lead">公司注册、部门审批、进出口准证、商标及行业认证。我们与各部门打交道，让您专心经营生意。</p>
@@ -60,7 +60,8 @@
           <a class="link-arrow" href="#faq"><span>查看常见问题</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
-      <div class="plate"><img src="assets/images/art-other.svg" width="400" height="380" alt=""></div>
+      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+      <div class="plate plate3d"><img src="assets/images/art-other.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="监管与行业合规" data-look="other" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
     </section>
 
     <!-- The licenses, each as a sealed certificate. -->
@@ -103,7 +104,7 @@
         <div><p class="deal-who">您</p><p class="deal-msg">告诉我们您的产品、业务活动和目标。</p></div>
         <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"></span></div>
       </div>
-      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="deal-we on-navy">
         <p class="deal-who">我们</p><ol><li><span>确定涉及哪些部门</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>准备申请</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>提交并跟进</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>跟踪更新日期</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
@@ -191,6 +192,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

@@ -482,7 +482,7 @@ def build(i, lang):
         <div class="sv-steps-side">
           <h2 id="h-steps">{u['s_steps']}</h2>
           <p class="sv-note">{u['steps_lead']}</p>
-          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list">{steps.replace('gd-step', 'sv-step')}</ol>
       </div>
@@ -525,7 +525,7 @@ def build(i, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -552,7 +552,7 @@ def build(i, lang):
   <main id="main" data-service="{slug}">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="op-text on-navy">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
         <h1 id="svc-title">{d['h1']}</h1>
         <p class="lead">{d['sub']}</p>
@@ -561,7 +561,8 @@ def build(i, lang):
           {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if det else f'<a class="link-arrow" href="#faq"><span>{u["faq_link"]}</span>{ARROW}</a>'}
         </div>
       </div>
-      <div class="plate"><img src="assets/images/art-{'other' if slug == 'compliance' else slug}.svg" width="400" height="380" alt=""></div>
+      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+      <div class="plate plate3d"><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="{'APPROVED' if lang == 'en' else '批准'}" data-name="{d['nav']}" data-look="{ART[i]}" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
     </section>
 
     <!-- The licenses, each as a sealed certificate. -->
@@ -590,7 +591,7 @@ def build(i, lang):
         <div><p class="deal-who">{u['you']}</p><p class="deal-msg">{d['you']}</p></div>
         <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt="" loading="lazy"></span></div>
       </div>
-      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="deal-we on-navy">
         <p class="deal-who">{u['we']}</p><ol>{tasks}</ol>
       </div>
     </section>
@@ -665,6 +666,7 @@ def build(i, lang):
   </footer>
 
   <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

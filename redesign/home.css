@@ -9,13 +9,14 @@
 }
 
 /* ---------- The stage ---------- */
-.home .stage { --bg: oklch(17% 0.075 262); position: relative; color: var(--color-ink); background: var(--bg); transition: background-color 900ms var(--ease-out), color 500ms; }
+.home .stage { --bg: oklch(17% 0.075 262); position: relative; color: var(--color-ink); background: var(--bg); }
+/* The colour change is one screen-sized layer behind the text; text switches at once. (Fading every heading and link by itself made scrolling stutter.) */
+.home .stage::before { content: ""; position: sticky; top: 0; display: block; height: 100svh; margin-bottom: -100svh; background: var(--bg); transition: background-color 500ms var(--ease-out); }
 .home .stage[data-scene="business"] { --bg: #ffbd59; }
 .home .stage[data-scene="entertainment"] { --bg: oklch(38% 0.2 265); }
 .home .stage[data-scene="advertisement"] { --bg: #bfdcfb; }
 .home .stage[data-scene="engineering"] { --bg: #f3f0e6; }
 .home .stage[data-scene="other"] { --bg: oklch(27% 0.11 260); }
-.home .stage :is(h1, h2, h3, p, a, span) { transition: color 500ms, background-color 300ms, border-color 300ms; }
 .home .hero, .home #services { background: none; position: relative; isolation: auto; overflow: visible; color: inherit; }
 .home .hero { display: grid; align-items: center; min-height: 100svh; padding-block: calc(var(--nav-h) + 40px) 48px; }
 .home .hero-main, .home #services .sec-head, .home .license { position: relative; z-index: 1; }
@@ -23,7 +24,6 @@
 .home .hero-lead { max-width: 32ch; }
 .sheet3d { position: absolute; inset: 0 0 0 44%; pointer-events: none; }
 .cert-pin { position: sticky; top: 0; height: 100svh; }
-.cert-pin > .rosette { z-index: 0; width: min(66vw, 118svh); left: 50%; top: 50%; translate: -50% -50%; opacity: 0.12; transition: background-color 900ms var(--ease-out); }
 .cert-canvas { position: relative; }
 
 .home #services { padding: 0; }
@@ -77,7 +77,7 @@
 .home #why .btn { background: var(--color-ink); border-color: var(--color-ink); color: #fff; } .home #why .btn:hover { background: var(--color-field); }
 
 /* ---------- The firm: engraved on navy ---------- */
-.home #about { isolation: isolate; overflow: clip; } .home #about > .rosette { width: 76vw; right: -26vw; top: -12vw; opacity: 0.14; }
+.home #about { isolation: isolate; overflow: clip; }
 .home #about .sec-head { grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); } .home #about .sec-head .lead { max-width: 25em; font-size: clamp(1.625rem, 3.3vw, 3.25rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.16; color: #fff; } .home #about h2 { font-size: clamp(1.25rem, 2vw, 2rem); letter-spacing: -0.025em; color: var(--color-accent); }
 .home .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(48px, 6vw, 104px); } .home .about-text { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(32px, 6vw, 112px); } .home .about-text p { max-width: none; margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--color-ink-2); }
 .home .about-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); margin: 0; } .home .about-facts > div:nth-child(n) { padding: 22px 0 0; border: 0; border-top: 1px solid #c9974a; } .home .about-facts dt { font-size: clamp(1.25rem, 1.8vw, 1.75rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; color: #fff; } .home .about-facts dd { margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--color-ink-2); }
@@ -90,7 +90,7 @@
 
 /* ---------- Contact: the amber ending, printed like a plate ---------- */
 .home #contact { --color-ink-2: oklch(28% 0.055 262); --color-muted: oklch(30% 0.055 262); --color-focus: oklch(20.7% 0.054 264); --hair: oklch(20.7% 0.054 264 / 0.42); isolation: isolate; overflow: clip; background: #ffbd59; color: var(--color-ink); padding-block: clamp(96px, 11vw, 192px); }
-.home #contact > .rosette { width: min(110vw, 100rem); left: 50%; top: 50%; translate: -50% -50%; opacity: 0.1; } .home #contact::after { content: ""; position: absolute; inset: clamp(12px, 1.4vw, 24px); border: 1px solid currentColor; opacity: 0.35; pointer-events: none; }
+ .home #contact::after { content: ""; position: absolute; inset: clamp(12px, 1.4vw, 24px); border: 1px solid currentColor; opacity: 0.35; pointer-events: none; }
 .home .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 4vw, 64px); } .home .contact-info { container-type: inline-size; }
 .home .contact-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); border: 0; } .home .contact-lines li { border: 0; border-top: 1px solid var(--hair); }
 .home .contact-lines li:first-child { grid-column: 1 / -1; padding-bottom: clamp(24px, 3vw, 48px); border: 0; }
@@ -106,7 +106,6 @@
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .home .stage { view-timeline: --stage block; } .cert-pin > .rosette { animation: spin linear both; animation-timeline: --stage; } @keyframes spin { to { rotate: 200deg; } }
     .award-cert { animation: rise-cert linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60%; } .award-seal { animation: press linear backwards; animation-timeline: view(); animation-range: entry 40% cover 32%; }
     .vow::before { animation: unroll linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; } @keyframes unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   }
@@ -115,7 +114,7 @@
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 64rem) {
   .home .hero { min-height: 0; padding-block: calc(var(--nav-h) + 72px) 8px; }
-  .sheet3d { position: relative; inset: auto; } .cert-pin { position: relative; height: min(122vw, 44rem); } .cert-pin > .rosette { width: 120vw; }
+  .sheet3d { position: relative; inset: auto; } .cert-pin { position: relative; height: min(122vw, 44rem); }
   .is-still .cert-pin, .no-js .cert-pin { height: min(110vw, 40rem); }
   .home #services .sec-head { padding: 40px 0 56px; }
   .home .license { width: auto; min-height: 0; padding-block: 56px; }

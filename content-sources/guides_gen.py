@@ -153,7 +153,7 @@ def build(gi, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -191,7 +191,7 @@ def build(gi, lang):
             </div></div>
         </div>
       </div>
-      <div class="plate gd-panorama"><img src="assets/images/art-g-{art}.svg" width="400" height="380" alt=""></div>
+      <div class="plate plate3d gd-panorama"><img src="assets/images/art-g-{art}.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="{'APPROVED' if lang == 'en' else '批准'}" data-name="{d['nav']}" data-panel="1" data-head="#h-steps" data-list=".sv-step-title"></canvas></div>
     </section>
 
     <!-- Contents and contact stay beside the text on wide screens. -->
@@ -246,7 +246,7 @@ def build(gi, lang):
       </div>
     </section>
 
-    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps"><i class="rosette" aria-hidden="true"></i>
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
       <h2 id="h-steps">{u["s"]["steps"]}</h2>
       <ol class="sv-step-list">{steps}</ol>
     </section>
@@ -311,6 +311,7 @@ def build(gi, lang):
 
   <script src="main.js?v=35" defer></script>
   <script src="guide.js?v=5" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
 </body>
 </html>

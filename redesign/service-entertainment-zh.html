@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="folio.css?v=1">
+  <link rel="stylesheet" href="folio.css?v=2">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -51,7 +51,7 @@
   <main id="main" data-service="entertainment">
     <!-- Intro: where this page sits, the headline, and the one action. -->
     <section class="op" aria-labelledby="svc-title">
-      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="op-text on-navy">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">娱乐及酒类经营许可证</span></nav>
         <h1 id="svc-title">娱乐及酒类执照，交给我们办理</h1>
         <p class="lead">适用于酒吧、餐厅、卡拉OK、现场音乐场所及活动。我们准备并提交您的酒类、娱乐及音乐执照申请，并跟进直到获批。</p>
@@ -60,7 +60,8 @@
           <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
-      <div class="plate"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt=""></div>
+      <!-- The licence in 3D (cert.js); the drawing stands in where 3D cannot run. -->
+      <div class="plate plate3d"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt=""><canvas class="cert-canvas" aria-hidden="true" data-seal="批准" data-name="娱乐及酒类经营许可证" data-look="entertainment" data-head="#h-handle" data-list=".certs .svc-term"></canvas></div>
     </section>
 
     <!-- The licenses, each as a sealed certificate. -->
@@ -97,7 +98,7 @@
         <div><p class="deal-who">您</p><p class="deal-msg">告诉我们您的经营概念、营业时间和店址。</p></div>
         <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"></span></div>
       </div>
-      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+      <div class="deal-we on-navy">
         <p class="deal-who">我们</p><ol><li><span>检查场所是否适合该活动</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>确定需要哪些执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>准备申请及证明文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>提交并跟进有关当局</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>处理更新</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
@@ -140,7 +141,7 @@
         <div class="sv-steps-side">
           <h2 id="h-steps">申请流程</h2>
           <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">先取得营业执照</p><p class="sv-step-text">两种申请都需要场所的营业执照副本。</p></li><li class="sv-step"><p class="sv-step-title">检查场所是否符合条件</p><p class="sv-step-text">在吉隆坡，售酒场所须距离住宅区 100 米，并且不可面向学校、医院、警察局或宗教场所。</p></li><li class="sv-step"><p class="sv-step-title">刊登公告</p><p class="sv-step-text">申请酒类执照时，吉隆坡须在报章刊登并在场所展示通告；巴生则须悬挂布条。</p></li><li class="sv-step"><p class="sv-step-title">提交申请</p><p class="sv-step-text">吉隆坡向 DBKL 执照柜台提交；巴生的酒类申请向县土地局提交。</p></li><li class="sv-step"><p class="sv-step-title">出席面试</p><p class="sv-step-text">DBKL 的酒类申请人须在申请后 14 天内出席关税局及警方的面试。</p></li><li class="sv-step"><p class="sv-step-title">等待决定</p><p class="sv-step-text">酒类由国产税执照局决定；吉隆坡的娱乐执照由 DBKL 决定。两者都可附加条件。</p></li><li class="sv-step"><p class="sv-step-title">缴费、展示与更新</p><p class="sv-step-text">缴费后即发出执照。DBKL 的酒类执照须在到期前至少四星期申请更新。</p></li></ol>
       </div>
@@ -230,6 +231,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
+  <script src="cert.js?v=2" defer></script>
   <script src="folio.js?v=1" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

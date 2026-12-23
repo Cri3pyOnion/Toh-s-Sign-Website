@@ -1,17 +1,16 @@
-// Homepage: the stage takes the colour of the service being read.
+// Homepage: the stage takes the colour of the service being read. An observer reports when a service crosses the line
+// just below the middle of the screen, so nothing has to be measured while scrolling.
+// The area above the screen counts too, which keeps jumps to a link correct.
 {
   const stage = document.querySelector('.stage');
   const scenes = [...document.querySelectorAll('.license')];
-  let queued = false;
-  const look = () => {
-    queued = false;
-    const h = window.innerHeight;
-    let now = 'open';
-    scenes.forEach((s) => { if (s.getBoundingClientRect().top < h * 0.55) now = s.dataset.license; });
-    if (stage.dataset.scene !== now) stage.dataset.scene = now;
-  };
+  const passed = new Set();
   if (stage) {
-    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
-    window.addEventListener('resize', look); look();
+    const eye = new IntersectionObserver((seen) => {
+      seen.forEach((e) => { if (e.isIntersecting) passed.add(e.target); else passed.delete(e.target); });
+      const now = scenes.findLast((s) => passed.has(s))?.dataset.license || 'open';
+      if (stage.dataset.scene !== now) stage.dataset.scene = now;
+    }, { rootMargin: '200000px 0px -45% 0px' });
+    scenes.forEach((s) => eye.observe(s));
   }
 }

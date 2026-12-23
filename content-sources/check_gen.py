@@ -87,7 +87,7 @@ for lang, t in T.items():
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
-    foot = re.sub(r'  <script src="(?:guide|folio)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=2" defer></script>\n</body>')
+    foot = re.sub(r'  <script src="(?:guide|folio|cert)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=2" defer></script>\n</body>')
     qs = ""
     for n, (name, legend, multi, opts) in enumerate(t["q"], 1):
         kind = "checkbox" if multi else "radio"
@@ -103,7 +103,7 @@ for lang, t in T.items():
     svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for _r, _a, n, _w, p, _d in t["r"] if p.startswith("service"))
     main = f"""  <main id="main">
     <!-- Four questions, one at a time (check.js). Everything shown is written here; the script only shows and hides. -->
-    <section class="ck on-navy" aria-labelledby="ck-title"><i class="rosette" aria-hidden="true"></i>
+    <section class="ck on-navy" aria-labelledby="ck-title">
       <div class="container">
         <header class="ck-head">
           <h1 id="ck-title">{t['h1']}</h1>
