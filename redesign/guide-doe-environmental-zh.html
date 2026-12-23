@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="主菜单">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
-        <ul id="menu" class="menu">
-          <li><a href="zh.html#services" aria-current="page">服务</a></li>
-          <li><a href="why-zh.html">为什么选择我们</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="sub-services">服务<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">执照与审批</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="service-advertisement-zh.html">广告与户外广告许可证</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="service-compliance-zh.html">监管与行业合规</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title">分步指南</p><ul><li><a href="guide-mida-manufacturing-licence-zh.html"><small>MIDA</small><span>MIDA 制造执照与 ICA10 豁免信</span></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><small>MIDA · Customs</small><span>机械进口税与销售税豁免</span></a></li><li><a href="guide-certificate-of-origin-zh.html"><small>MITI</small><span>原产地证明（MITI）</span></a></li><li><a href="guide-dosh-workplace-zh.html"><small>DOSH</small><span>DOSH 职场责任与 MyKKP 通报</span></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html"><small>DOSH</small><span>DOSH 合格证书：锅炉与压力容器</span></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><small>DOSH</small><span>DOSH 合格证书：电梯、起重机与汽车升降机</span></a></li><li><a href="guide-doe-environmental-zh.html" aria-current="page"><small>DOE</small><span>DOE 书面通知与环境审批</span></a></li></ul></div>
+              <a class="sub-foot" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="语言 Language"><a href="guide-doe-environmental.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="guide-doe-environmental-zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></nav>
@@ -136,7 +139,7 @@
           <h2 id="h-faq">常见问题</h2>
           <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%8A%9E%E7%90%86%E5%B7%A5%E5%8E%82%E7%9A%84%20DOE%20%E5%AE%A1%E6%89%B9%E3%80%82%E6%88%91%E4%BB%AC%E7%9A%84%E4%B8%9A%E5%8A%A1%E5%92%8C%E5%87%86%E5%A4%87%E5%A2%9E%E5%8A%A0%E7%9A%84%E8%AE%BE%E5%A4%87%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
         </div>
-        <div class="svc-faq"><details class="svc-q"><summary><span>要提前多久通知 DOE？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在动工前至少30天。</p></details><details class="svc-q"><summary><span>一定要有专业工程师吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>是的。业主或占用者必须委任专业工程师设计和监督空气污染控制系统，并由专业工程师签署书面声明。</p></details><details class="svc-q"><summary><span>书面声明什么时候要交？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在场所开始运作后30天内，连同控制系统的竣工图一起提交。</p></details><details class="svc-q"><summary><span>SW 311 是油漆废物的编码吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。SW 311 是废油或含油污泥。油漆和油墨废物按实际情况属于 SW 416、SW 417 或 SW 418。</p></details><details class="svc-q"><summary><span>表列废物可以在厂内存放多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自产生起最多可存放180天，前提是累积量不超过20公吨；超过20公吨须取得 DOE 的书面批准。</p></details><details class="svc-q"><summary><span>每年都要做烟囱测试吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>只有条例规定须定期监测时才需要，届时默认每年一次；新设施须在开始运作后三至六个月内进行首次测试。</p></details></div>
+        <div class="svc-faq"><details class="svc-q" open><summary><span>要提前多久通知 DOE？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在动工前至少30天。</p></details><details class="svc-q" open><summary><span>一定要有专业工程师吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>是的。业主或占用者必须委任专业工程师设计和监督空气污染控制系统，并由专业工程师签署书面声明。</p></details><details class="svc-q" open><summary><span>书面声明什么时候要交？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在场所开始运作后30天内，连同控制系统的竣工图一起提交。</p></details><details class="svc-q" open><summary><span>SW 311 是油漆废物的编码吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。SW 311 是废油或含油污泥。油漆和油墨废物按实际情况属于 SW 416、SW 417 或 SW 418。</p></details><details class="svc-q" open><summary><span>表列废物可以在厂内存放多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自产生起最多可存放180天，前提是累积量不超过20公吨；超过20公吨须取得 DOE 的书面批准。</p></details><details class="svc-q" open><summary><span>每年都要做烟囱测试吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>只有条例规定须定期监测时才需要，届时默认每年一次；新设施须在开始运作后三至六个月内进行首次测试。</p></details></div>
       </div>
     </section>
 
@@ -184,8 +187,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">公司</p><ul class="foot-list">
           <li><a href="about-zh.html">关于 Toh’s Sign</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
-          <li><a href="careers-zh.html">加入我们</a></li>
+          <li><a href="about-zh.html#team">我们的团队</a></li>
+          <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -197,8 +200,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="guide.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>

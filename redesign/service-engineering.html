@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="Main">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
-        <ul id="menu" class="menu">
-          <li><a href="./#services" aria-current="page">Services</a></li>
-          <li><a href="why.html">Why us</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="sub-services">Services<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">Licenses and approvals</p><ul><li><a href="service-business.html">Business and factory license</a></li><li><a href="service-entertainment.html">Entertainment and liquor license</a></li><li><a href="service-advertisement.html">Advertisement and outdoor license</a></li><li><a href="service-engineering.html" aria-current="page">Engineering and architectural drawings</a></li><li><a href="service-compliance.html">Regulatory and industry compliance</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title"><span class="nb">Step-by-step</span> guides</p><ul><li><a href="guide-mida-manufacturing-licence.html"><small>MIDA</small><span>MIDA Manufacturing Licence and ICA10 exemption</span></a></li><li><a href="guide-mida-machinery-exemption.html"><small>MIDA · Customs</small><span>Machinery import duty and sales tax exemption</span></a></li><li><a href="guide-certificate-of-origin.html"><small>MITI</small><span>Certificate of Origin (MITI)</span></a></li><li><a href="guide-dosh-workplace.html"><small>DOSH</small><span>DOSH workplace duties and MyKKP notification</span></a></li><li><a href="guide-dosh-cf-pressure-plant.html"><small>DOSH</small><span>DOSH Certificate of Fitness: boilers and pressure vessels</span></a></li><li><a href="guide-dosh-cf-lifting.html"><small>DOSH</small><span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span></a></li><li><a href="guide-doe-environmental.html"><small>DOE</small><span>DOE Written Notification and environmental approvals</span></a></li></ul></div>
+              <a class="sub-foot" href="check.html"><span>Not sure which one you need? Take the license check</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="team.html">Our team</a></li>
           <li><a href="contact.html">Contact</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="Language 语言"><a href="service-engineering.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="service-engineering-zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
@@ -68,9 +71,10 @@
         </div>
       </div>
     </section>
+    <nav class="gd-toc" aria-label="On this page"><ol><li><a href="#handle">What we handle</a></li><li><a href="#glance">At a glance</a></li><li><a href="#docs">Documents to prepare</a></li><li><a href="#steps">How the process works</a></li><li><a href="#before">Check this before you start</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
 
     <!-- The licenses, each as a stamped sheet. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
+    <section id="handle" class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
         <h2 id="h-handle">What we handle</h2>
         <ul class="sheets">
@@ -170,11 +174,11 @@
           <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20submission%20drawings.%20Here%20is%20my%20renovation%20plan%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
         </div>
         <div class="svc-faq">
-          <details class="svc-q"><summary><span>Do I need approval for a small renovation?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>It depends on the works. Some minor changes may not need it, but structural or layout changes usually do.</p></details>
-          <details class="svc-q"><summary><span>My unit already has an extension. Will it affect my license?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>It can, if the extension wasn’t approved. Let us check.</p></details>
-          <details class="svc-q"><summary><span>Why does a signboard need structural drawings?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Larger or elevated signs, and LED screens, may need drawings to show the structure is safe.</p></details>
-          <details class="svc-q"><summary><span>What is land title conversion?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>It’s an application to change the approved use of land, for example agricultural to commercial or industrial. The process depends on the state.</p></details>
-          <details class="svc-q"><summary><span>Can you handle both the drawings and the license?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Yes, which avoids <span class="nb">back-and-forth</span> between different parties.</p></details>
+          <details class="svc-q" open><summary><span>Do I need approval for a small renovation?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>It depends on the works. Some minor changes may not need it, but structural or layout changes usually do.</p></details>
+          <details class="svc-q" open><summary><span>My unit already has an extension. Will it affect my license?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>It can, if the extension wasn’t approved. Let us check.</p></details>
+          <details class="svc-q" open><summary><span>Why does a signboard need structural drawings?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Larger or elevated signs, and LED screens, may need drawings to show the structure is safe.</p></details>
+          <details class="svc-q" open><summary><span>What is land title conversion?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>It’s an application to change the approved use of land, for example agricultural to commercial or industrial. The process depends on the state.</p></details>
+          <details class="svc-q" open><summary><span>Can you handle both the drawings and the license?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Yes, which avoids <span class="nb">back-and-forth</span> between different parties.</p></details>
         </div>
       </div>
     </section>
@@ -221,8 +225,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">Company</p><ul class="foot-list">
           <li><a href="about.html">About Toh’s Sign</a></li>
-          <li><a href="team.html">Our team</a></li>
-          <li><a href="careers.html">Careers</a></li>
+          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html#careers">Careers</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -234,8 +238,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

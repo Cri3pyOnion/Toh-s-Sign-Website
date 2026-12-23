@@ -127,7 +127,7 @@ def build(gi, lang):
       </div>
     </section>
 """ if notes else ""
-    faq = "".join(f'<details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
+    faq = "".join(f'<details class="svc-q" open><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     rel = "\n".join(tile(o, lang) for j, o in enumerate(GUIDES) if j != gi)
     flic = "\n".join(f'          <li><a href="service-{s}{u["sfx"]}.html">{n}</a></li>' for s, n in u["services"])
 
@@ -152,9 +152,9 @@ def build(gi, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -310,8 +310,8 @@ def build(gi, lang):
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="guide.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>

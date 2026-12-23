@@ -499,7 +499,7 @@ def build(i, lang):
     tasks = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in WE[lang][i])
     before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
     faq = "\n".join(
-        f'          <details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
+        f'          <details class="svc-q" open><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     data = EN if lang == "en" else ZH
     more = "\n".join(
         f'          <li><a class="tile" data-service="{s}" href="{page(s, lang)}"><img src="assets/images/art-{ART[j]}.svg" width="400" height="380" alt="" loading="lazy">'
@@ -529,9 +529,9 @@ def build(i, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -677,8 +677,8 @@ def build(i, lang):
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

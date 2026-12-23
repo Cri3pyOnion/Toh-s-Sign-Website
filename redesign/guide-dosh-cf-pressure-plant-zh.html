@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="主菜单">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
-        <ul id="menu" class="menu">
-          <li><a href="zh.html#services" aria-current="page">服务</a></li>
-          <li><a href="why-zh.html">为什么选择我们</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="sub-services">服务<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">执照与审批</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="service-advertisement-zh.html">广告与户外广告许可证</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="service-compliance-zh.html">监管与行业合规</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title">分步指南</p><ul><li><a href="guide-mida-manufacturing-licence-zh.html"><small>MIDA</small><span>MIDA 制造执照与 ICA10 豁免信</span></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><small>MIDA · Customs</small><span>机械进口税与销售税豁免</span></a></li><li><a href="guide-certificate-of-origin-zh.html"><small>MITI</small><span>原产地证明（MITI）</span></a></li><li><a href="guide-dosh-workplace-zh.html"><small>DOSH</small><span>DOSH 职场责任与 MyKKP 通报</span></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html" aria-current="page"><small>DOSH</small><span>DOSH 合格证书：锅炉与压力容器</span></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><small>DOSH</small><span>DOSH 合格证书：电梯、起重机与汽车升降机</span></a></li><li><a href="guide-doe-environmental-zh.html"><small>DOE</small><span>DOE 书面通知与环境审批</span></a></li></ul></div>
+              <a class="sub-foot" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="语言 Language"><a href="guide-dosh-cf-pressure-plant.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="guide-dosh-cf-pressure-plant-zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></nav>
@@ -129,7 +132,7 @@
           <h2 id="h-faq">常见问题</h2>
           <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%BA%E9%94%85%E7%82%89%E6%88%96%E5%8E%8B%E5%8A%9B%E5%AE%B9%E5%99%A8%E7%94%B3%E8%AF%B7%20DOSH%20%E5%90%88%E6%A0%BC%E8%AF%81%E4%B9%A6%E3%80%82%E6%88%91%E4%BB%AC%E7%9A%84%E8%AE%BE%E5%A4%87%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
         </div>
-        <div class="svc-faq"><details class="svc-q"><summary><span>合格证书有效多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>每次发出，都是自检查日起有效15个月。</p></details><details class="svc-q"><summary><span>我的空气压缩机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>储气罐属于压力容器，通常需要，除非属于豁免范围；压缩机本身不是受管制类别。</p></details><details class="svc-q"><summary><span>我们的烤炉、熔炉或搅拌机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>本身不需要。只有当它们包含蒸汽锅炉、压力容器或起重机械时才需要。</p></details><details class="svc-q"><summary><span>设备出售、搬迁或维修怎么办？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>出售或转让须在30天内通知 DOSH；维修前须事先通知；改装前须获批准。设备拆除、维修或损坏时，证书即告终止。可移动的设备如未拆除而搬迁，证书仍然有效；不可移动的设备搬到新地点，须重新申请安装批准。</p></details><details class="svc-q"><summary><span>2024年6月之前的旧证书还有效吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>有效，直到到期为止。</p></details></div>
+        <div class="svc-faq"><details class="svc-q" open><summary><span>合格证书有效多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>每次发出，都是自检查日起有效15个月。</p></details><details class="svc-q" open><summary><span>我的空气压缩机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>储气罐属于压力容器，通常需要，除非属于豁免范围；压缩机本身不是受管制类别。</p></details><details class="svc-q" open><summary><span>我们的烤炉、熔炉或搅拌机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>本身不需要。只有当它们包含蒸汽锅炉、压力容器或起重机械时才需要。</p></details><details class="svc-q" open><summary><span>设备出售、搬迁或维修怎么办？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>出售或转让须在30天内通知 DOSH；维修前须事先通知；改装前须获批准。设备拆除、维修或损坏时，证书即告终止。可移动的设备如未拆除而搬迁，证书仍然有效；不可移动的设备搬到新地点，须重新申请安装批准。</p></details><details class="svc-q" open><summary><span>2024年6月之前的旧证书还有效吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>有效，直到到期为止。</p></details></div>
       </div>
     </section>
 
@@ -177,8 +180,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">公司</p><ul class="foot-list">
           <li><a href="about-zh.html">关于 Toh’s Sign</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
-          <li><a href="careers-zh.html">加入我们</a></li>
+          <li><a href="about-zh.html#team">我们的团队</a></li>
+          <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -190,8 +193,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="guide.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>

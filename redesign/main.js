@@ -19,6 +19,21 @@ if (toggle && menu) {
 // Everything below only adds movement; the page reads the same without it.
 const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
+// Services list in the menu: opens on hover or click. In the phone menu it is always shown (styles.css).
+document.querySelectorAll('.has-sub').forEach((li) => {
+  const btn = li.querySelector('.sub-toggle'), hover = window.matchMedia('(hover: hover)').matches;
+  let wait = 0;
+  const set = (on) => { li.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => set(hover ? true : !li.classList.contains('is-open')));
+  if (hover) {
+    li.addEventListener('pointerenter', () => { clearTimeout(wait); set(true); });
+    li.addEventListener('pointerleave', () => { wait = setTimeout(() => set(false), 180); });
+  }
+  li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && li.classList.contains('is-open')) { set(false); btn.focus(); } });
+});
+
 // Masthead: always in view, a little slimmer once the page has moved.
 const mast = document.querySelector('.mast');
 let ticking = false;

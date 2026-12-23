@@ -1,7 +1,7 @@
-"""Builds the Why us, About and Contact pages in English and Chinese.
-Wording is read from the finished homepage (index.html, zh.html); header and footer from the service pages.
+"""Builds the About page in English and Chinese (the firm, companies, people and careers in one place).
+Wording comes from about_text.json; header and footer from the service pages.
 Run from redesign/ after services_gen.py: python -I ../content-sources/pages_gen.py ."""
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 OUT = Path(sys.argv[1])
@@ -68,77 +68,44 @@ for z, t in T.items():
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
         h = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", h)
-        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=3">\n</head>')
+        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=5">\n</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
         f = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", f)
         (OUT / f"{name}{z}.html").write_text(h + main + f, encoding="utf-8", newline="\n")
 
-    # ---------- Why us ----------
-    why = cut(home, '<section id="why"', "</section>")
-    items = re.findall(r"<dt><span>(.*?)</span></dt><dd>(.*?)</dd>", why, re.S)
-    assert len(items) == 6
-    ask = one(r'<p class="sec-cta"><a class="btn"\s+(href="[^"]*")', why)
-    ask_txt = one(r'<p class="sec-cta"><a class="btn"[^>]*>(.*?)</a>', why)
-    figs = re.search(r'<dl class="figures">.*?</dl>', home, re.S)[0]
-    clients = cut(home, 'aria-labelledby="clients-title"', "</section>")
-    scenes = ""
-    for (dt, dd), (look, art), (href, txt) in zip(items, SCENES, t["links"]):
-        link = f'<a class="link-arrow" href="{href}"><span>{txt}</span>{ARROW}</a>' if href else f'<a class="link-arrow" href="{wa_free}" rel="noopener" target="_blank"><span>{txt}</span>{ARROW}</a>'
-        scenes += f'''
-        <li class="wy" data-service="{look}"><img src="assets/images/art-w-{art}.svg" width="400" height="380" alt="" loading="lazy"><div><h2>{dt}</h2><p>{dd}</p>{link}</div></li>'''
-    flow = "".join(f"<li><span>{x}</span></li>" for x in t["flow"])
-    page("why", t["why_desc"], f'''  <main id="main">
-    <section class="wy-hero" aria-labelledby="wy-title">
-      <div class="container"><h1 id="wy-title">{one(r'id="why-title">(.*?)</h2>', why)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', why)}</p></div>
-    </section>
-
-    <!-- Six promises, one scene each. -->
-    <div class="wy-body"><div class="container"><ol class="wy-list">{scenes}
-        </ol></div></div>
-
-    <!-- The path of a case; the line draws itself while scrolling. -->
-    <section class="wy-flow" aria-labelledby="wy-flow"><div class="container"><h2 id="wy-flow">{t['flow_h']}</h2><ol>{flow}</ol></div></section>
-
-    <section class="pg-record" aria-label="{t['record']}"><div class="container">{figs}</div></section>
-
-    <section class="pg-clients" aria-labelledby="wy-clients"><div class="container"><h2 id="wy-clients">{one(r'id="clients-title">(.*?)</h2>', clients)}</h2><p class="lead">{one(r'<p class="lead">(.*?)</p>', clients)}</p>
-      {re.search(r'<ul class="cloud">.*?</ul>', clients, re.S)[0]}</div></section>
-
-    <section class="pg-end"><div class="container"><p>{t['quiz']}</p><a class="btn btn-ink" href="check{z}.html">{t['quiz_go']}</a><a class="btn" {ask} rel="noopener" target="_blank">{ask_txt}</a></div></section>
-  </main>''')
-
-    # ---------- About ----------
-    ab = cut(home, '<section id="about"', "</section>")
-    facts = re.findall(r"<div><dt>(.*?)</dt><dd>(.*?)</dd></div>", ab, re.S)
-    paras = re.findall(r"<p>(.*?)</p>", cut(ab, 'class="about-text"', "</div>"), re.S)
-    team = cut(home, '<section id="team"', "</section>")
-    cos = re.findall(r'<img class="group-mark" src="([^"]*)".*?<p class="eyebrow">(.*?)</p>\s*<p class="group-name">(.*?) <span class="group-reg num">(.*?)</span></p>\s*<p class="group-role">(.*?)</p>', team, re.S)
-    assert len(facts) == 4 and len(cos) == 2
-    ppl = re.search(r'<ul class="people">.*?</ul>', team, re.S)[0]
-    fact_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)
-    co_html = "".join(f'''<article class="ab-co"><img src="{i}" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">{k}</p><h3>{n}</h3><p class="ab-reg">{t['reg']} <b class="num">{r}</b></p><p>{role}</p></article>''' for i, k, n, r, role in cos)
-    page("about", t["about_desc"], f'''  <main id="main">
+    # ---------- About: the firm, its two companies, the people, and working here ----------
+    d = json.loads((Path(__file__).parent / "about_text.json").read_text(encoding="utf-8"))[z]
+    title = one(r'id="about-title">(.*?)</h2>', cut(home, '<section id="about"', "</section>"))
+    fact_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in d["facts"])
+    co_html = "".join(f"""<article class="ab-co"><img src="{c['img']}" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">{c['kind']} · {c['est']}</p><h3>{c['name']}</h3><p class="ab-reg">{c['reg']} <b class="num">{c['num']}</b></p><p>{c['text']}</p><ul>{"".join(f"<li>{TICK}<span>{x}</span></li>" for x in c['list'])}</ul></article>""" for c in d["cos"])
+    mem = "".join(f'<li class="member"><div class="member-photo"><img src="{i}" width="480" height="797" alt="{n}" loading="lazy"></div><h3 class="member-name">{n}</h3><p class="member-role">{r}</p></li>' for i, n, r in d["members"])
+    roles = "".join(f"<li>{x}</li>" for x in d["roles"])
+    page("about", t["about_desc"], f"""  <main id="main">
     <section class="ab-hero" aria-labelledby="ab-title">
       <div class="container">
-        <div><h1 id="ab-title">{one(r'id="about-title">(.*?)</h2>', ab)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', ab)}</p></div>
+        <div><h1 id="ab-title">{title}</h1><p class="lead">{d['lead']}</p></div>
         <figure><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"></figure>
       </div>
       <p class="ab-year" aria-hidden="true"><span>{t['since']}</span>1997</p>
     </section>
 
-    <section class="ab-text"><div class="container">{"".join(f"<p>{p}</p>" for p in paras)}</div></section>
+    <section class="ab-text"><div class="container">{"".join(f"<p>{x}</p>" for x in d['paras'])}</div></section>
 
     <section class="ab-facts"><div class="container"><dl>{fact_html}</dl></div></section>
 
-    <section class="pg-record" aria-label="{t['record']}"><div class="container">{figs}</div></section>
-
     <!-- The two companies on licence sheets. -->
-    <section class="ab-cos" aria-labelledby="ab-cos"><div class="container"><h2 id="ab-cos">{t['companies']}</h2><div>{co_html}</div></div></section>
+    <section id="companies" class="ab-cos" aria-labelledby="ab-cos"><div class="container"><h2 id="ab-cos">{d['cos_title']}</h2><div>{co_html}</div></div></section>
 
-    <section class="ab-team hand" aria-labelledby="ab-team"><div class="container"><h2 id="ab-team">{one(r'id="team-title">(.*?)</h2>', team)}</h2>
-      {ppl}
-      <p class="ab-links"><a class="btn btn-ink" href="team{z}.html">{t['meet']}</a><a class="btn" href="careers{z}.html">{t['join']}</a></p></div></section>
-  </main>''')
+    <section id="team" class="ab-members" aria-labelledby="ab-team"><div class="container"><h2 id="ab-team">{d['mem_title']}</h2>
+      <ul class="members">{mem}</ul></div></section>
 
-    # Contact keeps its own layout and is edited by hand (contact.html, contact-zh.html, bento.css, contact.js).
-print("ok 4 pages")
+    <!-- Working here: who we hire and how to apply. -->
+    <section id="careers" class="ab-work" aria-labelledby="ab-work">
+      <div class="container">
+        <div class="cr-envelope" aria-hidden="true"><i></i><b></b></div>
+        <div><h2 id="ab-work">{d['cr_title']}</h2><p class="lead">{d['cr_lead']}</p><p>{d['cr_team']}</p><ul class="roles">{roles}</ul>
+          <h3>{d['ap_title']}</h3><p>{d['ap_text']}</p><a class="btn btn-ink" {d['ap_btn'][0]}>{d['ap_btn'][1]}</a></div>
+      </div>
+    </section>
+  </main>""")
+print("ok 2 pages")

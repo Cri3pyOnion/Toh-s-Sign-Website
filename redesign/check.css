@@ -6,7 +6,7 @@
   background: oklch(17% 0.075 262);
 }
 .ck-head { max-width: 46rem; margin-bottom: clamp(32px, 4vw, 56px); }
-.ck-head h1 { max-width: none; font-size: clamp(2.5rem, 6vw, 5.25rem); line-height: 1; letter-spacing: -0.028em; }
+.ck-head h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; letter-spacing: -0.028em; }
 .ck-head .lead { margin-top: var(--space-md); }
 .no-js .ck-form { display: none; } .ck noscript a { color: #fff; }
 .ck-q { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -22,7 +22,7 @@
 .ck-opt input:checked + span { background: var(--color-accent); color: var(--color-accent-ink); transform: rotate(-1.2deg) scale(1.03); }
 .ck-opt input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
 .ck-nav { display: flex; gap: 12px; margin-top: var(--space-xl); }
-.ck .btn { min-height: 52px; }
+.ck .btn { min-height: 56px; padding-inline: 28px; }
 .ck .btn:disabled { opacity: 0.45; cursor: default; }
 .ck .btn:not(.btn-primary):hover { background: #fff; color: oklch(20.7% 0.054 264); }
 

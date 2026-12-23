@@ -87,7 +87,7 @@ for lang, t in T.items():
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
     head = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", head)
-    head = head.replace("</head>", '  <link rel="stylesheet" href="check.css?v=3">\n</head>')
+    head = head.replace("</head>", '  <link rel="stylesheet" href="check.css?v=4">\n</head>')
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
     foot = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=3" defer></script>\n</body>')
     qs = ""

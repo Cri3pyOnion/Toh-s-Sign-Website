@@ -10,7 +10,7 @@
 .svc-crumb a { color: var(--color-ink-2); text-decoration: none; }
 .svc-crumb a:hover { color: var(--color-ink); text-decoration: underline; }
 .svc-crumb span[aria-hidden] { color: var(--color-rule-strong); }
-.svc-title { max-width: 20ch; font-size: clamp(2.25rem, 3.6vw + 0.75rem, 4.25rem); line-height: 1.05; letter-spacing: -0.028em; color: var(--color-brand); }
+.svc-title { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; letter-spacing: -0.028em; color: var(--color-brand); }
 .svc-lead { margin-top: var(--space-lg); max-width: 60ch; }
 .svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
 
@@ -35,8 +35,8 @@
 [data-service="engineering"] { --s: #0c4da6; --s-pale: #e2ecfa; }
 [data-service="environment"] { --s: #135c45; --s-pale: #e0f1e8; }
 .svc-hero[data-scene="environment"] { background: #135c45; }
-main[data-service] > section:not(.svc-hero, .svc-cta) { padding-block: clamp(72px, 8.5vw, 144px); }
-main[data-service] h2 { max-width: 16ch; font-size: clamp(2.25rem, 4.8vw, 4.5rem); line-height: 1.02; letter-spacing: -0.028em; }
+main[data-service] > section:not(.svc-hero, .svc-cta) { padding-block: var(--band); }
+main[data-service] h2 { max-width: 16ch; font-size: var(--h-section); line-height: 1.02; letter-spacing: -0.028em; }
 .sv-note { margin-top: var(--space-md); max-width: 34ch; color: var(--color-ink-2); }
 
 /* ---------- What we handle: stamped sheets ---------- */

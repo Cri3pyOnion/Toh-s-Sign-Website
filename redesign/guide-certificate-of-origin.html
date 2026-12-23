@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="Main">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
-        <ul id="menu" class="menu">
-          <li><a href="./#services" aria-current="page">Services</a></li>
-          <li><a href="why.html">Why us</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="sub-services">Services<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">Licenses and approvals</p><ul><li><a href="service-business.html">Business and factory license</a></li><li><a href="service-entertainment.html">Entertainment and liquor license</a></li><li><a href="service-advertisement.html">Advertisement and outdoor license</a></li><li><a href="service-engineering.html">Engineering and architectural drawings</a></li><li><a href="service-compliance.html">Regulatory and industry compliance</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title"><span class="nb">Step-by-step</span> guides</p><ul><li><a href="guide-mida-manufacturing-licence.html"><small>MIDA</small><span>MIDA Manufacturing Licence and ICA10 exemption</span></a></li><li><a href="guide-mida-machinery-exemption.html"><small>MIDA · Customs</small><span>Machinery import duty and sales tax exemption</span></a></li><li><a href="guide-certificate-of-origin.html" aria-current="page"><small>MITI</small><span>Certificate of Origin (MITI)</span></a></li><li><a href="guide-dosh-workplace.html"><small>DOSH</small><span>DOSH workplace duties and MyKKP notification</span></a></li><li><a href="guide-dosh-cf-pressure-plant.html"><small>DOSH</small><span>DOSH Certificate of Fitness: boilers and pressure vessels</span></a></li><li><a href="guide-dosh-cf-lifting.html"><small>DOSH</small><span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span></a></li><li><a href="guide-doe-environmental.html"><small>DOE</small><span>DOE Written Notification and environmental approvals</span></a></li></ul></div>
+              <a class="sub-foot" href="check.html"><span>Not sure which one you need? Take the license check</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="team.html">Our team</a></li>
           <li><a href="contact.html">Contact</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="Language 语言"><a href="guide-certificate-of-origin.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="guide-certificate-of-origin-zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
@@ -129,7 +132,7 @@
           <h2 id="h-faq">Common questions</h2>
           <div class="sv-ask"><p>Have another question?</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20Certificate%20of%20Origin.%20My%20product%20and%20export%20country%20are%3A%20" rel="noopener" target="_blank">WhatsApp us</a></div>
         </div>
-        <div class="svc-faq"><details class="svc-q"><summary><span>Is a Certificate of Origin compulsory for exporting?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>A preferential certificate is not a compulsory export document. It is used so your buyer can claim the agreement’s tariff concession.</p></details><details class="svc-q"><summary><span>Is there a fixed <span class="nb">local-content</span> percentage?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No single figure applies. Each agreement sets its own rules. For example, ATIGA generally accepts a Regional Value Content of at least 40% or a change of tariff heading, unless a <span class="nb">product-specific</span> rule says otherwise.</p></details><details class="svc-q"><summary><span>Does simple repacking count?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. MITI lists operations such as repacking, placing in boxes or bottles, disassembly and making up sets as not giving origin.</p></details><details class="svc-q"><summary><span>Does MIDA issue Certificates of Origin?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. Preferential certificates come from MITI. Non-preferential ones come from appointed chambers, or from MITI for exports to the US.</p></details><details class="svc-q"><summary><span>We export to the US. What changed?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Since 6 May 2025, MITI issues non-preferential certificates for US exports, after a Cost Analysis is approved.</p></details></div>
+        <div class="svc-faq"><details class="svc-q" open><summary><span>Is a Certificate of Origin compulsory for exporting?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>A preferential certificate is not a compulsory export document. It is used so your buyer can claim the agreement’s tariff concession.</p></details><details class="svc-q" open><summary><span>Is there a fixed <span class="nb">local-content</span> percentage?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No single figure applies. Each agreement sets its own rules. For example, ATIGA generally accepts a Regional Value Content of at least 40% or a change of tariff heading, unless a <span class="nb">product-specific</span> rule says otherwise.</p></details><details class="svc-q" open><summary><span>Does simple repacking count?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. MITI lists operations such as repacking, placing in boxes or bottles, disassembly and making up sets as not giving origin.</p></details><details class="svc-q" open><summary><span>Does MIDA issue Certificates of Origin?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. Preferential certificates come from MITI. Non-preferential ones come from appointed chambers, or from MITI for exports to the US.</p></details><details class="svc-q" open><summary><span>We export to the US. What changed?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Since 6 May 2025, MITI issues non-preferential certificates for US exports, after a Cost Analysis is approved.</p></details></div>
       </div>
     </section>
 
@@ -177,8 +180,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">Company</p><ul class="foot-list">
           <li><a href="about.html">About Toh’s Sign</a></li>
-          <li><a href="team.html">Our team</a></li>
-          <li><a href="careers.html">Careers</a></li>
+          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html#careers">Careers</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -190,8 +193,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="guide.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>

@@ -140,3 +140,21 @@ main > .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr))
   .is-open .ct-dot { animation: pulse 1.8s ease-in-out infinite; } @keyframes pulse { 50% { box-shadow: 0 0 0 7px oklch(62% 0.15 155 / 0.22); } }
   @supports (animation-timeline: view()) { .box-art { animation: rise-in linear backwards; animation-timeline: view(); animation-range: entry 0% entry 95%; } @keyframes rise-in { from { translate: 0 60px; rotate: -6deg; } } }
 }
+
+/* ---------- Contact in the shared look: a full-width opening like the service pages, then loose panels inside the page width ---------- */
+body.page-contact { --gap: clamp(18px, 2vw, 32px); --box-r: clamp(28px, 3.4vw, 48px); background: #fff; overflow-x: clip; }
+.page-contact .mast { top: 12px; width: min(100% - 24px, var(--container)); margin: 12px auto calc((var(--nav-h) + 12px) * -1); }
+.page-contact main { display: block; padding: 0 0 var(--band); }
+.page-contact main > .bento { position: relative; isolation: isolate; max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter); }
+/* The opening colour runs the full width behind the first row. */
+.page-contact .bento::before { content: ""; z-index: -1; grid-column: 1 / -1; grid-row: 1; margin-inline: calc(50% - 50vw); background: oklch(38% 0.2 265); }
+.page-contact .is-chat { grid-row: 1; grid-column: 1 / span 8; border-radius: 0; background: none; overflow: visible; } .page-contact .ct-side { grid-row: 1; grid-column: 9 / span 4; padding-block: calc(var(--nav-h) + 40px) var(--band); }
+.page-contact .is-chat .box-in { padding: calc(var(--nav-h) + clamp(40px, 5vw, 72px)) clamp(0px, 2vw, 32px) var(--band) 0; } .page-contact .box.is-chat h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; }
+.page-contact .ct-side .ct-now .box-in { padding-top: clamp(24px, 6.5cqi, 34px); }
+.page-contact .is-ready, .page-contact .is-week { margin-top: var(--band); }
+.page-contact .is-ask { --b: oklch(17% 0.075 262); --i: #fff; margin-top: calc(var(--band) - var(--gap)); } .page-contact .is-ask .btn { min-height: 56px; background: var(--color-accent); border-color: var(--color-accent); color: oklch(20.7% 0.054 264); }
+.page-contact .ready-links .btn { min-height: 48px; } .page-contact .foot { margin: 0; border-radius: 0; }
+@media (max-width: 64rem) {
+  .page-contact .bento::before { grid-row: 1 / span 2; } .page-contact .is-chat { grid-column: 1 / -1; } .page-contact .ct-side { grid-row: 2; grid-column: 1 / -1; padding-block: 0 var(--band); }
+  .page-contact .is-chat .box-in { padding: calc(var(--nav-h) + 56px) 0 40px; } .page-contact .is-ready { margin-top: var(--band); } .page-contact .is-week { margin-top: 0; }
+}

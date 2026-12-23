@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="主菜单">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
-        <ul id="menu" class="menu">
-          <li><a href="zh.html#services" aria-current="page">服务</a></li>
-          <li><a href="why-zh.html">为什么选择我们</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="sub-services">服务<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">执照与审批</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="service-advertisement-zh.html">广告与户外广告许可证</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="service-compliance-zh.html">监管与行业合规</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title">分步指南</p><ul><li><a href="guide-mida-manufacturing-licence-zh.html"><small>MIDA</small><span>MIDA 制造执照与 ICA10 豁免信</span></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><small>MIDA · Customs</small><span>机械进口税与销售税豁免</span></a></li><li><a href="guide-certificate-of-origin-zh.html" aria-current="page"><small>MITI</small><span>原产地证明（MITI）</span></a></li><li><a href="guide-dosh-workplace-zh.html"><small>DOSH</small><span>DOSH 职场责任与 MyKKP 通报</span></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html"><small>DOSH</small><span>DOSH 合格证书：锅炉与压力容器</span></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><small>DOSH</small><span>DOSH 合格证书：电梯、起重机与汽车升降机</span></a></li><li><a href="guide-doe-environmental-zh.html"><small>DOE</small><span>DOE 书面通知与环境审批</span></a></li></ul></div>
+              <a class="sub-foot" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="语言 Language"><a href="guide-certificate-of-origin.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="guide-certificate-of-origin-zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></nav>
@@ -129,7 +132,7 @@
           <h2 id="h-faq">常见问题</h2>
           <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
         </div>
-        <div class="svc-faq"><details class="svc-q"><summary><span>出口一定要有原产地证明吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>优惠原产地证明不是出口的必备文件，它的用途是让买家享有协定的关税优惠。</p></details><details class="svc-q"><summary><span>有固定的本地成分比例吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>没有统一的数字，每个协定有自己的规则。例如 ATIGA 一般接受至少40%的区域价值成分（Regional Value Content）或四位数税目改变，除非个别产品另有规定。</p></details><details class="svc-q"><summary><span>简单的重新包装算吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不算。MITI 列明，重新包装、装箱装瓶、拆解，以及单纯组成成套等作业，都不能取得原产地资格。</p></details><details class="svc-q"><summary><span>MIDA 会签发原产地证明吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不会。优惠原产地证明由 MITI 签发；非优惠的由委任商会签发，出口美国的则由 MITI 签发。</p></details><details class="svc-q"><summary><span>我们出口到美国，有什么改变？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自2025年5月6日起，出口美国的非优惠原产地证明由 MITI 签发，须先获批成本分析。</p></details></div>
+        <div class="svc-faq"><details class="svc-q" open><summary><span>出口一定要有原产地证明吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>优惠原产地证明不是出口的必备文件，它的用途是让买家享有协定的关税优惠。</p></details><details class="svc-q" open><summary><span>有固定的本地成分比例吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>没有统一的数字，每个协定有自己的规则。例如 ATIGA 一般接受至少40%的区域价值成分（Regional Value Content）或四位数税目改变，除非个别产品另有规定。</p></details><details class="svc-q" open><summary><span>简单的重新包装算吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不算。MITI 列明，重新包装、装箱装瓶、拆解，以及单纯组成成套等作业，都不能取得原产地资格。</p></details><details class="svc-q" open><summary><span>MIDA 会签发原产地证明吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不会。优惠原产地证明由 MITI 签发；非优惠的由委任商会签发，出口美国的则由 MITI 签发。</p></details><details class="svc-q" open><summary><span>我们出口到美国，有什么改变？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自2025年5月6日起，出口美国的非优惠原产地证明由 MITI 签发，须先获批成本分析。</p></details></div>
       </div>
     </section>
 
@@ -177,8 +180,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">公司</p><ul class="foot-list">
           <li><a href="about-zh.html">关于 Toh’s Sign</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
-          <li><a href="careers-zh.html">加入我们</a></li>
+          <li><a href="about-zh.html#team">我们的团队</a></li>
+          <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -190,8 +193,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="guide.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>

@@ -19,8 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="home.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="home.css?v=11">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳至内容</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="主菜单">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
-        <ul id="menu" class="menu">
-          <li><a href="#services">服务</a></li>
-          <li><a href="why-zh.html">为什么选择我们</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services">服务<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">执照与审批</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="service-advertisement-zh.html">广告与户外广告许可证</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="service-compliance-zh.html">监管与行业合规</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title">分步指南</p><ul><li><a href="guide-mida-manufacturing-licence-zh.html"><small>MIDA</small><span>MIDA 制造执照与 ICA10 豁免信</span></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><small>MIDA · Customs</small><span>机械进口税与销售税豁免</span></a></li><li><a href="guide-certificate-of-origin-zh.html"><small>MITI</small><span>原产地证明（MITI）</span></a></li><li><a href="guide-dosh-workplace-zh.html"><small>DOSH</small><span>DOSH 职场责任与 MyKKP 通报</span></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html"><small>DOSH</small><span>DOSH 合格证书：锅炉与压力容器</span></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><small>DOSH</small><span>DOSH 合格证书：电梯、起重机与汽车升降机</span></a></li><li><a href="guide-doe-environmental-zh.html"><small>DOE</small><span>DOE 书面通知与环境审批</span></a></li></ul></div>
+              <a class="sub-foot" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="语言 Language"><a href="./" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></nav>
@@ -169,7 +172,8 @@
           <div class="why-item"><dt><span>问题提早指出</span></dt><dd>提交前指出潜在障碍，避免被拒和重新提交。</dd></div>
           <div class="why-item"><dt><span>续期我们帮您记着</span></dt><dd>执照获批后，我们为您跟进续期日期与合规事项。</dd></div>
         </dl>
-        <p class="sec-cta"><a class="btn" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%BA%E6%88%91%E7%9A%84%E6%89%A7%E7%85%A7%E7%94%B3%E8%AF%B7%E5%81%9A%E4%B8%80%E6%AC%A1%E5%85%8D%E8%B4%B9%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%AF%84%E4%BC%B0%E3%80%82" rel="noopener" target="_blank">申请可行性评估</a> <a class="link-arrow" href="why-zh.html"><span>了解我们如何做到</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></p>
+        <div class="flow"><h3>从第一条信息到续期</h3><ol><li><span>免费咨询</span></li><li><span>评估获批机会</span></li><li><span>准备文件</span></li><li><span>提交并跟进</span></li><li><span>获批</span></li><li><span>续期提醒</span></li></ol></div>
+        <p class="sec-cta"><a class="btn" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%BA%E6%88%91%E7%9A%84%E6%89%A7%E7%85%A7%E7%94%B3%E8%AF%B7%E5%81%9A%E4%B8%80%E6%AC%A1%E5%85%8D%E8%B4%B9%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%AF%84%E4%BC%B0%E3%80%82" rel="noopener" target="_blank">申请可行性评估</a></p>
       </div>
     </section>
 
@@ -202,18 +206,6 @@
           <h2 id="about-title">关于 Toh’s Sign</h2>
           <p class="lead">Toh’s Sign 由 CK Toh 于1997年创办，凭借数十年的经验，高效解决各类执照申请难题，确保企业运营顺畅。</p>
         </header>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>其子公司 Toh’s Sign Consultancy Sdn Bhd 专注处理复杂的执照事务，包括工程/建筑图审批、卫生部（KKM）、旅游、艺术及文化部（MOTAC）、马来西亚投资发展局（MIDA）以及各类行业认证，为每位客户提供量身定制的解决方案。</p>
-            <p>我们坚信，卓越的团队能创造非凡的成就。我们以专业能力、团队协作和创新精神培养和留住人才，营造包容且互相支持的工作环境。</p>
-          </div>
-          <dl class="about-facts">
-            <div><dt>愿景</dt><dd>成为马来西亚领先的一站式执照咨询公司。</dd></div>
-            <div><dt>使命</dt><dd>提供从咨询到许可证交付的一站式解决方案，以客户为中心，反应迅速，服务优质。</dd></div>
-            <div><dt>承诺</dt><dd>我们只承诺力所能及之事，提供直接、快捷、可靠且省心的解决方案。</dd></div>
-            <div><dt>企业社会责任</dt><dd>助力企业合规运营，关怀社区，促进员工成长，并始终秉持诚信原则。</dd></div>
-          </dl>
-        </div>
         <p class="sec-cta"><a class="link-arrow" href="about-zh.html"><span>了解更多公司资料</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></p>
       </div>
     </section>
@@ -224,25 +216,6 @@
           <h2 id="team-title">集团与领导团队</h2>
           <p class="lead">两家公司，一个团队。认识带领我们的人。</p>
         </header>
-        <ul class="group">
-          <li class="group-co">
-            <img class="group-mark" src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">
-            <div>
-              <p class="eyebrow">创立于1997年</p>
-              <p class="group-name">Toh’s Sign Informatic Sdn Bhd <span class="group-reg num">713854-H</span></p>
-              <p class="group-role">由 CK Toh 于1997年创办，办理营业、广告及娱乐执照。</p>
-            </div>
-          </li>
-          <li class="group-co">
-            <img class="group-mark" src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy">
-            <div>
-              <p class="eyebrow">子公司</p>
-              <p class="group-name">Toh’s Sign Consultancy Sdn Bhd <span class="group-reg num">1563660-H</span></p>
-              <p class="group-role">子公司，专门处理复杂事务：工程及建筑图审批、卫生部（KKM）、MOTAC、MIDA 及各类行业认证。</p>
-            </div>
-          </li>
-        </ul>
-        <h3 class="eyebrow team-sub">领导团队</h3>
         <ul class="people">
           <li class="person"><div class="person-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh" loading="lazy"></div><p class="person-name">CK Toh</p><p class="person-role">总裁兼人力资源</p></li>
           <li class="person"><div class="person-photo"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="May Lee" loading="lazy"></div><p class="person-name">May Lee</p><p class="person-role">总经理</p></li>
@@ -251,7 +224,7 @@
           <li class="person"><div class="person-photo"><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="Mahe.V" loading="lazy"></div><p class="person-name">Mahe.V</p><p class="person-role">行政运营经理</p></li>
           <li class="person"><div class="person-photo"><img src="assets/team/azir.jpg" width="480" height="797" alt="Azir" loading="lazy"></div><p class="person-name">Azir</p><p class="person-role">联络经理</p></li>
         </ul>
-        <p class="sec-cta"><a class="link-arrow" href="careers-zh.html"><span>加入我们的团队</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></p>
+        <p class="sec-cta"><a class="btn btn-primary" href="about-zh.html#team">认识我们的团队</a> <a class="link-arrow" href="about-zh.html#careers"><span>加入我们的团队</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></p>
       </div>
     </section>
 
@@ -306,8 +279,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">公司</p><ul class="foot-list">
           <li><a href="about-zh.html">关于 Toh’s Sign</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
-          <li><a href="careers-zh.html">加入我们</a></li>
+          <li><a href="about-zh.html#team">我们的团队</a></li>
+          <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -320,8 +293,8 @@
   </footer>
 
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="home.js?v=6" defer></script>
 </body>
 </html>

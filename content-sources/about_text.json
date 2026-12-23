@@ -1,0 +1,216 @@
+{
+ "": {
+  "lead": "Founded in 1997 by CK Toh, Toh’s Sign draws on decades of experience to resolve licensing problems quickly, so businesses keep operating smoothly.",
+  "paras": [
+   "Our subsidiary, Toh’s Sign Consultancy Sdn Bhd, handles complex matters, including engineering and building plan approvals, the Ministry of Health (KKM), the Ministry of Tourism, Arts and Culture (MOTAC), the Malaysian Investment Development Authority (MIDA) and industry certifications, with a solution tailored to every client.",
+   "We believe exceptional teams create extraordinary results. We develop and keep our people through expertise, collaboration and an inclusive, supportive workplace."
+  ],
+  "facts": [
+   [
+    "Vision",
+    "To be Malaysia’s leading <span class=\"nb\">one-stop</span> licensing consultancy."
+   ],
+   [
+    "Mission",
+    "<span class=\"nb\">One-stop</span> solutions from consultation to license delivery, with responsive, <span class=\"nb\">customer-focused</span>, <span class=\"nb\">high-quality</span> service."
+   ],
+   [
+    "Promise",
+    "We commit only to what we can deliver: direct, fast, reliable and <span class=\"nb\">hassle-free</span>."
+   ],
+   [
+    "Social responsibility",
+    "We help businesses operate compliantly, care for our community and invest in our people, with integrity at every step."
+   ]
+  ],
+  "mem_title": "Members of Toh’s Sign",
+  "members": [
+   [
+    "assets/team/ck-toh.jpg",
+    "CK Toh",
+    "Founder · CEO and HR"
+   ],
+   [
+    "assets/team/may-lee.jpg",
+    "May Lee",
+    "General Manager"
+   ],
+   [
+    "assets/team/chloe.jpg",
+    "Chloe",
+    "Account Manager"
+   ],
+   [
+    "assets/team/pecky.jpg",
+    "Pecky",
+    "Admin Consultant"
+   ],
+   [
+    "assets/team/mahe-v.jpg",
+    "Mahe.V",
+    "Admin Operations Manager"
+   ],
+   [
+    "assets/team/azir.jpg",
+    "Azir",
+    "Liaison Manager"
+   ]
+  ],
+  "cos_title": "Two companies, one team",
+  "cos": [
+   {
+    "img": "assets/images/mark-informatic.png",
+    "kind": "Parent company",
+    "est": "Est. 1997",
+    "name": "Toh’s Sign Informatic Sdn Bhd",
+    "reg": "Reg. no.",
+    "num": "713854-H",
+    "text": "Founded in 1997 by CK Toh.",
+    "list": [
+     "Business licensing",
+     "Advertisement licensing",
+     "Entertainment licensing"
+    ]
+   },
+   {
+    "img": "assets/images/mark-consultancy.png",
+    "kind": "Subsidiary",
+    "est": "For complex matters",
+    "name": "Toh’s Sign Consultancy Sdn Bhd",
+    "reg": "Reg. no.",
+    "num": "1563660-H",
+    "text": "Takes on the approvals that need specialists.",
+    "list": [
+     "Engineering and building plan approvals",
+     "KKM and MOTAC",
+     "MIDA",
+     "Industry certifications"
+    ]
+   }
+  ],
+  "cr_title": "Careers",
+  "cr_lead": "Join a team that has guided Malaysian businesses through licensing since 1997.",
+  "cr_team": "Our team includes consultants, liaison officers, account managers, accountants, admin and marketing staff, working across Toh’s Sign Informatic and Toh’s Sign Consultancy.",
+  "roles": [
+   "Consultants",
+   "Liaison officers",
+   "Account managers",
+   "Accountants",
+   "Admin",
+   "Marketing"
+  ],
+  "ap_title": "How to apply",
+  "ap_text": "We don’t list open positions here. If you’d like to work with us, send your CV and a short note about the role you’re interested in to <a href=\"mailto:info@tohssign.my?subject=Job%20application\">info@tohssign.my</a>.",
+  "ap_btn": [
+   "href=\"mailto:info@tohssign.my?subject=Job%20application\"",
+   "Email your CV"
+  ]
+ },
+ "-zh": {
+  "lead": "Toh’s Sign 由 CK Toh 于1997年创办，凭借数十年的经验，高效解决各类执照申请难题，确保企业运营顺畅。",
+  "paras": [
+   "其子公司 Toh’s Sign Consultancy Sdn Bhd 专注处理复杂的执照事务，包括工程/建筑图审批、卫生部（KKM）、旅游、艺术及文化部（MOTAC）、马来西亚投资发展局（MIDA）以及各类行业认证，为每位客户提供量身定制的解决方案。",
+   "我们坚信，卓越的团队能创造非凡的成就。我们以专业能力、团队协作和创新精神培养和留住人才，营造包容且互相支持的工作环境。"
+  ],
+  "facts": [
+   [
+    "愿景",
+    "成为马来西亚领先的一站式执照咨询公司。"
+   ],
+   [
+    "使命",
+    "提供从咨询到许可证交付的一站式解决方案，以客户为中心，反应迅速，服务优质。"
+   ],
+   [
+    "承诺",
+    "我们只承诺力所能及之事，提供直接、快捷、可靠且省心的解决方案。"
+   ],
+   [
+    "企业社会责任",
+    "助力企业合规运营，关怀社区，促进员工成长，并始终秉持诚信原则。"
+   ]
+  ],
+  "mem_title": "Toh’s Sign 团队成员",
+  "members": [
+   [
+    "assets/team/ck-toh.jpg",
+    "CK Toh",
+    "创办人 · 总裁兼人力资源"
+   ],
+   [
+    "assets/team/may-lee.jpg",
+    "May Lee",
+    "总经理"
+   ],
+   [
+    "assets/team/chloe.jpg",
+    "Chloe",
+    "客户经理"
+   ],
+   [
+    "assets/team/pecky.jpg",
+    "Pecky",
+    "行政顾问"
+   ],
+   [
+    "assets/team/mahe-v.jpg",
+    "Mahe.V",
+    "行政运营经理"
+   ],
+   [
+    "assets/team/azir.jpg",
+    "Azir",
+    "联络经理"
+   ]
+  ],
+  "cos_title": "两家公司，一个团队",
+  "cos": [
+   {
+    "img": "assets/images/mark-informatic.png",
+    "kind": "母公司",
+    "est": "创立于1997年",
+    "name": "Toh’s Sign Informatic Sdn Bhd",
+    "reg": "注册号",
+    "num": "713854-H",
+    "text": "由 CK Toh 于1997年创办。",
+    "list": [
+     "营业执照",
+     "广告执照",
+     "娱乐执照"
+    ]
+   },
+   {
+    "img": "assets/images/mark-consultancy.png",
+    "kind": "子公司",
+    "est": "专门处理复杂事务",
+    "name": "Toh’s Sign Consultancy Sdn Bhd",
+    "reg": "注册号",
+    "num": "1563660-H",
+    "text": "负责需要专业人员的审批。",
+    "list": [
+     "工程及建筑图审批",
+     "卫生部（KKM）及 MOTAC",
+     "MIDA",
+     "行业认证"
+    ]
+   }
+  ],
+  "cr_title": "加入我们",
+  "cr_lead": "加入一个自1997年起协助马来西亚企业办理执照的团队。",
+  "cr_team": "我们的团队由顾问、联络专员、客户经理、会计、行政及市场营销人员组成，分布于 Toh’s Sign Informatic 与 Toh’s Sign Consultancy。",
+  "roles": [
+   "顾问",
+   "联络专员",
+   "客户经理",
+   "会计",
+   "行政",
+   "市场营销"
+  ],
+  "ap_title": "如何申请",
+  "ap_text": "本页暂不列出职位空缺。如果您有意加入我们，请将履历及您感兴趣的职位简介发送至 <a href=\"mailto:info@tohssign.my?subject=Job%20application\">info@tohssign.my</a>。",
+  "ap_btn": [
+   "href=\"mailto:info@tohssign.my?subject=Job%20application\"",
+   "发送履历"
+  ]
+ }
+}

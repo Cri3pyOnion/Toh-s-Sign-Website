@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="guide.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=10">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="主菜单">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
-        <ul id="menu" class="menu">
-          <li><a href="zh.html#services" aria-current="page">服务</a></li>
-          <li><a href="why-zh.html">为什么选择我们</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle is-current" type="button" aria-expanded="false" aria-controls="sub-services">服务<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">执照与审批</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="service-advertisement-zh.html" aria-current="page">广告与户外广告许可证</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="service-compliance-zh.html">监管与行业合规</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title">分步指南</p><ul><li><a href="guide-mida-manufacturing-licence-zh.html"><small>MIDA</small><span>MIDA 制造执照与 ICA10 豁免信</span></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><small>MIDA · Customs</small><span>机械进口税与销售税豁免</span></a></li><li><a href="guide-certificate-of-origin-zh.html"><small>MITI</small><span>原产地证明（MITI）</span></a></li><li><a href="guide-dosh-workplace-zh.html"><small>DOSH</small><span>DOSH 职场责任与 MyKKP 通报</span></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html"><small>DOSH</small><span>DOSH 合格证书：锅炉与压力容器</span></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><small>DOSH</small><span>DOSH 合格证书：电梯、起重机与汽车升降机</span></a></li><li><a href="guide-doe-environmental-zh.html"><small>DOE</small><span>DOE 书面通知与环境审批</span></a></li></ul></div>
+              <a class="sub-foot" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="语言 Language"><a href="service-advertisement.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="service-advertisement-zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></nav>
@@ -68,9 +71,10 @@
         </div>
       </div>
     </section>
+    <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#handle">我们办理的执照</a></li><li><a href="#glance">重点一览</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#before">开始之前请注意</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
     <!-- The licenses, each as a stamped sheet. -->
-    <section class="sv-handle" aria-labelledby="h-handle">
+    <section id="handle" class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
         <h2 id="h-handle">我们办理的执照</h2>
         <ul class="sheets">
@@ -171,12 +175,12 @@
           <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E6%8B%9B%E7%89%8C%E6%88%96%E6%88%B7%E5%A4%96%E5%B9%BF%E5%91%8A%E6%89%A7%E7%85%A7%EF%BC%8C%E6%88%91%E4%BC%9A%E5%9C%A8%E8%BF%99%E9%87%8C%E5%8F%91%E9%80%81%E6%8B%9B%E7%89%8C%E8%AE%BE%E8%AE%A1%E3%80%82" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
         </div>
         <div class="svc-faq">
-          <details class="svc-q"><summary><span>小店招牌也需要执照吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在大多数市政局，需要，包括一般的店面招牌。</p></details>
-          <details class="svc-q"><summary><span>市政局为什么会拒绝招牌设计？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>常见原因有尺寸、文字或语言、位置，或缺少房东或大厦管理层的同意。</p></details>
-          <details class="svc-q"><summary><span>LED 屏幕执照和一般招牌执照不同吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>通常不同。数码招牌的要求往往更严格。</p></details>
-          <details class="svc-q"><summary><span>短期促销的横幅需要执照吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>一般需要。临时广告同样受市政局管制。</p></details>
-          <details class="svc-q"><summary><span>你们能处理活动和封路申请吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>可以。请尽早把日期、地点和活动详情告诉我们。</p></details>
-          <details class="svc-q"><summary><span>执照是一次性的吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。广告执照需要更新，我们可以替您管理。</p></details>
+          <details class="svc-q" open><summary><span>小店招牌也需要执照吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在大多数市政局，需要，包括一般的店面招牌。</p></details>
+          <details class="svc-q" open><summary><span>市政局为什么会拒绝招牌设计？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>常见原因有尺寸、文字或语言、位置，或缺少房东或大厦管理层的同意。</p></details>
+          <details class="svc-q" open><summary><span>LED 屏幕执照和一般招牌执照不同吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>通常不同。数码招牌的要求往往更严格。</p></details>
+          <details class="svc-q" open><summary><span>短期促销的横幅需要执照吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>一般需要。临时广告同样受市政局管制。</p></details>
+          <details class="svc-q" open><summary><span>你们能处理活动和封路申请吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>可以。请尽早把日期、地点和活动详情告诉我们。</p></details>
+          <details class="svc-q" open><summary><span>执照是一次性的吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。广告执照需要更新，我们可以替您管理。</p></details>
         </div>
       </div>
     </section>
@@ -223,8 +227,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">公司</p><ul class="foot-list">
           <li><a href="about-zh.html">关于 Toh’s Sign</a></li>
-          <li><a href="team-zh.html">我们的团队</a></li>
-          <li><a href="careers-zh.html">加入我们</a></li>
+          <li><a href="about-zh.html#team">我们的团队</a></li>
+          <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -236,8 +240,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
-  <script src="cert.js?v=4" defer></script>
+  <script src="main.js?v=37" defer></script>
+  <script src="cert.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
   <script src="guide.js?v=5" defer></script>
 </body>

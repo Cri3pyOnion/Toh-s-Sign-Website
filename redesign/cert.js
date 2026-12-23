@@ -97,8 +97,15 @@
         let size = 136; do { size -= 2; sheet.font = `600 ${size}px ${face}`; } while (sheet.measureText(words.title).width > 700);
         sheet.fillText(words.title, W / 2, 520);
         sheet.fillStyle = '#c9974a'; sheet.fillRect(W / 2 - 60, 566, 120, 4);
-        sheet.fillStyle = NAVY; sheet.globalAlpha = 0.3;
-        [[660, 640], [724, 700], [788, 560], [852, 660], [916, 420]].forEach(([y, w]) => sheet.fillRect((W - w) / 2, y, w, 7));
+        // The fields of a licence, left blank: this is a picture of one, not a real document.
+        const zh = document.documentElement.lang.startsWith('zh');
+        sheet.textAlign = 'left'; sheet.font = `500 27px ${face}`;
+        (zh ? ['执照编号', '持证人', '营业场所', '有效期至'] : ['License no.', 'Issued to', 'Premise', 'Valid until']).forEach((label, i) => {
+          const y = 690 + i * 92;
+          sheet.fillStyle = NAVY; sheet.globalAlpha = 0.75; sheet.fillText(label, 172, y);
+          sheet.globalAlpha = 0.3; sheet.fillRect(400, y + 6, 452, 2.5);
+        });
+        sheet.globalAlpha = 1;
         return sheet;
       };
       const services = home ? [...document.querySelectorAll('.license')] : [];
@@ -139,7 +146,7 @@
 
       // ---------- Programs ----------
       const BEND = `uniform float t, hit, gust; uniform vec2 at;
-        float bend(vec2 p){ return -0.17*p.x*p.x + (0.07+0.16*gust)*sin(p.y*2.3 + t*1.15 + p.x*1.4) + (0.03+0.06*gust)*sin(p.x*3.6 - t*0.9 + p.y) + 0.07*p.x*p.y - hit*0.09*exp(-dot(p-at,p-at)*9.0) + hit*0.02*sin(length(p-at)*14.0 - t*18.0); }`;
+        float bend(vec2 p){ return -0.05*p.x*p.x + (0.018+0.10*gust)*sin(p.y*2.3 + t*0.8 + p.x*1.4) + (0.008+0.04*gust)*sin(p.x*3.6 - t*0.6 + p.y) + 0.025*p.x*p.y - hit*0.09*exp(-dot(p-at,p-at)*9.0) + hit*0.02*sin(length(p-at)*14.0 - t*18.0); }`;
       const LIGHT = `vec3 L = normalize(vec3(-0.45,0.75,0.8));
         float env(vec3 r){ return 0.52 + 0.4*smoothstep(0.1,0.75,sin(r.x*3.2 + r.y*2.4 + 0.5)) + 1.0*pow(max(dot(r,L),0.0),18.0); }`;
       const later = gl.getExtension('KHR_parallel_shader_compile');
@@ -218,7 +225,7 @@
       };
 
       // ---------- Life ----------
-      const SPOT = [0.36, -0.62];
+      const SPOT = [0.3, -0.6];   // the seal sits on the sheet, lower right, as on a real licence
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const ease = (a, b, v) => { const k = Math.min(Math.max((v - a) / (b - a), 0), 1); return k * k * (3 - 2 * k); };
       let page3 = 0, land = 0, gust = 0, lastY = window.scrollY, age = 0, drop = 0, fps = 16, sharp = 1, p = 0, hit = 0, blow = 0, stamped = false, mx = 0, my = 0, tx = 0, ty = 0, seen = false, raf = 0, last = 0, shown = false, wide = false, quiet = 0, clock = 0, played = 0, proj = null;
@@ -273,13 +280,13 @@
         stamped = down; blow *= Math.exp(-dt / 170); hit += (blow - hit) * (1 - Math.exp(-dt / 40));   // the sheet gives way quickly, not in one frame
         const t = clock, side = home && pinned.matches ? 0.06 : 0, tall = 2 * Math.tan(0.26) * proj.dist;
         const spot = move(side - (wide ? 1.02 : 0), (wide ? 0.02 : pinned.matches ? -0.1 : 0) - drop * tall - come * 0.55 + 0.05 * Math.sin(t * 0.9), -proj.dist - hit * 0.14 - Math.sin(over * Math.PI) * 0.5);
-        const sway = [-0.12 + my * 0.22 + 0.05 * Math.sin(t * 0.7) - gust * 0.12, -0.34 - come * 1.5 + mx * 0.42 + 0.1 * Math.sin(t * 0.55), 0.05 + 0.035 * Math.sin(t * 0.63) + Math.sin(over * Math.PI) * 0.16];
+        const sway = [-0.08 + my * 0.16 + 0.03 * Math.sin(t * 0.7) - gust * 0.1, -0.22 - come * 1.5 + mx * 0.3 + 0.06 * Math.sin(t * 0.55), 0.05 + 0.035 * Math.sin(t * 0.63) + Math.sin(over * Math.PI) * 0.16];
         const M0 = mul(spot, turn(...sway)), M = mul(M0, turn(0, -over * Math.PI, 0));   // turns about its own middle, so it lands exactly where it started
-        const bend = (x, y) => -0.17 * x * x + (0.07 + 0.16 * gust) * Math.sin(y * 2.3 + t * 1.15 + x * 1.4) + (0.03 + 0.06 * gust) * Math.sin(x * 3.6 - t * 0.9 + y) + 0.07 * x * y - hit * 0.09 * Math.exp(-((x - SPOT[0]) ** 2 + (y - SPOT[1]) ** 2) * 9);
+        const bend = (x, y) => -0.05 * x * x + (0.018 + 0.10 * gust) * Math.sin(y * 2.3 + t * 0.8 + x * 1.4) + (0.008 + 0.04 * gust) * Math.sin(x * 3.6 - t * 0.6 + y) + 0.025 * x * y - hit * 0.09 * Math.exp(-((x - SPOT[0]) ** 2 + (y - SPOT[1]) ** 2) * 9);
         const sx = SPOT[0] + (1 - land) * 0.5, sy = SPOT[1] + (1 - land) * 0.55 + 0.03 * Math.sin(t * 1.1) * (1 - land), up = (1 - land) * 0.95;
         const z = bend(Math.min(sx, HALF), sy) + 0.006 + up;
         const lie = [-(bend(sx, sy + 0.05) - bend(sx, sy - 0.05)) / 0.1 * -1, -(bend(sx + 0.05, sy) - bend(sx - 0.05, sy)) / 0.1];
-        const Z = mul(mul(mul(M0, move(sx, sy, z)), turn(lie[0] * land + (1 - land) * 0.35, lie[1] * land + (1 - land) * (0.75 + 0.12 * Math.sin(t * 0.9)), -0.16 - (1 - land) * 0.5)), scale(0.235));
+        const Z = mul(mul(mul(M0, move(sx, sy, z)), turn(lie[0] * land + (1 - land) * 0.35, lie[1] * land + (1 - land) * (0.75 + 0.12 * Math.sin(t * 0.9)), -0.16 - (1 - land) * 0.5)), scale(0.19));
 
         gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
         gl.useProgram(paper.p); gl.bindVertexArray(paperV);

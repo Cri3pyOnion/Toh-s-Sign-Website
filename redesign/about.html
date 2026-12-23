@@ -19,9 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=54">
-  <link rel="stylesheet" href="service.css?v=13">
-  <link rel="stylesheet" href="pages.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="service.css?v=15">
+  <link rel="stylesheet" href="pages.css?v=5">
 </head>
 <body class="page-about">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,13 +34,16 @@
       </a>
       <nav class="mast-nav" aria-label="Main">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
-        <ul id="menu" class="menu">
-          <li><a href="./#services">Services</a></li>
-          <li><a href="why.html">Why us</a></li>
+        <!--menu--><ul id="menu" class="menu">
+          <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services">Services<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
+            <div class="sub" id="sub-services">
+              <div class="sub-col"><p class="sub-title">Licenses and approvals</p><ul><li><a href="service-business.html">Business and factory license</a></li><li><a href="service-entertainment.html">Entertainment and liquor license</a></li><li><a href="service-advertisement.html">Advertisement and outdoor license</a></li><li><a href="service-engineering.html">Engineering and architectural drawings</a></li><li><a href="service-compliance.html">Regulatory and industry compliance</a></li></ul></div>
+              <div class="sub-col"><p class="sub-title"><span class="nb">Step-by-step</span> guides</p><ul><li><a href="guide-mida-manufacturing-licence.html"><small>MIDA</small><span>MIDA Manufacturing Licence and ICA10 exemption</span></a></li><li><a href="guide-mida-machinery-exemption.html"><small>MIDA · Customs</small><span>Machinery import duty and sales tax exemption</span></a></li><li><a href="guide-certificate-of-origin.html"><small>MITI</small><span>Certificate of Origin (MITI)</span></a></li><li><a href="guide-dosh-workplace.html"><small>DOSH</small><span>DOSH workplace duties and MyKKP notification</span></a></li><li><a href="guide-dosh-cf-pressure-plant.html"><small>DOSH</small><span>DOSH Certificate of Fitness: boilers and pressure vessels</span></a></li><li><a href="guide-dosh-cf-lifting.html"><small>DOSH</small><span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span></a></li><li><a href="guide-doe-environmental.html"><small>DOE</small><span>DOE Written Notification and environmental approvals</span></a></li></ul></div>
+              <a class="sub-foot" href="check.html"><span>Not sure which one you need? Take the license check</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </div></li>
           <li><a href="about.html" aria-current="page">About</a></li>
-          <li><a href="team.html">Our team</a></li>
           <li><a href="contact.html">Contact</a></li>
-        </ul>
+        </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="Language 语言"><a href="about.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="about-zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
@@ -62,26 +65,20 @@
 
     <section class="ab-facts"><div class="container"><dl><div><dt>Vision</dt><dd>To be Malaysia’s leading <span class="nb">one-stop</span> licensing consultancy.</dd></div><div><dt>Mission</dt><dd><span class="nb">One-stop</span> solutions from consultation to license delivery, with responsive, <span class="nb">customer-focused</span>, <span class="nb">high-quality</span> service.</dd></div><div><dt>Promise</dt><dd>We commit only to what we can deliver: direct, fast, reliable and <span class="nb">hassle-free</span>.</dd></div><div><dt>Social responsibility</dt><dd>We help businesses operate compliantly, care for our community and invest in our people, with integrity at every step.</dd></div></dl></div></section>
 
-    <section class="pg-record" aria-label="Our track record"><div class="container"><dl class="figures">
-          <div class="figure"><dd class="num">28+</dd><dt>Years of licensing consultancy</dt></div>
-          <div class="figure"><dd class="num">317,388+</dd><dt>Approved applications</dt></div>
-          <div class="figure"><dd class="num">200+</dd><dt>Brand partnerships</dt></div>
-          <div class="figure"><dd class="num">89%</dd><dt>Approval rate</dt></div>
-        </dl></div></section>
-
     <!-- The two companies on licence sheets. -->
-    <section class="ab-cos" aria-labelledby="ab-cos"><div class="container"><h2 id="ab-cos">Two companies, one team</h2><div><article class="ab-co"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">Founded 1997</p><h3>Toh’s Sign Informatic Sdn Bhd</h3><p class="ab-reg">Reg. no. <b class="num">713854-H</b></p><p>Founded in 1997 by CK Toh. Business, advertisement and entertainment licensing.</p></article><article class="ab-co"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">Subsidiary</p><h3>Toh’s Sign Consultancy Sdn Bhd</h3><p class="ab-reg">Reg. no. <b class="num">1563660-H</b></p><p>Subsidiary for complex matters: engineering and building plan approvals, KKM, MOTAC, MIDA and industry certifications.</p></article></div></div></section>
+    <section id="companies" class="ab-cos" aria-labelledby="ab-cos"><div class="container"><h2 id="ab-cos">Two companies, one team</h2><div><article class="ab-co"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">Parent company · Est. 1997</p><h3>Toh’s Sign Informatic Sdn Bhd</h3><p class="ab-reg">Reg. no. <b class="num">713854-H</b></p><p>Founded in 1997 by CK Toh.</p><ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Business licensing</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Advertisement licensing</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Entertainment licensing</span></li></ul></article><article class="ab-co"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">Subsidiary · For complex matters</p><h3>Toh’s Sign Consultancy Sdn Bhd</h3><p class="ab-reg">Reg. no. <b class="num">1563660-H</b></p><p>Takes on the approvals that need specialists.</p><ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Engineering and building plan approvals</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>KKM and MOTAC</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>MIDA</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Industry certifications</span></li></ul></article></div></div></section>
 
-    <section class="ab-team hand" aria-labelledby="ab-team"><div class="container"><h2 id="ab-team">Group and leadership</h2>
-      <ul class="people">
-          <li class="person"><div class="person-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh" loading="lazy"></div><p class="person-name">CK Toh</p><p class="person-role">CEO and HR</p></li>
-          <li class="person"><div class="person-photo"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="May Lee" loading="lazy"></div><p class="person-name">May Lee</p><p class="person-role">General Manager</p></li>
-          <li class="person"><div class="person-photo"><img src="assets/team/chloe.jpg" width="480" height="797" alt="Chloe" loading="lazy"></div><p class="person-name">Chloe</p><p class="person-role">Account Manager</p></li>
-          <li class="person"><div class="person-photo"><img src="assets/team/pecky.jpg" width="480" height="797" alt="Pecky" loading="lazy"></div><p class="person-name">Pecky</p><p class="person-role">Admin Consultant</p></li>
-          <li class="person"><div class="person-photo"><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="Mahe.V" loading="lazy"></div><p class="person-name">Mahe.V</p><p class="person-role">Admin Operations Manager</p></li>
-          <li class="person"><div class="person-photo"><img src="assets/team/azir.jpg" width="480" height="797" alt="Azir" loading="lazy"></div><p class="person-name">Azir</p><p class="person-role">Liaison Manager</p></li>
-        </ul>
-      <p class="ab-links"><a class="btn btn-ink" href="team.html">Meet the team</a><a class="btn" href="careers.html">Join our team</a></p></div></section>
+    <section id="team" class="ab-members" aria-labelledby="ab-team"><div class="container"><h2 id="ab-team">Members of Toh’s Sign</h2>
+      <ul class="members"><li class="member"><div class="member-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh" loading="lazy"></div><h3 class="member-name">CK Toh</h3><p class="member-role">Founder · CEO and HR</p></li><li class="member"><div class="member-photo"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="May Lee" loading="lazy"></div><h3 class="member-name">May Lee</h3><p class="member-role">General Manager</p></li><li class="member"><div class="member-photo"><img src="assets/team/chloe.jpg" width="480" height="797" alt="Chloe" loading="lazy"></div><h3 class="member-name">Chloe</h3><p class="member-role">Account Manager</p></li><li class="member"><div class="member-photo"><img src="assets/team/pecky.jpg" width="480" height="797" alt="Pecky" loading="lazy"></div><h3 class="member-name">Pecky</h3><p class="member-role">Admin Consultant</p></li><li class="member"><div class="member-photo"><img src="assets/team/mahe-v.jpg" width="480" height="797" alt="Mahe.V" loading="lazy"></div><h3 class="member-name">Mahe.V</h3><p class="member-role">Admin Operations Manager</p></li><li class="member"><div class="member-photo"><img src="assets/team/azir.jpg" width="480" height="797" alt="Azir" loading="lazy"></div><h3 class="member-name">Azir</h3><p class="member-role">Liaison Manager</p></li></ul></div></section>
+
+    <!-- Working here: who we hire and how to apply. -->
+    <section id="careers" class="ab-work" aria-labelledby="ab-work">
+      <div class="container">
+        <div class="cr-envelope" aria-hidden="true"><i></i><b></b></div>
+        <div><h2 id="ab-work">Careers</h2><p class="lead">Join a team that has guided Malaysian businesses through licensing since 1997.</p><p>Our team includes consultants, liaison officers, account managers, accountants, admin and marketing staff, working across Toh’s Sign Informatic and Toh’s Sign Consultancy.</p><ul class="roles"><li>Consultants</li><li>Liaison officers</li><li>Account managers</li><li>Accountants</li><li>Admin</li><li>Marketing</li></ul>
+          <h3>How to apply</h3><p>We don’t list open positions here. If you’d like to work with us, send your CV and a short note about the role you’re interested in to <a href="mailto:info@tohssign.my?subject=Job%20application">info@tohssign.my</a>.</p><a class="btn btn-ink" href="mailto:info@tohssign.my?subject=Job%20application">Email your CV</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -101,8 +98,8 @@
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">Company</p><ul class="foot-list">
           <li><a href="about.html">About Toh’s Sign</a></li>
-          <li><a href="team.html">Our team</a></li>
-          <li><a href="careers.html">Careers</a></li>
+          <li><a href="about.html#team">Our team</a></li>
+          <li><a href="about.html#careers">Careers</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
@@ -114,6 +111,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=36" defer></script>
+  <script src="main.js?v=37" defer></script>
 </body>
 </html>
