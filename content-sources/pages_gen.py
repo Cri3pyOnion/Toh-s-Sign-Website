@@ -11,13 +11,13 @@ WA = "https://wa.me/60164397178"
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur"
 
 # One scene per promise: colour (service palette), drawing.
-# (width, colour, drawing)
-SCENES = [("b4", "c-blue", "talk"), ("b4", "c-amber", "check"), ("b4", "c-royal", "one"), ("b7", "c-sky", "docs"), ("b5", "c-sand", "early"), ("b5", "c-green", "renew")]
+# (colour, drawing) for each promise
+SCENES = [("engineering", "talk"), ("business", "check"), ("entertainment", "one"), ("advertisement", "docs"), ("sand", "early"), ("environment", "renew")]
 
 # Our team: names, roles and the two companies as confirmed on the earlier team page.
 TEAM = {
  "": dict(title="Our team", desc="Meet the people who lead Toh’s Sign Informatic and Toh’s Sign Consultancy, licensing consultants in Kuala Lumpur since 1997.",
-  h1=("The team behind", "every license."), lead="Two companies, one team. Since 1997 we have prepared, submitted and tracked license applications for Malaysian businesses. Here is who does what.",
+  h1=("The team behind", "every license."), lead="Since 1997 we have prepared, submitted and tracked license applications for Malaysian businesses. Here is who does what.",
   members="Members of Toh’s Sign", two="Two companies, one team",
   people=[("ck-toh", "CK Toh", "Founder · CEO and HR"), ("may-lee", "May Lee", "General Manager"), ("chloe", "Chloe", "Account Manager"), ("pecky", "Pecky", "Admin Consultant"), ("mahe-v", "Mahe.V", "Admin Operations Manager"), ("azir", "Azir", "Liaison Manager")],
   cos=[("informatic", "Parent company · Est. 1997", "Toh’s Sign Informatic Sdn Bhd", "713854-H", "Founded in 1997 by CK Toh.", ["Business licensing", "Advertisement licensing", "Entertainment licensing"]),
@@ -75,6 +75,19 @@ def cut(s, a, b):
     return s[i:s.index(b, i)]
 
 
+FOOT_ADDRESS = '<address class="foot-address" lang="en">B-2-5, B-3-5, B-4-5 &amp; B-5-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur</address>'
+
+# Phrases that must stay on one line on these pages (the homepage keeps its own wording and breaks).
+KEEP = {"": ["one-stop", "One-stop", "customer-focused"],
+        "-zh": ["成为马来西亚领先的", "一站式", "以客户为中心", "力所能及之事", "可靠且省心的", "解决方案", "反应迅速", "关怀社区", "促进员工成长", "并始终秉持", "为您的执照", "量身准备文件"]}
+
+
+def keep(s, z):
+    for w in KEEP[z]:
+        s = s.replace(w, f'<span class="nb">{w}</span>')
+    return s
+
+
 def one(p, s):
     return re.search(p, s, re.S)[1].strip()
 
@@ -92,40 +105,47 @@ for z, t in T.items():
         h = h.replace("service-business", name)
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
-        h = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", h)
+        if name == "contact":  # the one subpage that keeps the box layout
+            h = h.replace('  <link rel="stylesheet" href="folio.css?v=1">', '  <link rel="stylesheet" href="service.css?v=12">\n  <link rel="stylesheet" href="bento.css?v=2">')
         h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
-        f = re.sub(r'  <script src="(?:guide|service)\.js[^\n]*\n', "", f)
+        drop = {"contact": "guide|folio", "privacy": "folio"}.get(name, "guide")  # guide.js marks the contents list, folio.js moves the rest
+        f = re.sub(rf'  <script src="(?:{drop})\.js[^\n]*\n', "", f)
+        if name in ("careers", "privacy"):  # these two also carry the office address
+            f = f.replace('          <p class="foot-contact">', "          " + FOOT_ADDRESS + '\n          <p class="foot-contact">')
         if name == "contact":
             f = f.replace("</body>", '  <script src="contact.js?v=3" defer></script>\n</body>')
         (OUT / f"{name}{z}.html").write_text(h + main + f, encoding="utf-8", newline="\n")
 
     # ---------- Why us ----------
     why = cut(home, '<section id="why"', "</section>")
-    items = re.findall(r"<dt><span>(.*?)</span></dt><dd>(.*?)</dd>", why, re.S)
+    items = [(keep(a, z), b) for a, b in re.findall(r"<dt><span>(.*?)</span></dt><dd>(.*?)</dd>", why, re.S)]
     assert len(items) == 6
     ask = one(r'<p class="sec-cta"><a class="btn"\s+(href="[^"]*")', why)
     ask_txt = one(r'<p class="sec-cta"><a class="btn"[^>]*>(.*?)</a>', why)
-    figs = re.search(r'<dl class="figures">.*?</dl>', home, re.S)[0]
+    figs = re.search(r'<dl class="figures">.*?</dl>', home, re.S)[0].replace("年执照咨询经验", "执照咨询年资")  # here the label stands above the number
     clients = cut(home, 'aria-labelledby="clients-title"', "</section>")
     scenes = ""
-    for (dt, dd), (w, look, art), (href, txt) in zip(items, SCENES, t["links"]):
+    for (dt, dd), (look, art), (href, txt) in zip(items, SCENES, t["links"]):
         link = f'<a class="link-arrow" href="{href}"><span>{txt}</span>{ARROW}</a>' if href else f'<a class="link-arrow" href="{wa_free}" rel="noopener" target="_blank"><span>{txt}</span>{ARROW}</a>'
         scenes += f'''
-      <section class="box {w} {look}"><div class="box-in is-side"><img class="box-art" src="assets/images/art-w-{art}.svg" width="400" height="380" alt="" loading="lazy"><div><h2>{dt}</h2><p>{dd}</p>{link}</div></div></section>'''
+        <section class="promise"><div class="plate" data-service="{look}"><img src="assets/images/art-w-{art}.svg" width="400" height="380" alt="" loading="lazy"></div><div class="promise-text"><h2>{dt}</h2><p>{dd}</p>{link}</div></section>'''
     flow = "".join(f"<li>{x}</li>" for x in t["flow"])
+    ROS = '<i class="rosette" aria-hidden="true"></i>'
     page("why", t["why_desc"], f'''  <main id="main">
-    <!-- One bento grid: the title, six promises, the path of a case, the numbers, the clients. -->
-    <div class="bento">
-      <section class="box b8 c-royal is-title" aria-labelledby="wy-title"><div class="box-in"><div><h1 id="wy-title">{one(r'id="why-title">(.*?)</h2>', why)}</h1><p>{one(r'<p class="lead">(.*?)</p>', why)}</p></div></div></section>
-      <section class="box c-amber is-ask"><div class="box-in"><img class="box-art" src="assets/images/art-other.svg" width="400" height="380" alt=""><div><h2>{t['quiz']}</h2><a class="btn btn-ink" href="check{z}.html">{t['quiz_go']}</a><a class="btn" {ask} rel="noopener" target="_blank">{ask_txt}</a></div></div></section>{scenes}
-      <section class="box b7" aria-labelledby="wy-flow"><div class="box-in is-side"><h2 id="wy-flow">{t['flow_h']}</h2><ol class="flow">{flow}</ol></div></section>
-    </div>
+    <section class="wy-open on-navy" aria-labelledby="wy-title">{ROS}
+      <div class="container"><div><h1 id="wy-title">{one(r'id="why-title">(.*?)</h2>', why)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', why)}</p>
+        <div class="svc-actions"><a class="btn btn-primary" {ask} rel="noopener" target="_blank">{ask_txt}</a></div></div>
+        <img src="assets/images/licence-still-{'zh' if z else 'en'}.webp" width="1000" height="1000" alt=""></div>
+    </section>
+    <!-- Six promises: one tall picture that changes as they pass (folio.js). -->
+    <div class="swap"><div class="swap-stage" aria-hidden="true"></div><div>{scenes}
+    </div></div>
+    <section class="path" aria-labelledby="wy-flow"><div class="container"><h2 id="wy-flow">{t['flow_h']}</h2><ol>{flow}</ol></div></section>
     <section class="record" aria-label="{t['record']}"><div class="container">{figs}</div></section>
-    <div class="bento">
-      <section class="box b12 is-clients" aria-labelledby="wy-clients"><div class="box-in"><div><h2 id="wy-clients">{one(r'id="clients-title">(.*?)</h2>', clients)}</h2><p>{one(r'<p class="lead">(.*?)</p>', clients)}</p></div>
-        {re.search(r'<ul class="cloud">.*?</ul>', clients, re.S)[0]}</div></section>
-    </div>
+    <section class="clients" aria-labelledby="wy-clients"><div class="container"><h2 id="wy-clients">{one(r'id="clients-title">(.*?)</h2>', clients)}</h2><p class="lead">{one(r'<p class="lead">(.*?)</p>', clients)}</p>
+      {re.search(r'<ul class="cloud">.*?</ul>', clients, re.S)[0]}</div></section>
+    <section class="svc-cta" aria-label="{t['quiz']}"><div class="container svc-cta-row"><p class="svc-cta-text">{t['quiz']}</p><div class="cta-row"><a class="btn btn-primary" href="check{z}.html">{t['quiz_go']}</a><a class="btn" {ask} rel="noopener" target="_blank">{ask_txt}</a></div></div></section>
   </main>''')
 
     # ---------- About ----------
@@ -136,45 +156,50 @@ for z, t in T.items():
     cos = re.findall(r'<img class="group-mark" src="([^"]*)".*?<p class="eyebrow">(.*?)</p>\s*<p class="group-name">(.*?) <span class="group-reg num">(.*?)</span></p>\s*<p class="group-role">(.*?)</p>', team, re.S)
     assert len(facts) == 4 and len(cos) == 2
     ppl = re.search(r'<ul class="people">.*?</ul>', team, re.S)[0]
-    fact_html = "".join(f'<section class="box {w} {c} is-fact"><div class="box-in"><h2>{x}</h2><p>{y}</p></div></section>' for (x, y), (w, c) in zip(facts, [("b7", "c-field"), ("b5", "c-sky"), ("b5", "c-amber"), ("b7", "c-green")]))
-    co_html = "".join(f'''<section class="box b6 is-co"><div class="box-in"><img src="{i}" width="192" height="192" alt="" loading="lazy"><p class="kind">{k}</p><h2>{n}</h2><p>{t['reg']} <b class="num">{r}</b></p><p>{role}</p></div></section>''' for i, k, n, r, role in cos)
+    fact_html = "".join(f"<div><dt>{x}</dt><dd>{keep(y, z)}</dd></div>" for x, y in facts)
+    m = TEAM[z]
+    t.update(team=m["title"], careers=None, privacy=None)
+
+    firms = duo = ""  # About: two certificates. Our team: a plain list of who handles what.
+    for (k, kind, name, reg, txt, does), (_i, _k, _n, _r, role) in zip(m["cos"], cos):
+        duo += f'''
+        <article><img src="assets/images/mark-{k}.png" width="192" height="192" alt="" loading="lazy"><h3>{name}</h3><p>{txt}</p><ul>{"".join(f"<li>{x}</li>" for x in does)}</ul></article>'''
+        firms += f'''
+        <article class="cert firm"><img src="assets/images/mark-{k}.png" width="192" height="192" alt="" loading="lazy"><h3>{name}</h3><p class="kind">{kind}</p><p>{t['reg']} <b class="num">{reg}</b></p><p>{role}</p><img class="firm-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></article>'''
     ceo = one(r'<p class="person-role">(.*?)</p>', ppl)
     page("about", t["about_desc"], f'''  <main id="main">
-    <div class="bento">
-      <section class="box b7 c-navy is-title" aria-labelledby="ab-title"><div class="box-in"><div><h1 id="ab-title">{one(r'id="about-title">(.*?)</h2>', ab)}</h1><p>{one(r'<p class="lead">(.*?)</p>', ab)}</p></div></div></section>
-      <div class="box b5 c-amber is-year" aria-hidden="true"><div class="box-in"><p>{t['since']}</p><b class="num">1997</b></div></div>
-      <figure class="box is-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"><p>CK Toh · {ceo}</p></figure>
-      <div class="box c-pale is-text"><div class="box-in"><p>{paras[0]}</p></div></div>
-      <div class="box is-text"><div class="box-in"><p>{paras[1]}</p></div></div>
-      {fact_html}
-    </div>
-    <section class="record" aria-label="{t['record']}"><div class="container">{figs}</div></section>
-    <div class="bento">
-      {co_html}
-      <section class="box b12 c-pale is-team" aria-labelledby="ab-team"><div class="box-in"><h2 id="ab-team">{one(r'id="team-title">(.*?)</h2>', team)}</h2>
-        {ppl}
-        <div class="box-links"><a class="btn btn-ink" href="team{z}.html">{t['meet']}</a><a class="btn" href="careers{z}.html">{t['join']}</a></div></div></section>
-    </div>
+    <section class="op op-short about-op" aria-labelledby="ab-title">
+      <div class="op-text on-navy">{ROS}<h1 id="ab-title">{one(r'id="about-title">(.*?)</h2>', ab)}</h1><p class="lead">{one(r'<p class="lead">(.*?)</p>', ab)}</p></div>
+      <figure class="op-photo"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"><figcaption>CK Toh · {ceo}</figcaption></figure>
+    </section>
+    <section class="story" aria-label="1997"><div class="container"><p class="story-since">{t['since']}</p><p class="story-year num">1997</p><div class="story-text"><p>{paras[1]}</p><p>{paras[0].replace("其子公司", "我们的子公司")}</p></div></div></section>
+    <section class="creed on-navy">{ROS}<div class="container"><dl>{fact_html}</dl></div></section>
+    <section class="firms" aria-labelledby="h-firms"><div class="container"><h2 id="h-firms">{m['two']}</h2><div class="firms-row">{firms}
+      </div></div></section>
+    <section class="crew" aria-labelledby="ab-team"><div class="container crew-head"><h2 id="ab-team">{one(r'id="team-title">(.*?)</h2>', team)}</h2><div class="cta-row"><a class="btn btn-ink" href="team{z}.html">{t['meet']}</a><a class="btn" href="careers{z}.html">{t['join']}</a></div></div>
+      {ppl}</section>
+    <section class="svc-cta" aria-label="{t['quiz']}"><div class="container svc-cta-row"><p class="svc-cta-text">{t['quiz']}</p><div class="cta-row"><a class="btn btn-primary" href="check{z}.html">{t['quiz_go']}</a><a class="btn" {ask} rel="noopener" target="_blank">{ask_txt}</a></div></div></section>
   </main>''')
 
     # ---------- Our team ----------
-    m = TEAM[z]
-    t["team"] = m["title"]
     cards = "".join(f'''
-      <article class="box is-person{' is-lead' if n == 0 else ''}" id="p-{k}"><img src="assets/team/{k}.jpg" width="480" height="797" alt="{m['portrait']}{name}"><div><h3>{name}</h3><p>{role}</p></div></article>''' for n, (k, name, role) in enumerate(m["people"]))
-    sheets = "".join(f'''
-      <section class="box b6 is-co"><div class="box-in"><img src="assets/images/mark-{k}.png" width="192" height="192" alt="" loading="lazy"><p class="kind">{kind}</p><h3>{name}</h3><p>{t['reg']} <b class="num">{reg}</b></p><p>{txt}</p><ul>{"".join(f"<li>{TICK}<span>{x}</span></li>" for x in does)}</ul></div></section>''' for k, kind, name, reg, txt, does in m["cos"])
-    marks = '<div class="marks"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy"><img src="assets/images/mark-consultancy.png" width="192" height="192" alt="" loading="lazy"></div>'
+        <article class="member" id="p-{k}"><figure><img src="assets/team/{k}.jpg" width="480" height="797" alt="{m['portrait']}{name}"></figure><h3>{name}</h3><p>{role}</p></article>''' for k, name, role in m["people"])
     page("team", m["desc"], f'''  <main id="main">
-    <!-- One bento grid: the title, six portraits, the two companies, careers. -->
-    <div class="bento">
-      <section class="box b8 c-navy is-title" aria-labelledby="tm-title"><div class="box-in"><div><h1 id="tm-title">{m['h1'][0]} <span class="tm-mark">{m['h1'][1]}</span></h1><p>{m['lead']}</p></div></div></section>
-      <div class="box c-sky is-marks"><div class="box-in">{marks}<h2>{m['members']}</h2></div></div>{cards}
-      <section class="box b8 c-amber is-ask is-join" aria-labelledby="j-title"><div class="box-in is-side"><div><h2 id="j-title">{m['join'][0]}</h2><p>{m['join'][1]}</p></div><div><a class="btn btn-ink" href="careers{z}.html">{m['join'][2]}</a></div></div></section>
-    </div>
-    <div class="bento" role="group" aria-label="{m['two']}">{sheets}
-    </div>
+    <section class="tm-open" aria-labelledby="tm-title"><div class="container"><h1 id="tm-title"><span>{m['h1'][0]}</span> <span>{m['h1'][1]}</span></h1><p class="lead">{m['lead']}</p></div></section>
+    <section class="members" aria-labelledby="tm-members"><div class="container"><h2 id="tm-members">{m['members']}</h2><div class="member-grid">{cards}
+      </div></div></section>
+    <section class="duo" aria-labelledby="h-firms"><div class="container"><h2 id="h-firms">{m['two']}</h2><div class="duo-row">{duo}
+      </div></div></section>
+    <section class="svc-cta" aria-labelledby="j-title"><div class="container svc-cta-row"><h2 id="j-title" class="svc-cta-text">{m['join'][0]}</h2><p class="lead">{m['join'][1]}</p><a class="btn btn-primary" href="careers{z}.html">{m['join'][2]}</a></div></section>
   </main>''')
+
+    # ---------- Careers and privacy: wording in content-sources/parts ----------
+    for name in ("careers", "privacy"):
+        part = (Path(__file__).parent / "parts" / f"{name}{z}.html").read_text(encoding="utf-8")
+        top, body = part.split("\n", 1)
+        title, desc = re.match(r"<!-- (.*?) \| (.*?) -->", top).groups()
+        t[name] = title.replace(t["sfx_title"], "")
+        page(name, desc, body)
 
     # ---------- Contact ----------
     ct = cut(home, '<section id="contact"', "</section>")
@@ -210,4 +235,4 @@ for z, t in T.items():
       <section class="box b12 c-amber is-ask"><div class="box-in"><h2>{t['quiz']}</h2><a class="btn btn-ink" href="check{z}.html">{t['quiz_go']}</a></div></section>
     </div>
   </main>''')
-print("ok 8 pages")
+print("ok 12 pages")

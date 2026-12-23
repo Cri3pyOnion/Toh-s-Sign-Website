@@ -20,9 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=12">
-  <link rel="stylesheet" href="guide.css?v=7">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -52,68 +50,62 @@
 
   <main id="main" data-service="entertainment">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" data-scene="entertainment" aria-labelledby="svc-title">
-      <div class="container">
+    <section class="op" aria-labelledby="svc-title">
+      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">娱乐及酒类经营许可证</span></nav>
-        <div class="svc-hero-grid">
-          <div>
-            <h1 id="svc-title" class="svc-title">娱乐及酒类执照，交给我们办理</h1>
-            <p class="lead svc-lead">适用于酒吧、餐厅、卡拉OK、现场音乐场所及活动。我们准备并提交您的酒类、娱乐及音乐执照申请，并跟进直到获批。</p>
-            <div class="svc-actions">
-              <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%8A%9E%E7%90%86%E5%A8%B1%E4%B9%90%E6%88%96%E9%85%92%E7%B1%BB%E6%89%A7%E7%85%A7%E3%80%82%E6%88%91%E7%9A%84%E5%BA%97%E5%9D%80%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的店址</a>
-              <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div>
-          </div>
-          <img class="svc-art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="">
+        <h1 id="svc-title">娱乐及酒类执照，交给我们办理</h1>
+        <p class="lead">适用于酒吧、餐厅、卡拉OK、现场音乐场所及活动。我们准备并提交您的酒类、娱乐及音乐执照申请，并跟进直到获批。</p>
+        <div class="svc-actions">
+          <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%8A%9E%E7%90%86%E5%A8%B1%E4%B9%90%E6%88%96%E9%85%92%E7%B1%BB%E6%89%A7%E7%85%A7%E3%80%82%E6%88%91%E7%9A%84%E5%BA%97%E5%9D%80%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的店址</a>
+          <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
+      <div class="plate"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt=""></div>
     </section>
 
-    <!-- The licenses, each as a stamped sheet. -->
+    <!-- The licenses, each as a sealed certificate. -->
     <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
         <h2 id="h-handle">我们办理的执照</h2>
-        <ul class="sheets">
-          <li><span class="svc-term">酒类执照</span><span class="svc-desc">店内或外带销售酒类</span></li>
-          <li><span class="svc-term">娱乐执照</span><span class="svc-desc">在场所内举办公众娱乐</span></li>
-          <li><span class="svc-term">音乐执照</span><span class="svc-desc">在店内播放或演奏音乐</span></li>
-          <li><span class="svc-term">活动申请</span><span class="svc-desc">公众活动及表演</span></li>
-          <li><span class="svc-term">更新与修改</span></li>
+        <ul class="certs">
+          <li class="cert"><span class="svc-term">酒类执照</span><span class="svc-desc">店内或外带销售酒类</span></li>
+          <li class="cert"><span class="svc-term">娱乐执照</span><span class="svc-desc">在场所内举办公众娱乐</span></li>
+          <li class="cert"><span class="svc-term">音乐执照</span><span class="svc-desc">在店内播放或演奏音乐</span></li>
+          <li class="cert"><span class="svc-term">活动申请</span><span class="svc-desc">公众活动及表演</span></li>
+          <li class="cert"><span class="svc-term">更新与修改</span></li>
         </ul>
       </div>
     </section>
 
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <h2 id="h-sit">您是否遇到以下情况？</h2>
-        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是 (娱乐及酒类经营许可证):">
+        <div class="sv-sits-side"><h2 id="h-sit">您是否遇到以下情况？</h2></div>
+        <div>        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是（娱乐及酒类经营许可证）：">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您准备开设供应酒类的酒吧、酒馆、酒廊或餐厅</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您想在店里安排现场乐队、DJ 或卡拉OK</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您在咖啡馆、健身房或商店里播放音乐</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您在筹办演唱会、派对或公众活动</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您的店被检查，却没有合适的执照</span></li>
-        </ul>
+        </ul></div>
       </div>
     </section>
 
-    <!-- You send one message; we do the list. -->
-    <section class="sv-split" aria-labelledby="h-split">
-      <div class="container">
+    <!-- You send three things; we do the list. -->
+    <section class="deal" aria-labelledby="h-split">
+      <div class="deal-you">
         <h2 id="h-split">您要做的，和我们会做的</h2>
-        <div class="phone">
-          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
-          <div class="phone-chat"><p class="phone-msg">告诉我们您的经营概念、营业时间和店址。</p><p class="phone-who">您</p>
-            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"></div>
-            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
-        </div>
-        <div class="tasks"><p class="tasks-who">我们</p><ol><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>检查场所是否适合该活动</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>确定需要哪些执照</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>准备申请及证明文件</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>提交并跟进有关当局</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>处理更新</span></li></ol></div>
+        <div><p class="deal-who">您</p><p class="deal-msg">告诉我们您的经营概念、营业时间和店址。</p></div>
+        <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"></span></div>
+      </div>
+      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+        <p class="deal-who">我们</p><ol><li><span>检查场所是否适合该活动</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>确定需要哪些执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>准备申请及证明文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>提交并跟进有关当局</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>处理更新</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
 
     <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
     <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <div class="sheet-big">
+        <div class="cert sheet-big">
           <h2 id="h-glance">重点一览</h2>
           <dl><div><dt>马来文名称</dt><dd>Lesen Hiburan（娱乐执照）与 Lesen Minuman Keras（酒类执照）</dd></div><div><dt>娱乐执照</dt><dd>吉隆坡由 DBKL 发出，雪兰莪由所属市政局发出</dd></div><div><dt>酒类执照</dt><dd>由所属地区的国产税执照局（Lembaga Pelesenan Eksais）决定。吉隆坡向 DBKL 申请，巴生则向县土地局申请</dd></div><div><dt>其他相关部门</dt><dd>酒类涉及关税局及警方；外国艺人演出涉及 PUSPAL</dd></div></dl>
           <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
@@ -121,32 +113,34 @@
         <div class="sv-when">
           <h3>什么时候需要</h3>
           <ul><li>举办公众可参加的现场音乐、歌唱、舞蹈、游戏、放映或短期活动</li><li>开设新场所。在吉隆坡，场所必须先有营业执照</li><li>在餐厅、酒馆、酒吧或咖啡馆售卖或提供酒类，或零售、批发酒类</li><li>在吉隆坡的一次性活动中提供酒类，须申请临时执照</li><li>生意搬迁或转手时</li></ul>
-          <div class="ticket"><h3>没有执照的后果</h3><p class="tk-fine"><span>最高罚款</span><b class="num">RM50,000</b></p><p>在吉隆坡，无执照举办娱乐活动可罚款 RM10,000 至 RM50,000、监禁最长五年，或两者兼施；无执照售酒可罚款最高 RM50,000。</p></div>
+          <div class="fine"><h3>没有执照的后果</h3><p class="tk-fine"><span>最高罚款</span><b class="num">RM50,000</b></p><p>在吉隆坡，无执照举办娱乐活动可罚款 RM10,000 至 RM50,000、监禁最长五年，或两者兼施；无执照售酒可罚款最高 RM50,000。</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item slides a page into the folder. -->
+    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="您好 Toh’s Sign，我想咨询：娱乐及酒类经营许可证。" data-have="我已经准备好：" data-missing="我还需要协助：" data-count-text="已准备 {n} / {t} 项">
-        <div class="sv-docs-side">
+        <div class="sv-docs-head">
           <h2 id="h-docs">需要准备的文件</h2>
           <p class="sv-note">各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。</p>
-          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">娱乐执照</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">场所的有效营业执照</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">填妥的申请表格、申请人身份证副本及护照型照片</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">SSM 及公司注册文件</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">可使用该场所的证明，例如租约及业主同意书</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">位置图、平面草图，以及场所内外照片</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">如搭建舞台或帐篷：结构图及工程师证明</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">如属演出：主办方与表演者名单、内容简介及歌单</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">吉隆坡的外国艺人演出：须先取得 PUSPAL 批准</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">酒类执照</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">场所的营业执照副本</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">申请人身份证副本及护照型照片。DBKL 要求四张</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">SSM 及公司文件。DBKL 要求公司提供 Form 24 及 Form 49</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">场所内外照片，包括售酒区域</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">吉隆坡：十二份申请通告的剪报，以及在场所展示的 A0 通告</label></li><li class="gd-doc"><input type="checkbox" id="doc-14"><label for="doc-14">巴生：在场所悬挂 8 尺 x 4 尺的通告布条，并须有市政局的布条准证</label></li></ul></div></div>
+        <div class="sv-docs-done">
+          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E5%8A%9E%E7%90%86%E5%A8%B1%E4%B9%90%E6%88%96%E9%85%92%E7%B1%BB%E6%89%A7%E7%85%A7%E3%80%82%E6%88%91%E7%9A%84%E5%BA%97%E5%9D%80%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">用 WhatsApp 发送这份清单</a></div>
           <p class="gd-docs-note">勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。</p>
         </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">娱乐执照</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">场所的有效营业执照</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">填妥的申请表格、申请人身份证副本及护照型照片</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">SSM 及公司注册文件</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">可使用该场所的证明，例如租约及业主同意书</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">位置图、平面草图，以及场所内外照片</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">如搭建舞台或帐篷：结构图及工程师证明</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">如属演出：主办方与表演者名单、内容简介及歌单</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">吉隆坡的外国艺人演出：须先取得 PUSPAL 批准</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">酒类执照</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">场所的营业执照副本</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">申请人身份证副本及护照型照片。DBKL 要求四张</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">SSM 及公司文件。DBKL 要求公司提供 Form 24 及 Form 49</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">场所内外照片，包括售酒区域</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">吉隆坡：十二份申请通告的剪报，以及在场所展示的 A0 通告</label></li><li class="gd-doc"><input type="checkbox" id="doc-14"><label for="doc-14">巴生：在场所悬挂 8 尺 x 4 尺的通告布条，并须有市政局的布条准证</label></li></ul></div></div>
       </div>
     </section>
 
     <!-- Process: the large number follows the step being read. -->
-    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
       <div class="container">
         <div class="sv-steps-side">
           <h2 id="h-steps">申请流程</h2>
           <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">先取得营业执照</p><p class="sv-step-text">两种申请都需要场所的营业执照副本。</p></li><li class="sv-step"><p class="sv-step-title">检查场所是否符合条件</p><p class="sv-step-text">在吉隆坡，售酒场所须距离住宅区 100 米，并且不可面向学校、医院、警察局或宗教场所。</p></li><li class="sv-step"><p class="sv-step-title">刊登公告</p><p class="sv-step-text">申请酒类执照时，吉隆坡须在报章刊登并在场所展示通告；巴生则须悬挂布条。</p></li><li class="sv-step"><p class="sv-step-title">提交申请</p><p class="sv-step-text">吉隆坡向 DBKL 执照柜台提交；巴生的酒类申请向县土地局提交。</p></li><li class="sv-step"><p class="sv-step-title">出席面试</p><p class="sv-step-text">DBKL 的酒类申请人须在申请后 14 天内出席关税局及警方的面试。</p></li><li class="sv-step"><p class="sv-step-title">等待决定</p><p class="sv-step-text">酒类由国产税执照局决定；吉隆坡的娱乐执照由 DBKL 决定。两者都可附加条件。</p></li><li class="sv-step"><p class="sv-step-title">缴费、展示与更新</p><p class="sv-step-text">缴费后即发出执照。DBKL 的酒类执照须在到期前至少四星期申请更新。</p></li></ol>
       </div>
@@ -155,7 +149,7 @@
     <section id="before" class="sv-before" aria-labelledby="h-before">
       <div class="container">
         <h2 id="h-before">开始之前请注意</h2>
-        <ol class="stickies">
+        <ol class="advice">
           <li><p>娱乐和酒类店铺比一般商店更受地点限制，所以签约之前先查地址。</p></li>
           <li><p>营业执照、招牌、酒类和娱乐是各自独立的申请，一项并不涵盖其他。</p></li>
           <li><p>您的经营概念（酒吧还是餐厅、现场音乐还是背景音乐）会影响您需要哪些执照。</p></li>
@@ -196,10 +190,10 @@
           <a class="link-arrow svc-back" href="zh.html#services"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>全部服务</span></a>
         </div>
         <ol class="tiles">
-          <li><a class="tile" data-service="business" href="service-business-zh.html"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="advertisement" href="service-advertisement-zh.html"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">广告与户外广告许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="engineering" href="service-engineering-zh.html"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">工程与建筑制图服务</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="service-compliance-zh.html"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="service-business-zh.html"><span class="plate"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="service-advertisement-zh.html"><span class="plate"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">广告与户外广告许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="service-engineering-zh.html"><span class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">工程与建筑制图服务</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="service-compliance-zh.html"><span class="plate"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ol>
       </div>
     </nav>
@@ -236,7 +230,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=2" defer></script>
-  <script src="guide.js?v=4" defer></script>
+  <script src="folio.js?v=1" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </body>
 </html>

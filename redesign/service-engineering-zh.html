@@ -20,9 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=12">
-  <link rel="stylesheet" href="guide.css?v=7">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -52,67 +50,61 @@
 
   <main id="main" data-service="engineering">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" data-scene="engineering" aria-labelledby="svc-title">
-      <div class="container">
+    <section class="op" aria-labelledby="svc-title">
+      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><span aria-current="page">工程与建筑制图服务</span></nav>
-        <div class="svc-hero-grid">
-          <div>
-            <h1 id="svc-title" class="svc-title">申请图纸与图则，由我们准备并提交</h1>
-            <p class="lead svc-lead">从装修、夹层到招牌和 LED 屏幕的结构图，我们准备图则并处理市政局的提交，让您的场所和招牌保持合规。</p>
-            <div class="svc-actions">
-              <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E9%9C%80%E8%A6%81%E7%94%B3%E8%AF%B7%E5%9B%BE%E7%BA%B8%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E8%A3%85%E4%BF%AE%E8%AE%A1%E5%88%92%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的装修计划</a>
-              <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div>
-          </div>
-          <img class="svc-art" src="assets/images/art-engineering.svg" width="400" height="380" alt="">
+        <h1 id="svc-title">申请图纸与图则，由我们准备并提交</h1>
+        <p class="lead">从装修、夹层到招牌和 LED 屏幕的结构图，我们准备图则并处理市政局的提交，让您的场所和招牌保持合规。</p>
+        <div class="svc-actions">
+          <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E9%9C%80%E8%A6%81%E7%94%B3%E8%AF%B7%E5%9B%BE%E7%BA%B8%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E8%A3%85%E4%BF%AE%E8%AE%A1%E5%88%92%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 发送您的装修计划</a>
+          <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
+      <div class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt=""></div>
     </section>
 
-    <!-- The licenses, each as a stamped sheet. -->
+    <!-- The licenses, each as a sealed certificate. -->
     <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
         <h2 id="h-handle">我们办理的项目</h2>
-        <ul class="sheets">
-          <li><span class="svc-term">建筑工程</span><span class="svc-desc">装修、扩建、夹层、隔间、遮阳篷、斜坡图、排风扇图</span></li>
-          <li><span class="svc-term">适用于各类单位</span><span class="svc-desc">住宅、店铺单位、工厂单位</span></li>
-          <li><span class="svc-term">招牌结构</span><span class="svc-desc">招牌、广告牌和 LED 屏幕的结构图</span></li>
-          <li><span class="svc-term">土地</span><span class="svc-desc">地契转换</span></li>
+        <ul class="certs">
+          <li class="cert"><span class="svc-term">建筑工程</span><span class="svc-desc">装修、扩建、夹层、隔间、遮阳篷、斜坡图、排风扇图</span></li>
+          <li class="cert"><span class="svc-term">适用于各类单位</span><span class="svc-desc">住宅、店铺单位、工厂单位</span></li>
+          <li class="cert"><span class="svc-term">招牌结构</span><span class="svc-desc">招牌、广告牌和 LED 屏幕的结构图</span></li>
+          <li class="cert"><span class="svc-term">土地</span><span class="svc-desc">地契转换</span></li>
         </ul>
       </div>
     </section>
 
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <h2 id="h-sit">您是否遇到以下情况？</h2>
-        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是 (工程与建筑制图服务):">
+        <div class="sv-sits-side"><h2 id="h-sit">您是否遇到以下情况？</h2></div>
+        <div>        <ul class="svc-sits" data-hint="点选符合您的情况" data-send="把选中的 {n} 项发到 WhatsApp" data-intro="您好 Toh’s Sign，我的情况是（工程与建筑制图服务）：">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您想装修、扩建或加建夹层</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您的执照申请需要格局图或申请图则</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>市政局要求您提交招牌或 LED 屏幕的图纸</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>前业主做了未经批准的改动，导致您的执照卡住</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>您想更改房产的土地用途</span></li>
-        </ul>
+        </ul></div>
       </div>
     </section>
 
-    <!-- You send one message; we do the list. -->
-    <section class="sv-split" aria-labelledby="h-split">
-      <div class="container">
+    <!-- You send three things; we do the list. -->
+    <section class="deal" aria-labelledby="h-split">
+      <div class="deal-you">
         <h2 id="h-split">您要做的，和我们会做的</h2>
-        <div class="phone">
-          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
-          <div class="phone-chat"><p class="phone-msg">告诉我们您的想法、目前的格局和场所资料。</p><p class="phone-who">您</p>
-            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"></div>
-            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
-        </div>
-        <div class="tasks"><p class="tasks-who">我们</p><ol><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>准备所需图纸（市政局要求时由合格专业人士签署认可）</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>提交图纸</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>跟进意见和修改</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>把批准衔接到您的执照申请</span></li></ol></div>
+        <div><p class="deal-who">您</p><p class="deal-msg">告诉我们您的想法、目前的格局和场所资料。</p></div>
+        <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"></span></div>
+      </div>
+      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+        <p class="deal-who">我们</p><ol><li><span>准备所需图纸（市政局要求时由合格专业人士签署认可）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>提交图纸</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>跟进意见和修改</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>把批准衔接到您的执照申请</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
 
     <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
     <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <div class="sheet-big">
+        <div class="cert sheet-big">
           <h2 id="h-glance">重点一览</h2>
           <dl><div><dt>马来文名称</dt><dd>Kelulusan Pelan Bangunan（建筑图审批）</dd></div><div><dt>审批机构</dt><dd>所属市政局的建筑部门</dd></div><div><dt>小型工程</dt><dd>吉隆坡（DBKL）：Permit Kerja Kecil；莎阿南（MBSA）：Permit Bangunan / Binaan Sementara</dd></div><div><dt>其他相关部门</dt><dd>视工程而定：消防局（Bomba）、市政局规划部门、土地局</dd></div><div><dt>完工时</dt><dd>由您的建筑师或工程师签发完工与合规证书（CCC），而不是由市政局签发</dd></div></dl>
           <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
@@ -120,32 +112,34 @@
         <div class="sv-when">
           <h3>什么时候需要</h3>
           <ul><li>兴建建筑物，或更改现有建筑物</li><li>增建地基、加建楼层，或新建、扩大屋顶</li><li>把建筑物改作其他用途</li><li>莎阿南：在现有场所加隔间、打通共用墙，或加建遮阳棚、棚屋、小屋或钢结构夹层</li><li>安装广告牌或其他广告结构</li></ul>
-          <div class="ticket"><h3>没有执照的后果</h3><p class="tk-fine"><span>最高罚款</span><b class="num">RM25,000</b></p><p>未经市政局书面批准就更改建筑物，最高可罚款 RM25,000，法庭也可下令更改或拆除。完工后才补交图纸，费用为正常收费的 5 至 20 倍。</p></div>
+          <div class="fine"><h3>没有执照的后果</h3><p class="tk-fine"><span>最高罚款</span><b class="num">RM25,000</b></p><p>未经市政局书面批准就更改建筑物，最高可罚款 RM25,000，法庭也可下令更改或拆除。完工后才补交图纸，费用为正常收费的 5 至 20 倍。</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item slides a page into the folder. -->
+    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="您好 Toh’s Sign，我想咨询：工程与建筑制图服务。" data-have="我已经准备好：" data-missing="我还需要协助：" data-count-text="已准备 {n} / {t} 项">
-        <div class="sv-docs-side">
+        <div class="sv-docs-head">
           <h2 id="h-docs">需要准备的文件</h2>
           <p class="sv-note">各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。</p>
-          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">由您提供</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">地契副本，或买卖合约</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">如果您是租户：租约及业主同意书</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">业主及租户的公司注册资料</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">该场所最新的门牌税收据</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">建筑物内外的近照，包括要更改的部分</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">建筑物的 CF 或 CCC 副本（莎阿南要求）</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">吉隆坡的分层产业：JMB 或 MC 的书面同意</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">由建筑师或工程师准备</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">建筑图：地盘图、索引图、平面图、剖面图及立面图</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">结构图及结构计算书</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">申请函及市政局申请表格</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">如工程需要：消防局（Bomba）呈交文件</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">如工程需要：规划批准</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">吉隆坡的广告牌：由注册工程师准备的完整结构图及计算书</label></li></ul></div></div>
+        <div class="sv-docs-done">
+          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E9%9C%80%E8%A6%81%E7%94%B3%E8%AF%B7%E5%9B%BE%E7%BA%B8%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E8%A3%85%E4%BF%AE%E8%AE%A1%E5%88%92%EF%BC%9A" rel="noopener" target="_blank">用 WhatsApp 发送这份清单</a></div>
           <p class="gd-docs-note">勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。</p>
         </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">由您提供</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">地契副本，或买卖合约</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">如果您是租户：租约及业主同意书</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">业主及租户的公司注册资料</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">该场所最新的门牌税收据</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">建筑物内外的近照，包括要更改的部分</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">建筑物的 CF 或 CCC 副本（莎阿南要求）</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">吉隆坡的分层产业：JMB 或 MC 的书面同意</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">由建筑师或工程师准备</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">建筑图：地盘图、索引图、平面图、剖面图及立面图</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">结构图及结构计算书</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">申请函及市政局申请表格</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">如工程需要：消防局（Bomba）呈交文件</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">如工程需要：规划批准</label></li><li class="gd-doc"><input type="checkbox" id="doc-13"><label for="doc-13">吉隆坡的广告牌：由注册工程师准备的完整结构图及计算书</label></li></ul></div></div>
       </div>
     </section>
 
     <!-- Process: the large number follows the step being read. -->
-    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
       <div class="container">
         <div class="sv-steps-side">
           <h2 id="h-steps">申请流程</h2>
           <p class="sv-note">地方政府的一般流程。每一步都由我们为您办理。</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">确认是否需要批准</p><p class="sv-step-text">兴建、更改建筑物或改变用途，都必须先取得市政局的书面批准。</p></li><li class="sv-step"><p class="sv-step-title">委任合格人士</p><p class="sv-step-text">图纸必须由专业建筑师、专业工程师或注册建筑绘图员呈交。</p></li><li class="sv-step"><p class="sv-step-title">准备图纸</p><p class="sv-step-text">您提供产权、租约及公司文件；图纸与计算书由合格人士绘制并认证，双方签署。</p></li><li class="sv-step"><p class="sv-step-title">呈交市政局</p><p class="sv-step-text">图纸呈交地方政府，并按需要呈交其他部门。DBKL 通过 OSC 3 Plus 系统接受网上申请。</p></li><li class="sv-step"><p class="sv-step-title">回应市政局意见</p><p class="sv-step-text">如市政局要求修改，须在指定期限内修改图纸并重新呈交。</p></li><li class="sv-step"><p class="sv-step-title">依规定开工</p><p class="sv-step-text">获批后 12 个月内必须开工，开工前四天书面通知市政局，并按获批图纸施工。</p></li><li class="sv-step"><p class="sv-step-title">完工与认证</p><p class="sv-step-text">工程符合获批图纸并且安全后，由建筑师或工程师签发 CCC。取得 CCC 前请勿使用。</p></li></ol>
       </div>
@@ -154,7 +148,7 @@
     <section id="before" class="sv-before" aria-labelledby="h-before">
       <div class="container">
         <h2 id="h-before">开始之前请注意</h2>
-        <ol class="stickies">
+        <ol class="advice">
           <li><p>先获批准再动工。未经批准的工程日后可能卡住您的执照。</p></li>
           <li><p>夹层和扩建常常引起执照问题，加建之前先检查。</p></li>
           <li><p>图则和执照相互关联。更改格局可能影响现有执照。</p></li>
@@ -195,10 +189,10 @@
           <a class="link-arrow svc-back" href="zh.html#services"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>全部服务</span></a>
         </div>
         <ol class="tiles">
-          <li><a class="tile" data-service="business" href="service-business-zh.html"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="entertainment" href="service-entertainment-zh.html"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">娱乐及酒类经营许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="advertisement" href="service-advertisement-zh.html"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">广告与户外广告许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="service-compliance-zh.html"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="service-business-zh.html"><span class="plate"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="service-entertainment-zh.html"><span class="plate"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">娱乐及酒类经营许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="advertisement" href="service-advertisement-zh.html"><span class="plate"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">广告与户外广告许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="service-compliance-zh.html"><span class="plate"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ol>
       </div>
     </nav>
@@ -235,7 +229,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=2" defer></script>
-  <script src="guide.js?v=4" defer></script>
+  <script src="folio.js?v=1" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </body>
 </html>

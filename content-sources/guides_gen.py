@@ -76,7 +76,7 @@ LOOK = {
 def tile(o, lang):
     look, art = LOOK[o["slug"]]
     return (f'          <li><a class="tile" data-service="{look}" href="guide-{o["slug"]}{"-zh" if lang == "zh" else ""}.html">'
-            f'<img src="assets/images/art-g-{art}.svg" width="400" height="380" alt="" loading="lazy">'
+            f'<span class="plate"><img src="assets/images/art-g-{art}.svg" width="400" height="380" alt="" loading="lazy"></span>'
             f'<span class="tile-name"><span class="tile-agency">{o["agency"]}</span>{o[lang]["nav"]}</span>{ARROW}</a></li>')
 
 
@@ -123,7 +123,7 @@ def build(gi, lang):
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
         <h2 id="h-notes">{u["s"]["notes"]}</h2>
-        <ul class="stickies is-wide">{notes}</ul>
+        <ul class="advice">{notes}</ul>
       </div>
     </section>
 """ if notes else ""
@@ -153,9 +153,7 @@ def build(gi, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=12">
-  <link rel="stylesheet" href="guide.css?v=7">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -180,25 +178,35 @@ def build(gi, lang):
   </header>
 
   <main id="main" data-service="{look}">
-    <section class="svc-hero" data-scene="{look}" aria-labelledby="gd-title">
+    <!-- Opening: the title across the page, then the drawing as a wide plate. -->
+    <section class="gd-open" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><a href="{parent}">{u['parent']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
-        <div class="svc-hero-grid">
-          <div>
-            <h1 id="gd-title" class="svc-title gd-title">{d['title']}</h1>
-            <p class="lead svc-lead">{d['lead']}</p>
+        <div class="gd-open-row">
+          <h1 id="gd-title">{d['title']}</h1>
+          <div><p class="lead">{d['lead']}</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
               {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if groups else ''}
-            </div>
-          </div>
-          <img class="svc-art" src="assets/images/art-g-{art}.svg" width="400" height="380" alt="">
+            </div></div>
         </div>
       </div>
+      <div class="plate gd-panorama"><img src="assets/images/art-g-{art}.svg" width="400" height="380" alt=""></div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
-    <nav class="gd-toc" aria-label="{u['toc']}"><ol>{toc}</ol></nav>
+    <!-- Contents and contact stay beside the text on wide screens. -->
+    <div class="container gd-layout">
+    <aside class="gd-side"><div>
+      <nav class="gd-toc" aria-label="{u['toc']}"><ol>{toc}</ol></nav>
+      <div class="sv-talk">
+        <p class="sv-talk-title">{u['card_title']}</p>
+        <p>{u['card_text']}</p>
+        <ul>{points}</ul>
+        <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
+        <a class="btn" href="{tel}">{u['call']}</a>
+      </div>
+    </div></aside>
+    <div class="gd-read">
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
       <div class="container">
@@ -216,51 +224,42 @@ def build(gi, lang):
     </section>
 
     <section id="help" class="sv-help" aria-labelledby="h-help">
-      <div class="container">
+      <div class="cert">
         <h2 id="h-help">{u["s"]["help"]}</h2>
-        <div class="tasks"><ul>{helps}</ul></div>
-        <div class="sv-talk">
-          <p class="sv-talk-title">{u['card_title']}</p>
-          <p>{u['card_text']}</p>
-          <ul>{points}</ul>
-          <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
-          <a class="btn" href="{tel}">{u['call']}</a>
-        </div>
+        <ul>{helps}</ul>
+        <img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
       </div>
     </section>
 
-    <!-- Documents: ticking an item slides a page into the folder. -->
+    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">
-        <div class="sv-docs-side">
+        <div class="sv-docs-head">
           <h2 id="h-docs">{u["s"]["docs"]}</h2>
-          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+        </div>
+        <div class="sv-docs-list">{"".join(groups)}</div>
+        <div class="sv-docs-done">
+          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div>
           <p class="gd-docs-note">{u['docs_note']}</p>
         </div>
-        <div class="sv-docs-list">{"".join(groups)}</div>
       </div>
     </section>
 
-    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
-      <div class="container">
-        <div class="sv-steps-side">
-          <h2 id="h-steps">{u["s"]["steps"]}</h2>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
-        </div>
-        <ol class="sv-step-list">{steps}</ol>
-      </div>
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps"><i class="rosette" aria-hidden="true"></i>
+      <h2 id="h-steps">{u["s"]["steps"]}</h2>
+      <ol class="sv-step-list">{steps}</ol>
     </section>
 {notes_html}
     <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <div class="sv-faq-side">
-          <h2 id="h-faq">{u["s"]["faq"]}</h2>
-          <div class="sv-ask"><p>{u['ask']}</p><a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{u['wa_btn']}</a></div>
-        </div>
+        <h2 id="h-faq">{u["s"]["faq"]}</h2>
         <div class="svc-faq">{faq}</div>
+        <div class="sv-ask"><p>{u['ask']}</p><a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{u['wa_btn']}</a></div>
       </div>
     </section>
+    </div>
+    </div>
 
     <section class="svc-cta" aria-label="{d['btn']}">
       <div class="container svc-cta-row">
@@ -311,8 +310,8 @@ def build(gi, lang):
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="guide.js?v=4" defer></script>
-  <script src="service.js?v=2" defer></script>
+  <script src="guide.js?v=5" defer></script>
+  <script src="folio.js?v=1" defer></script>
 </body>
 </html>
 """

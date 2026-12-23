@@ -391,8 +391,8 @@ def page(slug, lang):
 
 def item(x):
     if isinstance(x, tuple):
-        return f'<li><span class="svc-term">{x[0]}</span><span class="svc-desc">{x[1]}</span></li>'
-    return f'<li><span class="svc-term">{x}</span></li>'
+        return f'<li class="cert"><span class="svc-term">{x[0]}</span><span class="svc-desc">{x[1]}</span></li>'
+    return f'<li class="cert"><span class="svc-term">{x}</span></li>'
 
 
 def build(i, lang):
@@ -422,7 +422,7 @@ def build(i, lang):
                  "dosh-cf-pressure-plant": ("entertainment", "pressure"), "dosh-cf-lifting": ("business", "lifting"),
                  "doe-environmental": ("environment", "environment")}
         items = "".join(
-            f'<li><a class="tile" data-service="{looks[g["slug"]][0]}" href="guide-{g["slug"]}{u["sfx"]}.html"><img src="assets/images/art-g-{looks[g["slug"]][1]}.svg" width="400" height="380" alt="" loading="lazy">'
+            f'<li><a class="tile" data-service="{looks[g["slug"]][0]}" href="guide-{g["slug"]}{u["sfx"]}.html"><span class="plate"><img src="assets/images/art-g-{looks[g["slug"]][1]}.svg" width="400" height="380" alt="" loading="lazy"></span>'
             f'<span class="tile-name"><span class="tile-agency">{g["agency"]}</span>{g[lang]["nav"]}</span>{ARROW}</a></li>' for g in GUIDES)
         guides = (f'\n        <div class="svc-guides"><h3 class="svc-guides-title">{title}</h3><p class="svc-guides-sub">{sub}</p>'
                   f'<ul class="tiles">{items}</ul></div>')
@@ -447,7 +447,7 @@ def build(i, lang):
     <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
     <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <div class="sheet-big">
+        <div class="cert sheet-big">
           <h2 id="h-glance">{u['s_glance']}</h2>
           <dl>{glance}</dl>
           <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
@@ -455,32 +455,34 @@ def build(i, lang):
         <div class="sv-when">
           <h3>{u['when']}</h3>
           <ul>{when}</ul>
-          <div class="ticket"><h3>{u['without']}</h3>{fine}<p>{det['without']}</p></div>
+          <div class="fine"><h3>{u['without']}</h3>{fine}<p>{det['without']}</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item slides a page into the folder. -->
+    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">
-        <div class="sv-docs-side">
+        <div class="sv-docs-head">
           <h2 id="h-docs">{u['s_docs']}</h2>
           <p class="sv-note">{u['docs_lead']}</p>
-          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+        </div>
+        <div class="sv-docs-list">{"".join(groups)}</div>
+        <div class="sv-docs-done">
+          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div>
           <p class="gd-docs-note">{u['docs_note']}</p>
         </div>
-        <div class="sv-docs-list">{"".join(groups)}</div>
       </div>
     </section>
 
     <!-- Process: the large number follows the step being read. -->
-    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
       <div class="container">
         <div class="sv-steps-side">
           <h2 id="h-steps">{u['s_steps']}</h2>
           <p class="sv-note">{u['steps_lead']}</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list">{steps.replace('gd-step', 'sv-step')}</ol>
       </div>
@@ -489,13 +491,13 @@ def build(i, lang):
     sits = "\n".join(f'          <li>{TICK}<span>{s}</span></li>' for s in d["situations"])
     know = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in det.get("notes", [])) if det else ""
     know = f'\n        <ul class="sv-know">{know}</ul>' if know else ""
-    tasks = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in WE[lang][i])
+    tasks = "".join(f"<li><span>{x}</span>{TICK}</li>" for x in WE[lang][i])
     before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
     faq = "\n".join(
         f'          <details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     data = EN if lang == "en" else ZH
     more = "\n".join(
-        f'          <li><a class="tile" data-service="{s}" href="{page(s, lang)}"><img src="assets/images/art-{ART[j]}.svg" width="400" height="380" alt="" loading="lazy">'
+        f'          <li><a class="tile" data-service="{s}" href="{page(s, lang)}"><span class="plate"><img src="assets/images/art-{ART[j]}.svg" width="400" height="380" alt="" loading="lazy"></span>'
         f'<span class="tile-name">{data[j]["nav"]}</span>{ARROW}</a></li>'
         for j, s in enumerate(SLUGS) if j != i)
     flic = "\n".join(f'          <li><a href="{page(s, lang)}"{CUR if j == i else ""}>{data[j]["nav"]}</a></li>' for j, s in enumerate(SLUGS))
@@ -523,9 +525,7 @@ def build(i, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=12">
-  <link rel="stylesheet" href="guide.css?v=7">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -551,28 +551,24 @@ def build(i, lang):
 
   <main id="main" data-service="{slug}">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" data-scene="{slug}" aria-labelledby="svc-title">
-      <div class="container">
+    <section class="op" aria-labelledby="svc-title">
+      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
-        <div class="svc-hero-grid">
-          <div>
-            <h1 id="svc-title" class="svc-title">{d['h1']}</h1>
-            <p class="lead svc-lead">{d['sub']}</p>
-            <div class="svc-actions">
-              <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
-              {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if det else f'<a class="link-arrow" href="#faq"><span>{u["faq_link"]}</span>{ARROW}</a>'}
-            </div>
-          </div>
-          <img class="svc-art" src="assets/images/art-{'other' if slug == 'compliance' else slug}.svg" width="400" height="380" alt="">
+        <h1 id="svc-title">{d['h1']}</h1>
+        <p class="lead">{d['sub']}</p>
+        <div class="svc-actions">
+          <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
+          {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if det else f'<a class="link-arrow" href="#faq"><span>{u["faq_link"]}</span>{ARROW}</a>'}
         </div>
       </div>
+      <div class="plate"><img src="assets/images/art-{'other' if slug == 'compliance' else slug}.svg" width="400" height="380" alt=""></div>
     </section>
 
-    <!-- The licenses, each as a stamped sheet. -->
+    <!-- The licenses, each as a sealed certificate. -->
     <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
         <h2 id="h-handle">{d['handle_title']}</h2>
-        <ul class="sheets">
+        <ul class="certs">
 {handle}
         </ul>{guides}
       </div>
@@ -580,31 +576,29 @@ def build(i, lang):
 
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <h2 id="h-sit">{u['s_sit']}</h2>
-        <ul class="svc-sits" data-hint="{'Tap what fits you' if lang == 'en' else '点选符合您的情况'}" data-send="{'Send my {n} on WhatsApp' if lang == 'en' else '把选中的 {n} 项发到 WhatsApp'}" data-intro="{'Hi Toh’s Sign, this is my situation' if lang == 'en' else '您好 Toh’s Sign，我的情况是'} ({d['nav']}):">
+        <div class="sv-sits-side"><h2 id="h-sit">{u['s_sit']}</h2></div>
+        <div>        <ul class="svc-sits" data-hint="{'Tap what fits you' if lang == 'en' else '点选符合您的情况'}" data-send="{'Send on WhatsApp ({n})' if lang == 'en' else '把选中的 {n} 项发到 WhatsApp'}" data-intro="{f"Hi Toh’s Sign, this is my situation ({d['nav']}):" if lang == 'en' else f"您好 Toh’s Sign，我的情况是（{d['nav']}）："}">
 {sits}
-        </ul>
+        </ul></div>
       </div>
     </section>
 
-    <!-- You send one message; we do the list. -->
-    <section class="sv-split" aria-labelledby="h-split">
-      <div class="container">
+    <!-- You send three things; we do the list. -->
+    <section class="deal" aria-labelledby="h-split">
+      <div class="deal-you">
         <h2 id="h-split">{u['s_split']}</h2>
-        <div class="phone">
-          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
-          <div class="phone-chat"><p class="phone-msg">{d['you']}</p><p class="phone-who">{u['you']}</p>
-            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt="" loading="lazy"></div>
-            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
-        </div>
-        <div class="tasks"><p class="tasks-who">{u['we']}</p><ol>{tasks}</ol></div>
+        <div><p class="deal-who">{u['you']}</p><p class="deal-msg">{d['you']}</p></div>
+        <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-{ART[i]}.svg" width="400" height="380" alt="" loading="lazy"></span></div>
+      </div>
+      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+        <p class="deal-who">{u['we']}</p><ol>{tasks}</ol>
       </div>
     </section>
 {detail}
     <section id="before" class="sv-before" aria-labelledby="h-before">
       <div class="container">
         <h2 id="h-before">{u['s_before']}</h2>
-        <ol class="stickies">
+        <ol class="advice">
 {before}
         </ol>{know}
       </div>
@@ -671,8 +665,8 @@ def build(i, lang):
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=2" defer></script>
-  <script src="guide.js?v=4" defer></script>
+  <script src="folio.js?v=1" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </body>
 </html>
 """

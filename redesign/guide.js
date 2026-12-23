@@ -13,7 +13,7 @@
       const have = boxes.filter((b) => b.checked).map((b) => '- ' + b.closest('.gd-doc').querySelector('label').textContent.trim());
       const missing = boxes.filter((b) => !b.checked).map((b) => '- ' + b.closest('.gd-doc').querySelector('label').textContent.trim());
       count.textContent = docs.dataset.countText.replace('{n}', have.length).replace('{t}', boxes.length);
-      const text = [docs.dataset.intro, '', docs.dataset.have, ...(have.length ? have : ['-']), '', docs.dataset.missing, ...(missing.length ? missing : ['-'])].join('\n');
+      const text = [docs.dataset.intro, ...(have.length ? ['', docs.dataset.have, ...have] : []), ...(missing.length ? ['', docs.dataset.missing, ...missing] : [])].join('\n');
       send.setAttribute('href', `${base}?text=${encodeURIComponent(text)}`);
     };
     boxes.forEach((b) => b.addEventListener('change', update));
@@ -26,17 +26,23 @@
   // ---------- Contents: mark the section you are reading ----------
   const links = [...document.querySelectorAll('.gd-toc a')];
   const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if (links.length && 'IntersectionObserver' in window) {
-    const seen = new Map();
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-      const first = secs.find((s) => seen.get(s.id));
-      if (!first) return;
+  if (secs.length) {
+    let now = null, queued = false, chosen = null; // chosen: a clicked link wins when the page can't scroll far enough
+    const mark = () => {
+      queued = false;
+      const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 40;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const at = atEnd ? chosen || secs.at(-1) : secs.findLast((s) => s.getBoundingClientRect().top < line) || secs[0];
+      if (at === now) return;
+      now = at;
       links.forEach((a) => {
-        if (a.getAttribute('href') === '#' + first.id) a.setAttribute('aria-current', 'true');
+        if (a.getAttribute('href') === '#' + at.id) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    secs.forEach((s) => spy.observe(s));
+    };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    links.forEach((a) => a.addEventListener('click', () => { chosen = document.querySelector(a.getAttribute('href')); mark(); }));
+    ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, () => { chosen = null; }, { passive: true }));
+    mark();
   }
 }

@@ -8,7 +8,7 @@
   <!-- Security: only this site and Google Fonts may load anything. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#00357a">
+  <meta name="theme-color" content="#ffffff">
   <!-- Temporary preview: keep search engines away. Remove when this goes live on tohssign.com. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="alternate" hreflang="en" href="privacy.html">
@@ -20,59 +20,74 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="pages.css?v=3">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
-<body class="page">
+<body class="page-privacy">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="mast">
-    <div class="container mast-row mast-row-page">
+    <div class="container mast-row">
       <a class="logo" href="./" aria-label="Toh’s Sign, home">
-        <img src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign Informatic Sdn Bhd and Toh’s Sign Consultancy Sdn Bhd">
+        <img src="assets/images/logo.png" width="600" height="68"
+             alt="Toh’s Sign Informatic Sdn Bhd and Toh’s Sign Consultancy Sdn Bhd">
       </a>
+      <nav class="mast-nav" aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
+        <ul id="menu" class="menu">
+          <li><a href="./#services">Services</a></li>
+          <li><a href="why.html">Why us</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Our team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="Language 语言"><a href="privacy.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="privacy-zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
-        <a class="page-back" href="./">← Back to home</a>
+        <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank">WhatsApp us</a>
       </div>
     </div>
   </header>
+
   <main id="main">
-    <section class="pv-hero"><div class="container"><h1>Privacy policy</h1><p class="lead">How Toh’s Sign handles your personal data under the Personal Data Protection Act 2010 (PDPA). Last updated 12 November 2026.</p></div></section>
-    <div class="pv-body"><div class="container">
-        <section class="pv-card"><h2>Who we are</h2>
-        <p>This website is run by Toh’s Sign Informatic Sdn Bhd (713854-H) and Toh’s Sign Consultancy Sdn Bhd (1563660-H), B-2-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur.</p></section>
-        <section class="pv-card"><h2>What we collect</h2>
+    <section class="pv-open on-navy"><i class="rosette" aria-hidden="true"></i><div class="container"><h1>Privacy policy</h1><p class="lead">How Toh’s Sign handles your personal data under the Personal Data Protection Act 2010 (PDPA).<br>Last updated 12 November 2026.</p></div></section>
+    <div class="container gd-layout">
+      <aside class="gd-side"><div><nav class="gd-toc" aria-label="On this page"><ol><li><a href="#p1">Who we are</a></li><li><a href="#p2">What we collect</a></li><li><a href="#p3">Why we use it</a></li><li><a href="#p4">Who we share it with</a></li><li><a href="#p5">How long we keep it</a></li><li><a href="#p6">Your rights</a></li><li><a href="#p7">Cookies</a></li><li><a href="#p8">Contact</a></li></ol></nav></div></aside>
+      <div class="gd-read pv-read">
+        <section id="p1" aria-labelledby="hp1"><h2 id="hp1">Who we are</h2>
+        <p>This website is run by Toh’s Sign Informatic Sdn Bhd (713854-H) and Toh’s Sign Consultancy Sdn Bhd (1563660-H), <span class="nb">B-2-5</span>, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur.</p></section>
+        <section id="p2" aria-labelledby="hp2"><h2 id="hp2">What we collect</h2>
         <ul>
           <li>Details you give us when you contact us by WhatsApp, phone or email: your name, company, phone number, email address and message.</li>
           <li>Information and documents you provide so we can prepare and submit your license applications.</li>
         </ul></section>
-        <section class="pv-card"><h2>Why we use it</h2>
+        <section id="p3" aria-labelledby="hp3"><h2 id="hp3">Why we use it</h2>
         <ul>
           <li>To reply to your enquiry and advise you.</li>
           <li>To prepare, submit and follow up your applications with the relevant authorities.</li>
           <li>To keep you updated on your case and remind you about renewals.</li>
           <li>To meet our legal and regulatory obligations.</li>
         </ul></section>
-        <section class="pv-card"><h2>Who we share it with</h2>
+        <section id="p4" aria-labelledby="hp4"><h2 id="hp4">Who we share it with</h2>
         <p>We share your data only as needed to do the work you ask for: with the government agencies and local authorities that handle your application, with professionals engaged for your case (such as engineers or architects) where an application requires them, and with the provider that hosts this website. We do not sell your personal data.</p></section>
-        <section class="pv-card"><h2>How long we keep it</h2>
+        <section id="p5" aria-labelledby="hp5"><h2 id="hp5">How long we keep it</h2>
         <p>We keep your data for as long as we need it for the purposes above, and for as long as the law requires us to keep records.</p></section>
-        <section class="pv-card"><h2>Your rights</h2>
+        <section id="p6" aria-labelledby="hp6"><h2 id="hp6">Your rights</h2>
         <p>Under the PDPA you may ask to see the personal data we hold about you, ask us to correct it, withdraw your consent, or limit how we use it. Contact us using the details below.</p></section>
-        <section class="pv-card"><h2>Cookies</h2>
+        <section id="p7" aria-labelledby="hp7"><h2 id="hp7">Cookies</h2>
         <p>This website does not use cookies or analytics, and does not track your visit.</p></section>
-        <section class="pv-card"><h2>Contact</h2>
+        <section id="p8" aria-labelledby="hp8"><h2 id="hp8">Contact</h2>
         <p>Email <a href="mailto:info@tohssign.my">info@tohssign.my</a> or call <a class="num" href="tel:+60391082871">03-9108 2871</a>, Monday to Friday, 8:30 am to 6:00 pm.</p></section>
-    </div></div>
+      </div>
+    </div>
   </main>
 
-  <footer class="foot ground-navy">
+  <footer class="foot">
     <div class="container">
       <div class="foot-grid">
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>Business licensing consultancy in Kuala Lumpur since 1997.</p>
-          <address class="foot-address">B-2-5, B-3-5, B-4-5 &amp; B-5-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur</address>
+          <address class="foot-address" lang="en">B-2-5, B-3-5, B-4-5 &amp; B-5-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur</address>
           <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">Services</p><ul class="foot-list">
@@ -97,6 +112,7 @@
     </div>
   </footer>
 
-
+  <script src="main.js?v=35" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </body>
 </html>

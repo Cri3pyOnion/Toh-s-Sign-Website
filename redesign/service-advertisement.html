@@ -20,9 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=12">
-  <link rel="stylesheet" href="guide.css?v=7">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">Skip to content</a>
@@ -52,68 +50,62 @@
 
   <main id="main" data-service="advertisement">
     <!-- Intro: where this page sits, the headline, and the one action. -->
-    <section class="svc-hero" data-scene="advertisement" aria-labelledby="svc-title">
-      <div class="container">
+    <section class="op" aria-labelledby="svc-title">
+      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i>
         <nav class="svc-crumb" aria-label="Breadcrumb"><a href="./#services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Advertisement and outdoor license</span></nav>
-        <div class="svc-hero-grid">
-          <div>
-            <h1 id="svc-title" class="svc-title">Signboard & Outdoor Advertising License, Handled For You</h1>
-            <p class="lead svc-lead">From shopfront signboards to LED screens, billboards, banners and road closures, we apply for the license with the council so your sign and event can go up without trouble.</p>
-            <div class="svc-actions">
-              <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20signboard%20or%20outdoor%20advertising%20license.%20I%E2%80%99ll%20send%20my%20sign%20design%20here." rel="noopener" target="_blank">WhatsApp us your sign design</a>
-              <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div>
-          </div>
-          <img class="svc-art" src="assets/images/art-advertisement.svg" width="400" height="380" alt="">
+        <h1 id="svc-title">Signboard & Outdoor Advertising License, Handled For You</h1>
+        <p class="lead">From shopfront signboards to LED screens, billboards, banners and road closures, we apply for the license with the council so your sign and event can go up without trouble.</p>
+        <div class="svc-actions">
+          <a class="btn btn-primary" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20signboard%20or%20outdoor%20advertising%20license.%20I%E2%80%99ll%20send%20my%20sign%20design%20here." rel="noopener" target="_blank">WhatsApp us your sign design</a>
+          <a class="link-arrow" href="#docs"><span>See the documents to prepare</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
         </div>
       </div>
+      <div class="plate"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt=""></div>
     </section>
 
-    <!-- The licenses, each as a stamped sheet. -->
+    <!-- The licenses, each as a sealed certificate. -->
     <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
         <h2 id="h-handle">Licenses we handle</h2>
-        <ul class="sheets">
-          <li><span class="svc-term">Permanent signs</span><span class="svc-desc">signboard, wall sign, sky sign, billboard, LED screen, pylon sign, road sign, hoarding sign</span></li>
-          <li><span class="svc-term">Temporary advertising</span><span class="svc-desc">banner, bunting, giant banner</span></li>
-          <li><span class="svc-term">Outdoor use and events</span><span class="svc-desc">table, car parking, canopy, road closure, outdoor and mall event license</span></li>
-          <li><span class="svc-term">Renewal of advertisement licenses</span></li>
+        <ul class="certs">
+          <li class="cert"><span class="svc-term">Permanent signs</span><span class="svc-desc">signboard, wall sign, sky sign, billboard, LED screen, pylon sign, road sign, hoarding sign</span></li>
+          <li class="cert"><span class="svc-term">Temporary advertising</span><span class="svc-desc">banner, bunting, giant banner</span></li>
+          <li class="cert"><span class="svc-term">Outdoor use and events</span><span class="svc-desc">table, car parking, canopy, road closure, outdoor and mall event license</span></li>
+          <li class="cert"><span class="svc-term">Renewal of advertisement licenses</span></li>
         </ul>
       </div>
     </section>
 
     <section class="sv-sits" aria-labelledby="h-sit">
       <div class="container">
-        <h2 id="h-sit">Is this your situation?</h2>
-        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send my {n} on WhatsApp" data-intro="Hi Toh’s Sign, this is my situation (Advertisement and outdoor license):">
+        <div class="sv-sits-side"><h2 id="h-sit">Is this your situation?</h2></div>
+        <div>        <ul class="svc-sits" data-hint="Tap what fits you" data-send="Send on WhatsApp ({n})" data-intro="Hi Toh’s Sign, this is my situation (Advertisement and outdoor license):">
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re opening a new shop and need a signboard license</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You want to change, add or enlarge your signboard</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re installing an LED screen or a pylon sign</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’ve received a compound or a notice to remove your sign</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re running a promotion and need banners or bunting</span></li>
           <li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>You’re organising a roadshow, mall event or road closure</span></li>
-        </ul>
+        </ul></div>
       </div>
     </section>
 
-    <!-- You send one message; we do the list. -->
-    <section class="sv-split" aria-labelledby="h-split">
-      <div class="container">
+    <!-- You send three things; we do the list. -->
+    <section class="deal" aria-labelledby="h-split">
+      <div class="deal-you">
         <h2 id="h-split">What you do vs what we do</h2>
-        <div class="phone">
-          <p class="phone-top"><img src="assets/images/mark-informatic.png" width="192" height="192" alt="" loading="lazy">Toh’s Sign</p>
-          <div class="phone-chat"><p class="phone-msg">Send us the sign design, a photo of the premise and the location.</p><p class="phone-who">You</p>
-            <div class="phone-sent" aria-hidden="true"><i class="sent-map"></i><i class="sent-doc"></i><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"></div>
-            <p class="phone-dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
-        </div>
-        <div class="tasks"><p class="tasks-who">We</p><ol><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Check the design against council requirements</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Advise on changes</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Arrange drawings where needed</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Submit and follow up</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Handle renewals</span></li></ol></div>
+        <div><p class="deal-who">You</p><p class="deal-msg">Send us the sign design, a photo of the premise and the location.</p></div>
+        <div class="papers" aria-hidden="true"><i class="p-map"></i><i class="p-doc"></i><span class="plate"><img src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy"></span></div>
+      </div>
+      <div class="deal-we on-navy"><i class="rosette" aria-hidden="true"></i>
+        <p class="deal-who">We</p><ol><li><span>Check the design against council requirements</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Advise on changes</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Arrange drawings where needed</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Submit and follow up</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li><li><span>Handle renewals</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></li></ol>
       </div>
     </section>
 
     <!-- Key facts printed on a licence sheet; beside it, when it applies and what a missing licence can cost. -->
     <section id="glance" class="sv-glance" aria-labelledby="h-glance">
       <div class="container">
-        <div class="sheet-big">
+        <div class="cert sheet-big">
           <h2 id="h-glance">At a glance</h2>
           <dl><div><dt>Malay name</dt><dd>Lesen Iklan (advertisement license)</dd></div><div><dt>Issued by</dt><dd>The licensing department of your local council</dd></div><div><dt>Checked first by</dt><dd>Dewan Bahasa dan Pustaka (DBP), which verifies the wording. The council decides the license</dd></div><div><dt>Large structures</dt><dd>Also need engineer-certified structure plans, and may involve the council’s building and planning departments</dd></div><div><dt>Petaling Jaya</dt><dd>The shop signboard is part of the composite business license, not a separate application</dd></div></dl>
           <img class="sheet-seal" src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
@@ -121,32 +113,34 @@
         <div class="sv-when">
           <h3>When you need it</h3>
           <ul><li>You are putting up a signboard for a business premise</li><li>You are putting up a billboard, LED screen or other outdoor display</li><li>You want a temporary banner or other short-term display</li><li>You are changing the design of an approved sign (Petaling Jaya and Kuala Langat)</li><li>You are closing a public road for an event in Kuala Lumpur, which needs a separate permit</li></ul>
-          <div class="ticket"><h3>Without it</h3><p>Council by-laws prohibit displaying an advertisement without a license. A council can also cancel a license when its conditions are broken, as Petaling Jaya’s conditions state.</p></div>
+          <div class="fine"><h3>Without it</h3><p>Council by-laws prohibit displaying an advertisement without a license. A council can also cancel a license when its conditions are broken, as Petaling Jaya’s conditions state.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Documents: ticking an item slides a page into the folder. -->
+    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="Hi Toh’s Sign, I’m asking about: Advertisement and outdoor license." data-have="I already have:" data-missing="I still need help with:" data-count-text="{n} of {t} ready">
-        <div class="sv-docs-side">
+        <div class="sv-docs-head">
           <h2 id="h-docs">Documents to prepare</h2>
           <p class="sv-note">Requirements differ by council and by trade. We confirm your exact list in the free consultation.</p>
-          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">Shop signboard</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">SSM registration papers with owner or director details</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Copy of the applicant’s IC or passport</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Colour design of the sign, verified by DBP</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Photo of where the sign will go, and a location plan</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Kuala Lumpur: copy of the valid business license for the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Petaling Jaya: stamped tenancy agreement, floor plan with measurements, and photos inside and outside</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Approval from the agency for your trade, such as a clinic, tuition centre, nursery or money changer</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Billboards and LED screens</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">Everything listed for a shop signboard</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Kuala Lumpur: land title copy certified by a Commissioner for Oaths, and the latest quit rent or assessment receipt</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">Kuala Lumpur: structure plan certified by a qualified engineer</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">Consent letter or rental agreement for the site</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Kuala Lumpur: public liability insurance for structures 40 feet or longer</label></li></ul></div></div>
+        <div class="sv-docs-done">
+          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20help%20with%20a%20signboard%20or%20outdoor%20advertising%20license.%20I%E2%80%99ll%20send%20my%20sign%20design%20here." rel="noopener" target="_blank">Send this list on WhatsApp</a></div>
           <p class="gd-docs-note">Tick what you already have. Nothing is saved or sent until you press the button.</p>
         </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">Shop signboard</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">SSM registration papers with owner or director details</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">Copy of the applicant’s IC or passport</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">Colour design of the sign, verified by DBP</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">Photo of where the sign will go, and a location plan</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">Kuala Lumpur: copy of the valid business license for the premise</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">Petaling Jaya: stamped tenancy agreement, floor plan with measurements, and photos inside and outside</label></li><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">Approval from the agency for your trade, such as a clinic, tuition centre, nursery or money changer</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">Billboards and LED screens</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">Everything listed for a shop signboard</label></li><li class="gd-doc"><input type="checkbox" id="doc-9"><label for="doc-9">Kuala Lumpur: land title copy certified by a Commissioner for Oaths, and the latest quit rent or assessment receipt</label></li><li class="gd-doc"><input type="checkbox" id="doc-10"><label for="doc-10">Kuala Lumpur: structure plan certified by a qualified engineer</label></li><li class="gd-doc"><input type="checkbox" id="doc-11"><label for="doc-11">Consent letter or rental agreement for the site</label></li><li class="gd-doc"><input type="checkbox" id="doc-12"><label for="doc-12">Kuala Lumpur: public liability insurance for structures 40 feet or longer</label></li></ul></div></div>
       </div>
     </section>
 
     <!-- Process: the large number follows the step being read. -->
-    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps">
       <div class="container">
         <div class="sv-steps-side">
           <h2 id="h-steps">How the process works</h2>
           <p class="sv-note">The usual path at the local council. We handle each step for you.</p>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+          <p class="sv-big num" aria-hidden="true"><i class="rosette" aria-hidden="true"></i><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
         </div>
         <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">Check the wording</p><p class="sv-step-text">Bahasa Melayu must come first in size, colour and position. Registered trademarks and company names can stay as they are.</p></li><li class="sv-step"><p class="sv-step-title">Get DBP verification</p><p class="sv-step-text">The design is submitted to DBP online. DBP checks the language only.</p></li><li class="sv-step"><p class="sv-step-title">Prepare the documents</p><p class="sv-step-text">Billboards and LED screens also need engineer-certified structure plans.</p></li><li class="sv-step"><p class="sv-step-title">Apply to the council</p><p class="sv-step-text">In Kuala Lumpur and Petaling Jaya this is done online through eLesen.</p></li><li class="sv-step"><p class="sv-step-title">Pay and collect the license</p><p class="sv-step-text">Once approved, the fee and any deposit are paid before the license is issued.</p></li><li class="sv-step"><p class="sv-step-title">Renew on time</p><p class="sv-step-text">We keep track of your renewal date and remind you.</p></li></ol>
       </div>
@@ -155,7 +149,7 @@
     <section id="before" class="sv-before" aria-labelledby="h-before">
       <div class="container">
         <h2 id="h-before">Check this before you start</h2>
-        <ol class="stickies">
+        <ol class="advice">
           <li><p>Get approval before you install. Removing or redoing a sign costs more.</p></li>
           <li><p>The wording, language, size and position of a sign all matter to the council.</p></li>
           <li><p>Large signs and LED screens may need structural drawings.</p></li>
@@ -197,10 +191,10 @@
           <a class="link-arrow svc-back" href="./#services"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>All services</span></a>
         </div>
         <ol class="tiles">
-          <li><a class="tile" data-service="business" href="service-business.html"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Business and factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="entertainment" href="service-entertainment.html"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Entertainment and liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="engineering" href="service-engineering.html"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="service-compliance.html"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name">Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="service-business.html"><span class="plate"><img src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">Business and factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="service-entertainment.html"><span class="plate"><img src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">Entertainment and liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="service-engineering.html"><span class="plate"><img src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="service-compliance.html"><span class="plate"><img src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name">Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ol>
       </div>
     </nav>
@@ -237,7 +231,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="service.js?v=2" defer></script>
-  <script src="guide.js?v=4" defer></script>
+  <script src="folio.js?v=1" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </body>
 </html>

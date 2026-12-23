@@ -8,7 +8,7 @@
   <!-- Security: only this site and Google Fonts may load anything. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#00357a">
+  <meta name="theme-color" content="#ffffff">
   <!-- Temporary preview: keep search engines away. Remove when this goes live on tohssign.com. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="alternate" hreflang="en" href="privacy.html">
@@ -20,53 +20,68 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="pages.css?v=3">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
-<body class="page">
+<body class="page-privacy">
   <a class="skip" href="#main">跳至内容</a>
+
   <header class="mast">
-    <div class="container mast-row mast-row-page">
+    <div class="container mast-row">
       <a class="logo" href="zh.html" aria-label="Toh’s Sign 首页">
-        <img src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign Informatic Sdn Bhd 与 Toh’s Sign Consultancy Sdn Bhd">
+        <img src="assets/images/logo.png" width="600" height="68"
+             alt="Toh’s Sign Informatic Sdn Bhd 与 Toh’s Sign Consultancy Sdn Bhd">
       </a>
+      <nav class="mast-nav" aria-label="主菜单">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="菜单" data-close="关闭">菜单</button>
+        <ul id="menu" class="menu">
+          <li><a href="zh.html#services">服务</a></li>
+          <li><a href="why-zh.html">为什么选择我们</a></li>
+          <li><a href="about-zh.html">关于我们</a></li>
+          <li><a href="team-zh.html">我们的团队</a></li>
+          <li><a href="contact-zh.html">联系我们</a></li>
+        </ul>
+      </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="语言 Language"><a href="privacy.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="privacy-zh.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a></nav>
-        <a class="page-back" href="zh.html">← 返回首页</a>
+        <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank">WhatsApp 咨询</a>
       </div>
     </div>
   </header>
+
   <main id="main">
-    <section class="pv-hero"><div class="container"><h1>隐私政策</h1><p class="lead">Toh’s Sign 依照《2010年个人资料保护法令》（PDPA）处理您的个人资料的方式。最后更新：2026年11月18日。</p></div></section>
-    <div class="pv-body"><div class="container">
-        <section class="pv-card"><h2>我们是谁</h2>
-        <p>本网站由 Toh’s Sign Informatic Sdn Bhd（713854-H）及 Toh’s Sign Consultancy Sdn Bhd（1563660-H）运营，地址：B-2-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur。</p></section>
-        <section class="pv-card"><h2>我们收集哪些资料</h2>
+    <section class="pv-open on-navy"><i class="rosette" aria-hidden="true"></i><div class="container"><h1>隐私政策</h1><p class="lead">Toh’s Sign 依照《2010年个人资料保护法令》（PDPA）处理您的个人资料的方式。<br>最后更新：2026年11月18日。</p></div></section>
+    <div class="container gd-layout">
+      <aside class="gd-side"><div><nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#p1">我们是谁</a></li><li><a href="#p2">我们收集哪些资料</a></li><li><a href="#p3">我们为何使用这些资料</a></li><li><a href="#p4">我们与谁分享</a></li><li><a href="#p5">资料保存期限</a></li><li><a href="#p6">您的权利</a></li><li><a href="#p7">Cookie</a></li><li><a href="#p8">联系我们</a></li></ol></nav></div></aside>
+      <div class="gd-read pv-read">
+        <section id="p1" aria-labelledby="hp1"><h2 id="hp1">我们是谁</h2>
+        <p>本网站由 Toh’s Sign Informatic Sdn Bhd（713854-H）及 Toh’s Sign Consultancy Sdn Bhd（1563660-H）运营，地址：<span class="nb">B-2-5</span>, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur。</p></section>
+        <section id="p2" aria-labelledby="hp2"><h2 id="hp2">我们收集哪些资料</h2>
         <ul>
           <li>您通过 WhatsApp、电话或电子邮件联系我们时提供的资料：姓名、公司、电话号码、电子邮件地址及留言内容。</li>
           <li>您为办理执照申请而提供的资料与文件。</li>
         </ul></section>
-        <section class="pv-card"><h2>我们为何使用这些资料</h2>
+        <section id="p3" aria-labelledby="hp3"><h2 id="hp3">我们为何使用这些资料</h2>
         <ul>
           <li>回复您的询问并提供建议。</li>
           <li>准备、提交并向相关部门跟进您的申请。</li>
           <li>向您汇报案件进度，并提醒您办理续期。</li>
           <li>履行我们的法律及监管义务。</li>
         </ul></section>
-        <section class="pv-card"><h2>我们与谁分享</h2>
+        <section id="p4" aria-labelledby="hp4"><h2 id="hp4">我们与谁分享</h2>
         <p>我们只在完成您所委托的工作时才分享您的资料：包括处理您申请的政府机构及地方政府、申请所需而聘请的专业人士（如工程师或建筑师），以及为本网站提供托管服务的服务商。我们不会出售您的个人资料。</p></section>
-        <section class="pv-card"><h2>资料保存期限</h2>
+        <section id="p5" aria-labelledby="hp5"><h2 id="hp5">资料保存期限</h2>
         <p>我们只在上述用途所需的期间内保存您的资料，并按法律要求的期限保存记录。</p></section>
-        <section class="pv-card"><h2>您的权利</h2>
+        <section id="p6" aria-labelledby="hp6"><h2 id="hp6">您的权利</h2>
         <p>根据 PDPA，您可以要求查阅我们持有的您的个人资料、要求更正、撤回同意，或限制我们使用这些资料。请通过以下方式联系我们。</p></section>
-        <section class="pv-card"><h2>Cookie</h2>
+        <section id="p7" aria-labelledby="hp7"><h2 id="hp7">Cookie</h2>
         <p>本网站不使用 Cookie 或分析工具，也不会追踪您的浏览。</p></section>
-        <section class="pv-card"><h2>联系我们</h2>
-        <p>电子邮件 <a href="mailto:info@tohssign.my">info@tohssign.my</a>，或致电 <a class="num" href="tel:+60391082871">03-9108 2871</a>（星期一至五，上午 8:30 至下午 6:00）。</p></section>
-    </div></div>
+        <section id="p8" aria-labelledby="hp8"><h2 id="hp8">联系我们</h2>
+        <p>电子邮件 <a href="mailto:info@tohssign.my">info@tohssign.my</a>，或致电 <a class="num" href="tel:+60391082871">03-9108 2871</a>（星期一至五，上午 8:30 至<span class="nb">下午 6:00</span>）。</p></section>
+      </div>
+    </div>
   </main>
 
-  <footer class="foot ground-navy">
+  <footer class="foot">
     <div class="container">
       <div class="foot-grid">
         <div class="foot-brand">
@@ -97,6 +112,7 @@
     </div>
   </footer>
 
-
+  <script src="main.js?v=35" defer></script>
+  <script src="guide.js?v=5" defer></script>
 </body>
 </html>

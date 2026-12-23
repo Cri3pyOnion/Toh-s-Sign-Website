@@ -45,7 +45,7 @@ T = {
   desc="回答四个简短问题，了解您在吉隆坡或雪兰莪的生意通常需要哪些执照与审批。",
   h1="我需要哪种执照？", lead="只需四个简短问题，即可了解通常需要办理的项目、要准备的文件，并可把结果用 WhatsApp 发给我们。",
   step="第 {n} 题，共 4 题", next="下一题", back="上一题", again="重新开始", multi="可多选", see="查看结果",
-  r_h="您通常需要办理以下项目", r_note="此结果仅供参考，并非市政局的决定。我们会在免费咨询时确认您的确切清单。",
+  r_h="您通常需要办理<wbr>以下项目", r_note="此结果仅供参考，并非市政局的决定。我们会在免费咨询时确认您的确切清单。",
   read="查看所需文件与流程", r_stage="您目前的情况", send="用 WhatsApp 发送结果", nojs="选择一项服务，了解详情：",
   intro="您好 Toh’s Sign，我在网站上做了执照测试。", a_lab="我的回答：", r_lab="可能需要：",
   q=[("kind", "您要开设或经营什么？", False,
@@ -59,12 +59,12 @@ T = {
      ("stage", "您目前在哪个阶段？", False,
       [("look", "还在找单位"), ("signed", "已签租约，还没开业"), ("open", "已经营业，但没有执照"),
        ("stuck", "申请被拒或收到通知"), ("renew", "更新或更改执照")])],
-  r=[("kind:shop kind:food kind:night kind:factory", "business", "营业执照或工厂许可证", "您会在一个场所经营生意，所以首先需要地方政府的执照。", "service-business", "docs"),
+  r=[("kind:shop kind:food kind:night kind:factory", "business", "营业执照或<wbr>工厂许可证", "您会在一个场所经营生意，所以首先需要地方政府的执照。", "service-business", "docs"),
      ("kind:night kind:event has:alcohol has:music", "entertainment", "娱乐或酒类执照", "售卖酒类、现场音乐、卡拉OK及公共娱乐，各需要相应的批准。", "service-entertainment", "docs"),
      ("kind:sign kind:event has:board", "advertisement", "广告执照", "招牌、广告牌、横幅和布条，都必须先取得执照才能安装。", "service-advertisement", "docs"),
      ("has:reno", "engineering", "图纸与建筑图审批", "部分间隔更改必须先有获批的图纸，才能发出营业执照。", "service-engineering", "docs"),
-     ("has:boiler", "g-pressure", "DOSH 合格证书：锅炉与压力容器", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", ""),
-     ("has:lift", "g-lifting", "DOSH 合格证书：起重机械", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", ""),
+     ("has:boiler", "g-pressure", "DOSH 合格证书：<wbr>锅炉与压力容器", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", ""),
+     ("has:lift", "g-lifting", "DOSH 合格证书：<wbr>起重机械", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", ""),
      ("has:waste", "g-environment", "DOE 通知或审批", "涉及废气、废水或受管制废物的活动，需要与环境局办理手续。", "guide-doe-environmental", ""),
      ("kind:factory", "g-factory", "MIDA 制造执照或豁免", "视您的营运规模而定，指南会说明谁需要办理哪一项。", "guide-mida-manufacturing-licence", ""),
      ("has:export", "g-origin", "原产地证明（MITI）", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", ""),
@@ -86,10 +86,8 @@ for lang, t in T.items():
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + t["desc"], head)
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
-    head = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", head)
-    head = head.replace('  <link rel="stylesheet" href="bento.css', '  <link rel="stylesheet" href="check.css?v=2">\n  <link rel="stylesheet" href="bento.css')
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
-    foot = re.sub(r'  <script src="(?:guide|service)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=1" defer></script>\n</body>')
+    foot = re.sub(r'  <script src="(?:guide|folio)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=2" defer></script>\n</body>')
     qs = ""
     for n, (name, legend, multi, opts) in enumerate(t["q"], 1):
         kind = "checkbox" if multi else "radio"
@@ -99,20 +97,20 @@ for lang, t in T.items():
     rs = ""
     for rule, art, name, why, page, anchor in t["r"]:
         href = f"{page}{t['sfx']}.html" + (f"#{anchor}" if anchor else "")
-        rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
+        rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><div class="plate"><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy"></div>'
                f'<h3><a href="{href}">{name}</a></h3><p>{why}</p><span class="ck-more" aria-hidden="true">{t["read"]}{ARROW}</span></li>\n')
     st = "".join(f'<p data-stage="{k}" hidden>{x}</p>' for k, x in t["st"])
     svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for _r, _a, n, _w, p, _d in t["r"] if p.startswith("service"))
     main = f"""  <main id="main">
     <!-- Four questions, one at a time (check.js). Everything shown is written here; the script only shows and hides. -->
-    <section class="ck" data-scene="open" aria-labelledby="ck-title">
+    <section class="ck on-navy" aria-labelledby="ck-title"><i class="rosette" aria-hidden="true"></i>
       <div class="container">
         <header class="ck-head">
           <h1 id="ck-title">{t['h1']}</h1>
           <p class="lead">{t['lead']}</p>
         </header>
         <noscript><p>{t['nojs']}</p><ul>{svc}</ul></noscript>
-        <form class="ck-form" data-intro="{escape(t['intro'])}" data-answers="{escape(t['a_lab'])}" data-results="{escape(t['r_lab'])}">
+        <form class="ck-form" data-sep="{'；' if t['sfx'] else '; '}" data-intro="{escape(t['intro'])}" data-answers="{escape(t['a_lab'])}" data-results="{escape(t['r_lab'])}">
 {qs}          <div class="ck-nav"><button class="btn ck-back" type="button" hidden>{t['back']}</button><button class="btn btn-primary ck-next" type="button" data-next="{t['next']}" data-see="{t['see']}" disabled>{t['next']}</button></div>
         </form>
         <div class="ck-result" hidden>

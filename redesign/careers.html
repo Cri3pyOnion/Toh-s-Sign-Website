@@ -8,7 +8,7 @@
   <!-- Security: only this site and Google Fonts may load anything. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#00357a">
+  <meta name="theme-color" content="#ffffff">
   <!-- Temporary preview: keep search engines away. Remove when this goes live on tohssign.com. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="alternate" hreflang="en" href="careers.html">
@@ -20,47 +20,55 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="pages.css?v=3">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
-<body class="page">
+<body class="page-careers">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="mast">
-    <div class="container mast-row mast-row-page">
+    <div class="container mast-row">
       <a class="logo" href="./" aria-label="Toh’s Sign, home">
-        <img src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign Informatic Sdn Bhd and Toh’s Sign Consultancy Sdn Bhd">
+        <img src="assets/images/logo.png" width="600" height="68"
+             alt="Toh’s Sign Informatic Sdn Bhd and Toh’s Sign Consultancy Sdn Bhd">
       </a>
+      <nav class="mast-nav" aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
+        <ul id="menu" class="menu">
+          <li><a href="./#services">Services</a></li>
+          <li><a href="why.html">Why us</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Our team</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
       <div class="mast-actions">
         <nav class="lang" aria-label="Language 语言"><a href="careers.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="careers-zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
-        <a class="page-back" href="./">← Back to home</a>
+        <a class="btn btn-sm btn-ink mast-wa" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank">WhatsApp us</a>
       </div>
     </div>
   </header>
+
   <main id="main">
-    <section class="cr-hero" aria-labelledby="cr-title">
-      <div class="container">
-        <div><h1 id="cr-title">Careers</h1><p class="lead">Join a team that has guided Malaysian businesses through licensing since 1997.</p></div>
-        <div class="cr-cards" aria-hidden="true"><img src="assets/team/may-lee.jpg" width="480" height="797" alt="" loading="eager"><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="" loading="eager"><img src="assets/team/chloe.jpg" width="480" height="797" alt="" loading="eager"></div>
-      </div>
+    <section class="op op-short" aria-labelledby="cr-title">
+      <div class="op-text on-navy"><i class="rosette" aria-hidden="true"></i><h1 id="cr-title">Careers</h1><p class="lead">Join a team that has guided Malaysian businesses through licensing since 1997.</p></div>
+      <div class="trio" aria-hidden="true"><img src="assets/team/may-lee.jpg" width="480" height="797" alt=""><img src="assets/team/ck-toh.jpg" width="480" height="797" alt=""><img src="assets/team/chloe.jpg" width="480" height="797" alt=""></div>
     </section>
-    <section class="cr-believe"><div class="container"><p>We believe exceptional teams create extraordinary results. We develop and keep our people through expertise, collaboration and an inclusive, supportive workplace that lets everyone grow.</p></div></section>
-    <section class="cr-team"><div class="container"><p>Our team includes consultants, liaison officers, account managers, accountants, admin and marketing staff, working across Toh’s Sign Informatic and Toh’s Sign Consultancy.</p><ul><li>Consultants</li><li>Liaison officers</li><li>Account managers</li><li>Accountants</li><li>Admin</li><li>Marketing</li></ul></div></section>
+    <section class="believe"><div class="container"><p>We believe exceptional teams create extraordinary results. We develop and keep our people through expertise, collaboration and an inclusive, supportive workplace that lets everyone grow.</p></div></section>
+    <section class="roles"><div class="container"><p>Our team includes consultants, liaison officers, account managers, accountants, admin and marketing staff, working across Toh’s Sign Informatic and Toh’s Sign Consultancy.</p><ul><li>Consultants</li><li>Liaison officers</li><li>Account managers</li><li>Accountants</li><li>Admin</li><li>Marketing</li></ul></div></section>
     <!-- How to apply: a letter in an envelope. -->
-    <section class="cr-apply" aria-labelledby="cr-apply">
-      <div class="container">
-        <div class="cr-envelope" aria-hidden="true"><i></i><b></b></div>
-        <div><h2 id="cr-apply">How to apply</h2><p>We don’t list open positions here. If you’d like to work with us, send your CV and a short note about the role you’re interested in to <a href="mailto:info@tohssign.my?subject=Job%20application">info@tohssign.my</a>.</p><a class="btn btn-ink" href="mailto:info@tohssign.my?subject=Job%20application">Email your CV</a></div>
-      </div>
+    <section class="op apply" aria-labelledby="cr-apply">
+      <div class="op-text on-navy"><h2 id="cr-apply">How to apply</h2><p>We don’t list open positions here. If you’d like to work with us, send your CV and a short note about the role you’re interested in to <a href="mailto:info@tohssign.my?subject=Job%20application">info@tohssign.my</a>.</p><a class="btn btn-primary" href="mailto:info@tohssign.my?subject=Job%20application">Email your CV</a></div>
+      <div class="plate" data-service="advertisement" aria-hidden="true"><div class="envelope"><i></i><b></b></div></div>
     </section>
   </main>
 
-  <footer class="foot ground-navy">
+  <footer class="foot">
     <div class="container">
       <div class="foot-grid">
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>Business licensing consultancy in Kuala Lumpur since 1997.</p>
-          <address class="foot-address">B-2-5, B-3-5, B-4-5 &amp; B-5-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur</address>
+          <address class="foot-address" lang="en">B-2-5, B-3-5, B-4-5 &amp; B-5-5, Centre Point Medan, Jln 3/144a, Taman Connaught, 56000 Cheras, Kuala Lumpur</address>
           <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">Services</p><ul class="foot-list">
@@ -85,6 +93,7 @@
     </div>
   </footer>
 
-
+  <script src="main.js?v=35" defer></script>
+  <script src="folio.js?v=1" defer></script>
 </body>
 </html>

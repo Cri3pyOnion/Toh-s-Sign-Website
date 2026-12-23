@@ -20,9 +20,7 @@
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=52">
-  <link rel="stylesheet" href="service.css?v=12">
-  <link rel="stylesheet" href="guide.css?v=7">
-  <link rel="stylesheet" href="bento.css?v=2">
+  <link rel="stylesheet" href="folio.css?v=1">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -51,25 +49,35 @@
   </header>
 
   <main id="main" data-service="advertisement">
-    <section class="svc-hero" data-scene="advertisement" aria-labelledby="gd-title">
+    <!-- Opening: the title across the page, then the drawing as a wide plate. -->
+    <section class="gd-open" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="页面路径"><a href="zh.html#services">服务</a><span aria-hidden="true">/</span><a href="service-compliance-zh.html">监管与行业合规</a><span aria-hidden="true">/</span><span aria-current="page">原产地证明（MITI）</span></nav>
-        <div class="svc-hero-grid">
-          <div>
-            <h1 id="gd-title" class="svc-title gd-title">原产地证明，和您一起准备</h1>
-            <p class="lead svc-lead">优惠原产地证明让您的海外买家在自由贸易协定下少付进口税。MITI 是唯一的签发机构，通过 ePCO 系统办理。我们协助您注册、准备成本分析（Cost Analysis）并提出申请。</p>
+        <div class="gd-open-row">
+          <h1 id="gd-title">原产地证明，和您一起准备</h1>
+          <div><p class="lead">优惠原产地证明让您的海外买家在自由贸易协定下少付进口税。MITI 是唯一的签发机构，通过 ePCO 系统办理。我们协助您注册、准备成本分析（Cost Analysis）并提出申请。</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 告诉我们您的产品和出口市场</a>
               <a class="link-arrow" href="#docs"><span>查看需要准备的文件</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-            </div>
-          </div>
-          <img class="svc-art" src="assets/images/art-g-origin.svg" width="400" height="380" alt="">
+            </div></div>
         </div>
       </div>
+      <div class="plate gd-panorama"><img src="assets/images/art-g-origin.svg" width="400" height="380" alt=""></div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
-    <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+    <!-- Contents and contact stay beside the text on wide screens. -->
+    <div class="container gd-layout">
+    <aside class="gd-side"><div>
+      <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
+      <div class="sv-talk">
+        <p class="sv-talk-title">和我们聊聊</p>
+        <p>告诉我们您的情况，我们告诉您需要办什么。</p>
+        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>免费首次咨询</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>一位顾问全程负责</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>我们替您跟进续期</span></li></ul>
+        <a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 告诉我们您的产品和出口市场</a>
+        <a class="btn" href="tel:+60391082871">致电 03-9108 2871</a>
+      </div>
+    </div></aside>
+    <div class="gd-read">
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
       <div class="container">
@@ -87,51 +95,42 @@
     </section>
 
     <section id="help" class="sv-help" aria-labelledby="h-help">
-      <div class="container">
+      <div class="cert">
         <h2 id="h-help">我们能帮您什么</h2>
-        <div class="tasks"><ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>注册 DagangNet 和 ePCO</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>准备成本分析：原料来源、流程图、成本和定价</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>确认您的产品在各个协定下适用哪条原产地规则</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>为每次申请和核签准备文件</span></li></ul></div>
-        <div class="sv-talk">
-          <p class="sv-talk-title">和我们聊聊</p>
-          <p>告诉我们您的情况，我们告诉您需要办什么。</p>
-          <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>免费首次咨询</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>一位顾问全程负责</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>我们替您跟进续期</span></li></ul>
-          <a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 告诉我们您的产品和出口市场</a>
-          <a class="btn" href="tel:+60391082871">致电 03-9108 2871</a>
-        </div>
+        <ul><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>注册 DagangNet 和 ePCO</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>准备成本分析：原料来源、流程图、成本和定价</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>确认您的产品在各个协定下适用哪条原产地规则</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>为每次申请和核签准备文件</span></li></ul>
+        <img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy">
       </div>
     </section>
 
-    <!-- Documents: ticking an item slides a page into the folder. -->
+    <!-- Documents: ticking an item writes on the certificate; the last one seals it. -->
     <section id="docs" class="sv-docs" aria-labelledby="h-docs">
       <div class="container" data-docs data-intro="您好 Toh’s Sign，我想咨询：原产地证明（MITI）。" data-have="我已经准备好：" data-missing="我还需要协助：" data-count-text="已准备 {n} / {t} 项">
-        <div class="sv-docs-side">
+        <div class="sv-docs-head">
           <h2 id="h-docs">需要准备的文件</h2>
-          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+        </div>
+        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">成本分析所需</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">产品和原料的 HS 编码</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">证明原料来源的发票，以及东盟原料的 FTA 证明</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">生产流程图</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">生产成本、利润率和 FOB 价格</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">制造执照和工厂地址</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">产品照片或目录</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">每批货物所需</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">发票和装箱单</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">出口后的提单和海关 K2 表格</label></li></ul></div></div>
+        <div class="sv-docs-done">
+          <div class="cert dossier" aria-hidden="true"><i></i><i></i><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></div>
           <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">用 WhatsApp 发送这份清单</a></div>
           <p class="gd-docs-note">勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。</p>
         </div>
-        <div class="sv-docs-list"><div class="gd-docs-group"><p class="gd-docs-title">成本分析所需</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-1"><label for="doc-1">产品和原料的 HS 编码</label></li><li class="gd-doc"><input type="checkbox" id="doc-2"><label for="doc-2">证明原料来源的发票，以及东盟原料的 FTA 证明</label></li><li class="gd-doc"><input type="checkbox" id="doc-3"><label for="doc-3">生产流程图</label></li><li class="gd-doc"><input type="checkbox" id="doc-4"><label for="doc-4">生产成本、利润率和 FOB 价格</label></li><li class="gd-doc"><input type="checkbox" id="doc-5"><label for="doc-5">制造执照和工厂地址</label></li><li class="gd-doc"><input type="checkbox" id="doc-6"><label for="doc-6">产品照片或目录</label></li></ul></div><div class="gd-docs-group"><p class="gd-docs-title">每批货物所需</p><ul class="gd-doc-list"><li class="gd-doc"><input type="checkbox" id="doc-7"><label for="doc-7">发票和装箱单</label></li><li class="gd-doc"><input type="checkbox" id="doc-8"><label for="doc-8">出口后的提单和海关 K2 表格</label></li></ul></div></div>
       </div>
     </section>
 
-    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
-      <div class="container">
-        <div class="sv-steps-side">
-          <h2 id="h-steps">申请流程</h2>
-          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
-        </div>
-        <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">注册</p><p class="sv-step-text">注册 DagangNet，并向 MITI 完成 ePCO 注册。</p></li><li class="sv-step"><p class="sv-step-title">确认 HS 编码</p><p class="sv-step-text">确认产品的 HS 编码，并检查它是否在协定的税则表内。</p></li><li class="sv-step"><p class="sv-step-title">成本分析</p><p class="sv-step-text">提交成本分析，等待 MITI 批准。</p></li><li class="sv-step"><p class="sv-step-title">每批货物申请</p><p class="sv-step-text">根据已批准的成本分析，为每批货物申请证明。</p></li><li class="sv-step"><p class="sv-step-title">打印并核签</p><p class="sv-step-text">把已批准的证明打印在官方表格上，并交由 MITI 核签。</p></li></ol>
-      </div>
+    <section id="steps" class="sv-steps on-navy" aria-labelledby="h-steps"><i class="rosette" aria-hidden="true"></i>
+      <h2 id="h-steps">申请流程</h2>
+      <ol class="sv-step-list"><li class="sv-step"><p class="sv-step-title">注册</p><p class="sv-step-text">注册 DagangNet，并向 MITI 完成 ePCO 注册。</p></li><li class="sv-step"><p class="sv-step-title">确认 HS 编码</p><p class="sv-step-text">确认产品的 HS 编码，并检查它是否在协定的税则表内。</p></li><li class="sv-step"><p class="sv-step-title">成本分析</p><p class="sv-step-text">提交成本分析，等待 MITI 批准。</p></li><li class="sv-step"><p class="sv-step-title">每批货物申请</p><p class="sv-step-text">根据已批准的成本分析，为每批货物申请证明。</p></li><li class="sv-step"><p class="sv-step-title">打印并核签</p><p class="sv-step-text">把已批准的证明打印在官方表格上，并交由 MITI 核签。</p></li></ol>
     </section>
 
     <section id="faq" class="sv-faq" aria-labelledby="h-faq">
       <div class="container">
-        <div class="sv-faq-side">
-          <h2 id="h-faq">常见问题</h2>
-          <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
-        </div>
+        <h2 id="h-faq">常见问题</h2>
         <div class="svc-faq"><details class="svc-q"><summary><span>出口一定要有原产地证明吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>优惠原产地证明不是出口的必备文件，它的用途是让买家享有协定的关税优惠。</p></details><details class="svc-q"><summary><span>有固定的本地成分比例吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>没有统一的数字，每个协定有自己的规则。例如 ATIGA 一般接受至少40%的区域价值成分（Regional Value Content）或四位数税目改变，除非个别产品另有规定。</p></details><details class="svc-q"><summary><span>简单的重新包装算吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不算。MITI 列明，重新包装、装箱装瓶、拆解，以及单纯组成成套等作业，都不能取得原产地资格。</p></details><details class="svc-q"><summary><span>MIDA 会签发原产地证明吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不会。优惠原产地证明由 MITI 签发；非优惠的由委任商会签发，出口美国的则由 MITI 签发。</p></details><details class="svc-q"><summary><span>我们出口到美国，有什么改变？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自2025年5月6日起，出口美国的非优惠原产地证明由 MITI 签发，须先获批成本分析。</p></details></div>
+        <div class="sv-ask"><p>还有其他问题？</p><a class="btn btn-ink" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%B3%E8%AF%B7%E5%8E%9F%E4%BA%A7%E5%9C%B0%E8%AF%81%E6%98%8E%E3%80%82%E6%88%91%E7%9A%84%E4%BA%A7%E5%93%81%E5%92%8C%E5%87%BA%E5%8F%A3%E5%9B%BD%E5%AE%B6%E6%98%AF%EF%BC%9A" rel="noopener" target="_blank">WhatsApp 咨询</a></div>
       </div>
     </section>
+    </div>
+    </div>
 
     <section class="svc-cta" aria-label="WhatsApp 告诉我们您的产品和出口市场">
       <div class="container svc-cta-row">
@@ -147,12 +146,12 @@
           <a class="link-arrow svc-back" href="service-compliance-zh.html"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H5M9 5.5 4.5 10 9 14.5"/></svg><span>监管与行业合规</span></a>
         </div>
         <ul class="tiles is-3">
-          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence-zh.html"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA 制造执照与 ICA10 豁免信</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="engineering" href="guide-mida-machinery-exemption-zh.html"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">MIDA · Customs</span>机械进口税与销售税豁免</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace-zh.html"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 职场责任与 MyKKP 通报</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant-zh.html"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：锅炉与压力容器</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting-zh.html"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：电梯、起重机与汽车升降机</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a class="tile" data-service="environment" href="guide-doe-environmental-zh.html"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"><span class="tile-name"><span class="tile-agency">DOE</span>DOE 书面通知与环境审批</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-mida-manufacturing-licence-zh.html"><span class="plate"><img src="assets/images/art-g-factory.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA</span>MIDA 制造执照与 ICA10 豁免信</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="engineering" href="guide-mida-machinery-exemption-zh.html"><span class="plate"><img src="assets/images/art-g-machinery.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">MIDA · Customs</span>机械进口税与销售税豁免</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="compliance" href="guide-dosh-workplace-zh.html"><span class="plate"><img src="assets/images/art-g-workplace.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 职场责任与 MyKKP 通报</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="entertainment" href="guide-dosh-cf-pressure-plant-zh.html"><span class="plate"><img src="assets/images/art-g-pressure.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：锅炉与压力容器</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="business" href="guide-dosh-cf-lifting-zh.html"><span class="plate"><img src="assets/images/art-g-lifting.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOSH</span>DOSH 合格证书：电梯、起重机与汽车升降机</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
+          <li><a class="tile" data-service="environment" href="guide-doe-environmental-zh.html"><span class="plate"><img src="assets/images/art-g-environment.svg" width="400" height="380" alt="" loading="lazy"></span><span class="tile-name"><span class="tile-agency">DOE</span>DOE 书面通知与环境审批</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul>
       </div>
     </nav>
@@ -191,7 +190,7 @@
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="guide.js?v=4" defer></script>
-  <script src="service.js?v=2" defer></script>
+  <script src="guide.js?v=5" defer></script>
+  <script src="folio.js?v=1" defer></script>
 </body>
 </html>
