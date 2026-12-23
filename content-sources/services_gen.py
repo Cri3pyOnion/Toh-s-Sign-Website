@@ -1,6 +1,7 @@
 """Builds the ten service subpages (five services, English and Chinese) in redesign/."""
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
 from urllib.parse import quote
 
 OUT = Path(sys.argv[1])
@@ -331,6 +332,14 @@ UI = {
              wa_head="Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation.",
              crumb="Services", crumb_label="Breadcrumb", of="Service {} of 05", faq_link="Read common questions",
              s_sit="Is this your situation?", s_split="What you do vs what we do", you="You", we="We",
+             s_glance="At a glance", when="When you need it", without="Without it",
+             s_docs="Documents to prepare", s_steps="How the process works",
+             docs_link="See the documents to prepare",
+             docs_lead="Requirements differ by council and by trade. We confirm your exact list in the free consultation.",
+             steps_lead="The usual path at the local council. We handle each step for you.",
+             docs_note="Tick what you already have. Nothing is saved or sent until you press the button.",
+             docs_intro="Hi Toh’s Sign, I’m asking about: {}.", docs_have="I already have:", docs_missing="I still need help with:",
+             docs_count="{n} of {t} ready", docs_send="Send this list on WhatsApp",
              s_before="Check this before you start", s_faq="Common questions", more="More services", back="All services",
              title_sfx=" · Toh’s Sign", careers="careers.html", privacy="privacy.html",
              foot_tag="Business licensing consultancy in Kuala Lumpur since 1997.", foot_services="Services", foot_company="Company",
@@ -343,6 +352,14 @@ UI = {
              wa_head="%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82",
              crumb="服务", crumb_label="页面路径", of="服务 {} / 05", faq_link="查看常见问题",
              s_sit="您是否遇到以下情况？", s_split="您要做的，和我们会做的", you="您", we="我们",
+             s_glance="重点一览", when="什么时候需要", without="没有执照的后果",
+             s_docs="需要准备的文件", s_steps="申请流程",
+             docs_link="查看需要准备的文件",
+             docs_lead="各市议会及行业的要求不同。我们会在免费咨询时确认您的确切清单。",
+             steps_lead="地方政府的一般流程。每一步都由我们为您办理。",
+             docs_note="勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。",
+             docs_intro="您好 Toh’s Sign，我想咨询：{}。", docs_have="我已经准备好：", docs_missing="我还需要协助：",
+             docs_count="已准备 {n} / {t} 项", docs_send="用 WhatsApp 发送这份清单",
              s_before="开始之前请注意", s_faq="常见问题", more="其他服务", back="全部服务",
              title_sfx=" · Toh’s Sign", careers="careers-zh.html", privacy="privacy-zh.html",
              foot_tag="吉隆坡商业执照咨询公司，始于1997年。", foot_services="服务", foot_company="公司",
@@ -380,7 +397,6 @@ def build(i, lang):
     handle = "\n".join(f"          {item(x)}" for x in d["handle"])
     guides = ""
     if slug == "compliance":
-        sys.path.insert(0, str(Path(__file__).parent))
         from guides_content import GUIDES
         title = "Detailed guides" if lang == "en" else "详细指南"
         sub = ("Step-by-step guides for the approvals we’re asked about most." if lang == "en" else "我们最常被问到的审批，逐步说明。")
@@ -389,6 +405,57 @@ def build(i, lang):
             f'<span class="svc-guide-name">{g[lang]["nav"]}</span>{ARROW}</a></li>' for g in GUIDES)
         guides = (f'\n        <div class="svc-guides"><h3 class="svc-guides-title">{title}</h3><p class="svc-guides-sub">{sub}</p>'
                   f'<ul class="svc-guide-list">{items}</ul></div>')
+    # Documents checklist and process steps, when verified content exists for this service (services_detail.py).
+    from services_detail import DETAIL
+    from html import escape
+    det = DETAIL.get(slug, {}).get(lang)
+    detail = ""
+    if det:
+        n, groups = 0, []
+        for title, items in det["docs"]:
+            lis = []
+            for it in items:
+                n += 1
+                lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
+            groups.append(f'<div class="gd-docs-group"><p class="gd-docs-title">{title}</p><ul class="gd-doc-list">{"".join(lis)}</ul></div>')
+        steps = "".join(f'<li class="gd-step"><p class="gd-step-title">{t}</p><p class="gd-step-text">{x}</p></li>' for t, x in det["steps"])
+        notes = "".join(f"<li>{x}</li>" for x in det.get("notes", []))
+        glance = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in det["glance"])
+        when = "".join(f"<li>{x}</li>" for x in det["when"])
+        detail = f"""
+    <section id="glance" class="section svc-sec" aria-labelledby="h-glance">
+      <div class="container">
+        <header class="sec-head">
+          <h2 id="h-glance">{u['s_glance']}</h2>
+        </header>
+        <div>
+          <dl class="svc-glance">{glance}<div><dt>{u['when']}</dt><dd><ul class="svc-when">{when}</ul></dd></div></dl>
+          <p class="svc-without"><strong>{u['without']}</strong>{det['without']}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="section section-tint svc-sec" aria-labelledby="h-docs">
+      <div class="container">
+        <header class="sec-head">
+          <h2 id="h-docs">{u['s_docs']}</h2>
+          <p class="svc-sec-note">{u['docs_lead']}</p>
+        </header>
+        <div class="gd-docs" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">{"".join(groups)}<div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div><p class="gd-card-text gd-docs-note">{u['docs_note']}</p></div>
+      </div>
+    </section>
+
+    <section id="steps" class="section svc-sec" aria-labelledby="h-steps">
+      <div class="container">
+        <header class="sec-head">
+          <h2 id="h-steps">{u['s_steps']}</h2>
+          <p class="svc-sec-note">{u['steps_lead']}</p>
+        </header>
+        <ol class="gd-steps">{steps}</ol>
+        {f'<ul class="gd-notes">{notes}</ul>' if notes else ''}
+      </div>
+    </section>
+"""
     sits = "\n".join(f'          <li>{TICK}<span>{s}</span></li>' for s in d["situations"])
     before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
     faq = "\n".join(
@@ -423,7 +490,8 @@ def build(i, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
   <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=6">
+  <link rel="stylesheet" href="service.css?v=7">
+  <link rel="stylesheet" href="guide.css?v=5">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -458,7 +526,7 @@ def build(i, lang):
             <p class="lead svc-lead">{d['sub']}</p>
             <div class="svc-actions">
               <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
-              <a class="link-arrow" href="#faq"><span>{u['faq_link']}</span>{ARROW}</a>
+              {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if det else f'<a class="link-arrow" href="#faq"><span>{u["faq_link"]}</span>{ARROW}</a>'}
             </div>
           </div>
           <img class="svc-art" src="assets/images/art-{'other' if slug == 'compliance' else slug}.svg" width="400" height="380" alt="">
@@ -500,6 +568,7 @@ def build(i, lang):
       </div>
     </section>
 
+{detail}
     <section class="section section-tint svc-sec" aria-labelledby="h-before">
       <div class="container">
         <header class="sec-head">
@@ -572,6 +641,7 @@ def build(i, lang):
 
   <script src="main.js?v=35" defer></script>
   <script src="service.js?v=1" defer></script>
+  <script src="guide.js?v=3" defer></script>
 </body>
 </html>
 """

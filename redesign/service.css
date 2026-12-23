@@ -32,6 +32,18 @@
 .svc-sec .sec-head { display: block; position: sticky; top: calc(var(--nav-h) + 32px); margin: 0; grid-row: 1 / span 4; }
 .svc-sec .sec-head h2 { font-size: clamp(1.75rem, 1.6vw + 1rem, 2.5rem); line-height: 1.1; }
 
+.svc-sec-note { margin-top: var(--space-md); max-width: 30ch; color: var(--color-muted); }
+/* Facts at a glance: Malay name, who issues it, who else is involved. */
+.svc-glance { display: grid; gap: 0; margin: 0; }
+.svc-glance > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-md); padding: 18px 0; border-top: 1px solid var(--color-rule-strong); }
+.svc-glance dt { color: var(--color-muted); } .svc-glance dd { margin: 0; font-weight: 500; }
+.svc-when { display: grid; gap: 8px; margin: 0; padding-left: 1.1em; font-weight: 400; }
+.svc-without { margin-top: var(--space-xl); padding: 22px 28px; border-radius: 28px 28px 28px 8px; background: var(--color-accent); color: var(--color-accent-ink); }
+.svc-without strong { display: block; margin-bottom: 4px; }
+.svc-sec .gd-docs { background: oklch(93.5% 0.035 258); }
+.svc-sec .gd-notes { margin-top: var(--space-xl); }
+@media (max-width: 40rem) { .svc-glance > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
 /* ---------- What we handle ---------- */
 .svc-handle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); list-style: none; margin: 0; padding: 0; }
 .svc-handle li { display: grid; gap: 6px; padding: var(--space-lg) 0; border-top: 1px solid var(--color-rule-strong); }

@@ -31,6 +31,7 @@
 .home #services .sec-head { display: block; margin: 0; max-width: 34rem; padding: 12vh 0 16vh; }
 .home #services .sec-head h2 { font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1; }
 .home #services .sec-head .lead { margin-top: var(--space-lg); max-width: 26ch; color: var(--color-ink-2); }
+.home .ck-link { margin-top: var(--space-xl); min-height: 56px; padding-inline: 28px; border-color: transparent; background: var(--color-accent); color: oklch(20.7% 0.054 264); }
 .home .licenses { border: 0; }
 .home .license { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: start; gap: var(--space-lg); min-height: 100svh; width: 46%; padding: 0; isolation: auto; }
 .home .license::after { display: none; }
