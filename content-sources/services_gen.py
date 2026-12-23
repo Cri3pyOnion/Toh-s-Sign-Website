@@ -405,7 +405,7 @@ def build(i, lang):
     nav = "\n".join(
         f'          <li><a href="{u["h"]}services" aria-current="page">{lbl}</a></li>' if sec == "services"
         else f'          <li><a href="{u["team"]}">{lbl}</a></li>' if sec == "team"
-        else f'          <li><a href="{u["h"]}{sec}">{lbl}</a></li>' for sec, lbl in u["nav"])
+        else f'          <li><a href="{sec}{u["sfx"]}.html">{lbl}</a></li>' for sec, lbl in u["nav"])
     en_file, zh_file = page(slug, "en"), page(slug, "zh")
     if lang == "en":
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans">中文</a>'
@@ -417,11 +417,15 @@ def build(i, lang):
         from guides_content import GUIDES
         title = "Detailed guides" if lang == "en" else "详细指南"
         sub = ("Step-by-step guides for the approvals we’re asked about most." if lang == "en" else "我们最常被问到的审批，逐步说明。")
+        looks = {"mida-manufacturing-licence": ("business", "factory"), "mida-machinery-exemption": ("engineering", "machinery"),
+                 "certificate-of-origin": ("advertisement", "origin"), "dosh-workplace": ("compliance", "workplace"),
+                 "dosh-cf-pressure-plant": ("entertainment", "pressure"), "dosh-cf-lifting": ("business", "lifting"),
+                 "doe-environmental": ("environment", "environment")}
         items = "".join(
-            f'<li><a href="guide-{g["slug"]}{u["sfx"]}.html"><span class="svc-guide-agency">{g["agency"]}</span>'
-            f'<span class="svc-guide-name">{g[lang]["nav"]}</span>{ARROW}</a></li>' for g in GUIDES)
+            f'<li><a class="tile" data-service="{looks[g["slug"]][0]}" href="guide-{g["slug"]}{u["sfx"]}.html"><img src="assets/images/art-g-{looks[g["slug"]][1]}.svg" width="400" height="380" alt="" loading="lazy">'
+            f'<span class="tile-name"><span class="tile-agency">{g["agency"]}</span>{g[lang]["nav"]}</span>{ARROW}</a></li>' for g in GUIDES)
         guides = (f'\n        <div class="svc-guides"><h3 class="svc-guides-title">{title}</h3><p class="svc-guides-sub">{sub}</p>'
-                  f'<ul class="svc-guide-list">{items}</ul></div>')
+                  f'<ul class="tiles">{items}</ul></div>')
     # Documents checklist and process steps, when verified content exists for this service (services_detail.py).
     from services_detail import DETAIL
     from html import escape
@@ -518,9 +522,9 @@ def build(i, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=8">
-  <link rel="stylesheet" href="guide.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="service.css?v=10">
+  <link rel="stylesheet" href="guide.css?v=7">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -596,7 +600,7 @@ def build(i, lang):
       </div>
     </section>
 {detail}
-    <section class="sv-before" aria-labelledby="h-before">
+    <section id="before" class="sv-before" aria-labelledby="h-before">
       <div class="container">
         <h2 id="h-before">{u['s_before']}</h2>
         <ol class="stickies">
@@ -651,10 +655,10 @@ def build(i, lang):
 {flic}
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">{u['foot_company']}</p><ul class="foot-list">
-          <li><a href="{u['h']}about">{u['foot_about']}</a></li>
+          <li><a href="about{u['sfx']}.html">{u['foot_about']}</a></li>
           <li><a href="{u['team']}">{u['foot_team']}</a></li>
           <li><a href="{u['careers']}">{u['foot_careers']}</a></li>
-          <li><a href="{u['h']}contact">{u['foot_contact']}</a></li>
+          <li><a href="contact{u['sfx']}.html">{u['foot_contact']}</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
         <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">{u['foot_policies']}</p><ul class="foot-list">
@@ -667,7 +671,7 @@ def build(i, lang):
 
   <script src="main.js?v=35" defer></script>
   <script src="service.js?v=2" defer></script>
-  <script src="guide.js?v=3" defer></script>
+  <script src="guide.js?v=4" defer></script>
 </body>
 </html>
 """

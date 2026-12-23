@@ -24,7 +24,7 @@ UI = {
              eyebrow="Compliance guide · {}", docs_link="See the documents to prepare",
              s=dict(what="What it is", who="Who needs it", help="How we help", docs="Documents to prepare", steps="How the process works",
                     notes="Good to know", faq="Common questions"),
-             toc="On this page",
+             toc="On this page", ask="Have another question?",
              card_title="Talk to us about this", card_text="Tell us your situation and we’ll tell you what applies.", call="Call 03-9108 2871",
              points=["Free first consultation", "One consultant from start to finish", "We keep track of your renewals"],
              docs_note="Tick what you already have. Nothing is saved or sent until you press the button.",
@@ -47,7 +47,7 @@ UI = {
              eyebrow="合规指南 · {}", docs_link="查看需要准备的文件",
              s=dict(what="这是什么", who="谁需要申请", help="我们能帮您什么", docs="需要准备的文件", steps="申请流程",
                     notes="注意事项", faq="常见问题"),
-             toc="本页内容",
+             toc="本页内容", ask="还有其他问题？",
              card_title="和我们聊聊", card_text="告诉我们您的情况，我们告诉您需要办什么。", call="致电 03-9108 2871",
              points=["免费首次咨询", "一位顾问全程负责", "我们替您跟进续期"],
              docs_note="勾选您已经有的文件。按下按钮之前，不会保存或发送任何资料。",
@@ -62,6 +62,22 @@ UI = {
                        ("advertisement", "广告与户外广告许可证"), ("engineering", "工程与建筑制图服务"),
                        ("compliance", "监管与行业合规")]),
 }
+
+
+# Each guide's colour (a service palette in service.css) and its drawing (art_gen.py).
+LOOK = {
+    "mida-manufacturing-licence": ("business", "factory"), "mida-machinery-exemption": ("engineering", "machinery"),
+    "certificate-of-origin": ("advertisement", "origin"), "dosh-workplace": ("compliance", "workplace"),
+    "dosh-cf-pressure-plant": ("entertainment", "pressure"), "dosh-cf-lifting": ("business", "lifting"),
+    "doe-environmental": ("environment", "environment"),
+}
+
+
+def tile(o, lang):
+    look, art = LOOK[o["slug"]]
+    return (f'          <li><a class="tile" data-service="{look}" href="guide-{o["slug"]}{"-zh" if lang == "zh" else ""}.html">'
+            f'<img src="assets/images/art-g-{art}.svg" width="400" height="380" alt="" loading="lazy">'
+            f'<span class="tile-name"><span class="tile-agency">{o["agency"]}</span>{o[lang]["nav"]}</span>{ARROW}</a></li>')
 
 
 def fname(slug, lang):
@@ -79,54 +95,40 @@ def build(gi, lang):
     nav = "\n".join(
         f'          <li><a href="{u["h"]}services" aria-current="page">{lbl}</a></li>' if sec == "services"
         else f'          <li><a href="{u["team"]}">{lbl}</a></li>' if sec == "team"
-        else f'          <li><a href="{u["h"]}{sec}">{lbl}</a></li>' for sec, lbl in u["nav"])
+        else f'          <li><a href="{sec}{u["sfx"]}.html">{lbl}</a></li>' for sec, lbl in u["nav"])
     if lang == "en":
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans">中文</a>'
     else:
         lang_nav = f'<a href="{en_file}" lang="en" hreflang="en">EN</a><span aria-hidden="true">|</span><a href="{zh_file}" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a>'
     parent = f"service-compliance{u['sfx']}.html"
 
-    secs = []  # (id, title, html)
-    secs.append(("what", u["s"]["what"], '<div class="gd-prose">' + "".join(f"<p>{p}</p>" for p in d["what"]) + "</div>"))
-    if d.get("who"):
-        secs.append(("who", u["s"]["who"], '<ul class="gd-who">' + "".join(f"<li>{x}</li>" for x in d["who"]) + "</ul>"))
-    if d.get("help"):
-        secs.append(("help", u["s"]["help"], '<ul class="gd-help">' + "".join(f"<li>{TICK}<span>{x}</span></li>" for x in d["help"]) + "</ul>"))
-    if d.get("docs"):
-        n = 0
-        groups = []
-        for title, items in d["docs"]:
-            lis = []
-            for it in items:
-                n += 1
-                lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
-            head = f'<p class="gd-docs-title">{title}</p>' if title else ""
-            groups.append(f'<div class="gd-docs-group">{head}<ul class="gd-doc-list">{"".join(lis)}</ul></div>')
-        docs_html = (
-            f'<div class="gd-docs" data-docs data-intro="{escape(u["docs_intro"].format(d["nav"]))}" data-have="{escape(u["docs_have"])}" '
-            f'data-missing="{escape(u["docs_missing"])}" data-count-text="{escape(u["docs_count"])}">'
-            + "".join(groups)
-            + f'<div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p>'
-              f'<a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u["docs_send"]}</a></div>'
-            + f'<p class="gd-card-text gd-docs-note">{u["docs_note"]}</p></div>')
-        secs.append(("docs", u["s"]["docs"], docs_html))
-    if d.get("steps"):
-        secs.append(("steps", u["s"]["steps"], '<ol class="gd-steps">' + "".join(
-            f'<li class="gd-step"><p class="gd-step-title">{t}</p><p class="gd-step-text">{x}</p></li>' for t, x in d["steps"]) + "</ol>"))
-    if d.get("notes"):
-        secs.append(("notes", u["s"]["notes"], '<ul class="gd-notes">' + "".join(f"<li>{x}</li>" for x in d["notes"]) + "</ul>"))
-    if d.get("faq"):
-        secs.append(("faq", u["s"]["faq"], '<div class="svc-faq">' + "".join(
-            f'<details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"]) + "</div>"))
-
-    main = "\n".join(
-        f'          <section id="{sid}" class="gd-sec" aria-labelledby="h-{sid}">\n            <h2 id="h-{sid}">{title}</h2>\n            {body}\n          </section>'
-        for sid, title, body in secs)
-    toc = "".join(f'<li><a href="#{sid}">{title}</a></li>' for sid, title, _ in secs)
+    look, art = LOOK[g["slug"]]
+    sid = [k for k in ("what", "who", "help", "docs", "steps", "notes", "faq") if d.get(k)]
+    toc = "".join(f'<li><a href="#{k}">{u["s"][k]}</a></li>' for k in sid)
+    first, others = d["what"][0], "".join(f"<p>{p}</p>" for p in d["what"][1:])
+    who = "".join(f"<li>{x}</li>" for x in d.get("who", []))
+    helps = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in d.get("help", []))
     points = "".join(f"<li>{TICK}<span>{p}</span></li>" for p in u["points"])
-    rel = "\n".join(
-        f'          <li><a href="{fname(o["slug"], lang)}"><span class="gd-rel-agency">{o["agency"]}</span><span class="gd-rel-name">{o[lang]["nav"]}</span>{ARROW}</a></li>'
-        for j, o in enumerate(GUIDES) if j != gi)
+    n, groups = 0, []
+    for title, items in d.get("docs", []):
+        lis = []
+        for it in items:
+            n += 1
+            lis.append(f'<li class="gd-doc"><input type="checkbox" id="doc-{n}"><label for="doc-{n}">{it}</label></li>')
+        head = f'<p class="gd-docs-title">{title}</p>' if title else ""
+        groups.append(f'<div class="gd-docs-group">{head}<ul class="gd-doc-list">{"".join(lis)}</ul></div>')
+    steps = "".join(f'<li class="sv-step"><p class="sv-step-title">{t}</p><p class="sv-step-text">{x}</p></li>' for t, x in d.get("steps", []))
+    notes = "".join(f"<li><p>{x}</p></li>" for x in d.get("notes", []))
+    notes_html = f"""
+    <section id="notes" class="sv-before" aria-labelledby="h-notes">
+      <div class="container">
+        <h2 id="h-notes">{u["s"]["notes"]}</h2>
+        <ul class="stickies is-wide">{notes}</ul>
+      </div>
+    </section>
+""" if notes else ""
+    faq = "".join(f'<details class="svc-q"><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
+    rel = "\n".join(tile(o, lang) for j, o in enumerate(GUIDES) if j != gi)
     flic = "\n".join(f'          <li><a href="service-{s}{u["sfx"]}.html">{n}</a></li>' for s, n in u["services"])
 
     html = f"""<!doctype html>
@@ -150,9 +152,9 @@ def build(gi, lang):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=51">
-  <link rel="stylesheet" href="service.css?v=8">
-  <link rel="stylesheet" href="guide.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="service.css?v=10">
+  <link rel="stylesheet" href="guide.css?v=7">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -176,34 +178,88 @@ def build(gi, lang):
     </div>
   </header>
 
-  <main id="main">
-    <section class="gd-hero" data-agency="{g['agency'].split(' ')[0]}" aria-labelledby="gd-title">
+  <main id="main" data-service="{look}">
+    <section class="svc-hero" data-scene="{look}" aria-labelledby="gd-title">
       <div class="container">
         <nav class="svc-crumb" aria-label="{u['crumb_label']}"><a href="{u['h']}services">{u['crumb']}</a><span aria-hidden="true">/</span><a href="{parent}">{u['parent']}</a><span aria-hidden="true">/</span><span aria-current="page">{d['nav']}</span></nav>
-        <h1 id="gd-title" class="gd-title">{d['title']}</h1>
-        <p class="lead gd-lead">{d['lead']}</p>
-        <div class="gd-actions">
-          <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
-          {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if d.get("docs") else ''}
+        <div class="svc-hero-grid">
+          <div>
+            <h1 id="gd-title" class="svc-title gd-title">{d['title']}</h1>
+            <p class="lead svc-lead">{d['lead']}</p>
+            <div class="svc-actions">
+              <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
+              {f'<a class="link-arrow" href="#docs"><span>{u["docs_link"]}</span>{ARROW}</a>' if groups else ''}
+            </div>
+          </div>
+          <img class="svc-art" src="assets/images/art-g-{art}.svg" width="400" height="380" alt="">
         </div>
       </div>
     </section>
 
-    <div class="container gd-body">
-      <div class="gd-main">
-{main}
+    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <nav class="gd-toc" aria-label="{u['toc']}"><ol>{toc}</ol></nav>
+
+    <section id="what" class="sv-what" aria-labelledby="h-what">
+      <div class="container">
+        <h2 id="h-what">{u["s"]["what"]}</h2>
+        <p class="sv-first">{first}</p>
+        <div class="sv-others">{others}</div>
       </div>
-      <aside class="gd-side">
-        <nav class="gd-toc" aria-label="{u['toc']}"><p class="gd-toc-title">{u['toc']}</p><ol>{toc}</ol></nav>
-        <div class="gd-card">
-          <p class="gd-card-title">{u['card_title']}</p>
-          <p class="gd-card-text">{u['card_text']}</p>
-          <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
+    </section>
+
+    <section id="who" class="sv-who" aria-labelledby="h-who">
+      <div class="container">
+        <h2 id="h-who">{u["s"]["who"]}</h2>
+        <ul>{who}</ul>
+      </div>
+    </section>
+
+    <section id="help" class="sv-help" aria-labelledby="h-help">
+      <div class="container">
+        <h2 id="h-help">{u["s"]["help"]}</h2>
+        <div class="tasks"><ul>{helps}</ul></div>
+        <div class="sv-talk">
+          <p class="sv-talk-title">{u['card_title']}</p>
+          <p>{u['card_text']}</p>
+          <ul>{points}</ul>
+          <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{d['btn']}</a>
           <a class="btn" href="{tel}">{u['call']}</a>
-          <ul class="gd-card-points">{points}</ul>
         </div>
-      </aside>
-    </div>
+      </div>
+    </section>
+
+    <!-- Documents: ticking an item slides a page into the folder. -->
+    <section id="docs" class="sv-docs" aria-labelledby="h-docs">
+      <div class="container" data-docs data-intro="{escape(u['docs_intro'].format(d['nav']))}" data-have="{escape(u['docs_have'])}" data-missing="{escape(u['docs_missing'])}" data-count-text="{escape(u['docs_count'])}">
+        <div class="sv-docs-side">
+          <h2 id="h-docs">{u["s"]["docs"]}</h2>
+          <div class="folder" aria-hidden="true"><i class="folder-back"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="pg"></i><i class="folder-front"></i></div>
+          <div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{u['docs_send']}</a></div>
+          <p class="gd-docs-note">{u['docs_note']}</p>
+        </div>
+        <div class="sv-docs-list">{"".join(groups)}</div>
+      </div>
+    </section>
+
+    <section id="steps" class="sv-steps" aria-labelledby="h-steps">
+      <div class="container">
+        <div class="sv-steps-side">
+          <h2 id="h-steps">{u["s"]["steps"]}</h2>
+          <p class="sv-big num" aria-hidden="true"><span>1</span><img src="assets/images/seal.svg" width="200" height="200" alt="" loading="lazy"></p>
+        </div>
+        <ol class="sv-step-list">{steps}</ol>
+      </div>
+    </section>
+{notes_html}
+    <section id="faq" class="sv-faq" aria-labelledby="h-faq">
+      <div class="container">
+        <div class="sv-faq-side">
+          <h2 id="h-faq">{u["s"]["faq"]}</h2>
+          <div class="sv-ask"><p>{u['ask']}</p><a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{u['wa_btn']}</a></div>
+        </div>
+        <div class="svc-faq">{faq}</div>
+      </div>
+    </section>
 
     <section class="svc-cta" aria-label="{d['btn']}">
       <div class="container svc-cta-row">
@@ -212,13 +268,13 @@ def build(gi, lang):
       </div>
     </section>
 
-    <nav class="gd-related section-tint" aria-labelledby="h-more">
+    <nav class="svc-more" aria-labelledby="h-more">
       <div class="container">
-        <div class="gd-related-head">
-          <h2 id="h-more" class="gd-related-title">{u['more']}</h2>
+        <div class="svc-more-head">
+          <h2 id="h-more" class="svc-more-title">{u['more']}</h2>
           <a class="link-arrow svc-back" href="{parent}">{BACK}<span>{u['back']}</span></a>
         </div>
-        <ul class="gd-rel">
+        <ul class="tiles is-3">
 {rel}
         </ul>
       </div>
@@ -239,10 +295,10 @@ def build(gi, lang):
 {flic}
         </ul></nav>
         <nav aria-labelledby="ft-company"><p id="ft-company" class="foot-title">{u['foot_company']}</p><ul class="foot-list">
-          <li><a href="{u['h']}about">{u['foot_about']}</a></li>
+          <li><a href="about{u['sfx']}.html">{u['foot_about']}</a></li>
           <li><a href="{u['team']}">{u['foot_team']}</a></li>
           <li><a href="{u['careers']}">{u['foot_careers']}</a></li>
-          <li><a href="{u['h']}contact">{u['foot_contact']}</a></li>
+          <li><a href="contact{u['sfx']}.html">{u['foot_contact']}</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
         </ul></nav>
         <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">{u['foot_policies']}</p><ul class="foot-list">
@@ -254,7 +310,8 @@ def build(gi, lang):
   </footer>
 
   <script src="main.js?v=35" defer></script>
-  <script src="guide.js?v=3" defer></script>
+  <script src="guide.js?v=4" defer></script>
+  <script src="service.js?v=2" defer></script>
 </body>
 </html>
 """

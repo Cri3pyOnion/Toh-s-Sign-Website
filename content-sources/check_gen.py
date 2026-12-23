@@ -30,11 +30,11 @@ T = {
      ("kind:night kind:event has:alcohol has:music", "entertainment", "Entertainment or liquor license", "Alcohol, live music, karaoke and public entertainment each need their own approval.", "service-entertainment", "docs"),
      ("kind:sign kind:event has:board", "advertisement", "Advertisement license", "Signboards, billboards, banners and buntings need a license before they go up.", "service-advertisement", "docs"),
      ("has:reno", "engineering", "Drawings and plan approval", "Some layout changes need approved plans before the business license can be issued.", "service-engineering", "docs"),
-     ("has:boiler", "other", "DOSH certificate: boilers and pressure vessels", "Steam boilers and pressure vessels need a Certificate of Fitness from DOSH.", "guide-dosh-cf-pressure-plant", ""),
-     ("has:lift", "other", "DOSH certificate: lifting machinery", "Lifts, cranes and vehicle lifters need a Certificate of Fitness from DOSH.", "guide-dosh-cf-lifting", ""),
-     ("has:waste", "other", "DOE notification or approval", "Activities with emissions, effluent or scheduled waste involve the Department of Environment.", "guide-doe-environmental", ""),
-     ("kind:factory", "other", "MIDA manufacturing licence or exemption", "It depends on the size of your operation. The guide explains who needs which.", "guide-mida-manufacturing-licence", ""),
-     ("has:export", "other", "Certificate of Origin (MITI)", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", ""),
+     ("has:boiler", "g-pressure", "DOSH certificate: boilers and pressure vessels", "Steam boilers and pressure vessels need a Certificate of Fitness from DOSH.", "guide-dosh-cf-pressure-plant", ""),
+     ("has:lift", "g-lifting", "DOSH certificate: lifting machinery", "Lifts, cranes and vehicle lifters need a Certificate of Fitness from DOSH.", "guide-dosh-cf-lifting", ""),
+     ("has:waste", "g-environment", "DOE notification or approval", "Activities with emissions, effluent or scheduled waste involve the Department of Environment.", "guide-doe-environmental", ""),
+     ("kind:factory", "g-factory", "MIDA manufacturing licence or exemption", "It depends on the size of your operation. The guide explains who needs which.", "guide-mida-manufacturing-licence", ""),
+     ("has:export", "g-origin", "Certificate of Origin (MITI)", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", ""),
      ("has:ssm has:halal", "other", "Registration and certification", "We handle SSM registration and HALAL, HACCP, GMP and MESTI certification.", "service-compliance", "")],
   st=[("look", "Send us the address before you sign. Not every unit can be licensed for every business."),
       ("signed", "Don’t renovate first. Some layout changes need approval before a license can be issued."),
@@ -63,11 +63,11 @@ T = {
      ("kind:night kind:event has:alcohol has:music", "entertainment", "娱乐或酒类执照", "售卖酒类、现场音乐、卡拉OK及公共娱乐，各需要相应的批准。", "service-entertainment", "docs"),
      ("kind:sign kind:event has:board", "advertisement", "广告执照", "招牌、广告牌、横幅和布条，都必须先取得执照才能安装。", "service-advertisement", "docs"),
      ("has:reno", "engineering", "图纸与建筑图审批", "部分间隔更改必须先有获批的图纸，才能发出营业执照。", "service-engineering", "docs"),
-     ("has:boiler", "other", "DOSH 合格证书：锅炉与压力容器", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", ""),
-     ("has:lift", "other", "DOSH 合格证书：起重机械", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", ""),
-     ("has:waste", "other", "DOE 通知或审批", "涉及废气、废水或受管制废物的活动，需要与环境局办理手续。", "guide-doe-environmental", ""),
-     ("kind:factory", "other", "MIDA 制造执照或豁免", "视您的营运规模而定，指南会说明谁需要办理哪一项。", "guide-mida-manufacturing-licence", ""),
-     ("has:export", "other", "原产地证明（MITI）", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", ""),
+     ("has:boiler", "g-pressure", "DOSH 合格证书：锅炉与压力容器", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", ""),
+     ("has:lift", "g-lifting", "DOSH 合格证书：起重机械", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", ""),
+     ("has:waste", "g-environment", "DOE 通知或审批", "涉及废气、废水或受管制废物的活动，需要与环境局办理手续。", "guide-doe-environmental", ""),
+     ("kind:factory", "g-factory", "MIDA 制造执照或豁免", "视您的营运规模而定，指南会说明谁需要办理哪一项。", "guide-mida-manufacturing-licence", ""),
+     ("has:export", "g-origin", "原产地证明（MITI）", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", ""),
      ("has:ssm has:halal", "other", "公司注册与认证", "我们办理 SSM 注册，以及 HALAL、HACCP、GMP 和 MESTI 认证。", "service-compliance", "")],
   st=[("look", "签约前请先把地址发给我们。并非每个单位都能申请每种生意的执照。"),
       ("signed", "请先不要装修。部分间隔更改必须获批后，才能发出执照。"),
@@ -75,6 +75,8 @@ T = {
       ("stuck", "请把您提交过的资料和市政局的信件发给我们，我们可以接手处理。"),
       ("renew", "如果营业性质、业主或场所资料有变，请告诉我们，以便正确更改执照。")]),
 }
+
+LOOK = {"g-pressure": "entertainment", "g-lifting": "business", "g-environment": "environment", "g-factory": "business", "g-origin": "advertisement", "other": "compliance"}
 
 for lang, t in T.items():
     shell = (OUT / f"service-business{t['sfx']}.html").read_text(encoding="utf-8")
@@ -85,7 +87,7 @@ for lang, t in T.items():
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
     head = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", head)
-    head = head.replace("</head>", '  <link rel="stylesheet" href="check.css?v=1">\n</head>')
+    head = head.replace("</head>", '  <link rel="stylesheet" href="check.css?v=2">\n</head>')
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
     foot = re.sub(r'  <script src="(?:guide|service)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=1" defer></script>\n</body>')
     qs = ""
@@ -97,7 +99,7 @@ for lang, t in T.items():
     rs = ""
     for rule, art, name, why, page, anchor in t["r"]:
         href = f"{page}{t['sfx']}.html" + (f"#{anchor}" if anchor else "")
-        rs += (f'          <li class="ck-r" data-rule="{rule}" data-art="{art}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
+        rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
                f'<h3><a href="{href}">{name}</a></h3><p>{why}</p><span class="ck-more" aria-hidden="true">{t["read"]}{ARROW}</span></li>\n')
     st = "".join(f'<p data-stage="{k}" hidden>{x}</p>' for k, x in t["st"])
     svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for _r, _a, n, _w, p, _d in t["r"] if p.startswith("service"))

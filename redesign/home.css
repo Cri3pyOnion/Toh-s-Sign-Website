@@ -10,12 +10,12 @@
 }
 
 /* ---------- The stage ---------- */
-.home .stage { --bg: oklch(17% 0.075 262); --glow: oklch(45% 0.16 256); position: relative; color: var(--color-ink); background: var(--bg); transition: background-color 900ms var(--ease-out), color 500ms; }
-.home .stage[data-scene="business"] { --bg: #ffbd59; --glow: #ffe2ae; }
-.home .stage[data-scene="entertainment"] { --bg: oklch(38% 0.2 265); --glow: oklch(56% 0.2 262); }
-.home .stage[data-scene="advertisement"] { --bg: #bfdcfb; --glow: #fff; }
-.home .stage[data-scene="engineering"] { --bg: #f3f0e6; --glow: #fff; }
-.home .stage[data-scene="other"] { --bg: oklch(27% 0.11 260); --glow: oklch(46% 0.16 256); }
+.home .stage { --bg: oklch(17% 0.075 262); position: relative; color: var(--color-ink); background: var(--bg); transition: background-color 900ms var(--ease-out), color 500ms; }
+.home .stage[data-scene="business"] { --bg: #ffbd59; }
+.home .stage[data-scene="entertainment"] { --bg: oklch(38% 0.2 265); }
+.home .stage[data-scene="advertisement"] { --bg: #bfdcfb; }
+.home .stage[data-scene="engineering"] { --bg: #f3f0e6; }
+.home .stage[data-scene="other"] { --bg: oklch(27% 0.11 260); }
 .home .stage :is(h1, h2, h3, p, a, span) { transition: color 500ms, background-color 300ms, border-color 300ms; }
 .home .hero, .home #services { background: none; position: relative; isolation: auto; overflow: visible; color: inherit; }
 .home .hero { display: grid; align-items: center; min-height: 100svh; padding-block: calc(var(--nav-h) + 40px) 48px; }
@@ -24,7 +24,6 @@
 .home .hero-lead { max-width: 32ch; }
 .cert { position: absolute; inset: 0 0 0 44%; pointer-events: none; }
 .cert-pin { position: sticky; top: 0; height: 100svh; }
-.cert-pin::before { content: ""; position: absolute; inset: 0 -10% 0 0; background: radial-gradient(closest-side, var(--glow), transparent); opacity: 0.75; transition: opacity 600ms; }
 .cert-canvas { position: relative; }
 
 .home #services { padding: 0; }
@@ -64,7 +63,7 @@
 .home .why-item:nth-child(3) { margin-left: 7%; } .home .why-item:nth-child(4) { margin-right: 5%; } .home .why-item:nth-child(5) { margin-left: 2%; } .home .why-item:nth-child(6) { margin-right: 10%; background: var(--color-accent); color: var(--color-accent-ink); }
 .home .why-item dt { font-size: clamp(1.25rem, 1.2vw + 0.75rem, 1.625rem); color: inherit; }
 .home .why-item dd { margin-top: 6px; color: inherit; opacity: 0.88; max-width: none; }
-.home #why .sec-cta { text-align: center; }
+.home #why .sec-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; }
 .home #why .btn { background: var(--color-ink); border-color: var(--color-ink); color: #fff; } .home #why .btn:hover { background: var(--color-field); }
 
 /* ---------- Clients: a loose field of logos ---------- */

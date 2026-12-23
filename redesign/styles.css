@@ -108,7 +108,7 @@ h3 { letter-spacing: -0.02em; }
   --color-rule: oklch(100% 0 0 / 0.18); --color-rule-strong: oklch(100% 0 0 / 0.3); --color-paper-2: oklch(100% 0 0 / 0.06);
   --color-focus: var(--color-focus-on-field);
   position: relative; isolation: isolate; overflow: clip; color: var(--color-ink);
-  background: radial-gradient(50rem 36rem at 84% 30%, oklch(42% 0.15 256 / 0.9), transparent 72%), radial-gradient(40rem 30rem at 0% 0%, oklch(33% 0.12 260 / 0.8), transparent 70%), oklch(18% 0.075 262);
+  background: oklch(17% 0.075 262);
 }
 /* ---------- Hero ---------- */
 .hero-title { max-width: none; display: flex; flex-direction: column; gap: 0.12em; }
