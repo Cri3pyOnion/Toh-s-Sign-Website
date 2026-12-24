@@ -68,7 +68,7 @@ for z, t in T.items():
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
         h = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", h)
-        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=5">\n</head>')
+        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=6">\n</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
         f = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", f)
         (OUT / f"{name}{z}.html").write_text(h + main + f, encoding="utf-8", newline="\n")
