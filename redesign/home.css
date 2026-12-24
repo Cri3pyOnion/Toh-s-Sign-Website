@@ -86,11 +86,11 @@
 .home #why .btn { background: var(--color-ink); border-color: var(--color-ink); color: #fff; } .home #why .btn:hover { background: var(--color-field); }
 
 /* The path of a case, under the promises. */
-.flow { max-width: 66rem; margin: clamp(56px, 7vw, 104px) auto 0; } .flow h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); text-align: center; }
+.flow { max-width: 66rem; margin: clamp(56px, 7vw, 104px) auto 0; } .flow h3 { max-width: none; font-size: clamp(1.5rem, 2.6vw, 2.25rem); text-align: center; }
 .flow ol { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; list-style: none; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; counter-reset: f; }
-.flow ol::before { content: ""; position: absolute; left: 24px; right: calc(100% / 6 - 24px); top: 22px; height: 4px; border-radius: 4px; background: oklch(34.5% 0.128 258 / 0.25); }
-.flow li { counter-increment: f; position: relative; font-size: clamp(0.9375rem, 1.2vw, 1.125rem); font-weight: 600; line-height: 1.25; } .flow li span { display: block; max-width: 11ch; }
-.flow li::before { content: counter(f); display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 50%; background: var(--color-field); color: #fff; }
+.flow ol::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 22px; height: 4px; border-radius: 4px; background: oklch(34.5% 0.128 258 / 0.25); }
+.flow li { counter-increment: f; position: relative; font-size: clamp(0.9375rem, 1.2vw, 1.125rem); font-weight: 600; line-height: 1.25; text-align: center; } .flow li span { display: block; max-width: 11ch; margin-inline: auto; }
+.flow li::before { content: counter(f); display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 50%; background: var(--color-field); color: #fff; }
 .home #why .sec-cta { margin-top: clamp(40px, 5vw, 72px); }
 
 /* ---------- Clients: a loose field of logos ---------- */
@@ -173,7 +173,7 @@
   .cloud { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
-  .flow ol { grid-template-columns: minmax(0, 1fr); gap: 0; } .flow ol::before { left: 22px; right: auto; top: 24px; bottom: 24px; width: 4px; height: auto; } .flow li { display: flex; align-items: center; gap: 16px; min-height: 68px; } .flow li::before { flex: none; margin: 0; } .flow li span { max-width: none; }
+  .flow ol { grid-template-columns: minmax(0, 1fr); gap: 0; } .flow ol::before { left: 22px; right: auto; top: 24px; bottom: 24px; width: 4px; height: auto; } .flow { width: fit-content; } .flow li { display: flex; align-items: center; gap: 16px; min-height: 68px; text-align: left; } .flow li::before { flex: none; margin: 0; } .flow li span { max-width: none; margin: 0; }
   /* The hand of cards becomes a strip to swipe. */
   .home .people { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 24px 26vw 32px; scrollbar-width: none; }
   .home .person { width: 58vw; margin-inline: -8px; scroll-snap-align: center; transform: rotate(calc(var(--k) * 1.4deg)); } .home .people.is-held .person { transform: translateX(calc(var(--n) * -34%)) rotate(calc(var(--k) * 1.4deg)); }
