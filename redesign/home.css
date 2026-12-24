@@ -110,6 +110,9 @@
 .home .about-facts > div:nth-child(even) { translate: 0 clamp(0px, 4vw, 64px); }
 .home .about-facts dt { font-size: clamp(1.375rem, 1.8vw, 1.875rem); letter-spacing: -0.02em; color: #fff; } .home .about-facts dd { margin-top: 8px; font-size: var(--text-md); }
 
+/* The founder and the firm, picked out in the accent colour. */
+.home #about .hl { font-weight: inherit; color: var(--color-accent); white-space: nowrap; }
+
 /* ---------- Team: held like a hand of cards ---------- */
 .home #team { background: oklch(17% 0.075 262); color: #fff; --color-ink: #fff; --color-muted: oklch(84% 0.035 258); --color-focus: var(--color-focus-on-field); padding-top: 0; overflow: clip; }
 .home #team .sec-head { display: block; text-align: center; margin-bottom: clamp(32px, 5vw, 72px); } .home #team .sec-head :is(h2, .lead) { margin-inline: auto; } .home #team .sec-head h2 { font-size: var(--h-section); line-height: 1.02; } .home #team .sec-head .lead { margin-top: var(--space-md); }
