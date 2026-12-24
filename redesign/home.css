@@ -24,9 +24,10 @@
 .home .hero-main, .home #services .sec-head, .home .license { position: relative; z-index: 1; }
 .home .hero-title-sub { color: var(--color-accent); }
 .home .hero-lead { max-width: 32ch; }
-.cert { position: absolute; inset: 0 0 0 44%; pointer-events: none; }
-.cert-pin { position: sticky; top: 0; height: 100svh; }
-.cert-canvas { position: relative; }
+/* The licence keeps to the page width and stops growing at 60rem, so on a very large screen, or zoomed out, it stays beside the text and in proportion to it. */
+.cert { --side: max(0px, (100% - var(--container)) / 2); position: absolute; inset: 0 var(--side) 0 calc(var(--side) + min(100%, var(--container)) * 0.44); pointer-events: none; }
+.cert-pin { position: sticky; top: 0; display: grid; align-items: center; height: 100svh; }
+.cert-canvas { position: relative; height: min(100%, 60rem); }
 
 .home #services { padding: 0; }
 .home #services .sec-head { display: block; margin: 0; max-width: 34rem; padding: 12vh 0 16vh; }
