@@ -22,6 +22,8 @@
 .home .hero, .home #services { background: none; position: relative; isolation: auto; overflow: visible; color: inherit; }
 .home .hero { display: grid; align-items: center; min-height: 100svh; padding-block: calc(var(--nav-h) + 40px) 48px; }
 .home .hero-main, .home #services .sec-head, .home .license { position: relative; z-index: 1; }
+/* Sized so the headline always ends clear of the licence beside it, on every screen width and height. */
+.home .hero-title-main { font-size: clamp(4rem, 9.8vw, 9.75rem); }
 .home .hero-title-sub { color: var(--color-accent); }
 .home .hero-lead { max-width: 32ch; }
 /* The licence keeps to the page width and stops growing at 60rem, so on a very large screen, or zoomed out, it stays beside the text and in proportion to it. */
