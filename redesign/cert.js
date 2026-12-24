@@ -212,7 +212,10 @@
       const fill = async () => {   // the other sheets, once the first one is showing; a phone's homepage only ever needs one
         if (filling || (home && !pinned.matches)) return;
         filling = true;
-        for (let i = 1; i < makers.length; i += 1) await add(i);
+        // The sheet in view first, then its neighbours: after a refresh part-way down, the right one is ready at once.
+        const here = Math.round(goal(window.scrollY));
+        const order = makers.map((_, i) => i).slice(1).sort((a, b) => Math.abs(a - here) - Math.abs(b - here));
+        for (const i of order) await add(i);
       };
 
       // ---------- Matrices ----------
@@ -263,6 +266,8 @@
         // While scrolling the page turns with the scroll; when the scroll stops it finishes the turn by itself.
         quiet = y0 === lastY ? quiet + dt : 0;
         const to = goal(y0), aim = quiet > 140 ? Math.round(to) : to;
+        // A jump (a refresh part-way down the page, a menu link, the End key) opens on that sheet; it never flips through every sheet in between.
+        if (Math.abs(aim - page3) > 1.2) page3 = Math.round(to);
         page3 += (aim - page3) * (quiet > 140 ? 1 - Math.exp(-dt / 210) : k); if (Math.abs(aim - page3) < 0.002) page3 = aim; mx += (tx - mx) * k * 0.6; my += (ty - my) * k * 0.6;
         // Speed in pixels per millisecond, so the paper moves the same on every screen and never jerks after a late frame.
         gust += (Math.min(Math.abs(y0 - lastY) / Math.max(gap, 8) / 2.8, 1) - gust) * (1 - Math.exp(-dt / 260)); lastY = y0;

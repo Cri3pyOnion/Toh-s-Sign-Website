@@ -311,7 +311,7 @@ def build(gi, lang):
   </footer>
 
   <script src="main.js?v=37" defer></script>
-  <script src="cert.js?v=5" defer></script>
+  <script src="cert.js?v=6" defer></script>
   <script src="guide.js?v=5" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
