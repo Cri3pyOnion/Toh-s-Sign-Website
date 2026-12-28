@@ -63,7 +63,7 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       groups.forEach((g) => {
         const inTitle = g.querySelector('h3').textContent.toLowerCase().includes(q);
         let n = 0;
-        g.querySelectorAll('li').forEach((li) => { const on = !q || inTitle || li.textContent.toLowerCase().includes(q); li.hidden = !on; if (on) n += 1; });
+        g.querySelectorAll('li').forEach((li) => { const on = !q || inTitle || `${li.textContent} ${li.dataset.find}`.toLowerCase().includes(q); li.hidden = !on; if (on) n += 1; });
         g.hidden = !n; shown += n;
       });
       none.hidden = shown > 0;

@@ -58,7 +58,7 @@ def one(p, s):
 
 for z, t in T.items():
     home = (OUT / ("zh.html" if z else "index.html")).read_text(encoding="utf-8")
-    shell = (OUT / f"service-business{z}.html").read_text(encoding="utf-8")
+    shell = (Path(__file__).parent / "parts" / f"shell{z}.html").read_text(encoding="utf-8")
     m = re.search(r'  <main id="main".*?</main>', shell, re.S)
     head0, foot0 = shell[:m.start()], shell[m.end():]
     wa_free = one(r'class="btn btn-primary"\s+href="([^"]*)"', home)

@@ -423,7 +423,7 @@ en=dict(
   cta="Installing a boiler or an air receiver? Send us the equipment details before it’s installed, and we’ll check what DOSH needs.",
   what=[  # R1, R2, P7, R1a
     "Since 1 June 2024, plant certification is under the Occupational Safety and Health Act 1994 and the OSH (Plant Requiring Certificate of Fitness) Regulations 2024. The Factories and Machinery Act 1967 has been repealed.",
-    "Only three kinds of plant need a Certificate of Fitness (CF): <strong>steam boilers, pressure vessels and lifting machinery</strong>. This page covers the first two; lifting machinery has its own guide.",
+    "Only three kinds of plant need a Certificate of Fitness (CF): <strong>steam boilers, pressure vessels and lifting machinery</strong>. This page covers the first two. For lifting machinery, see [[guide-dosh-cf-lifting]].",
     "No one may operate installed plant that needs a CF without one, and DOSH can prohibit its operation until a CF is issued. CFs issued under the old Act stay valid until they expire.",
   ],
   who=[  # R2, R2a, R2b
@@ -472,7 +472,7 @@ zh=dict(
   cta="准备安装锅炉或储气罐？安装之前先把设备资料发给我们，我们帮您确认 DOSH 的要求。",
   what=[
     "自2024年6月1日起，设备认证改由《1994年职业安全与卫生法令》及《2024年职业安全与卫生（须持合格证书的设备）条例》管辖。《1967年工厂与机械法令》已经废除。",
-    "只有三类设备需要合格证书（CF）：<strong>蒸汽锅炉、压力容器和起重机械</strong>。本页介绍前两类，起重机械另有指南。",
+    "只有三类设备需要合格证书（CF）：<strong>蒸汽锅炉、压力容器和起重机械</strong>。本页介绍前两类；起重机械请参阅[[guide-dosh-cf-lifting]]。",
     "已安装、但须持合格证书的设备，在取得证书之前不得操作，DOSH 也可以禁止操作直到证书发出。根据旧法令发出的证书，在到期前仍然有效。",
   ],
   who=[
@@ -524,7 +524,7 @@ en=dict(
   cta="Bringing in a lift, crane, skylift or vehicle lifter? Talk to us before you buy or ship it.",
   what=[  # R1, R2, P7, R1a
     "Since 1 June 2024, lifting machinery is certified under the Occupational Safety and Health Act 1994 and the OSH (Plant Requiring Certificate of Fitness) Regulations 2024. The Factories and Machinery Act 1967 has been repealed.",
-    "Lifting machinery is one of only three kinds of plant that need a Certificate of Fitness (CF); the others are steam boilers and pressure vessels, which have their own guide.",
+    "Lifting machinery is one of only three kinds of plant that need a Certificate of Fitness (CF); for steam boilers and pressure vessels, see [[guide-dosh-cf-pressure-plant]].",
     "No one may operate installed lifting machinery without a CF, and DOSH can prohibit its operation until one is issued. CFs issued under the old Act stay valid until they expire.",
   ],
   who=[  # R2, V1, C1, L16, C17
@@ -586,7 +586,7 @@ zh=dict(
   cta="准备引进电梯、起重机、高空作业车或汽车升降机？购买或运送之前先和我们谈谈。",
   what=[
     "自2024年6月1日起，起重机械改由《1994年职业安全与卫生法令》及《2024年职业安全与卫生（须持合格证书的设备）条例》认证管辖。《1967年工厂与机械法令》已经废除。",
-    "起重机械是仅有的三类须持合格证书（CF）的设备之一；另外两类是蒸汽锅炉和压力容器，另有指南。",
+    "起重机械是仅有的三类须持合格证书（CF）的设备之一；另外两类是蒸汽锅炉和压力容器，请参阅[[guide-dosh-cf-pressure-plant]]。",
     "已安装的起重机械在取得证书之前不得操作，DOSH 也可以禁止操作直到证书发出。根据旧法令发出的证书，在到期前仍然有效。",
   ],
   who=[

@@ -39,6 +39,24 @@ document.querySelectorAll('.has-sub').forEach((li) => {
   folded.addEventListener('change', () => set(false));
 });
 
+// Phone menu: under Services, each group of licenses folds up behind its title. On wider screens the lists are always open.
+{
+  const phone = window.matchMedia('(max-width: 43.75rem)');
+  const folds = [...document.querySelectorAll('.sub-col')].map((col, i) => {
+    const title = col.querySelector('.sub-title'), list = col.querySelector('ul'), text = title.textContent, b = document.createElement('button');
+    list.id = `sub-list-${i + 1}`;
+    b.type = 'button'; b.className = 'sub-fold'; b.textContent = text; b.setAttribute('aria-controls', list.id);
+    const arrow = document.querySelector('.sub-toggle .ico')?.cloneNode(true);
+    if (arrow) b.append(arrow);
+    const set = (open) => { b.setAttribute('aria-expanded', String(open)); list.hidden = !open; };
+    b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; folds.forEach((f) => f.set(false)); set(open); });
+    return { set, use: (on) => { title.replaceChildren(on ? b : text); if (on) set(!!list.querySelector('[aria-current]')); else list.hidden = false; } };
+  });
+  const apply = () => folds.forEach((f) => f.use(phone.matches));
+  apply();
+  phone.addEventListener('change', apply);
+}
+
 // Masthead: always in view, a little slimmer once the page has moved.
 const mast = document.querySelector('.mast');
 let ticking = false;

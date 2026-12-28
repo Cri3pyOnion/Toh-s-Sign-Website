@@ -1,8 +1,10 @@
 """Builds check.html and check-zh.html ("Which license do I need?") in redesign/.
-Header and footer are taken from the finished service pages, so run services_gen.py first."""
+Header and footer are taken from the finished service pages, kept in parts/shell.html. Results use each license page's own name."""
 import re, sys
 from html import escape
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from directory import labels
 
 OUT = Path(sys.argv[1])
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
@@ -26,16 +28,21 @@ T = {
      ("stage", "Where are you now?", False,
       [("look", "Still looking for a unit"), ("signed", "Tenancy signed, not open yet"), ("open", "Already open, no license yet"),
        ("stuck", "Rejected, or got a notice"), ("renew", "Renewing or changing a license")])],
-  r=[("kind:shop kind:food kind:night kind:factory", "business", "Business or factory license", "You’ll be running a business from a premise, so the local council’s license comes first.", "service-business", "docs"),
-     ("kind:night kind:event has:alcohol has:music", "entertainment", "Entertainment or liquor license", "Alcohol, live music, karaoke and public entertainment each need their own approval.", "service-entertainment", "docs"),
-     ("kind:sign kind:event has:board", "advertisement", "Advertisement license", "Signboards, billboards, banners and buntings need a license before they go up.", "service-advertisement", "docs"),
-     ("has:reno", "engineering", "Drawings and plan approval", "Some layout changes need approved plans before the business license can be issued.", "service-engineering", "docs"),
-     ("has:boiler", "g-pressure", "DOSH certificate: boilers and pressure vessels", "Steam boilers and pressure vessels need a Certificate of Fitness from DOSH.", "guide-dosh-cf-pressure-plant", ""),
-     ("has:lift", "g-lifting", "DOSH certificate: lifting machinery", "Lifts, cranes and vehicle lifters need a Certificate of Fitness from DOSH.", "guide-dosh-cf-lifting", ""),
-     ("has:waste", "g-environment", "DOE notification or approval", "Activities with emissions, effluent or scheduled waste involve the Department of Environment.", "guide-doe-environmental", ""),
-     ("kind:factory", "g-factory", "MIDA manufacturing licence or exemption", "It depends on the size of your operation. The guide explains who needs which.", "guide-mida-manufacturing-licence", ""),
-     ("has:export", "g-origin", "Certificate of Origin (MITI)", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", ""),
-     ("has:ssm has:halal", "other", "Registration and certification", "We handle SSM registration and HALAL, HACCP, GMP and MESTI certification.", "service-compliance", "")],
+  r=[("kind:shop kind:food kind:night", "business", "You’ll be running a business from a premise, so the local council’s license comes first.", "service-business", "docs"),
+     ("kind:factory", "g-factory", "A factory license depends on several departments, so it helps to map them out first.", "license-factory", "docs"),
+     ("kind:night has:alcohol", "l-bottle", "Selling alcohol needs its own license, on top of the business license.", "license-liquor", "docs"),
+     ("kind:night has:music", "l-music", "Live music, karaoke and public entertainment need their own approval, and the location matters.", "license-entertainment", "docs"),
+     ("kind:event", "entertainment", "A short event the public can attend needs a license, even when it is held only once.", "license-event", "docs"),
+     ("kind:sign has:board", "l-sign", "Signboards need a license before they go up.", "service-advertisement", "docs"),
+     ("kind:sign", "advertisement", "A billboard or pylon sign that stands by itself needs approval of its location and structure first.", "license-billboard", "docs"),
+     ("has:reno", "engineering", "Some layout changes need approved plans before the business license can be issued.", "license-renovation", "docs"),
+     ("has:boiler", "g-pressure", "Steam boilers and pressure vessels need a Certificate of Fitness from DOSH.", "guide-dosh-cf-pressure-plant", "docs"),
+     ("has:lift", "g-lifting", "Lifts, cranes and vehicle lifters need a Certificate of Fitness from DOSH.", "guide-dosh-cf-lifting", "docs"),
+     ("has:waste", "g-environment", "Activities with emissions, effluent or scheduled waste involve the Department of Environment.", "guide-doe-environmental", "docs"),
+     ("kind:factory", "g-machinery", "It depends on the size of your operation. The page explains who needs the licence and who gets an exemption letter.", "guide-mida-manufacturing-licence", "docs"),
+     ("has:export", "g-origin", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", "docs"),
+     ("has:ssm", "l-company", "Every business license is issued to a registered business, so SSM registration comes first.", "license-company-registration", ""),
+     ("has:halal", "other", "We assist with the application and documentation.", "service-compliance", "")],
   st=[("look", "Send us the address before you sign. Not every unit can be licensed for every business."),
       ("signed", "Don’t renovate first. Some layout changes need approval before a license can be issued."),
       ("open", "Talk to us soon. The council can issue a compound for operating without a license."),
@@ -59,16 +66,21 @@ T = {
      ("stage", "您目前在哪个阶段？", False,
       [("look", "还在找单位"), ("signed", "已签租约，还没开业"), ("open", "已经营业，但没有执照"),
        ("stuck", "申请被拒或收到通知"), ("renew", "更新或更改执照")])],
-  r=[("kind:shop kind:food kind:night kind:factory", "business", "营业执照或<wbr>工厂许可证", "您会在一个场所经营生意，所以首先需要地方政府的执照。", "service-business", "docs"),
-     ("kind:night kind:event has:alcohol has:music", "entertainment", "娱乐或酒类执照", "售卖酒类、现场音乐、卡拉OK及公共娱乐，各需要相应的批准。", "service-entertainment", "docs"),
-     ("kind:sign kind:event has:board", "advertisement", "广告执照", "招牌、广告牌、横幅和布条，都必须先取得执照才能安装。", "service-advertisement", "docs"),
-     ("has:reno", "engineering", "图纸与建筑图审批", "部分间隔更改必须先有获批的图纸，才能发出营业执照。", "service-engineering", "docs"),
-     ("has:boiler", "g-pressure", "DOSH 合格证书：<wbr>锅炉与压力容器", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", ""),
-     ("has:lift", "g-lifting", "DOSH 合格证书：<wbr>起重机械", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", ""),
-     ("has:waste", "g-environment", "DOE 通知或审批", "涉及废气、废水或受管制废物的活动，需要与环境局办理手续。", "guide-doe-environmental", ""),
-     ("kind:factory", "g-factory", "MIDA 制造执照或豁免", "视您的营运规模而定，指南会说明谁需要办理哪一项。", "guide-mida-manufacturing-licence", ""),
-     ("has:export", "g-origin", "原产地证明（MITI）", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", ""),
-     ("has:ssm has:halal", "other", "公司注册与认证", "我们办理 SSM 注册，以及 HALAL、HACCP、GMP 和 MESTI 认证。", "service-compliance", "")],
+  r=[("kind:shop kind:food kind:night", "business", "您会在一个场所经营生意，所以首先需要地方政府的执照。", "service-business", "docs"),
+     ("kind:factory", "g-factory", "工厂执照涉及多个部门，先厘清需要哪些会更顺利。", "license-factory", "docs"),
+     ("kind:night has:alcohol", "l-bottle", "售卖酒类需要自己的执照，单凭营业执照并不足够。", "license-liquor", "docs"),
+     ("kind:night has:music", "l-music", "现场音乐、卡拉OK及公共娱乐需要相应的批准，而且地点很重要。", "license-entertainment", "docs"),
+     ("kind:event", "entertainment", "公众可参加的短期活动，即使只办一次，也需要执照。", "license-event", "docs"),
+     ("kind:sign has:board", "l-sign", "招牌必须先取得执照才能安装。", "service-advertisement", "docs"),
+     ("kind:sign", "advertisement", "独立竖立的广告牌或立柱招牌，须先取得位置和结构批准。", "license-billboard", "docs"),
+     ("has:reno", "engineering", "部分间隔更改必须先有获批的图纸，才能发出营业执照。", "license-renovation", "docs"),
+     ("has:boiler", "g-pressure", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", "docs"),
+     ("has:lift", "g-lifting", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", "docs"),
+     ("has:waste", "g-environment", "涉及废气、废水或受管制废物的活动，需要与环境局办理手续。", "guide-doe-environmental", "docs"),
+     ("kind:factory", "g-machinery", "视您的营运规模而定，页面会说明谁需要执照，谁可申请豁免信。", "guide-mida-manufacturing-licence", "docs"),
+     ("has:export", "g-origin", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", "docs"),
+     ("has:ssm", "l-company", "所有营业执照都发给已注册的企业，所以第一步是向 SSM 注册。", "license-company-registration", ""),
+     ("has:halal", "other", "我们协助申请和准备文件。", "service-compliance", "")],
   st=[("look", "签约前请先把地址发给我们。并非每个单位都能申请每种生意的执照。"),
       ("signed", "请先不要装修。部分间隔更改必须获批后，才能发出执照。"),
       ("open", "请尽快联系我们。无执照营业，市政局可以开出罚单。"),
@@ -76,10 +88,10 @@ T = {
       ("renew", "如果营业性质、业主或场所资料有变，请告诉我们，以便正确更改执照。")]),
 }
 
-LOOK = {"g-pressure": "entertainment", "g-lifting": "business", "g-environment": "environment", "g-factory": "business", "g-origin": "advertisement", "other": "compliance"}
+LOOK = {"g-pressure": "entertainment", "g-lifting": "business", "g-environment": "environment", "g-factory": "business", "g-machinery": "engineering", "g-origin": "advertisement", "l-bottle": "entertainment", "l-music": "entertainment", "l-sign": "advertisement", "l-company": "compliance", "other": "compliance"}
 
 for lang, t in T.items():
-    shell = (OUT / f"service-business{t['sfx']}.html").read_text(encoding="utf-8")
+    shell = (Path(__file__).parent / "parts" / f"shell{t['sfx']}.html").read_text(encoding="utf-8")
     head, rest = re.split(r'  <main id="main"[^>]*>', shell, maxsplit=1)
     foot = rest.split("  </main>", 1)[1]
     head = re.sub(r"<title>.*?</title>", f"<title>{t['title']}{t['sfx_title']}</title>", head)
@@ -97,12 +109,14 @@ for lang, t in T.items():
         qs += (f'          <fieldset class="ck-q" data-q="{name}"{"" if n == 1 else " hidden"}>\n            <legend tabindex="-1"><span class="ck-step">{t["step"].format(n=n)}</span>{legend}</legend>\n'
                + (f'            <p class="ck-hint">{t["multi"]}</p>\n' if multi else "") + f'            <div class="ck-opts">{o}</div>\n          </fieldset>\n')
     rs = ""
-    for rule, art, name, why, page, anchor in t["r"]:
+    names = labels(t["sfx"])
+    for rule, art, why, page, anchor in t["r"]:
+        name = names[page]
         href = f"{page}{t['sfx']}.html" + (f"#{anchor}" if anchor else "")
         rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
                f'<h3><a href="{href}">{name}</a></h3><p>{why}</p><span class="ck-more" aria-hidden="true">{t["read"]}{ARROW}</span></li>\n')
     st = "".join(f'<p data-stage="{k}" hidden>{x}</p>' for k, x in t["st"])
-    svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for _r, _a, n, _w, p, _d in t["r"] if p.startswith("service"))
+    svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for p, n in labels(t["sfx"]).items() if not p.startswith("guide"))
     main = f"""  <main id="main">
     <!-- Four questions, one at a time (check.js). Everything shown is written here; the script only shows and hides. -->
     <section class="ck" data-scene="open" aria-labelledby="ck-title">

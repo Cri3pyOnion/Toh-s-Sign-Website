@@ -41,7 +41,7 @@
   }
 
   // ---------- Common questions: open on wide screens, folded behind the question on phones ----------
-  const asks = [...document.querySelectorAll('.svc-faq .svc-q')];
+  const asks = [...document.querySelectorAll('.lp-faq details')];
   if (asks.length) {
     const small = window.matchMedia('(max-width: 40rem)');
     const settle = () => asks.forEach((q) => { q.open = !small.matches; });
