@@ -6,10 +6,10 @@ from approvals_content import FAQ_APPROVALS
 
 FAQ = {
  "service-business": ([
-   ("I already registered with SSM. Do I still need a business license?", "Yes. SSM registers your business. The council license allows you to operate at that premise."),
+   ("I already registered with SSM. Do I still need a business license?", "Yes. SSM registers your business. The council license allows you to operate at that premises."),
    ("Can every shop lot be licensed?", "No. It depends on the land use and building approval of the unit. That’s why we always check the address first."),
    ("How long does it take?", "It depends on the council, your business type, and whether an inspection or other agency approvals are needed. We’ll give you a clearer picture after checking your case."),
-   ("What if I operate without a license?", "The council can issue a compound, and in some cases may take further action on the premise."),
+   ("What if I operate without a license?", "The council can issue a compound, and in some cases may take further action on the premises."),
    ("Can you take over an application I started myself?", "Yes. Send us what you’ve submitted and any letters from the council.")],
   [("我已经在 SSM 注册了，还需要营业执照吗？", "需要。SSM 注册的是您的生意；市政局执照才允许您在该场所营业。"),
    ("每间店屋都能申请执照吗？", "不能。这取决于单位的土地用途和建筑批准，所以我们总是先查地址。"),
@@ -67,7 +67,7 @@ FAQ = {
    ("文件齐全，申请还会被拒吗？", "如果地点不符合规定，仍可能被拒。"),
    ("营业执照涵盖现场音乐或卡拉OK吗？", "不涵盖。营业执照、招牌、酒类和娱乐是各自独立的申请，一项并不涵盖其他。")]),
  "license-music": ([
-   ("Do I need a license just to play background music?", "Playing music in a commercial premise may require a music license, depending on how it’s used."),
+   ("Do I need a license just to play background music?", "Playing music in commercial premises may require a music license, depending on how it’s used."),
    ("Does an entertainment license cover music too?", "They are separate licenses. Tell us your concept and we’ll identify which ones apply.")],
   [("只播放背景音乐也需要执照吗？", "在商业场所播放音乐，视使用方式而定，可能需要音乐执照。"),
    ("娱乐执照也涵盖音乐吗？", "两者是各自独立的执照。告诉我们您的经营概念，我们会确定您需要哪些。")]),
@@ -156,7 +156,7 @@ FAQ = {
    ("我应该申请哪一个等级？", "等级决定可承接的工程规模，而每家公司的条件不同，我们会先做简单分析。"),
    ("G7 需要多少资本？", "实缴资本最低 RM750,000。")]),
  "license-company-registration": ([
-   ("Can you register my company and handle the licenses together?", "Yes, from SSM registration through to your premise and industry licenses."),
+   ("Can you register my company and handle the licenses together?", "Yes, from SSM registration through to your premises and industry licenses."),
    ("Can foreigners register a company?", "Foreign directors and shareholders can register a Sdn Bhd. Which business activities are open to them depends on the nature of the business."),
    ("What is the minimum paid-up capital for a Sdn Bhd?", "RM1.")],
   [("公司注册和执照可以一起办吗？", "可以，从 SSM 注册到场所及行业执照都可以。"),
@@ -181,11 +181,11 @@ FAQ = {
  "service-compliance": ([
    ("Which approvals does my product need?", "It depends on the product, how it’s made and where it’s sold. Tell us your product and we’ll map it out."),
    ("Can I import first and apply later?", "That’s risky. Some goods need a permit before they arrive, otherwise they can be held at customs."),
-   ("Do you handle certifications like HALAL and HACCP?", "Yes, we help you prepare for them. See [[license-halal]] and [[license-haccp]]."),
+   ("Do you handle certifications like halal and HACCP?", "Yes, we help you prepare for them. See [[license-halal]] and [[license-haccp]]."),
    ("Do I need to deal with the agencies myself?", "We handle the submission and follow-up. You may only need to attend where the agency requires you in person, such as some inspections.")],
   [("我的产品需要哪些批准？", "视产品本身、生产方式和销售地点而定。告诉我们您的产品，我们帮您逐一列出。"),
    ("可以先进口，之后再申请吗？", "有风险。有些货物必须在抵达前取得准证，否则可能被海关扣留。"),
-   ("你们办理 HALAL 和 HACCP 等认证吗？", "可以，我们协助您做好准备。请参阅[[license-halal]]和[[license-haccp]]。"),
+   ("你们办理 Halal 和 HACCP 等认证吗？", "可以，我们协助您做好准备。请参阅[[license-halal]]和[[license-haccp]]。"),
    ("我需要亲自和各部门打交道吗？", "提交和跟进由我们处理。只有部门要求本人出席时，例如某些检查，您才需要到场。")]),
 }
 FAQ.update(FAQ_APPROVALS)

@@ -14,34 +14,47 @@ T = {
   desc="Answer four short questions and see which licenses and approvals usually apply to your business in Kuala Lumpur or Selangor.",
   h1="Which license do I need?", lead="Four short questions. You’ll see what usually applies, what to prepare, and can send the result to us on WhatsApp.",
   step="Question {n} of 4", next="Next", back="Back", again="Start again", multi="Choose all that apply", see="Show my result",
+  need="Choose an answer to continue.", needm="Choose at least one, or “None of these”.", change="Change", yours="Your answers", keep="Back to my result", short=dict(kind="Business", has="What applies", where="Place", stage="Stage"),
+  also="You may also need", also_p="Depending on your premises and activity. We tell you which ones really apply.", w_h="Your local council", more="This check covers the common cases. See all licenses and approvals",
   r_h="Here’s what usually applies to you", r_note="This is a guide, not a decision by the council. We confirm your exact list in the free consultation.",
   read="See documents and process", r_stage="Where you are now", send="Send my result on WhatsApp", nojs="Choose a service to see what it covers:",
   intro="Hi Toh’s Sign, I used the license check on your website.", a_lab="My answers:", r_lab="Likely needed:",
   q=[("kind", "What are you opening or running?", False,
       [("shop", "Shop, office or salon"), ("food", "Restaurant, café or food business"), ("night", "Bar, karaoke or live music venue"),
-       ("factory", "Factory, workshop or warehouse"), ("sign", "Only a signboard or billboard"), ("event", "An event")]),
+       ("factory", "Factory or workshop"), ("warehouse", "Warehouse or storage"), ("hotel", "Hotel or other lodging"), ("sign", "Only a signboard or billboard"), ("event", "An event")]),
      ("has", "Which of these apply?", True,
-      [("board", "A signboard outside"), ("alcohol", "Selling alcohol"), ("music", "Live music, karaoke or performances"),
-       ("reno", "Renovating or changing the layout"), ("boiler", "A boiler or pressure vessel"), ("lift", "A lift, crane or vehicle lifter"), ("waste", "Smoke, dust, waste water or scheduled waste"),
-       ("export", "Exporting goods made in Malaysia"), ("halal", "HALAL certification"), ("food", "Making or packing food"), ("import", "Importing goods"), ("foreign", "Foreign shareholders"), ("ssm", "Company not registered with SSM yet"), ("none", "None of these")]),
+      [("board", "A signboard outside", "shop food night factory warehouse hotel"), ("screen", "An LED or digital screen", "shop food night factory warehouse hotel sign event"), ("banner", "Banners or bunting", "shop food night factory warehouse hotel sign event"),
+       ("alcohol", "Selling alcohol", "shop food night hotel event"), ("music", "Live music, karaoke or performances", "shop food night hotel event"), ("bgm", "Background music", "shop food night hotel"),
+       ("artist", "A foreign artist", "food night hotel event"), ("road", "Closing a road or using parking bays", "event"), ("reno", "Renovating or changing the layout", "shop food night factory warehouse hotel"),
+       ("halal", "Halal certification", "shop food factory hotel"), ("food", "Making or packing food", "food factory"), ("boiler", "A boiler or pressure vessel", "food factory hotel"),
+       ("lift", "A lift, crane or vehicle lifter", "shop factory warehouse hotel"), ("waste", "Smoke, dust, waste water or scheduled waste", "factory"), ("export", "Exporting goods made in Malaysia", "factory"),
+       ("import", "Importing goods", "shop food factory warehouse"), ("foreign", "Foreign shareholders", "shop food night factory warehouse hotel"), ("ssm", "Company not registered with SSM yet", "shop food night factory warehouse hotel sign event"),
+       ("none", "None of these", "")]),
      ("where", "Where is it?", False, [("kl", "Kuala Lumpur"), ("sel", "Selangor"), ("other", "Another state"), ("unsure", "Not decided yet")]),
      ("stage", "Where are you now?", False,
       [("look", "Still looking for a unit"), ("signed", "Tenancy signed, not open yet"), ("open", "Already open, no license yet"),
        ("stuck", "Rejected, or got a notice"), ("renew", "Renewing or changing a license")])],
-  r=[("kind:shop kind:food kind:night", "business", "You’ll be running a business from a premise, so the local council’s license comes first.", "service-business", "docs"),
+  r=[("has:ssm", "l-company", "Every business license is issued to a registered business, so SSM registration comes first.", "license-company-registration", "docs"),
+     ("kind:shop kind:food kind:night", "business", "You’ll be running a business from premises, so you need a license from the local council.", "service-business", "docs"),
      ("kind:factory", "g-factory", "A factory license depends on several departments, so it helps to map them out first.", "license-factory", "docs"),
+     ("kind:warehouse", "l-warehouse", "Using premises for storage needs a warehouse license, applied for together with the signboard license.", "license-warehouse", "docs"),
+     ("kind:hotel", "l-hotel", "The council’s committee decides each hotel application, and other departments are involved.", "license-hotel", "docs"),
      ("kind:night has:alcohol", "l-bottle", "Selling alcohol needs its own license, on top of the business license.", "license-liquor", "docs"),
      ("kind:night has:music", "l-music", "Live music, karaoke and public entertainment need their own approval, and the location matters.", "license-entertainment", "docs"),
      ("kind:event", "entertainment", "A short event the public can attend needs a license, even when it is held only once.", "license-event", "docs"),
      ("kind:sign has:board", "l-sign", "Signboards need a license before they go up.", "service-advertisement", "docs"),
      ("kind:sign", "advertisement", "A billboard or pylon sign that stands by itself needs approval of its location and structure first.", "license-billboard", "docs"),
-     ("has:reno", "engineering", "Some layout changes need approved plans before the business license can be issued.", "license-renovation", "docs"),
+     ("has:screen", "l-screen", "LED and digital screens need their own advertisement license.", "license-led-screen", "docs"),
+     ("has:banner", "l-banner", "Banners for a short promotion generally need a license too.", "license-banner", "docs"),
+     ("has:bgm", "l-speaker", "Playing music in commercial premises may require a music license, depending on how it’s used.", "license-music", "docs"),
+     ("has:artist", "l-artist", "PUSPAL approves the artist. The event itself still needs licenses from the local council.", "license-artist-permit", "docs"),
+     ("has:road", "l-street", "Closing a public road or using parking bays needs its own permit.", "license-road-closure", "docs"),
+     ("has:reno", "l-roller", "Some layout changes need approved plans before the business license can be issued.", "license-renovation", "docs"),
      ("has:boiler", "g-pressure", "Steam boilers and pressure vessels need a Certificate of Fitness from DOSH.", "guide-dosh-cf-pressure-plant", "docs"),
      ("has:lift", "g-lifting", "Lifts, cranes and vehicle lifters need a Certificate of Fitness from DOSH.", "guide-dosh-cf-lifting", "docs"),
      ("has:waste", "g-environment", "Activities with emissions, effluent or scheduled waste involve the Department of Environment.", "guide-doe-environmental", "docs"),
-     ("kind:factory", "g-machinery", "It depends on the size of your operation. The page explains who needs the licence and who gets an exemption letter.", "guide-mida-manufacturing-licence", "docs"),
+     ("kind:factory", "g-machinery", "It depends on the size of your operation. The page explains who needs the license and who gets an exemption letter.", "guide-mida-manufacturing-licence", "docs"),
      ("has:export", "g-origin", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", "docs"),
-     ("has:ssm", "l-company", "Every business license is issued to a registered business, so SSM registration comes first.", "license-company-registration", ""),
      ("has:halal", "l-food", "You need the certificate to use the Malaysian halal logo. We get your documents and team ready.", "license-halal", "docs"),
      ("kind:food has:food", "l-mesti", "Food premises register with the Ministry of Health. Food makers also need a food safety programme such as MeSTI.", "license-mesti", "docs"),
      ("has:import", "l-truck", "Some goods need a permit before they arrive. It depends on the product and its HS code.", "license-import-export", "docs"),
@@ -50,39 +63,52 @@ T = {
       ("signed", "Don’t renovate first. Some layout changes need approval before a license can be issued."),
       ("open", "Talk to us soon. The council can issue a compound for operating without a license."),
       ("stuck", "Send us what you submitted and any letters from the council. We can take over an application."),
-      ("renew", "Tell us if your activity, owner or premise details have changed, so the license is amended correctly.")]),
+      ("renew", "Tell us if your activity, owner or premises details have changed, so the license is amended correctly.")]),
  "zh": dict(sfx="-zh", title="我需要哪种执照？", sfx_title=" · Toh’s Sign",
   desc="回答四个简短问题，了解您在吉隆坡或雪兰莪的生意通常需要哪些执照与审批。",
   h1="我需要哪种执照？", lead="只需四个简短问题，即可了解通常需要办理的项目、要准备的文件，并可把结果用 WhatsApp 发给我们。",
   step="第 {n} 题，共 4 题", next="下一题", back="上一题", again="重新开始", multi="可多选", see="查看结果",
+  need="请先选择一个答案。", needm="请至少选择一项，或选“以上皆无”。", change="更改", yours="您的回答", keep="返回结果", short=dict(kind="业务", has="适用情况", where="地点", stage="阶段"),
+  also="您可能还需要", also_p="视场所和业务而定。我们会告诉您哪些真正适用。", w_h="所属市政局", more="此测试涵盖常见情况。查看所有执照与审批",
   r_h="您通常需要办理<wbr>以下项目", r_note="此结果仅供参考，并非市政局的决定。我们会在免费咨询时确认您的确切清单。",
   read="查看所需文件与流程", r_stage="您目前的情况", send="用 WhatsApp 发送结果", nojs="选择一项服务，了解详情：",
   intro="您好 Toh’s Sign，我在网站上做了执照测试。", a_lab="我的回答：", r_lab="可能需要：",
   q=[("kind", "您要开设或经营什么？", False,
       [("shop", "商店、办公室或美发美容店"), ("food", "餐厅、咖啡馆或食品生意"), ("night", "酒吧、卡拉OK或现场音乐场所"),
-       ("factory", "工厂、维修厂或仓库"), ("sign", "只需要招牌或广告牌"), ("event", "举办活动")]),
+       ("factory", "工厂或维修厂"), ("warehouse", "仓库或存放场所"), ("hotel", "酒店或其他住宿"), ("sign", "只需要招牌或广告牌"), ("event", "举办活动")]),
      ("has", "以下哪些适用于您？", True,
-      [("board", "店外有招牌"), ("alcohol", "售卖酒类"), ("music", "现场音乐、卡拉OK或表演"),
-       ("reno", "装修或更改间隔"), ("boiler", "锅炉或压力容器"), ("lift", "电梯、起重机或汽车升降机"), ("waste", "烟、粉尘、废水或受管制废物"),
-       ("export", "出口马来西亚制造的产品"), ("halal", "HALAL 清真认证"), ("food", "制造或包装食品"), ("import", "进口货物"), ("foreign", "有外资股东"), ("ssm", "公司还没有注册 SSM"), ("none", "以上皆无")]),
+      [("board", "店外有招牌", "shop food night factory warehouse hotel"), ("screen", "LED 或数码屏幕", "shop food night factory warehouse hotel sign event"), ("banner", "横幅或布条", "shop food night factory warehouse hotel sign event"),
+       ("alcohol", "售卖酒类", "shop food night hotel event"), ("music", "现场音乐、卡拉OK 或表演", "shop food night hotel event"), ("bgm", "播放背景音乐", "shop food night hotel"),
+       ("artist", "外国艺人", "food night hotel event"), ("road", "封路或占用停车位", "event"), ("reno", "装修或更改间隔", "shop food night factory warehouse hotel"),
+       ("halal", "Halal 清真认证", "shop food factory hotel"), ("food", "制造或包装食品", "food factory"), ("boiler", "锅炉或压力容器", "food factory hotel"),
+       ("lift", "电梯、起重机或汽车升降机", "shop factory warehouse hotel"), ("waste", "烟、粉尘、废水或受管制废物", "factory"), ("export", "出口马来西亚制造的产品", "factory"),
+       ("import", "进口货物", "shop food factory warehouse"), ("foreign", "有外资股东", "shop food night factory warehouse hotel"), ("ssm", "公司还没有注册 SSM", "shop food night factory warehouse hotel sign event"),
+       ("none", "以上皆无", "")]),
      ("where", "地点在哪里？", False, [("kl", "吉隆坡"), ("sel", "雪兰莪"), ("other", "其他州属"), ("unsure", "还没决定")]),
      ("stage", "您目前在哪个阶段？", False,
       [("look", "还在找单位"), ("signed", "已签租约，还没开业"), ("open", "已经营业，但没有执照"),
        ("stuck", "申请被拒或收到通知"), ("renew", "更新或更改执照")])],
-  r=[("kind:shop kind:food kind:night", "business", "您会在一个场所经营生意，所以首先需要地方政府的执照。", "service-business", "docs"),
+  r=[("has:ssm", "l-company", "所有营业执照都发给已注册的企业，所以第一步是向 SSM 注册。", "license-company-registration", "docs"),
+     ("kind:shop kind:food kind:night", "business", "您会在一个场所经营生意，所以需要地方政府的执照。", "service-business", "docs"),
      ("kind:factory", "g-factory", "工厂执照涉及多个部门，先厘清需要哪些会更顺利。", "license-factory", "docs"),
+     ("kind:warehouse", "l-warehouse", "用作存放货物的场所需要仓库执照，并与招牌执照一并申请。", "license-warehouse", "docs"),
+     ("kind:hotel", "l-hotel", "每份酒店申请由市政局的委员会决定，也涉及其他部门。", "license-hotel", "docs"),
      ("kind:night has:alcohol", "l-bottle", "售卖酒类需要自己的执照，单凭营业执照并不足够。", "license-liquor", "docs"),
      ("kind:night has:music", "l-music", "现场音乐、卡拉OK及公共娱乐需要相应的批准，而且地点很重要。", "license-entertainment", "docs"),
      ("kind:event", "entertainment", "公众可参加的短期活动，即使只办一次，也需要执照。", "license-event", "docs"),
      ("kind:sign has:board", "l-sign", "招牌必须先取得执照才能安装。", "service-advertisement", "docs"),
      ("kind:sign", "advertisement", "独立竖立的广告牌或立柱招牌，须先取得位置和结构批准。", "license-billboard", "docs"),
-     ("has:reno", "engineering", "部分间隔更改必须先有获批的图纸，才能发出营业执照。", "license-renovation", "docs"),
+     ("has:screen", "l-screen", "LED 和数码屏幕需要各自的广告执照。", "license-led-screen", "docs"),
+     ("has:banner", "l-banner", "短期促销的横幅一般也需要执照。", "license-banner", "docs"),
+     ("has:bgm", "l-speaker", "在商业场所播放音乐，可能需要音乐执照，视使用方式而定。", "license-music", "docs"),
+     ("has:artist", "l-artist", "PUSPAL 负责批准艺人，活动本身仍需地方政府的执照。", "license-artist-permit", "docs"),
+     ("has:road", "l-street", "封闭公共道路或占用停车位需要另外的准证。", "license-road-closure", "docs"),
+     ("has:reno", "l-roller", "部分间隔更改必须先有获批的图纸，才能发出营业执照。", "license-renovation", "docs"),
      ("has:boiler", "g-pressure", "蒸汽锅炉和压力容器需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-pressure-plant", "docs"),
      ("has:lift", "g-lifting", "电梯、起重机和汽车升降机需要 DOSH 的合格证书（CF）。", "guide-dosh-cf-lifting", "docs"),
      ("has:waste", "g-environment", "涉及废气、废水或受管制废物的活动，需要与环境局办理手续。", "guide-doe-environmental", "docs"),
      ("kind:factory", "g-machinery", "视您的营运规模而定，页面会说明谁需要执照，谁可申请豁免信。", "guide-mida-manufacturing-licence", "docs"),
      ("has:export", "g-origin", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", "docs"),
-     ("has:ssm", "l-company", "所有营业执照都发给已注册的企业，所以第一步是向 SSM 注册。", "license-company-registration", ""),
      ("has:halal", "l-food", "使用马来西亚清真标志必须取得证书。我们协助备妥文件和团队。", "license-halal", "docs"),
      ("kind:food has:food", "l-mesti", "食品场所须向卫生部登记；食品制造商还需要 MeSTI 等食品安全计划。", "license-mesti", "docs"),
      ("has:import", "l-truck", "部分货物须在抵达前取得准证，视产品及 HS 编码而定。", "license-import-export", "docs"),
@@ -94,7 +120,14 @@ T = {
       ("renew", "如果营业性质、业主或场所资料有变，请告诉我们，以便正确更改执照。")]),
 }
 
-LOOK = {"g-pressure": "entertainment", "g-lifting": "business", "g-environment": "environment", "g-factory": "business", "g-machinery": "engineering", "g-origin": "advertisement", "l-bottle": "entertainment", "l-music": "entertainment", "l-sign": "advertisement", "l-company": "compliance", "other": "compliance", "l-food": "entertainment", "l-mesti": "business", "l-truck": "advertisement", "l-trade": "compliance"}
+# Pages worth a look for the same answers, as short links under the results. One already in the results is left out (check.js).
+ALSO = [("kind:shop kind:food kind:night kind:factory kind:warehouse kind:hotel", "license-fire-safety"), ("kind:sign has:screen", "license-structural-drawings"), ("has:reno", "service-engineering"), ("has:reno", "license-road-closure"),
+        ("has:food", "license-haccp"), ("has:food", "license-gmp"), ("has:import", "license-maqis"), ("has:import", "license-cosmetic"), ("has:ssm", "license-trademark"),
+        ("kind:factory", "guide-dosh-workplace"), ("kind:factory", "guide-mida-machinery-exemption"), ("kind:factory", "license-land-conversion")]
+WHERE = {"en": [("kl", "In Kuala Lumpur, the council is DBKL."), ("sel", "In Selangor, the council depends on the address, for example MBPJ in Petaling Jaya or MBSA in Shah Alam. Requirements differ between them."),
+                ("other", "Each council has its own requirements, so your list may differ. Send us the location and we’ll confirm what we can do there."), ("unsure", "Requirements differ from council to council. Tell us the areas you are considering.")],
+         "zh": [("kl", "吉隆坡的市政局是 DBKL。"), ("sel", "雪兰莪的市政局视地址而定，例如八打灵再也为 MBPJ，莎阿南为 MBSA，各自的要求不同。"),
+                ("other", "每个市政局都有自己的要求，您的清单可能不同。请把地点发给我们，我们会确认能否协助。"), ("unsure", "各市政局的要求不同，请告诉我们您考虑的地区。")]}
 
 for lang, t in T.items():
     shell = (Path(__file__).parent / "parts" / f"shell{t['sfx']}.html").read_text(encoding="utf-8")
@@ -111,17 +144,19 @@ for lang, t in T.items():
     qs = ""
     for n, (name, legend, multi, opts) in enumerate(t["q"], 1):
         kind = "checkbox" if multi else "radio"
-        o = "".join(f'<label class="ck-opt"><input type="{kind}" name="{name}" value="{v}"><span>{lab}</span></label>' for v, lab in opts)
-        qs += (f'          <fieldset class="ck-q" data-q="{name}"{"" if n == 1 else " hidden"}>\n            <legend tabindex="-1"><span class="ck-step">{t["step"].format(n=n)}</span>{legend}</legend>\n'
+        o = "".join(f'<label class="ck-opt"{f' data-for="{only[0]}"' if only and only[0] else ""}><input type="{kind}" name="{name}" value="{v}"><span>{lab}</span></label>' for v, lab, *only in opts)
+        qs += (f'          <fieldset class="ck-q" data-q="{name}" data-short="{t["short"][name]}" data-need="{t["needm"] if multi else t["need"]}"{"" if n == 1 else " hidden"}>\n            <legend tabindex="-1"><span class="ck-step">{t["step"].format(n=n)}</span>{legend}</legend>\n'
                + (f'            <p class="ck-hint">{t["multi"]}</p>\n' if multi else "") + f'            <div class="ck-opts">{o}</div>\n          </fieldset>\n')
     rs = ""
     names = labels(t["sfx"])
     for rule, art, why, page, anchor in t["r"]:
         name = names[page]
         href = f"{page}{t['sfx']}.html" + (f"#{anchor}" if anchor else "")
-        rs += (f'          <li class="ck-r" data-rule="{rule}" data-service="{LOOK.get(art, art)}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
+        rs += (f'          <li class="ck-r" data-rule="{rule}" hidden><img src="assets/images/art-{art}.svg" width="400" height="380" alt="" loading="lazy">'
                f'<h3><a href="{href}">{name}</a></h3><p>{why}</p><span class="ck-more" aria-hidden="true">{t["read"]}{ARROW}</span></li>\n')
     st = "".join(f'<p data-stage="{k}" hidden>{x}</p>' for k, x in t["st"])
+    wh = "".join(f'<p data-where="{k}" hidden>{x}</p>' for k, x in WHERE[lang])
+    also = "".join(f'<li data-rule="{rule}" hidden><a href="{pg}{t["sfx"]}.html">{names[pg]}</a></li>' for rule, pg in ALSO)
     svc = "".join(f'<li><a href="{p}{t["sfx"]}.html">{n}</a></li>' for p, n in labels(t["sfx"]).items() if not p.startswith("guide"))
     main = f"""  <main id="main">
     <!-- Four questions, one at a time (check.js). Everything shown is written here; the script only shows and hides. -->
@@ -133,14 +168,17 @@ for lang, t in T.items():
         </header>
         <noscript><p>{t['nojs']}</p><ul>{svc}</ul></noscript>
         <form class="ck-form" data-sep="{'；' if t['sfx'] else '; '}" data-intro="{escape(t['intro'])}" data-answers="{escape(t['a_lab'])}" data-results="{escape(t['r_lab'])}">
-{qs}          <div class="ck-nav"><button class="btn ck-back" type="button" hidden>{t['back']}</button><button class="btn btn-primary ck-next" type="button" data-next="{t['next']}" data-see="{t['see']}" disabled>{t['next']}</button></div>
+{qs}          <p class="ck-need" role="alert"></p>
+          <div class="ck-nav"><button class="btn ck-back" type="button" data-back="{t['back']}" data-keep="{t['keep']}" hidden>{t['back']}</button><button class="btn btn-primary ck-next" type="button" data-next="{t['next']}" data-see="{t['see']}">{t['next']}</button></div>
         </form>
         <div class="ck-result" hidden>
           <h2 tabindex="-1">{t['r_h']}</h2>
-          <div class="ck-stage"><strong>{t['r_stage']}</strong>{st}</div>
+          <section class="ck-yours" aria-label="{t['yours']}"><dl data-change="{t['change']}"></dl></section>
           <ol class="ck-list">
 {rs}          </ol>
-          <div class="ck-end"><a class="btn btn-primary ck-send" href="https://wa.me/60164397178" rel="noopener" target="_blank">{t['send']}</a><button class="btn ck-again" type="button">{t['again']}</button><p>{t['r_note']}</p></div>
+          <div class="ck-also" hidden><h3>{t['also']}</h3><p>{t['also_p']}</p><ul>{also}</ul></div>
+          <div class="ck-notes"><div class="ck-note"><strong>{t['r_stage']}</strong>{st}</div><div class="ck-note"><strong>{t['w_h']}</strong>{wh}</div></div>
+          <div class="ck-end"><a class="btn btn-primary ck-send" href="https://wa.me/60164397178" rel="noopener" target="_blank">{t['send']}</a><button class="btn ck-again" type="button">{t['again']}</button><p>{t['r_note']}</p><p><a href="{'zh.html' if t['sfx'] else './'}#services">{t['more']}</a></p></div>
         </div>
       </div>
     </section>

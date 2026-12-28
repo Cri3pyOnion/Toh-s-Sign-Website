@@ -1,16 +1,18 @@
 /* "Which license do I need?": one question at a time on the navy stage, then the sheets that apply. */
-.page-check { background: oklch(17% 0.075 262); }
+.page-check { background: var(--c-night); }
 .ck {
-  --color-ink: #fff; --color-ink-2: oklch(92% 0.025 258); --color-muted: oklch(86% 0.035 258); --color-rule-strong: oklch(100% 0 0 / 0.35); --color-focus: var(--color-focus-on-field);
-  min-height: 100svh; padding-block: calc(var(--nav-h) + clamp(48px, 7vw, 104px)) clamp(64px, 8vw, 128px); color: #fff;
-  background: oklch(17% 0.075 262);
+  --color-ink: var(--c-white); --color-ink-2: var(--c-mist-1); --color-muted: var(--c-mist-3); --color-rule-strong: color-mix(in oklab, var(--c-white) 35%, transparent); --color-focus: var(--color-focus-on-field);
+  min-height: 100svh; padding-block: calc(var(--nav-h) + clamp(48px, 7vw, 104px)) clamp(64px, 8vw, 128px); color: var(--c-white);
+  background: var(--c-night);
 }
 /* The questions sit in one centred column; the results use the full page width. */
 .ck-head, .ck-form { max-width: 52rem; margin-inline: auto; }
+/* Every question fills the screen below the header, so the page keeps its place from one question to the next. */
+.ck-form { min-height: calc(100svh - var(--nav-h) - 48px - clamp(64px, 8vw, 128px)); scroll-margin-top: 32px; }
 .ck-head { margin-bottom: clamp(32px, 4vw, 56px); }
 .ck-head h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; letter-spacing: -0.028em; }
 .ck-head .lead { margin-top: var(--space-md); }
-.no-js .ck-form { display: none; } .ck noscript a { color: #fff; }
+.no-js .ck-form { display: none; } .ck noscript a { color: var(--c-white); }
 .ck-q { min-width: 0; margin: 0; padding: 0; border: 0; }
 .ck-q legend { padding: 0; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .ck-q legend:focus { outline: none; }
@@ -19,42 +21,54 @@
 .ck-opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-lg); }
 .ck-opt { position: relative; cursor: pointer; }
 .ck-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.ck-opt span { display: flex; align-items: center; min-height: 60px; padding: 12px 26px; border-radius: 32px; background: oklch(100% 0 0 / 0.1); font-size: clamp(1rem, 0.4vw + 0.9rem, 1.1875rem); font-weight: 500; transition: background-color 250ms, color 250ms, transform 450ms var(--ease-out); }
-.ck-opt:hover span { background: oklch(100% 0 0 / 0.2); }
-.ck-opt input:checked + span { background: var(--color-accent); color: var(--color-accent-ink); transform: rotate(-1.2deg) scale(1.03); }
-.ck-opt input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
-.ck-nav { display: flex; gap: 12px; margin-top: var(--space-xl); }
+.ck-opt span { display: flex; align-items: center; min-height: 60px; padding: 12px 26px; border-radius: 32px; background: color-mix(in oklab, var(--c-white) 10%, transparent); font-size: clamp(1rem, 0.4vw + 0.9rem, 1.1875rem); font-weight: 500; transition: background-color 180ms; }
+.ck-opt:hover span { background: color-mix(in oklab, var(--c-white) 20%, transparent); }
+.ck-opt input:checked + span { transition: none; background: var(--color-accent); color: var(--color-accent-ink); }
+.ck-opt input:focus-visible + span { outline: 3px solid var(--c-white); outline-offset: 3px; }
+/* Windows high contrast removes backgrounds: outline every answer and mark the chosen one in the system colours. */
+@media (forced-colors: active) { .ck-opt span { border: 1px solid ButtonText; } .ck-opt input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+.ck-need { min-height: 1.5em; margin-top: 20px; font-weight: 600; color: var(--color-accent); }
+.ck-nav { display: flex; gap: 12px; margin-top: 12px; }
 .ck .btn { min-height: 56px; padding-inline: 28px; }
-.ck .btn:disabled { opacity: 0.45; cursor: default; }
-.ck .btn:not(.btn-primary):hover { background: #fff; color: oklch(20.7% 0.054 264); }
+.ck .btn:not(.btn-primary):hover { background: var(--c-white); color: var(--c-ink); }
 
 /* Results */
 .ck.is-done .ck-head { display: none; }
 .ck-result h2 { max-width: 14ch; font-size: clamp(2.25rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.028em; } .ck-result h2:focus { outline: none; }
 .ck-result { --g: clamp(20px, 2.25vw, 32px); }
-/* As wide as two of the three result cards below it, or one of two. */
-.ck-stage { max-width: calc((100% - 2 * var(--g)) / 3 * 2 + var(--g)); margin-top: var(--space-lg); padding: 20px 28px 22px; border-radius: 30px 30px 30px 8px; background: #fff; color: oklch(20.7% 0.054 264); }
-.ck-stage strong { display: block; font-size: var(--text-sm); color: oklch(44% 0.045 262); font-weight: 500; }
-.ck-stage p { font-size: var(--text-lg); line-height: 1.45; }
+/* The four answers, each with its own way back. */
+.ck-yours dl { display: flex; flex-wrap: wrap; gap: 0 32px; margin: var(--space-lg) 0 0; border-block: 1px solid color-mix(in oklab, var(--c-white) 22%, transparent); }
+.ck-yours div { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 12px; flex: 1 1 auto; max-width: 26rem; padding: 14px 0; } .ck-yours dt { font-size: var(--text-sm); color: var(--color-muted); } .ck-yours dd { grid-area: 2 / 1 / 3 / 3; margin: 0; font-weight: 500; line-height: 1.4; }
+.ck-yours button { border-radius: 4px; grid-area: 1 / 2; justify-self: start; min-height: 32px; padding: 0 2px; border: 0; background: none; color: var(--color-accent); font: inherit; font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .ck-yours button:focus-visible { outline: 3px solid var(--c-white); outline-offset: 2px; }
 .ck-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
-.ck-r { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 26px; border-radius: 28px; background: #ffbd59; color: oklch(20.7% 0.054 264); }
-.ck-r[data-service] { background: var(--s); color: var(--s-ink); }
-.ck-r img { width: 100%; max-width: 13rem; height: auto; margin-bottom: 6px; }
-.ck-r h3 { font-size: clamp(1.375rem, 1.6vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; }
+.ck-r { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 26px; border-radius: 28px; background: var(--c-white); color: var(--c-ink); }
+.ck-r img { width: 100%; max-width: 11rem; height: auto; margin-bottom: 6px; } .ck-r p { color: var(--c-slate-1); }
+.ck-r h3 { font-size: clamp(1.375rem, 1.6vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--color-field); }
 .ck-r a { color: inherit; text-decoration: none; } .ck-r a::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
-.ck-r a:focus-visible { outline: none; } .ck-r:has(a:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.ck-r { transition: box-shadow 200ms; } .ck-r:hover { box-shadow: 0 0 0 3px var(--color-accent); }
+.ck-r a:focus-visible { outline: none; } .ck-r:has(a:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .ck-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; font-size: var(--text-sm); } .ck-more .ico { transition: transform 400ms var(--ease-out); } .ck-r:hover .ck-more .ico { transform: translateX(5px); }
-.ck-end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-xl); } .ck-end p { flex-basis: 100%; max-width: 60ch; margin-top: 6px; color: var(--color-muted); }
+.ck-also { margin-top: var(--space-xl); } .ck-also h3 { font-size: clamp(1.25rem, 1.8vw, 1.625rem); } .ck-also p { margin-top: 6px; color: var(--color-muted); } .ck-also ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 18px 0 0; padding: 0; }
+.ck-also li a { display: flex; align-items: center; min-height: 48px; padding: 10px 20px; border: 1.5px solid color-mix(in oklab, var(--c-white) 45%, transparent); border-radius: 999px; color: var(--c-white); font-weight: 500; line-height: 1.3; text-decoration: none; transition: background-color 160ms, color 160ms, border-color 160ms; } .ck-also li a:hover, .ck-also li a:focus-visible { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.ck-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); margin-top: var(--space-xl); }
+.ck-note { padding: 24px 28px; border-radius: 28px; background: color-mix(in oklab, var(--c-white) 8%, transparent); } .ck-note strong { display: block; margin-bottom: 6px; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent); } .ck-note p { font-size: 1.0625rem; line-height: 1.5; }
+.ck-end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-xl); } .ck-end a:not(.btn) { color: var(--c-white); text-underline-offset: 4px; } .ck-end p { flex-basis: 100%; max-width: 60ch; margin-top: 6px; color: var(--color-muted); }
 /* Chinese titles break only where the text marks a place to. */
 :lang(zh) :is(.ck-result h2, .ck-r h3) { word-break: keep-all; }
 :lang(zh) .ck-head h1, :lang(zh) .ck-result h2, :lang(zh) .ck-q legend, :lang(zh) .ck-r h3 { letter-spacing: 0; line-height: 1.25; }
 /* One, two or four results: two columns, so no row is left with a single card (check.js counts them). */
-.ck-list:is([data-n="1"], [data-n="2"], [data-n="4"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ck-result:has(.ck-list:is([data-n="1"], [data-n="2"], [data-n="4"])) .ck-stage { max-width: calc((100% - var(--g)) / 2); }
-@media (max-width: 64rem) { .ck { min-height: 0; } .ck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ck-result .ck-stage:nth-child(n) { max-width: none; } }
+.ck-list:is([data-n="1"], [data-n="2"], [data-n="4"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 64rem) { .ck { min-height: 0; } .ck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .ck-notes { grid-template-columns: minmax(0, 1fr); } .ck-r img { max-width: 8.5rem; } .ck-yours button { justify-self: end; } .ck-yours div { grid-template-columns: 1fr auto; } .ck-yours dl { display: grid; } .ck-yours div { max-width: none; } .ck-yours div + div { border-top: 1px solid color-mix(in oklab, var(--c-white) 14%, transparent); } .ck-yours button { min-height: 44px; margin-block: -10px; }
+  /* Back and Next stay at the bottom of the screen; the WhatsApp button waits until the result. */
+  .ck-nav { position: sticky; bottom: 0; z-index: 5; margin: 12px calc(var(--gutter) * -1) 0; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: var(--c-night); box-shadow: 0 -1px 0 color-mix(in oklab, var(--c-white) 16%, transparent); } .ck-next { flex: 1; }
+  .page-check:not(:has(.ck.is-done)) .wa-float { display: none; }
+}
 @media (max-width: 40rem) { .ck-list:nth-child(n) { grid-template-columns: minmax(0, 1fr); } .ck-opts { gap: 10px; } .ck-opt { width: 100%; } .ck-opt span { min-height: 54px; padding-inline: 22px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .ck-opt { animation: ck-in 500ms var(--ease-out) both; } .ck-opt:nth-child(2n) { animation-delay: 50ms; } .ck-opt:nth-child(3n) { animation-delay: 100ms; }
-  @keyframes ck-in { from { translate: 0 18px; opacity: 0.2; } }
-  .ck-r { animation: ck-deal 700ms var(--ease-out) both; } .ck-r:nth-child(2n) { animation-delay: 80ms; } .ck-r:nth-child(3n) { animation-delay: 160ms; }
-  @keyframes ck-deal { from { translate: 0 60px; rotate: 5deg; } }
+  .ck-q { animation: ck-in 420ms var(--ease-out); }
+  @keyframes ck-in { from { translate: 0 14px; opacity: 0; } }
+  .ck-r { animation: ck-deal 560ms var(--ease-out) both; } .ck-r:nth-child(2n) { animation-delay: 80ms; } .ck-r:nth-child(3n) { animation-delay: 160ms; }
+  @keyframes ck-deal { from { translate: 0 28px; opacity: 0; } }
 }

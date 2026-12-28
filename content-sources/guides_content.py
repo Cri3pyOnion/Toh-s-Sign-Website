@@ -10,16 +10,15 @@ en=dict(
   lead="Larger manufacturers need a Manufacturing Licence from MIDA under the Industrial Co-ordination Act 1975. Smaller ones can get an ICA10 exemption letter instead. We check which one applies and prepare the application with you.",
   btn="WhatsApp us about your factory",
   wa="Hi Toh’s Sign, I’d like help with a MIDA Manufacturing Licence or ICA10 exemption letter. My company makes: ",
-  cta="Not sure if you need a licence or an exemption letter? Tell us your shareholders’ funds and headcount, and we’ll work it out with you.",
+  cta="Not sure if you need a license or an exemption letter? Tell us your shareholders’ funds and headcount, and we’ll work it out with you.",
   what=[  # ML-01, ML-02, ML-06, IC-01
     "A Manufacturing Licence (ML) is required under the Industrial Co-ordination Act 1975 for companies above certain size thresholds that manufacture in Malaysia. Applications go to MIDA, the Government’s investment agency under the Ministry of Investment, Trade and Industry (MITI).",
     "“Manufacturing” under the Act covers making, altering, blending, finishing or otherwise treating goods for use, sale or delivery, including assembling parts. Retail and wholesale are not manufacturing.",
-    "Companies below the thresholds can apply to MIDA for a confirmation letter of exemption from the licence, known as the <strong>ICA10 letter</strong>.",
+    "Companies below the thresholds can apply to MIDA for a confirmation letter of exemption from the license, known as the <strong>ICA10 letter</strong>.",
   ],
   who=[  # ML-02, IC-01, ML-07
     "Manufacturers with shareholders’ funds of RM2.5 million or more, or 75 or more full-time paid employees: you need a Manufacturing Licence.",
     "Smaller manufacturers: you can apply for the ICA10 exemption letter instead.",
-    "Paddy milling, palm oil milling of fresh fruit bunches into crude palm oil, and raw natural rubber processing are exempt from the licence.",
   ],
   help=[  # ML-09, ML-12, ML-13, ML-17, ML-08
     "Checking whether you are above or below the thresholds, using MIDA’s definitions",
@@ -40,16 +39,21 @@ en=dict(
   steps=[  # ML-02, IC-01, ML-12, ML-13, ML-11, ML-10
     ("Confirm what you need", "We check your shareholders’ funds and full-time headcount to see whether you need a Manufacturing Licence or an ICA10 letter."),
     ("Register on InvestMalaysia", "The company is registered on MIDA’s InvestMalaysia portal and the Authorised Person gets a digital certificate."),
-    ("Choose the application type", "New licence, regularisation, expansion, diversification, or ICA10 exemption."),
-    ("Complete and submit online", "Licence applications use self-assessment and self-declaration, so the figures need to be right before you submit."),
+    ("Choose the application type", "New license, regularisation, expansion, diversification, or ICA10 exemption."),
+    ("Complete and submit online", "License applications use self-assessment and self-declaration, so the figures need to be right before you submit."),
     ("Track the status", "The application is followed online until MIDA’s decision."),
   ],
-  notes=[  # ML-08
-    "MIDA looks at three criteria: capital investment per employee of at least RM140,000; at least 80% of full-time staff are Malaysians; and either at least 25% of full-time staff are managerial, technical or supervisory staff with a degree, diploma or certificate, <strong>or</strong> the product’s value added is at least 40%.",
+  criteria=[  # ML-08
+    ("Investment", "At least RM140,000 of capital investment per employee"),
+    ("Workforce", "At least 80% of full-time staff are Malaysians"),
+    ("Skills or value", "At least 25% of full-time staff are managerial, technical or supervisory staff with a degree, diploma or certificate, <strong>or</strong> the product’s value added is at least 40%"),
+  ],
+  notes=[
+    "Paddy milling, palm oil milling of fresh fruit bunches into crude palm oil, and raw natural rubber processing are exempt from the license.",
     "Workers outsourced from a third party and not on your payroll are not counted as your employees for the Malaysian-workforce test.",
   ],
   faq=[  # ML-03, ML-04, IC-02, IC-03, ML-13, ML-18
-    ("Does the New Incentive Framework change the licence thresholds?", "No. MIDA’s guideline for manufacturing still requires you to hold or have applied for a Manufacturing Licence (or, for smaller companies, the ICA10 letter) before you apply for incentives, and the licence must stay valid through the incentive period."),
+    ("Does the New Incentive Framework change the license thresholds?", "No. MIDA’s guideline for manufacturing still requires you to hold or have applied for a Manufacturing Licence (or, for smaller companies, the ICA10 letter) before you apply for incentives, and the license must stay valid through the incentive period."),
     ("What changed on 1 March 2026?", "New manufacturing incentive applications are now assessed under MIDA’s New Incentive Framework, which offers either a Special Tax Rate or an Investment Tax Allowance."),
     ("Why get an ICA10 letter if we’re small?", "You need it before you can apply for MIDA’s machinery duty-exemption letter (SPM) or for incentives, and it makes you eligible to apply for import duty and sales tax exemptions, subject to their criteria."),
     ("Can a consultant submit for us?", "Yes. MIDA allows an appointed consultant to act as the Authorised Person if your company issues an authorisation letter."),
@@ -70,7 +74,6 @@ zh=dict(
   who=[
     "股东资金达 RM250万或以上，或拥有75名或以上全职受薪员工的制造商：须申请制造执照。",
     "规模较小的制造商：可以改为申请 ICA10 豁免信。",
-    "碾米、把鲜果串加工成原棕油的棕油加工，以及天然橡胶原料加工，均豁免制造执照。",
   ],
   help=[
     "按 MIDA 的定义，确认您是否超过门槛",
@@ -95,8 +98,13 @@ zh=dict(
     ("在线填写并提交", "执照申请采用自我评估和自我申报，所以提交前各项数据必须准确。"),
     ("跟进申请进度", "在线跟进申请，直到 MIDA 作出决定。"),
   ],
+  criteria=[
+    ("投资", "每名员工的资本投资至少 RM140,000"),
+    ("员工", "全职员工中至少 80% 是马来西亚人"),
+    ("技能或附加值", "全职员工中至少 25% 是持有学位、文凭或证书的管理、技术或督导人员，<strong>或</strong>产品附加值至少 40%"),
+  ],
   notes=[
-    "MIDA 审核三项标准：每名员工的资本投资至少 RM140,000；全职员工中至少80%是马来西亚人；以及全职员工中至少25%是持有学位、文凭或证书的管理、技术或督导人员，<strong>或</strong>产品附加值至少40%。",
+    "碾米、把鲜果串加工成原棕油的棕油加工，以及天然橡胶原料加工，均豁免制造执照。",
     "由第三方外包、不在您公司发薪名单上的工人，不计入本地员工比例的员工人数。",
   ],
   faq=[
@@ -133,7 +141,7 @@ en=dict(
   ],
   docs=[(None, [  # SP-07, SP-04
     "Manufacturing Licence or ICA10 exemption letter",
-    "Business premise licence from your local council (if you are ICA-exempt)",
+    "Business premises license from your local council (if you are ICA-exempt)",
     "Latest SSM company profile",
     "Manufacturing process flow chart",
     "Factory layout plan showing where the machines will go",
@@ -338,7 +346,7 @@ en=dict(
     "SSM business certificate",
     "Process flow chart",
     "Machinery layout plan based on the flow chart",
-    "Local council letter on the factory site, building and business licence",
+    "Local council letter on the factory site, building and business license",
     "Fire and Rescue Department (Bomba) letter",
   ])],
   steps=[  # W5, W7

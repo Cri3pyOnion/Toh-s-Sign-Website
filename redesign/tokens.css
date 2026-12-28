@@ -1,25 +1,39 @@
+/* Stand-ins while the web font arrives: system fonts stretched to the same width and line height, so no line moves when it does. */
+@font-face { font-family: "Jakarta stand-in"; font-weight: 400 500; src: local("Arial"), local("ArialMT"); size-adjust: 104.8%; ascent-override: 99.0%; descent-override: 21.2%; line-gap-override: 0%; }
+@font-face { font-family: "Jakarta stand-in"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 99.5%; ascent-override: 104.3%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: "Jakarta stand-in R"; font-weight: 400 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 115.3%; ascent-override: 90.0%; descent-override: 19.3%; line-gap-override: 0%; }
+@font-face { font-family: "Jakarta stand-in R"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 110.9%; ascent-override: 93.6%; descent-override: 20.0%; line-gap-override: 0%; }
 :root {
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-3xl: 96px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
   --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* Brand: Toh's Sign navy #00357a (field), amber #ffbd59 (signal, the one primary action), read from the live site.
+  --container: 1440px; --gutter: 64px;
+  --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400;
+  /* Brand: Toh’s Sign navy #00357a (field), amber #ffbd59 (signal, the one primary action), read from the live site.
      This file is the one source for colour; page stylesheets use these names only. */
-  --color-paper: #fff; --color-paper-2: oklch(97.6% 0.005 258); --color-paper-3: oklch(94.5% 0.009 258);
+  --color-paper: var(--c-white); --color-paper-2: oklch(97.6% 0.005 258); --color-paper-3: oklch(94.5% 0.009 258);
   --color-tint: oklch(97% 0.012 258);
-  --color-ink: oklch(20.7% 0.054 264); --color-ink-2: oklch(36% 0.05 262); --color-muted: oklch(47% 0.04 262);
+  --color-ink: var(--c-ink); --color-ink-2: oklch(36% 0.05 262); --color-muted: oklch(47% 0.04 262);
   --color-rule: oklch(91.5% 0.01 258); --color-rule-strong: oklch(84% 0.02 258);
-  --color-field: oklch(34.5% 0.128 258); --color-field-deep: oklch(25% 0.1 260); --color-brand: var(--color-field);
-  --color-on-field: #fff; --color-on-field-2: oklch(94% 0.02 258);
-  --color-accent: oklch(84.1% 0.138 75); --color-accent-2: oklch(80% 0.15 72); --color-accent-ink: oklch(20.7% 0.054 264);
-  --color-shadow: oklch(20% 0.05 264);
-  --color-focus: oklch(48% 0.19 258); --color-focus-on-field: oklch(84.1% 0.138 75);
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
-  --radius-card: 0px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --color-field: var(--c-field); --color-brand: var(--color-field);
+  --color-on-field: var(--c-white);
+  --color-accent: oklch(84.1% 0.138 75); --color-accent-2: oklch(80% 0.15 72); --color-accent-ink: var(--c-ink);
+  --color-shadow: var(--c-shadow);
+  --color-focus: oklch(48% 0.19 258); --color-focus-on-field: var(--color-accent);
+  /* The palette: every colour the page stylesheets use, named once here. These never change inside a section, unlike --color-ink and the others above. */
+  --c-white: #fff; --c-ink: oklch(20.7% 0.054 264); --c-night: oklch(17% 0.075 262); --c-amber: #ffbd59;
+  --c-slate-1: oklch(28% 0.055 262); --c-slate-2: oklch(33% 0.055 262); --c-slate-3: oklch(44% 0.045 262); --c-slate-4: oklch(60% 0.03 262); --c-mist-4: oklch(84% 0.035 258);
+  --c-mist-3: oklch(86% 0.035 258); --c-mist-5: oklch(86% 0.02 258); --c-mist-1: oklch(92% 0.025 258); --c-mist-0: oklch(93% 0.02 258);
+  --c-black: #000; --c-sky-2: #dcebfd; --c-sky-1: #eaf3fe;
+  --c-grey-1: #e9eef6; --c-pale: #f4f7fb;
+  --c-whatsapp: #0c7d47; --c-whatsapp-press: #0a6c3d; --c-open: #17a05f;
+  --c-sand-1: #fff3d6;
+  --c-sheet: #fffdf6; --c-license: #fbf7ec; --c-gold: #c9974a; --c-sheet-4: #ece6d6; --c-shadow: oklch(20% 0.05 264);
+  --c-shadow-deep: oklch(15% 0.05 264); --c-field: oklch(34.5% 0.128 258); --c-amber-shadow: oklch(60% 0.12 75); --c-sand-shadow: oklch(30% 0.06 60);
+  --font-display: "Plus Jakarta Sans", "Jakarta stand-in", "Jakarta stand-in R", ui-sans-serif, system-ui, sans-serif; --font-body: "Plus Jakarta Sans", "Jakarta stand-in", "Jakarta stand-in R", ui-sans-serif, system-ui, sans-serif;
+  --radius-pill: 999px;
   --tracking-display: -0.03em; --display-weight: 600;
 }

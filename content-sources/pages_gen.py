@@ -1,5 +1,5 @@
-"""Builds the About page in English and Chinese (the firm, companies, people and careers in one place).
-Wording comes from about_text.json; header and footer from the service pages.
+"""Builds the About page, the privacy policy and the "page not found" page, in English and Chinese.
+Wording comes from about_text.json and parts/privacy.html; header and footer from the service pages.
 Run from redesign/ after services_gen.py: python -I ../content-sources/pages_gen.py ."""
 import json, re, sys
 from pathlib import Path
@@ -10,40 +10,17 @@ TICK = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false
 WA = "https://wa.me/60164397178"
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2C+Taman+Connaught%2C+56000+Cheras%2C+Kuala+Lumpur"
 
-# One scene per promise: colour (service palette), drawing.
-SCENES = [("engineering", "talk"), ("business", "check"), ("entertainment", "one"), ("advertisement", "docs"), ("sand", "early"), ("environment", "renew")]
-
 T = {
- "": dict(sfx_title=" · Toh’s Sign", why="Why us", about="About us", contact="Contact us",
-  why_desc="How Toh’s Sign handles your license: a free first consultation, checks before filing, one consultant and renewal reminders.",
-  about_desc="Toh’s Sign is a licensing consultancy in Kuala Lumpur, founded in 1997 by CK Toh.",
-  contact_desc="WhatsApp, call, email or visit Toh’s Sign in Cheras, Kuala Lumpur. The first consultation is free.",
-  links=[("check.html", "Check which license you need"), ("service-business.html#before", "See what to check first"), ("team.html", "Meet the team"),
-         ("service-business.html#docs", "See a document checklist"), ("service-business.html#faq", "Read common questions"), (None, "Ask us to track your renewal")],
-  flow_h="From first message to renewal", flow=["Free consultation", "Assess your chances", "Prepare the documents", "Submit and follow up", "Approval", "Renewal reminder"],
-  record="Our track record", since="Since", companies="Two companies, one team", reg="Reg. no.", meet="Meet the team", join="Join our team",
+ "": dict(sfx=" · Toh’s Sign", about="About us", about_desc="Toh’s Sign is a licensing consultancy in Kuala Lumpur, founded in 1997 by CK Toh.",
+  since="Since", h1="Licensing consultancy in Kuala Lumpur since 1997",
   cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
-  open="Open now", closed="Closed now", tz="Malaysian time", wa="WhatsApp", call="Call", email="Email", office="Visit our office", maps="Open in Google Maps", hours="Opening hours",
-  build_h="Start your message", build_lead="Pick what fits and we’ll open WhatsApp with the message ready. Nothing is sent until you press send there.",
-  about_q="What is it about?", where_q="Where is it?", stage_q="Where are you now?", more_q="Anything else? (optional)", more_ph="For example: a café in Cheras, opening in March", go="Open in WhatsApp", preview="Your message",
-  topics=["Business or factory license", "Entertainment or liquor license", "Signboard or advertisement", "Drawings and plan approval", "MIDA, MITI, DOSH or DOE", "Not sure yet"],
-  places=["Kuala Lumpur", "Selangor", "Another state"], stages=["Still planning", "Ready to apply", "Already open", "Rejected or got a notice", "Renewing"],
-  msg=["Hi Toh’s Sign, I’d like a free consultation.", "About: ", "Location: ", "Stage: ", "Details: "], quiz="Not sure which license you need?", quiz_go="Take the license check"),
- "-zh": dict(sfx_title=" · Toh’s Sign", why="为什么选择我们", about="关于我们", contact="联系我们",
-  why_desc="Toh’s Sign 如何办理您的执照：免费首次咨询、提交前先评估、专人负责，以及续期提醒。",
-  about_desc="Toh’s Sign 是吉隆坡的执照咨询公司，由 CK Toh 于1997年创办。",
-  contact_desc="通过 WhatsApp、电话、电子邮件联系 Toh’s Sign，或到访我们在吉隆坡蕉赖的办公室。首次咨询免费。",
-  links=[("check-zh.html", "测试您需要哪种执照"), ("service-business-zh.html#before", "看看应先检查什么"), ("team-zh.html", "认识我们的团队"),
-         ("service-business-zh.html#docs", "查看文件清单"), ("service-business-zh.html#faq", "阅读常见问题"), (None, "请我们跟进您的续期")],
-  flow_h="从第一条信息到续期", flow=["免费咨询", "评估获批机会", "准备文件", "提交并跟进", "获批", "续期提醒"],
-  record="我们的成绩", since="始于", companies="两家公司，一个团队", reg="注册编号", meet="认识我们的团队", join="加入我们的团队",
+  privacy="Privacy policy", privacy_desc="How Toh’s Sign handles your personal data under the Personal Data Protection Act 2010.", toc="On this page",
+  gone="Page not found", gone_h="We can’t find that page", gone_p="The address may have changed. Every license and approval is listed on the homepage, or tell us what you need and we’ll point you to it.", gone_all="Find your license", gone_check="Take the license check", other=("zh.html", "zh-Hans", "中文首页")),
+ "-zh": dict(sfx=" · Toh’s Sign", about="关于我们", about_desc="Toh’s Sign 是吉隆坡的执照咨询公司，由 CK Toh 于 1997 年创办。",
+  since="始于", h1="自 1997 年起，<wbr>吉隆坡的<wbr>执照咨询公司",
   cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
-  open="营业中", closed="现已休息", tz="马来西亚时间", wa="WhatsApp", call="致电", email="电子邮件", office="到访办公室", maps="在 Google 地图打开", hours="营业时间",
-  build_h="开始您的信息", build_lead="选择符合的项目，我们会打开 WhatsApp 并备好信息。您在 WhatsApp 按下发送之前，不会发出任何内容。",
-  about_q="您想咨询什么？", where_q="地点在哪里？", stage_q="您目前在哪个阶段？", more_q="还有其他资料吗？（选填）", more_ph="例如：蕉赖的咖啡馆，三月开业", go="在 WhatsApp 打开", preview="您的信息",
-  topics=["营业执照或工厂许可证", "娱乐或酒类执照", "招牌或广告", "图纸与建筑图审批", "MIDA、MITI、DOSH 或 DOE", "还不确定"],
-  places=["吉隆坡", "雪兰莪", "其他州属"], stages=["还在计划", "准备申请", "已经营业", "被拒或收到通知", "续期"],
-  msg=["您好 Toh’s Sign，我想预约免费咨询。", "咨询：", "地点：", "阶段：", "详情："], quiz="不确定需要哪种执照？", quiz_go="做执照测试"),
+  privacy="隐私政策", privacy_desc="Toh’s Sign 如何根据《2010 年个人资料保护法令》处理您的个人资料。", toc="本页内容",
+  gone="找不到页面", gone_h="我们找不到这个页面", gone_p="网址可能已经更改。首页列出了所有执照与审批，您也可以告诉我们您的需要，我们会为您指路。", gone_all="查找您需要的执照", gone_check="做执照测试", other=("./", "en", "English homepage")),
 }
 
 
@@ -63,21 +40,21 @@ for z, t in T.items():
     head0, foot0 = shell[:m.start()], shell[m.end():]
     wa_free = one(r'class="btn btn-primary"\s+href="([^"]*)"', home)
 
-    def page(name, desc, main):
-        h = re.sub(r"<title>.*?</title>", f"<title>{t[name]}{t['sfx_title']}</title>", head0)
+    def page(name, desc, main, css="", js=""):
+        h = re.sub(r"<title>.*?</title>", f"<title>{t['gone' if name == '404' else name]}{t['sfx']}</title>", head0)
         h = re.sub(r'(<meta name="description" content=")[^"]*', lambda x: x[1] + desc, h)
         h = h.replace("service-business", name)
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
         h = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", h)
-        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=7">\n</head>')
+        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", f'  <link rel="stylesheet" href="pages.css?v=7">\n{css}</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
         f = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", f)
+        f = f.replace("</body>", js + "</body>")
         (OUT / f"{name}{z}.html").write_text(h + main + f, encoding="utf-8", newline="\n")
 
     # ---------- About: the firm, its two companies, the people, and working here ----------
     d = json.loads((Path(__file__).parent / "about_text.json").read_text(encoding="utf-8"))[z]
-    title = one(r'id="about-title">(.*?)</h2>', cut(home, '<section id="about"', "</section>"))
     fact_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in d["facts"])
     co_html = "".join(f"""<article class="ab-co"><img src="{c['img']}" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">{c['kind']} · {c['est']}</p><h3>{c['name']}</h3><p class="ab-reg">{c['reg']} <b class="num">{c['num']}</b></p><p>{c['text']}</p><ul>{"".join(f"<li>{TICK}<span>{x}</span></li>" for x in c['list'])}</ul></article>""" for c in d["cos"])
     mem = "".join(f'<li class="member"><div class="member-photo"><img src="{i}" width="480" height="797" alt="{n}" loading="lazy"></div><h3 class="member-name">{n}</h3><p class="member-role">{r}</p></li>' for i, n, r in d["members"])
@@ -85,7 +62,7 @@ for z, t in T.items():
     page("about", t["about_desc"], f"""  <main id="main">
     <section class="ab-hero" aria-labelledby="ab-title">
       <div class="container">
-        <div><h1 id="ab-title">{title}</h1><p class="lead">{d['lead']}</p></div>
+        <div><h1 id="ab-title">{t['h1']}</h1><p class="lead">{d['lead']}</p></div>
         <figure><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"></figure>
       </div>
       <p class="ab-year" aria-hidden="true"><span>{t['since']}</span>1997</p>
@@ -95,7 +72,7 @@ for z, t in T.items():
 
     <section class="ab-facts"><div class="container"><dl>{fact_html}</dl></div></section>
 
-    <!-- The two companies on licence sheets. -->
+    <!-- The two companies on license sheets. -->
     <section id="companies" class="ab-cos" aria-labelledby="ab-cos"><div class="container"><h2 id="ab-cos">{d['cos_title']}</h2><div>{co_html}</div></div></section>
 
     <section id="team" class="ab-members" aria-labelledby="ab-team"><div class="container"><h2 id="ab-team">{d['mem_title']}</h2>
@@ -113,4 +90,30 @@ for z, t in T.items():
     <!-- The same closing band as the license pages. -->
     <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{t['cta']}</p><a class="btn btn-primary" href="{wa_free}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
   </main>""")
-print("ok 2 pages")
+    # ---------- Privacy policy: one reading column in the license pages' layout ----------
+    pv = (Path(__file__).parent / "parts" / f"privacy{z}.html").read_text(encoding="utf-8")
+    lead = one(r'<p class="lead">(.*?)</p>', pv)
+    secs = re.findall(r'<section id="(p\d)"[^>]*><h2[^>]*>(.*?)</h2>(.*?)</section>', pv, re.S)
+    toc = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h, _b in secs)
+    page("privacy", t["privacy_desc"], f"""  <main id="main">
+    <section class="lp-hero" aria-labelledby="pv-title"><div class="container"><h1 id="pv-title">{t['privacy']}</h1><p class="lead">{lead}</p></div></section>
+    <div class="container lp-body">
+      <div class="lp-main pv-main">
+        <details class="lp-jump"><summary><span>{t['toc']}</span></summary><nav aria-label="{t['toc']}"><ol>{toc}</ol></nav></details>
+        {"".join(f'<section id="{i}"><h2>{h}</h2>{b.strip()}</section>' for i, h, b in secs)}
+      </div>
+      <div class="lp-aside"><nav class="lp-side" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav></div>
+    </div>
+  </main>""", css='  <link rel="stylesheet" href="detail.css?v=3">\n', js='  <script src="guide.js?v=8" defer></script>\n')
+
+    # ---------- Page not found ----------
+    first = "zh.html" if z else "./"
+    href, hl, words = t["other"]
+    page("404", t["gone_p"], f"""  <main id="main">
+    <section class="lp-hero nf" aria-labelledby="nf-title"><div class="container lp-hero-row">
+      <div><h1 id="nf-title">{t['gone_h']}</h1><p class="lead">{t['gone_p']}</p>
+        <div class="lp-actions"><a class="btn btn-primary" href="{first}#services">{t['gone_all']}</a><a class="link-arrow" href="check{z}.html"><span>{t['gone_check']}</span>{ARROW}</a><a class="link-arrow" href="{href}" hreflang="{hl}" lang="{hl}"><span>{words}</span>{ARROW}</a></div></div>
+      <img class="lp-art" src="assets/images/art-w-map.svg" width="400" height="380" alt="">
+    </div></section>
+  </main>""")
+print("ok 6 pages")

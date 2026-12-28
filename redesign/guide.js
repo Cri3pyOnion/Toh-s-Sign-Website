@@ -16,7 +16,11 @@
       const text = [docs.dataset.intro, ...(have.length ? ['', docs.dataset.have, ...have] : []), ...(missing.length ? ['', docs.dataset.missing, ...missing] : [])].join('\n');
       send.setAttribute('href', `${base}?text=${encodeURIComponent(text)}`);
     };
-    boxes.forEach((b) => b.addEventListener('change', update));
+    // Ticks stay in this browser tab, by position, so the English and Chinese page share them.
+    const KEY = `docs:${location.pathname.split('/').pop().replace(/(-zh)?(\.html)?$/, '')}`;
+    const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(boxes.flatMap((b, i) => (b.checked ? [i] : [])))); } catch { /* private mode: the list still works */ } };
+    try { const was = JSON.parse(sessionStorage.getItem(KEY)); if (Array.isArray(was)) boxes.forEach((b, i) => { b.checked = was.includes(i); }); } catch { /* nothing kept */ }
+    boxes.forEach((b) => b.addEventListener('change', () => { update(); keep(); }));
     foot.hidden = false;
     update();
     // Phones: every group folds up behind its heading, which becomes a button. On wider screens the groups are plain lists.
@@ -47,6 +51,7 @@
     const settle = () => asks.forEach((q) => { q.open = !small.matches; });
     settle();
     small.addEventListener('change', settle);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.lp-faq').classList.add('is-live')));
   }
 
   // ---------- Contents: mark the section you are reading ----------

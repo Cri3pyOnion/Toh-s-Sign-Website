@@ -4,23 +4,24 @@ Run from redesign/: python -X utf8 -I ../content-sources/chrome.py . (safe to ru
 import re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from directory import SEARCH, directory
+from directory import SEARCH, directory, labels
 OUT = Path(sys.argv[1])
 # Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
-VERSIONS = {"styles.css": 58, "calm.css": 7, "main.js": 40}
+VERSIONS = {"tokens.css": 4, "base.css": 6, "styles.css": 61, "home.css": 21, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 4, "calm.css": 10,
+            "main.js": 43, "home.js": 12, "cert.js": 7, "guide.js": 9, "check.js": 4, "contact.js": 4}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
 T = {
-    "": dict(services="Services", check="Not sure which one you need? Take the license check", about="About", contact="Contact",
+    "": dict(services="Services", find_all="Search all licenses", check="Not sure which one you need? Take the license check", about="About", contact="Contact",
              f_about="About Toh’s Sign", f_team="Our team", f_careers="Careers", f_contact="Contact", f_privacy="Privacy policy", call="Call", toc="On this page",
              dir_h="Find your license", dir_lead="Every license and approval we handle. Choose one to see what it is, what to prepare and how the process works.",
-             find="Search licenses", find_ph="Type a license, for example liquor or signboard", none="No match. Tell us what you need on WhatsApp and we’ll point you to the right license.",
+             find="Search licenses", find_ph="Type a license, for example liquor or signboard", none="No license matches that. Tell us what you want to do and we’ll point you to the right one.", none_btn="Ask us on WhatsApp", none_wa="Hi Toh’s Sign, I’m looking for a license for: ", count="{n} matches", one="1 match", zero="No matches",
              wa="Chat with us on WhatsApp", wa_short="WhatsApp us", wa_text="Hi Toh’s Sign, I’d like a free licensing consultation."),
-    "-zh": dict(services="服务", check="不确定需要哪一种？做个执照测试", about="关于我们", contact="联系我们",
+    "-zh": dict(services="服务", find_all="搜索所有执照", check="不确定需要哪一种？做个执照测试", about="关于我们", contact="联系我们",
                 f_about="关于 Toh’s Sign", f_team="我们的团队", f_careers="加入我们", f_contact="联系我们", f_privacy="隐私政策", call="致电", toc="本页内容",
                 dir_h="查找您需要的执照", dir_lead="我们办理的所有执照与审批。选择其中一项，了解它是什么、需要准备什么，以及申请流程。",
-                find="搜索执照", find_ph="输入执照名称，例如酒类或招牌", none="没有符合的项目。请用 WhatsApp 告诉我们您的需要，我们会为您找到合适的执照。",
+                find="搜索执照", find_ph="输入执照名称，例如酒类或招牌", none="没有符合的项目。告诉我们您想做什么，我们会为您找到合适的执照。", none_btn="用 WhatsApp 咨询", none_wa="您好 Toh’s Sign，我想找这类执照：", count="{n} 项符合", one="1 项符合", zero="没有符合的项目",
                 wa="用 WhatsApp 联系我们", wa_short="WhatsApp 咨询", wa_text="您好 Toh’s Sign，我想预约免费的执照咨询。"),
 }
 from urllib.parse import quote
@@ -37,7 +38,7 @@ for p in sorted(OUT.glob("*.html")):
           <li class="has-sub"><button class="sub-toggle{" is-current" if inside else ""}" type="button" aria-expanded="false" aria-controls="sub-services">{t["services"]}{DOWN}</button>
             <div class="sub" id="sub-services">
               <div class="sub-groups">{cols}</div>
-              <a class="sub-foot" href="check{z}.html"{cur(f"check{z}.html")}><span>{t["check"]}</span>{ARROW}</a>
+              <div class="sub-end"><a class="sub-find" href="{"zh.html" if z else "./"}#search">{t["find_all"]}</a><a class="sub-foot" href="check{z}.html"{cur(f"check{z}.html")}><span>{t["check"]}</span>{ARROW}</a></div>
             </div></li>
           <li><a href="about{z}.html"{cur(f"about{z}.html")}>{t["about"]}</a></li>
           <li><a href="contact{z}.html"{cur(f"contact{z}.html")}>{t["contact"]}</a></li>
@@ -79,6 +80,8 @@ for p in sorted(OUT.glob("*.html")):
     # The calmer layer, always the last stylesheet.
     s = re.sub(r'\s*<link rel="stylesheet" href="calm\.css[^>]*>', "", s)
     s = s.replace("</head>", '  <link rel="stylesheet" href="calm.css?v=1">\n</head>', 1)
+    if 'rel="icon"' not in s:
+        s = s.replace('  <link rel="stylesheet" href="tokens.css', '  <link rel="icon" type="image/png" href="assets/images/mark-informatic.png">\n  <link rel="stylesheet" href="tokens.css', 1)
     for f, v in VERSIONS.items():
         s = re.sub(rf'(?<=["/]){re.escape(f)}\?v=\d+', f"{f}?v={v}", s)
     # The WhatsApp button that stays at the bottom right of every page.
@@ -88,15 +91,17 @@ for p in sorted(OUT.glob("*.html")):
     # Homepage: the directory, straight after the opening.
     if "<!--dir-->" in s:
         # Three columns of two groups, with the license check under the last.
-        lists = lambda cards: "".join(f'<div class="dir-group" id="dir-{_k}"><h3>{title}</h3><ul>' + "".join(f'<li data-find="{SEARCH[f[:-len(z + ".html")]]}"><a href="{f}"><span>{l}</span>{ARROW}</a></li>' for f, l in items) + "</ul></div>" for _k, title, items in cards)
+        other = labels("" if z else "-zh")  # the name in the other language is a search word too
+        lists = lambda cards: "".join(f'<div class="dir-group" id="dir-{_k}"><h3>{title}</h3><ul>' + "".join(f'<li data-find="{SEARCH[f[:-len(z + ".html")]]} {other[f[:-len(z + ".html")]]}"><a href="{f}"><span>{l}</span>{ARROW}</a></li>' for f, l in items) + "</ul></div>" for _k, title, items in cards)
         block = f'''<!--dir-->
     <section id="services" class="dir" aria-labelledby="dir-title">
       <div class="container">
-        <header class="dir-head">
+        <header class="dir-head" id="search">
           <div><h2 id="dir-title">{t["dir_h"]}</h2><p class="lead">{t["dir_lead"]}</p></div>
           <label class="dir-find" hidden><span class="visually-hidden">{t["find"]}</span><input type="search" placeholder="{t["find_ph"]}" autocomplete="off"></label>
         </header>
-        <p class="dir-none" hidden>{t["none"]}</p>
+        <p class="dir-count" role="status" data-many="{t["count"]}" data-one="{t["one"]}" data-zero="{t["zero"]}"></p>
+        <div class="dir-none" hidden><p>{t["none"]}</p><a class="btn btn-ink" href="https://wa.me/60164397178" data-text="{t["none_wa"]}" rel="noopener" target="_blank">{t["none_btn"]}</a></div>
         <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-col">{lists(groups[2:4])}</div><div class="dir-col">{lists(groups[4:6])}</div><div class="dir-col">{lists(groups[6:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
       </div>
     </section>

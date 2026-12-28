@@ -3,7 +3,7 @@ Summarised from the firm's own knowledge base. No fees or prices appear here: th
 Each section is (id, heading, kind, items); kind is "p" (paragraphs), "ticks" (a list) or "steps" (numbered, (title, text))."""
 
 LICENSES = [
- dict(slug="artist-permit", art="entertainment",
+ dict(slug="artist-permit", art="l-artist",
   en=dict(name="Foreign artist events", h1="Licenses for Events With Foreign Artists",
    lead="When a foreign singer, band or actor performs in Malaysia, the event needs its own licenses on top of the PUSPAL permit. We handle those licenses for you.",
    wa="Hi Toh’s Sign, I’m planning an event with a foreign artist. The venue and date are: ",
@@ -28,10 +28,10 @@ LICENSES = [
    lead="For manufacturing, assembly and processing. A factory license depends on several departments, so we map out what your operation needs before anything is submitted.",
    wa="Hi Toh’s Sign, I’d like help with a factory license. My factory is at: ",
    sections=[
-    ("what", "What it is", "p", ["A factory needs a license from the local council before it operates, and the council will only issue it once the other departments are satisfied. The same path covers processing, warehouse, office and signboard licenses on the same premise."]),
+    ("what", "What it is", "p", ["A factory needs a license from the local council before it operates, and the council will only issue it once the other departments are satisfied. The same path covers processing, warehouse, office and signboard licenses on the same premises."]),
     ("steps", "How the process works", "steps", [
       ("Register the company", "The license is issued to a registered business."),
-      ("Secure the factory premise", "The tenancy and the building’s approved use come first."),
+      ("Secure the factory premises", "The tenancy and the building’s approved use come first."),
       ("Renovation permit, if you renovate", "Drawings endorsed by a registered architect or engineer go to the council, and approval must come before work starts. A completion certificate follows."),
       ("Apply for the licenses", "Factory, processing, warehouse, office and signboard licenses, as they apply. The signboard wording is approved by Dewan Bahasa dan Pustaka first."),
       ("Fire Department (Bomba) approval", "Fire layout plans showing escape routes, extinguishers, alarms and hydrants, then a site inspection. The fire certificate or support letter is required for the license."),
@@ -57,12 +57,12 @@ LICENSES = [
       ("MIDA 与 MITI（如有出口）", "MIDA 负责制造执照和投资事务，MITI 发出出口执照和原产地证明。")]),
     ("send", "请先提供给我们", "ticks", ["厂房布局图", "生产流程", "是否已安装消防系统", "目前在 DOE 方面已有的安排"])])),
 
- dict(slug="warehouse", art="w-docs",
+ dict(slug="warehouse", art="l-warehouse",
   en=dict(name="Warehouse license", h1="Warehouse License Application",
    lead="For premises that store raw materials or finished goods. We handle the paperwork, deal with the authorities and keep you updated at every step.",
    wa="Hi Toh’s Sign, I’d like help with a warehouse license. My warehouse is at: ",
    sections=[
-    ("what", "What it is", "p", ["A warehouse license allows a premise to be used for storage. It is applied for together with the signboard license, whose design is approved by the language authority first."]),
+    ("what", "What it is", "p", ["A warehouse license allows premises to be used for storage. It is applied for together with the signboard license, whose design is approved by the language authority first."]),
     ("we", "What we handle", "ticks", ["The warehouse license", "The signboard license, with the design approved by the language authority", "All documents and submissions", "Direct coordination with the authorities, so inspections go smoothly", "Updates and feedback at every step, from start to finish"]),
     ("extra", "Handled separately when your case needs them", "ticks", ["Drawing plans and plan fees", "DOE and DOSH requirements", "FoSIM certificate", "Pest control", "Food handling certificates"])]),
   zh=dict(name="仓库执照", h1="仓库执照申请",
@@ -73,7 +73,7 @@ LICENSES = [
     ("we", "我们办理的项目", "ticks", ["仓库执照", "招牌执照（设计经语文局批准）", "所有文件与提交", "与当局直接协调，确保检查顺利进行", "从头到尾，每个阶段都向您汇报进度"]),
     ("extra", "视情况另外办理", "ticks", ["图纸和图则费", "DOE 和 DOSH 要求", "FoSIM 证书", "虫害防治", "食品处理证书"])])),
 
- dict(slug="hotel", art="business",
+ dict(slug="hotel", art="l-hotel",
   en=dict(name="Hotel license", h1="Hotel License Application",
    lead="For hotels in Selangor. We guide you through the council’s conditions and the two certificates a hotel must hold.",
    wa="Hi Toh’s Sign, I’d like help with a hotel license. The hotel is at: ",
@@ -96,7 +96,7 @@ LICENSES = [
  dict(slug="fire-safety", art="w-early",
   en=dict(name="Fire safety (Bomba)", h1="Fire Safety Requirements for Shop Lots",
    lead="A business license depends on the Fire and Rescue Department’s inspection. This is what the officer checks, so you can prepare before they visit.",
-   wa="Hi Toh’s Sign, I’d like help preparing for the Bomba inspection. My premise is at: ",
+   wa="Hi Toh’s Sign, I’d like help preparing for the Bomba inspection. My premises are at: ",
    sections=[
     ("must", "What every shop lot must have", "ticks", ["9 kg ABC powder fire extinguishers with a valid Bomba certificate: at least two units, hung on the wall", "Emergency lights: two units indoors", "A “Keluar” (exit) sign at every exit door"]),
     ("if", "Checked if your shop has them", "ticks", ["Fire doors", "Smoke detectors", "An approved plan for renovation, fire safety or partitions"]),
@@ -142,13 +142,13 @@ LICENSES = [
  dict(slug="renovation", art="l-roller",
   en=dict(name="Renovation plan approval", h1="Renovation Plan Approval",
    lead="Renovating a shop, office or house needs the council’s approval before work starts. We coordinate the architect, the engineer and the submission.",
-   wa="Hi Toh’s Sign, I’d like help with a renovation plan. The premise is at: ",
+   wa="Hi Toh’s Sign, I’d like help with a renovation plan. The premises are at: ",
    sections=[
     ("what", "What it is", "p", ["Changes to a building’s layout or structure need approved drawings. The plans are submitted through the council’s one-stop centre (OSC) and reviewed by the building and fire departments."]),
     ("steps", "How the process works", "steps", [
       ("Gather the existing drawings", "The building’s existing drawings, usually from the building management."),
       ("Confirm your design", "The new layout from your interior designer."),
-      ("Measure and draw", "The architect measures the premise and prepares the new plans."),
+      ("Measure and draw", "The architect measures the premises and prepares the new plans."),
       ("Submit to the council", "The building department receives the internal permanent plan. The fire department receives the passive fire plan from the architect and the active fire plan from the M&amp;E engineer."),
       ("Pay the plan fees", "The council issues its bill once the plans are reviewed."),
       ("Approval", "The plan goes to the council’s meeting and you receive the building plan approval letter.")]),
@@ -193,7 +193,7 @@ LICENSES = [
     ("docs", "需要准备的文件", "ticks", ["公司注册文件（SSM）", "董事或申请人的身份证副本", "公司信头信函，说明封路目的和工程时间", "注册测量师出具并盖章的地形图", "工程范围图", "施工时间表", "施工前的位置照片", "交通管理计划", "安全围栏布置图（如占用人行道或马路）", "承包商的公共责任保险"]),
     ("know", "须知", "ticks", ["市政局的审图费和测量师费用，不包含在我们的服务费内。"])])),
 
- dict(slug="cidb", art="g-lifting",
+ dict(slug="cidb", art="l-contractor",
   en=dict(name="CIDB contractor registration", h1="CIDB Contractor Registration",
    lead="Contractors must register with CIDB before taking on construction work. Tell us about your company and we’ll work out which grade you qualify for.",
    wa="Hi Toh’s Sign, I’d like help with CIDB registration. My company does: ",
