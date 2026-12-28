@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from directory import SEARCH, directory, labels
 OUT = Path(sys.argv[1])
 # Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
-VERSIONS = {"tokens.css": 4, "base.css": 6, "styles.css": 61, "home.css": 21, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 4, "calm.css": 10,
+VERSIONS = {"tokens.css": 5, "base.css": 6, "styles.css": 61, "home.css": 21, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 4, "calm.css": 10,
             "main.js": 43, "home.js": 13, "cert.js": 7, "guide.js": 9, "check.js": 4, "contact.js": 4}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
