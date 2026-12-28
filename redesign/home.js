@@ -70,6 +70,7 @@
     // The "Search all licenses" link in the menu of every page lands here.
     const land = () => { if (location.hash === '#search') { dir.scrollIntoView({ block: 'start', behavior: 'instant' }); input.focus({ preventScroll: true }); } };
     window.addEventListener('hashchange', land); land();
+    if (document.readyState !== 'complete') window.addEventListener('load', () => setTimeout(land), { once: true }); // the browser’s own jump to #search clears the focus while loading
     document.querySelectorAll('.sub-find').forEach((a) => a.addEventListener('click', () => setTimeout(land))); // again, when the address already ends in #search
     if (input.value) search(); // the browser may put the words back after "Back"
 
