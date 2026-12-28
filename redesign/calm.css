@@ -121,6 +121,8 @@
 .lp-cta { padding-block: clamp(48px, 6vw, 88px); background: oklch(17% 0.075 262); color: #fff; } .lp-cta .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; } .lp-cta p { max-width: 30ch; font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; } .lp-cta .btn { background: var(--color-accent); border-color: var(--color-accent); color: var(--dark-ink); }
 :lang(zh) :is(.lp-hero h1, .lp-main h2, .home .dir-head h2, .lp-cta p) { letter-spacing: 0; line-height: 1.3; }
 /* Narrower screens: the text alone (the phone number, WhatsApp and hours are in the closing band and footer right under it). */
+/* Shorter screens: tighter, and without the hours (they are in the footer), so the contact card is never cut off. */
+@media (max-height: 54rem) { .lp-aside { gap: 18px; } .lp-side a { padding-block: 4px; } .lp-card { padding: 20px 24px; border-radius: 28px 28px 28px 10px; } .lp-card .btn { margin-top: 12px; } .lp-card ul { margin-top: 6px; } .lp-card li:last-child a { border-bottom: 0; } .lp-hours { display: none; } }
 @media (max-width: 64rem) { .lp-body { grid-template-columns: minmax(0, 1fr); } .lp-aside { display: none; } .lp-main { max-width: 46rem; } }
 @media (max-width: 40rem) { .lp-hero-row { grid-template-columns: minmax(0, 1fr); } .lp-art { max-width: 12rem; } .lp-crumb { row-gap: 0; } .lp-crumb a:nth-child(n) { min-width: 44px; min-height: 44px; margin-block: -6px; } }
 .lp-crumb { align-items: center; } .lp-crumb a { display: inline-flex; align-items: center; min-height: 32px; } .lp-related .link-arrow { min-height: 44px; }

@@ -154,15 +154,15 @@ for z, t in T.items():
       <div class="lp-main">
 {secs}        <section id="related" class="lp-related" aria-labelledby="lp-rel"><h2 id="lp-rel">{t['related']}</h2><ul>{rel}</ul><a class="link-arrow" href="{t['home']}#services"><span>{t['all']}</span>{ARROW}</a></section>
       </div>
-      <!-- Beside the text on wide screens: how to reach us, then the parts of the page (marked by guide.js). -->
+      <!-- Beside the text on wide screens: the parts of the page (marked by guide.js), then how to reach us. -->
       <div class="lp-aside">
+        <nav class="lp-side" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav>
         <div class="lp-card">
           <p class="lp-card-title">{t['talk']}</p>
           <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{t['ask']}</a>
           <ul><li><a href="{wa}" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li><li><a href="tel:+60391082871"><span>{t['call']}</span> <b class="num">03-9108 2871</b></a></li></ul>
           {hours}
         </div>
-        <nav class="lp-side" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav>
       </div>
     </div>
 
