@@ -19,8 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=56">
-  <link rel="stylesheet" href="home.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=57">
+  <link rel="stylesheet" href="home.css?v=16">
+  <link rel="stylesheet" href="calm.css?v=1">
 </head>
 <body class="home">
   <a class="skip" href="#main">跳至内容</a>
@@ -37,8 +38,7 @@
         <!--menu--><ul id="menu" class="menu">
           <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services">服务<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
             <div class="sub" id="sub-services">
-              <div class="sub-col"><p class="sub-title">执照与审批</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="service-advertisement-zh.html">广告与户外广告许可证</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="service-compliance-zh.html">监管与行业合规</a></li></ul></div>
-              <div class="sub-col"><p class="sub-title">分步指南</p><ul><li><a href="guide-mida-manufacturing-licence-zh.html"><small>MIDA</small><span>MIDA 制造执照与 ICA10 豁免信</span></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><small>MIDA · Customs</small><span>机械进口税与销售税豁免</span></a></li><li><a href="guide-certificate-of-origin-zh.html"><small>MITI</small><span>原产地证明（MITI）</span></a></li><li><a href="guide-dosh-workplace-zh.html"><small>DOSH</small><span>DOSH 职场责任与 MyKKP 通报</span></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html"><small>DOSH</small><span>DOSH 合格证书：锅炉与压力容器</span></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><small>DOSH</small><span>DOSH 合格证书：电梯、起重机与汽车升降机</span></a></li><li><a href="guide-doe-environmental-zh.html"><small>DOE</small><span>DOE 书面通知与环境审批</span></a></li></ul></div>
+              <div class="sub-groups"><div class="sub-col"><p class="sub-title">营业场所</p><ul><li><a href="service-business-zh.html">营业执照与工厂许可证</a></li><li><a href="license-factory-zh.html">工厂执照</a></li><li><a href="license-warehouse-zh.html">仓库执照</a></li><li><a href="license-hotel-zh.html">酒店执照</a></li><li><a href="license-fire-safety-zh.html">消防要求（Bomba）</a></li></ul></div><div class="sub-col"><p class="sub-title">餐饮与娱乐</p><ul><li><a href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></li><li><a href="license-liquor-zh.html">酒类执照</a></li><li><a href="license-entertainment-zh.html">娱乐执照</a></li><li><a href="license-artist-permit-zh.html">外国艺人活动</a></li></ul></div><div class="sub-col"><p class="sub-title">招牌、图则与工程</p><ul><li><a href="service-advertisement-zh.html">广告与户外广告许可证</a></li><li><a href="license-billboard-zh.html">广告牌与立柱招牌</a></li><li><a href="service-engineering-zh.html">工程与建筑制图服务</a></li><li><a href="license-renovation-zh.html">装修图则审批</a></li><li><a href="license-road-closure-zh.html">封路与道路使用准证</a></li><li><a href="license-cidb-zh.html">CIDB 承包商注册</a></li></ul></div><div class="sub-col"><p class="sub-title">公司与品牌</p><ul><li><a href="license-company-registration-zh.html">公司注册（SSM）</a></li><li><a href="license-trademark-zh.html">商标注册</a></li><li><a href="license-cosmetic-zh.html">化妆品备案</a></li></ul></div><div class="sub-col"><p class="sub-title">行业合规</p><ul><li><a href="service-compliance-zh.html">监管与行业合规</a></li><li><a href="guide-mida-manufacturing-licence-zh.html">MIDA 制造执照与 ICA10 豁免信</a></li><li><a href="guide-mida-machinery-exemption-zh.html">机械进口税与销售税豁免</a></li><li><a href="guide-certificate-of-origin-zh.html">原产地证明（MITI）</a></li><li><a href="guide-dosh-workplace-zh.html">DOSH 职场责任与 MyKKP 通报</a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html">DOSH 合格证书：锅炉与压力容器</a></li><li><a href="guide-dosh-cf-lifting-zh.html">DOSH 合格证书：电梯、起重机与汽车升降机</a></li><li><a href="guide-doe-environmental-zh.html">DOE 书面通知与环境审批</a></li></ul></div></div>
               <a class="sub-foot" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
             </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
@@ -53,8 +53,7 @@
   </header>
 
   <main id="main">
-    <!-- The stage: one 3D licence stays beside the text from the headline to the last service. It turns over to a
-         new sheet for each service, the stage changes colour with it, and the seal comes down (cert.js, home.js). -->
+    <!-- The opening: the headline with the 3D licence beside it (cert.js). The directory follows straight after. -->
     <div class="stage" data-scene="open">
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-grid">
@@ -63,7 +62,7 @@
           <p class="lead hero-lead">您值得信赖的执照合作伙伴。自1997年起，我们为您准备、提交并跟进申请，直至获批。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank">获取免费咨询</a>
-            <a class="link-arrow" href="check-zh.html"><span>我需要哪种执照？</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            <a class="link-arrow" href="#services"><span>浏览所有执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
           </div>
         </div>
         </div>
@@ -71,49 +70,22 @@
 
       <div class="cert" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-title="执照" data-seal="批准"></canvas><img class="cert-still" src="assets/images/licence-still-zh.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
 
-    <section id="services" class="section" aria-labelledby="services-title">
-      <div class="container">
-        <header class="sec-head">
-          <h2 id="services-title">我们的服务</h2>
-          <p class="lead">专属顾问从初步评估到最终获批，全程负责您的申请。</p>
-          <a class="btn ck-link" href="check-zh.html">我需要哪种执照？<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-        </header>
+    </div>
 
-        <ol class="licenses">
-          <li class="license" id="lic-business" data-license="business">
-            <img class="art" src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-business-zh.html">营业执照与工厂许可证</a></h3>
-            <p class="license-covers">适用于商铺、办公场所、零售店及工业厂房运营。</p>
-            <a class="license-ask" href="service-business-zh.html"><span>查看详情<span class="visually-hidden">：营业执照与工厂许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-entertainment" data-license="entertainment">
-            <img class="art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-entertainment-zh.html">娱乐及酒类经营许可证</a></h3>
-            <p class="license-covers">酒牌执照、现场音乐、公共娱乐及活动方案的法律审批。</p>
-            <a class="license-ask" href="service-entertainment-zh.html"><span>查看详情<span class="visually-hidden">：娱乐及酒类经营许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-advertisement" data-license="advertisement">
-            <img class="art" src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-advertisement-zh.html">广告与户外广告许可证</a></h3>
-            <p class="license-covers">招牌、广告牌、LED 屏幕、立柱式广告牌及道路封闭许可。</p>
-            <a class="license-ask" href="service-advertisement-zh.html"><span>查看详情<span class="visually-hidden">：广告与户外广告许可证</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-engineering" data-license="engineering">
-            <img class="art" src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-engineering-zh.html">工程与建筑制图服务</a></h3>
-            <p class="license-covers">翻新、扩建、夹层、隔断、遮阳篷、坡道及排风系统图纸；招牌、广告牌及 LED 屏幕结构图；以及土地权属转换。</p>
-            <a class="license-ask" href="service-engineering-zh.html"><span>查看详情<span class="visually-hidden">：工程与建筑制图服务</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-other" data-license="other">
-            <img class="art" src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-compliance-zh.html">监管与行业合规</a></h3>
-            <p class="license-covers">SSM 公司注册；MITI、MIDA、MOH（KKM）、DOE 及 DOSH 审批；进出口许可证；商标注册；以及清真（HALAL）、HACCP、GMP 和 MESTI 认证。</p>
-            <a class="license-ask" href="service-compliance-zh.html"><span>查看详情<span class="visually-hidden">：监管与行业合规</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-        </ol>
+    <!--dir-->
+    <section id="services" class="dir" aria-labelledby="dir-title">
+      <div class="container">
+        <header class="dir-head">
+          <div><h2 id="dir-title">查找您需要的执照</h2><p class="lead">我们办理的所有执照与审批。选择其中一项，了解它是什么、需要准备什么，以及申请流程。</p></div>
+          <label class="dir-find" hidden><span class="visually-hidden">搜索执照</span><input type="search" placeholder="输入执照名称，例如酒类或招牌" autocomplete="off"></label>
+        </header>
+        <div class="dir-groups"><div class="dir-group"><h3>营业场所</h3><ul><li><a href="service-business-zh.html"><span>营业执照与工厂许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-factory-zh.html"><span>工厂执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-warehouse-zh.html"><span>仓库执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-hotel-zh.html"><span>酒店执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-fire-safety-zh.html"><span>消防要求（Bomba）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>餐饮与娱乐</h3><ul><li><a href="service-entertainment-zh.html"><span>娱乐及酒类经营许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-liquor-zh.html"><span>酒类执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-entertainment-zh.html"><span>娱乐执照</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-artist-permit-zh.html"><span>外国艺人活动</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>招牌、图则与工程</h3><ul><li><a href="service-advertisement-zh.html"><span>广告与户外广告许可证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-billboard-zh.html"><span>广告牌与立柱招牌</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="service-engineering-zh.html"><span>工程与建筑制图服务</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-renovation-zh.html"><span>装修图则审批</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-road-closure-zh.html"><span>封路与道路使用准证</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-cidb-zh.html"><span>CIDB 承包商注册</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>公司与品牌</h3><ul><li><a href="license-company-registration-zh.html"><span>公司注册（SSM）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-trademark-zh.html"><span>商标注册</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-cosmetic-zh.html"><span>化妆品备案</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>行业合规</h3><ul><li><a href="service-compliance-zh.html"><span>监管与行业合规</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-mida-manufacturing-licence-zh.html"><span>MIDA 制造执照与 ICA10 豁免信</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-mida-machinery-exemption-zh.html"><span>机械进口税与销售税豁免</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-certificate-of-origin-zh.html"><span>原产地证明（MITI）</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-dosh-workplace-zh.html"><span>DOSH 职场责任与 MyKKP 通报</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-dosh-cf-pressure-plant-zh.html"><span>DOSH 合格证书：锅炉与压力容器</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-dosh-cf-lifting-zh.html"><span>DOSH 合格证书：电梯、起重机与汽车升降机</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-doe-environmental-zh.html"><span>DOE 书面通知与环境审批</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div></div>
+        <p class="dir-none" hidden>没有符合的项目。请用 WhatsApp 告诉我们您的需要，我们会为您找到合适的执照。</p>
+        <a class="dir-check" href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
       </div>
     </section>
-    </div>
+    <!--/dir-->
+
 
     <!-- Track record: one very large figure, the rest beside it. -->
     <section class="record">
@@ -125,36 +97,6 @@
           <div class="figure"><dd class="num">200+</dd><dt>合作品牌</dt></div>
           <div class="figure"><dd class="num">89%</dd><dt>批准率</dt></div>
         </dl>
-      </div>
-    </section>
-
-    <section class="scope" aria-labelledby="scope-title">
-      <div class="container scope-row">
-        <div class="scope-side">
-          <h2 id="scope-title">我们办理的执照与审批</h2>
-          <!-- Follows the line being pointed at (home.js); wide screens only. -->
-          <div class="scope-view" aria-hidden="true" hidden><div class="scope-plates"></div><p class="scope-now"></p></div>
-        </div>
-        <ul class="scope-list">
-          <li><a href="service-business-zh.html#c1" data-service="business" data-art="business"><span class="scope-name">营业执照</span> <span class="scope-text">适用于店铺单位、办公室和商店。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-business-zh.html#c2" data-service="sand" data-art="g-factory"><span class="scope-name">工厂许可证</span> <span class="scope-text">适用于制造、加工、作坊和仓库。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-entertainment-zh.html#c1" data-service="advertisement" data-art="l-bottle"><span class="scope-name">酒牌执照</span> <span class="scope-text">适用于店内或外带销售酒类。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-entertainment-zh.html#c2" data-service="entertainment" data-art="entertainment"><span class="scope-name">娱乐执照</span> <span class="scope-text">适用于在场所内举办公众娱乐。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-advertisement-zh.html#c1" data-service="business" data-art="l-sign"><span class="scope-name">招牌执照</span> <span class="scope-text">适用于招牌、墙面招牌、高空招牌和立柱招牌。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-advertisement-zh.html#c1" data-service="advertisement" data-art="advertisement"><span class="scope-name">广告牌及 LED 屏幕</span> <span class="scope-text">适用于广告牌、LED 屏幕和围板广告。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-engineering-zh.html#c1" data-service="engineering" data-art="engineering"><span class="scope-name">建筑图审批</span> <span class="scope-text">扩建、夹层、遮阳篷和斜坡的图纸。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-engineering-zh.html#c1" data-service="advertisement" data-art="l-roller"><span class="scope-name">装修准证</span> <span class="scope-text">装修、隔间和排风扇的图纸。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-mida-manufacturing-licence-zh.html" data-service="sand" data-art="g-factory"><span class="scope-name">MIDA</span> <span class="scope-text">制造执照与 ICA10 豁免信，逐步说明。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-certificate-of-origin-zh.html" data-service="advertisement" data-art="g-origin"><span class="scope-name">MITI</span> <span class="scope-text">为您的出口货物申请原产地证明。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance-zh.html#c3" data-service="business" data-art="l-health"><span class="scope-name">KKM</span> <span class="scope-text">卫生部审批，以及 NPRA、FoSIM 和食品处理证书。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-doe-environmental-zh.html" data-service="environment" data-art="g-environment"><span class="scope-name">DOE</span> <span class="scope-text">书面通知与环境审批。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-dosh-workplace-zh.html" data-service="compliance" data-art="g-workplace"><span class="scope-name">DOSH</span> <span class="scope-text">职场责任与 MyKKP 通报。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance-zh.html#c1" data-service="business" data-art="l-company"><span class="scope-name">SSM 公司注册</span> <span class="scope-text">适用于 Sdn Bhd、独资和合伙。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance-zh.html#c4" data-service="advertisement" data-art="other"><span class="scope-name">清真认证</span> <span class="scope-text">HALAL 与 MESTI 认证。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance-zh.html#c4" data-service="sand" data-art="l-food"><span class="scope-name">HACCP 及 GMP</span> <span class="scope-text">食品安全与良好生产规范认证。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance-zh.html#c1" data-service="advertisement" data-art="l-mark"><span class="scope-name">商标注册</span> <span class="scope-text">把您的品牌注册为商标。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance-zh.html#c5" data-service="business" data-art="l-truck"><span class="scope-name">进出口许可证</span> <span class="scope-text">进出口准证、MAQIS、HS 编码与免税。</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-        </ul>
       </div>
     </section>
 
@@ -261,7 +203,7 @@
     </section>
     </div>
   </main>
-
+  <!--wa--><a class="wa-float" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank" aria-label="用 WhatsApp 联系我们"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp 咨询</span></a><!--/wa-->
   <footer class="foot">
     <div class="container">
       <div class="foot-grid">
@@ -293,8 +235,8 @@
   </footer>
 
 
-  <script src="main.js?v=37" defer></script>
+  <script src="main.js?v=38" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="home.js?v=6" defer></script>
+  <script src="home.js?v=7" defer></script>
 </body>
 </html>

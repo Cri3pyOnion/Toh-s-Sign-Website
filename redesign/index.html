@@ -19,8 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=56">
-  <link rel="stylesheet" href="home.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=57">
+  <link rel="stylesheet" href="home.css?v=16">
+  <link rel="stylesheet" href="calm.css?v=1">
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,8 +38,7 @@
         <!--menu--><ul id="menu" class="menu">
           <li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services">Services<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg></button>
             <div class="sub" id="sub-services">
-              <div class="sub-col"><p class="sub-title">Licenses and approvals</p><ul><li><a href="service-business.html">Business and factory license</a></li><li><a href="service-entertainment.html">Entertainment and liquor license</a></li><li><a href="service-advertisement.html">Advertisement and outdoor license</a></li><li><a href="service-engineering.html">Engineering and architectural drawings</a></li><li><a href="service-compliance.html">Regulatory and industry compliance</a></li></ul></div>
-              <div class="sub-col"><p class="sub-title"><span class="nb">Step-by-step</span> guides</p><ul><li><a href="guide-mida-manufacturing-licence.html"><small>MIDA</small><span>MIDA Manufacturing Licence and ICA10 exemption</span></a></li><li><a href="guide-mida-machinery-exemption.html"><small>MIDA · Customs</small><span>Machinery import duty and sales tax exemption</span></a></li><li><a href="guide-certificate-of-origin.html"><small>MITI</small><span>Certificate of Origin (MITI)</span></a></li><li><a href="guide-dosh-workplace.html"><small>DOSH</small><span>DOSH workplace duties and MyKKP notification</span></a></li><li><a href="guide-dosh-cf-pressure-plant.html"><small>DOSH</small><span>DOSH Certificate of Fitness: boilers and pressure vessels</span></a></li><li><a href="guide-dosh-cf-lifting.html"><small>DOSH</small><span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span></a></li><li><a href="guide-doe-environmental.html"><small>DOE</small><span>DOE Written Notification and environmental approvals</span></a></li></ul></div>
+              <div class="sub-groups"><div class="sub-col"><p class="sub-title">Business premises</p><ul><li><a href="service-business.html">Business and factory license</a></li><li><a href="license-factory.html">Factory license</a></li><li><a href="license-warehouse.html">Warehouse license</a></li><li><a href="license-hotel.html">Hotel license</a></li><li><a href="license-fire-safety.html">Fire safety (Bomba)</a></li></ul></div><div class="sub-col"><p class="sub-title">Food, drink and entertainment</p><ul><li><a href="service-entertainment.html">Entertainment and liquor license</a></li><li><a href="license-liquor.html">Liquor license</a></li><li><a href="license-entertainment.html">Entertainment license</a></li><li><a href="license-artist-permit.html">Foreign artist events</a></li></ul></div><div class="sub-col"><p class="sub-title">Signboards, drawings and works</p><ul><li><a href="service-advertisement.html">Advertisement and outdoor license</a></li><li><a href="license-billboard.html">Billboard and pylon sign</a></li><li><a href="service-engineering.html">Engineering and architectural drawings</a></li><li><a href="license-renovation.html">Renovation plan approval</a></li><li><a href="license-road-closure.html">Road closure and road use permit</a></li><li><a href="license-cidb.html">CIDB contractor registration</a></li></ul></div><div class="sub-col"><p class="sub-title">Company and brand</p><ul><li><a href="license-company-registration.html">Company registration (SSM)</a></li><li><a href="license-trademark.html">Trademark registration</a></li><li><a href="license-cosmetic.html">Cosmetic product notification</a></li></ul></div><div class="sub-col"><p class="sub-title">Industry compliance</p><ul><li><a href="service-compliance.html">Regulatory and industry compliance</a></li><li><a href="guide-mida-manufacturing-licence.html">MIDA Manufacturing Licence and ICA10 exemption</a></li><li><a href="guide-mida-machinery-exemption.html">Machinery import duty and sales tax exemption</a></li><li><a href="guide-certificate-of-origin.html">Certificate of Origin (MITI)</a></li><li><a href="guide-dosh-workplace.html">DOSH workplace duties and MyKKP notification</a></li><li><a href="guide-dosh-cf-pressure-plant.html">DOSH Certificate of Fitness: boilers and pressure vessels</a></li><li><a href="guide-dosh-cf-lifting.html">DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</a></li><li><a href="guide-doe-environmental.html">DOE Written Notification and environmental approvals</a></li></ul></div></div>
               <a class="sub-foot" href="check.html"><span>Not sure which one you need? Take the license check</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
             </div></li>
           <li><a href="about.html">About</a></li>
@@ -53,8 +53,7 @@
   </header>
 
   <main id="main">
-    <!-- The stage: one 3D licence stays beside the text from the headline to the last service. It turns over to a
-         new sheet for each service, the stage changes colour with it, and the seal comes down (cert.js, home.js). -->
+    <!-- The opening: the headline with the 3D licence beside it (cert.js). The directory follows straight after. -->
     <div class="stage" data-scene="open">
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-grid">
@@ -65,7 +64,7 @@
             <a class="btn btn-primary"
                href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation."
                rel="noopener" target="_blank">Get a free consultation</a>
-            <a class="link-arrow" href="check.html"><span>Which license do I need?</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            <a class="link-arrow" href="#services"><span>Browse all licenses</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
           </div>
         </div>
         </div>
@@ -73,50 +72,22 @@
 
       <div class="cert" aria-hidden="true"><div class="cert-pin"><canvas class="cert-canvas" data-title="License" data-seal="APPROVED"></canvas><img class="cert-still" src="assets/images/licence-still-en.webp" width="1000" height="1000" alt="" loading="lazy"></div></div>
 
-    <!-- Services: the five licenses as numbered rows. -->
-    <section id="services" class="section" aria-labelledby="services-title">
-      <div class="container">
-        <header class="sec-head">
-          <h2 id="services-title">Licenses we handle</h2>
-          <p class="lead">One dedicated consultant manages your application from first assessment to approval.</p>
-          <a class="btn ck-link" href="check.html">Which license do I need?<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-        </header>
+    </div>
 
-        <ol class="licenses">
-          <li class="license" id="lic-business" data-license="business">
-            <img class="art" src="assets/images/art-business.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-business.html">Business and factory license</a></h3>
-            <p class="license-covers">For shop units, offices, retail stores and industrial factory operations.</p>
-            <a class="license-ask" href="service-business.html"><span>See details<span class="visually-hidden">: Business and factory license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-entertainment" data-license="entertainment">
-            <img class="art" src="assets/images/art-entertainment.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-entertainment.html">Entertainment and liquor license</a></h3>
-            <p class="license-covers">For liquor sales, live music, public entertainment and event proposals.</p>
-            <a class="license-ask" href="service-entertainment.html"><span>See details<span class="visually-hidden">: Entertainment and liquor license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-advertisement" data-license="advertisement">
-            <img class="art" src="assets/images/art-advertisement.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-advertisement.html">Advertisement and outdoor license</a></h3>
-            <p class="license-covers">For signboards, billboards, LED screens, pylon signs and road closures.</p>
-            <a class="license-ask" href="service-advertisement.html"><span>See details<span class="visually-hidden">: Advertisement and outdoor license</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-engineering" data-license="engineering">
-            <img class="art" src="assets/images/art-engineering.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-engineering.html">Engineering and architectural drawings</a></h3>
-            <p class="license-covers">Plans for renovations, extensions, mezzanine floors, partitions, awnings, ramps and exhaust systems; structure drawings for signboards, billboards and LED screens; and land title conversion.</p>
-            <a class="license-ask" href="service-engineering.html"><span>See details<span class="visually-hidden">: Engineering and architectural drawings</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="license" id="lic-other" data-license="other">
-            <img class="art" src="assets/images/art-other.svg" width="400" height="380" alt="" loading="lazy">
-            <h3 class="license-name"><a class="license-link" href="service-compliance.html">Regulatory and industry compliance</a></h3>
-            <p class="license-covers">SSM company registration; MITI, MIDA, MOH (KKM), DOE and DOSH approvals; import and export permits; trademark registration; and HALAL, HACCP, GMP and MESTI certification.</p>
-            <a class="license-ask" href="service-compliance.html"><span>See details<span class="visually-hidden">: Regulatory and industry compliance</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-        </ol>
+    <!--dir-->
+    <section id="services" class="dir" aria-labelledby="dir-title">
+      <div class="container">
+        <header class="dir-head">
+          <div><h2 id="dir-title">Find your license</h2><p class="lead">Every license and approval we handle. Choose one to see what it is, what to prepare and how the process works.</p></div>
+          <label class="dir-find" hidden><span class="visually-hidden">Search licenses</span><input type="search" placeholder="Type a license, for example liquor or signboard" autocomplete="off"></label>
+        </header>
+        <div class="dir-groups"><div class="dir-group"><h3>Business premises</h3><ul><li><a href="service-business.html"><span>Business and factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-factory.html"><span>Factory license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-warehouse.html"><span>Warehouse license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-hotel.html"><span>Hotel license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-fire-safety.html"><span>Fire safety (Bomba)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>Food, drink and entertainment</h3><ul><li><a href="service-entertainment.html"><span>Entertainment and liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-liquor.html"><span>Liquor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-entertainment.html"><span>Entertainment license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-artist-permit.html"><span>Foreign artist events</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>Signboards, drawings and works</h3><ul><li><a href="service-advertisement.html"><span>Advertisement and outdoor license</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-billboard.html"><span>Billboard and pylon sign</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="service-engineering.html"><span>Engineering and architectural drawings</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-renovation.html"><span>Renovation plan approval</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-road-closure.html"><span>Road closure and road use permit</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-cidb.html"><span>CIDB contractor registration</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>Company and brand</h3><ul><li><a href="license-company-registration.html"><span>Company registration (SSM)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-trademark.html"><span>Trademark registration</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="license-cosmetic.html"><span>Cosmetic product notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div><div class="dir-group"><h3>Industry compliance</h3><ul><li><a href="service-compliance.html"><span>Regulatory and industry compliance</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-mida-manufacturing-licence.html"><span>MIDA Manufacturing Licence and ICA10 exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-mida-machinery-exemption.html"><span>Machinery import duty and sales tax exemption</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-certificate-of-origin.html"><span>Certificate of Origin (MITI)</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-dosh-workplace.html"><span>DOSH workplace duties and MyKKP notification</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-dosh-cf-pressure-plant.html"><span>DOSH Certificate of Fitness: boilers and pressure vessels</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-dosh-cf-lifting.html"><span>DOSH Certificate of Fitness: lifts, cranes and vehicle lifters</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li><li><a href="guide-doe-environmental.html"><span>DOE Written Notification and environmental approvals</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li></ul></div></div>
+        <p class="dir-none" hidden>No match. Tell us what you need on WhatsApp and we’ll point you to the right license.</p>
+        <a class="dir-check" href="check.html"><span>Not sure which one you need? Take the license check</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
       </div>
     </section>
-    </div>
+    <!--/dir-->
+
 
     <!-- Track record: one very large figure, the rest beside it. -->
     <section class="record">
@@ -132,36 +103,6 @@
     </section>
 
     <!-- Scope: every license and approval as one quiet line. -->
-    <section class="scope" aria-labelledby="scope-title">
-      <div class="container scope-row">
-        <div class="scope-side">
-          <h2 id="scope-title">Licenses and approvals we handle</h2>
-          <!-- Follows the line being pointed at (home.js); wide screens only. -->
-          <div class="scope-view" aria-hidden="true" hidden><div class="scope-plates"></div><p class="scope-now"></p></div>
-        </div>
-        <ul class="scope-list">
-          <li><a href="service-business.html#c1" data-service="business" data-art="business"><span class="scope-name">Business license</span> <span class="scope-text">For shop units, offices and stores.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-business.html#c2" data-service="sand" data-art="g-factory"><span class="scope-name">Factory license</span> <span class="scope-text">For manufacturing, processing, workshops and warehouses.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-entertainment.html#c1" data-service="advertisement" data-art="l-bottle"><span class="scope-name">Liquor license</span> <span class="scope-text">For selling alcohol <span class="nb">on-premise</span> or <span class="nb">off-premise</span>.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-entertainment.html#c2" data-service="entertainment" data-art="entertainment"><span class="scope-name">Entertainment license</span> <span class="scope-text">For public entertainment at your premise.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-advertisement.html#c1" data-service="business" data-art="l-sign"><span class="scope-name">Signboard license</span> <span class="scope-text">For signboards, wall signs, sky signs and pylon signs.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-advertisement.html#c1" data-service="advertisement" data-art="advertisement"><span class="scope-name">Billboards and LED screens</span> <span class="scope-text">For billboards, LED screens and hoarding signs.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-engineering.html#c1" data-service="engineering" data-art="engineering"><span class="scope-name">Building plan approval</span> <span class="scope-text">Plans for extensions, mezzanine floors, awnings and ramps.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-engineering.html#c1" data-service="advertisement" data-art="l-roller"><span class="scope-name">Renovation permits</span> <span class="scope-text">Plans for renovations, partitions and exhaust fans.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-mida-manufacturing-licence.html" data-service="sand" data-art="g-factory"><span class="scope-name">MIDA</span> <span class="scope-text">Manufacturing Licence and ICA10 exemption, step by step.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-certificate-of-origin.html" data-service="advertisement" data-art="g-origin"><span class="scope-name">MITI</span> <span class="scope-text">Certificate of Origin for the goods you export.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance.html#c3" data-service="business" data-art="l-health"><span class="scope-name">KKM</span> <span class="scope-text">Ministry of Health, together with NPRA, FoSIM and food handling certificates.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-doe-environmental.html" data-service="environment" data-art="g-environment"><span class="scope-name">DOE</span> <span class="scope-text">Written notification and environmental approvals.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="guide-dosh-workplace.html" data-service="compliance" data-art="g-workplace"><span class="scope-name">DOSH</span> <span class="scope-text">Workplace duties and MyKKP notification.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance.html#c1" data-service="business" data-art="l-company"><span class="scope-name">SSM registration</span> <span class="scope-text">For Sdn Bhd, sole proprietorship and partnership.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance.html#c4" data-service="advertisement" data-art="other"><span class="scope-name">HALAL certification</span> <span class="scope-text">HALAL and MESTI certification.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance.html#c4" data-service="sand" data-art="l-food"><span class="scope-name">HACCP and GMP</span> <span class="scope-text">Food safety and good manufacturing practice certification.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance.html#c1" data-service="advertisement" data-art="l-mark"><span class="scope-name">Trademark registration</span> <span class="scope-text">Register your brand as a trademark.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-          <li><a href="service-compliance.html#c5" data-service="business" data-art="l-truck"><span class="scope-name">Import and export permits</span> <span class="scope-text">Import and export permits, MAQIS, HS codes and <span class="nb">duty-free</span>.</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Why us: six commitments, numbered, on hairlines. -->
     <section id="why" class="section section-tint" aria-labelledby="why-title">
       <div class="container">
@@ -272,7 +213,7 @@
     </section>
     </div>
   </main>
-
+  <!--wa--><a class="wa-float" href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp us</span></a><!--/wa-->
   <footer class="foot">
     <div class="container">
       <div class="foot-grid">
@@ -304,8 +245,8 @@
   </footer>
 
 
-  <script src="main.js?v=37" defer></script>
+  <script src="main.js?v=38" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="home.js?v=6" defer></script>
+  <script src="home.js?v=7" defer></script>
 </body>
 </html>

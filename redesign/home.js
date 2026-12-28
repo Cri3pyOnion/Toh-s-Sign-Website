@@ -49,3 +49,23 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     wide.addEventListener('change', set); set();
   }
 }
+
+// The directory: typing in the box narrows the list to matching licenses.
+{
+  const dir = document.querySelector('.dir'), box = dir?.querySelector('.dir-find');
+  if (box) {
+    const input = box.querySelector('input'), none = dir.querySelector('.dir-none'), groups = [...dir.querySelectorAll('.dir-group')];
+    box.hidden = false;
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      groups.forEach((g) => {
+        const inTitle = g.querySelector('h3').textContent.toLowerCase().includes(q);
+        let n = 0;
+        g.querySelectorAll('li').forEach((li) => { const on = !q || inTitle || li.textContent.toLowerCase().includes(q); li.hidden = !on; if (on) n += 1; });
+        g.hidden = !n; shown += n;
+      });
+      none.hidden = shown > 0;
+    });
+  }
+}

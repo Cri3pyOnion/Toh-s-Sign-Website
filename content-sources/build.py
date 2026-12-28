@@ -3,7 +3,7 @@ A step that fails (Windows now and then refuses a file write for a moment) is ru
 import subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).parent
-for step in ("services_gen", "check_gen", "guides_gen", "pages_gen", "chrome", "keep_words"):
+for step in ("services_gen", "check_gen", "guides_gen", "pages_gen", "licenses_gen", "chrome", "keep_words"):
     for attempt in range(4):
         r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(HERE / f"{step}.py"), "."], capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0:
