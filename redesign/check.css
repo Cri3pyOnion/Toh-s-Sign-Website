@@ -5,7 +5,9 @@
   min-height: 100svh; padding-block: calc(var(--nav-h) + clamp(48px, 7vw, 104px)) clamp(64px, 8vw, 128px); color: #fff;
   background: oklch(17% 0.075 262);
 }
-.ck-head { max-width: 46rem; margin-bottom: clamp(32px, 4vw, 56px); }
+/* The questions sit in one centred column; the results use the full page width. */
+.ck-head, .ck-form { max-width: 52rem; margin-inline: auto; }
+.ck-head { margin-bottom: clamp(32px, 4vw, 56px); }
 .ck-head h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; letter-spacing: -0.028em; }
 .ck-head .lead { margin-top: var(--space-md); }
 .no-js .ck-form { display: none; } .ck noscript a { color: #fff; }
@@ -14,7 +16,7 @@
 .ck-q legend:focus { outline: none; }
 .ck-step { display: block; margin-bottom: 8px; font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--color-accent); }
 .ck-hint { margin-top: 6px; color: var(--color-muted); }
-.ck-opts { display: flex; flex-wrap: wrap; gap: 12px; max-width: 62rem; margin-top: var(--space-lg); }
+.ck-opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-lg); }
 .ck-opt { position: relative; cursor: pointer; }
 .ck-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .ck-opt span { display: flex; align-items: center; min-height: 60px; padding: 12px 26px; border-radius: 32px; background: oklch(100% 0 0 / 0.1); font-size: clamp(1rem, 0.4vw + 0.9rem, 1.1875rem); font-weight: 500; transition: background-color 250ms, color 250ms, transform 450ms var(--ease-out); }
@@ -29,11 +31,13 @@
 /* Results */
 .ck.is-done .ck-head { display: none; }
 .ck-result h2 { max-width: 14ch; font-size: clamp(2.25rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.028em; } .ck-result h2:focus { outline: none; }
-.ck-stage { max-width: 44rem; margin-top: var(--space-lg); padding: 20px 28px 22px; border-radius: 30px 30px 30px 8px; background: #fff; color: oklch(20.7% 0.054 264); }
+.ck-result { --g: clamp(20px, 2.25vw, 32px); }
+/* As wide as two of the three result cards below it, or one of two. */
+.ck-stage { max-width: calc((100% - 2 * var(--g)) / 3 * 2 + var(--g)); margin-top: var(--space-lg); padding: 20px 28px 22px; border-radius: 30px 30px 30px 8px; background: #fff; color: oklch(20.7% 0.054 264); }
 .ck-stage strong { display: block; font-size: var(--text-sm); color: oklch(44% 0.045 262); font-weight: 500; }
 .ck-stage p { font-size: var(--text-lg); line-height: 1.45; }
-.ck-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 16px; list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
-.ck-r { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; max-width: 30rem; padding: 26px; border-radius: 28px; background: #ffbd59; color: oklch(20.7% 0.054 264); }
+.ck-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.ck-r { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 26px; border-radius: 28px; background: #ffbd59; color: oklch(20.7% 0.054 264); }
 .ck-r[data-service] { background: var(--s); color: var(--s-ink); }
 .ck-r img { width: 100%; max-width: 13rem; height: auto; margin-bottom: 6px; }
 .ck-r h3 { font-size: clamp(1.375rem, 1.6vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; }
@@ -41,8 +45,13 @@
 .ck-r a:focus-visible { outline: none; } .ck-r:has(a:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
 .ck-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; font-size: var(--text-sm); } .ck-more .ico { transition: transform 400ms var(--ease-out); } .ck-r:hover .ck-more .ico { transform: translateX(5px); }
 .ck-end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-xl); } .ck-end p { flex-basis: 100%; max-width: 60ch; margin-top: 6px; color: var(--color-muted); }
+/* Chinese titles break only where the text marks a place to. */
+:lang(zh) :is(.ck-result h2, .ck-r h3) { word-break: keep-all; }
 :lang(zh) .ck-head h1, :lang(zh) .ck-result h2, :lang(zh) .ck-q legend, :lang(zh) .ck-r h3 { letter-spacing: 0; line-height: 1.25; }
-@media (max-width: 40rem) { .ck-opts { gap: 10px; } .ck-opt { width: 100%; } .ck-opt span { min-height: 54px; padding-inline: 22px; } .ck-r { max-width: none; } }
+/* One, two or four results: two columns, so no row is left with a single card (check.js counts them). */
+.ck-list:is([data-n="1"], [data-n="2"], [data-n="4"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ck-result:has(.ck-list:is([data-n="1"], [data-n="2"], [data-n="4"])) .ck-stage { max-width: calc((100% - var(--g)) / 2); }
+@media (max-width: 64rem) { .ck { min-height: 0; } .ck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ck-result .ck-stage:nth-child(n) { max-width: none; } }
+@media (max-width: 40rem) { .ck-list:nth-child(n) { grid-template-columns: minmax(0, 1fr); } .ck-opts { gap: 10px; } .ck-opt { width: 100%; } .ck-opt span { min-height: 54px; padding-inline: 22px; } }
 @media (prefers-reduced-motion: no-preference) {
   .ck-opt { animation: ck-in 500ms var(--ease-out) both; } .ck-opt:nth-child(2n) { animation-delay: 50ms; } .ck-opt:nth-child(3n) { animation-delay: 100ms; }
   @keyframes ck-in { from { translate: 0 18px; opacity: 0.2; } }

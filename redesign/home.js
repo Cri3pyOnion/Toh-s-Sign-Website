@@ -54,11 +54,12 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
 {
   const dir = document.querySelector('.dir'), box = dir?.querySelector('.dir-find');
   if (box) {
-    const input = box.querySelector('input'), none = dir.querySelector('.dir-none'), groups = [...dir.querySelectorAll('.dir-group')];
+    const list = dir.querySelector('.dir-groups'), input = box.querySelector('input'), none = dir.querySelector('.dir-none'), groups = [...dir.querySelectorAll('.dir-group')];
     box.hidden = false;
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
+      list.classList.toggle('is-filtered', !!q);
       groups.forEach((g) => {
         const inTitle = g.querySelector('h3').textContent.toLowerCase().includes(q);
         let n = 0;

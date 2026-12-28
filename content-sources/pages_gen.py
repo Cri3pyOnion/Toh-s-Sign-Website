@@ -22,6 +22,7 @@ T = {
          ("service-business.html#docs", "See a document checklist"), ("service-business.html#faq", "Read common questions"), (None, "Ask us to track your renewal")],
   flow_h="From first message to renewal", flow=["Free consultation", "Assess your chances", "Prepare the documents", "Submit and follow up", "Approval", "Renewal reminder"],
   record="Our track record", since="Since", companies="Two companies, one team", reg="Reg. no.", meet="Meet the team", join="Join our team",
+  cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
   open="Open now", closed="Closed now", tz="Malaysian time", wa="WhatsApp", call="Call", email="Email", office="Visit our office", maps="Open in Google Maps", hours="Opening hours",
   build_h="Start your message", build_lead="Pick what fits and we’ll open WhatsApp with the message ready. Nothing is sent until you press send there.",
   about_q="What is it about?", where_q="Where is it?", stage_q="Where are you now?", more_q="Anything else? (optional)", more_ph="For example: a café in Cheras, opening in March", go="Open in WhatsApp", preview="Your message",
@@ -36,6 +37,7 @@ T = {
          ("service-business-zh.html#docs", "查看文件清单"), ("service-business-zh.html#faq", "阅读常见问题"), (None, "请我们跟进您的续期")],
   flow_h="从第一条信息到续期", flow=["免费咨询", "评估获批机会", "准备文件", "提交并跟进", "获批", "续期提醒"],
   record="我们的成绩", since="始于", companies="两家公司，一个团队", reg="注册编号", meet="认识我们的团队", join="加入我们的团队",
+  cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
   open="营业中", closed="现已休息", tz="马来西亚时间", wa="WhatsApp", call="致电", email="电子邮件", office="到访办公室", maps="在 Google 地图打开", hours="营业时间",
   build_h="开始您的信息", build_lead="选择符合的项目，我们会打开 WhatsApp 并备好信息。您在 WhatsApp 按下发送之前，不会发出任何内容。",
   about_q="您想咨询什么？", where_q="地点在哪里？", stage_q="您目前在哪个阶段？", more_q="还有其他资料吗？（选填）", more_ph="例如：蕉赖的咖啡馆，三月开业", go="在 WhatsApp 打开", preview="您的信息",
@@ -68,7 +70,7 @@ for z, t in T.items():
         h = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", h)
         h = h.replace(f'<li><a href="{name}{z}.html">', f'<li><a href="{name}{z}.html" aria-current="page">')
         h = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", h)
-        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=6">\n</head>')
+        h = h.replace('<body class="page-service">', f'<body class="page-{name}">').replace("</head>", '  <link rel="stylesheet" href="pages.css?v=7">\n</head>')
         f = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot0)
         f = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", f)
         (OUT / f"{name}{z}.html").write_text(h + main + f, encoding="utf-8", newline="\n")
@@ -107,5 +109,8 @@ for z, t in T.items():
           <h3>{d['ap_title']}</h3><p>{d['ap_text']}</p><a class="btn btn-ink" {d['ap_btn'][0]}>{d['ap_btn'][1]}</a></div>
       </div>
     </section>
+
+    <!-- The same closing band as the license pages. -->
+    <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{t['cta']}</p><a class="btn btn-primary" href="{wa_free}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
   </main>""")
 print("ok 2 pages")

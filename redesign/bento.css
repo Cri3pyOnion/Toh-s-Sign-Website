@@ -1,4 +1,4 @@
-/* The box system, loaded last on every page.
+/* The box system (the contact page).
  * Every part of a page is a rounded box with the same gap around it. Boxes that hold text are containers, and their
  * type is sized from the box (cqi), not from the screen, so a heading always fits its box. Words never split. */
 :root { --gap: 12px; --box-r: clamp(26px, 3vw, 48px); }
@@ -141,20 +141,30 @@ main > .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr))
   @supports (animation-timeline: view()) { .box-art { animation: rise-in linear backwards; animation-timeline: view(); animation-range: entry 0% entry 95%; } @keyframes rise-in { from { translate: 0 60px; rotate: -6deg; } } }
 }
 
-/* ---------- Contact in the shared look: a full-width opening like the service pages, then loose panels inside the page width ---------- */
-body.page-contact { --gap: clamp(18px, 2vw, 32px); --box-r: clamp(28px, 3.4vw, 48px); background: #fff; overflow-x: clip; }
+/* ---------- Contact in the shared look: a full-width opening like the service pages, then loose panels inside the page width ----------
+ * One split (8 and 4 columns of 12) and one gap for every row, and one padding for every panel. */
+body.page-contact { --gap: clamp(20px, 2.25vw, 32px); --box-r: clamp(28px, 3.4vw, 48px); --pad: clamp(24px, 2.6vw, 36px); --open: calc(var(--nav-h) + clamp(40px, 5vw, 72px)); background: #fff; overflow-x: clip; }
 .page-contact .mast { top: 12px; width: min(100% - 24px, var(--container)); margin: 12px auto calc((var(--nav-h) + 12px) * -1); }
 .page-contact main { display: block; padding: 0 0 var(--band); }
 .page-contact main > .bento { position: relative; isolation: isolate; max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter); }
 /* The opening colour runs the full width behind the first row. */
 .page-contact .bento::before { content: ""; z-index: -1; grid-column: 1 / -1; grid-row: 1; margin-inline: calc(50% - 50vw); background: oklch(38% 0.2 265); }
-.page-contact .is-chat { grid-row: 1; grid-column: 1 / span 8; border-radius: 0; background: none; overflow: visible; } .page-contact .ct-side { grid-row: 1; grid-column: 9 / span 4; padding-block: calc(var(--nav-h) + 40px) var(--band); }
-.page-contact .is-chat .box-in { padding: calc(var(--nav-h) + clamp(40px, 5vw, 72px)) clamp(0px, 2vw, 32px) var(--band) 0; } .page-contact .box.is-chat h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; }
-.page-contact .ct-side .ct-now .box-in { padding-top: clamp(24px, 6.5cqi, 34px); }
-.page-contact .is-ready, .page-contact .is-week { margin-top: var(--band); }
-.page-contact .is-ask { --b: oklch(17% 0.075 262); --i: #fff; margin-top: calc(var(--band) - var(--gap)); } .page-contact .is-ask .btn { min-height: 56px; background: var(--color-accent); border-color: var(--color-accent); color: oklch(20.7% 0.054 264); }
+.page-contact .is-chat { grid-row: 1; grid-column: 1 / span 8; border-radius: 0; background: none; overflow: visible; } .page-contact .ct-side { grid-row: 1; grid-column: 9 / span 4; gap: 16px; padding-block: var(--open) calc(var(--band) / 2); }
+.page-contact .is-chat .box-in { padding: var(--open) clamp(0px, 2vw, 32px) calc(var(--band) / 2) 0; } .page-contact .box.is-chat h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; }
+/* The message box follows the answers and moves down as more questions appear. */
+.page-contact .ct-side .box { flex: none; } .page-contact .chat { flex: none; gap: 24px; min-height: 0; } .page-contact .composer { margin-top: 0; }
+.page-contact .is-ready, .page-contact .is-map { grid-column: 1 / span 8; } .page-contact :is(.is-week, .is-office) { grid-column: 9 / span 4; }
+.page-contact .box:not(.is-chat) > .box-in { padding: var(--pad); } .page-contact .is-ready { --b: var(--pale); } .page-contact .is-ready .ready-links .btn { background: #fff; }
+.page-contact .box:is(.is-ready, .is-week, .is-office) h2 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); }
+.page-contact .is-office .box-in { justify-content: flex-start; gap: 16px; }
+/* The whole pin shows: the picture is laid in by its width and moved up just past its empty edge. */
+.page-contact .box.is-map { min-height: 0; aspect-ratio: 1.8; background: #e9eef6; } .page-contact .is-map img { inset: 0 auto auto -3%; width: 106%; max-width: none; height: auto; margin-top: -6.4%; scale: none; } .page-contact .is-map:hover img { scale: 1.03; }
+.page-contact .box.b12.is-ask { --b: oklch(17% 0.075 262); --i: #fff; grid-column: 1 / -1; } .page-contact .box.is-ask > .box-in { padding-block: clamp(28px, 4.4vw, 64px); } .page-contact .is-ask .btn { min-height: 56px; background: var(--color-accent); border-color: var(--color-accent); color: oklch(20.7% 0.054 264); }
 .page-contact .ready-links .btn { min-height: 48px; } .page-contact .foot { margin: 0; border-radius: 0; }
+/* Narrow hours card: the day above its hours, in both rows. */
+@container (max-width: 25.5rem) { .is-week .hours div { display: grid; gap: 2px; } }
 @media (max-width: 64rem) {
-  .page-contact .bento::before { grid-row: 1 / span 2; } .page-contact .is-chat { grid-column: 1 / -1; } .page-contact .ct-side { grid-row: 2; grid-column: 1 / -1; padding-block: 0 var(--band); }
-  .page-contact .is-chat .box-in { padding: calc(var(--nav-h) + 56px) 0 40px; } .page-contact .is-ready { margin-top: var(--band); } .page-contact .is-week { margin-top: 0; }
+  .page-contact .bento::before { grid-row: 1 / span 2; } .page-contact .box:is(.is-chat, .is-ready, .is-week, .is-map, .is-office), .page-contact .ct-side { grid-column: 1 / -1; } .page-contact .ct-side { grid-row: 2; padding-block: 0 calc(var(--band) / 1.5); }
+  .page-contact .is-chat .box-in { padding: calc(var(--nav-h) + 44px) 0 0; }
 }
+@media (max-width: 40rem) { .page-contact .box.is-map { aspect-ratio: 1.12; } .page-contact .is-map img { margin-top: -5.2%; } .page-contact .is-ready .box-in { gap: 32px; } .page-contact .is-ready ul { margin-top: 20px; } }

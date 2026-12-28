@@ -6,17 +6,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from directory import directory
 OUT = Path(sys.argv[1])
+# Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
+VERSIONS = {"styles.css": 58, "calm.css": 3, "main.js": 39}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
 T = {
     "": dict(services="Services", check="Not sure which one you need? Take the license check", about="About", contact="Contact",
-             f_about="About Toh’s Sign", f_team="Our team", f_careers="Careers", f_contact="Contact", toc="On this page",
+             f_about="About Toh’s Sign", f_team="Our team", f_careers="Careers", f_contact="Contact", f_privacy="Privacy policy", call="Call", toc="On this page",
              dir_h="Find your license", dir_lead="Every license and approval we handle. Choose one to see what it is, what to prepare and how the process works.",
              find="Search licenses", find_ph="Type a license, for example liquor or signboard", none="No match. Tell us what you need on WhatsApp and we’ll point you to the right license.",
              wa="Chat with us on WhatsApp", wa_short="WhatsApp us", wa_text="Hi Toh’s Sign, I’d like a free licensing consultation."),
     "-zh": dict(services="服务", check="不确定需要哪一种？做个执照测试", about="关于我们", contact="联系我们",
-                f_about="关于 Toh’s Sign", f_team="我们的团队", f_careers="加入我们", f_contact="联系我们", toc="本页内容",
+                f_about="关于 Toh’s Sign", f_team="我们的团队", f_careers="加入我们", f_contact="联系我们", f_privacy="隐私政策", call="致电", toc="本页内容",
                 dir_h="查找您需要的执照", dir_lead="我们办理的所有执照与审批。选择其中一项，了解它是什么、需要准备什么，以及申请流程。",
                 find="搜索执照", find_ph="输入执照名称，例如酒类或招牌", none="没有符合的项目。请用 WhatsApp 告诉我们您的需要，我们会为您找到合适的执照。",
                 wa="用 WhatsApp 联系我们", wa_short="WhatsApp 咨询", wa_text="您好 Toh’s Sign，我想预约免费的执照咨询。"),
@@ -38,6 +40,7 @@ for p in sorted(OUT.glob("*.html")):
             </div></li>
           <li><a href="about{z}.html"{cur(f"about{z}.html")}>{t["about"]}</a></li>
           <li><a href="contact{z}.html"{cur(f"contact{z}.html")}>{t["contact"]}</a></li>
+          <li class="menu-check"><a href="check{z}.html"{cur(f"check{z}.html")}><span>{t["check"]}</span>{ARROW}</a></li>
         </ul><!--/menu-->'''
     s, n = re.subn(r'<!--menu-->.*?<!--/menu-->|<ul id="menu" class="menu">.*?</ul>', lambda m: menu, s, count=1, flags=re.S)
     assert n == 1, p
@@ -48,19 +51,38 @@ for p in sorted(OUT.glob("*.html")):
           <li><a href="about{z}.html#careers">{t["f_careers"]}</a></li>
           <li><a href="contact{z}.html">{t["f_contact"]}</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="privacy{z}.html">{t["f_privacy"]}</a></li>
         </ul></nav>'''
     s, n = re.subn(r'<nav aria-labelledby="ft-company">.*?</nav>', lambda m: foot, s, count=1, flags=re.S)
     assert n == 1, p
+    # Fourth footer column: every way to reach the office. The address and hours are the homepage's own words.
+    home = (OUT / f"{'zh' if z else 'index'}.html").read_text(encoding="utf-8")
+    office = home[home.index('<div class="office">'):]
+    address = re.search(r"<address.*?</address>", office, re.S)[0]
+    hours = re.search(r'<dl class="hours".*?</dl>', office, re.S)[0].replace('class="hours"', 'class="foot-hours"')
+    wa_url = f'https://wa.me/60164397178?text={quote(t["wa_text"], safe="")}'
+    reach = f'''<!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">{t["f_contact"]}</p><ul class="foot-list">
+          <li><a href="{wa_url}" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>{t["call"]}</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul>{address}{hours}</div><!--/reach-->'''
+    s, n = re.subn(r'<!--reach-->.*?<!--/reach-->|<nav aria-labelledby="ft-help">.*?</nav>', lambda m: reach, s, count=1, flags=re.S)
+    assert n == 1, p
+    a, b = s.index('<div class="foot-brand">'), s.index('<nav aria-labelledby="ft-services">')
+    s = s[:a] + re.sub(r'\s*<(address class="foot-address"|p class="foot-contact").*?</(?:address|p)>', "", s[a:b], flags=re.S) + s[b:]
     # The calmer layer, always the last stylesheet.
     s = re.sub(r'\s*<link rel="stylesheet" href="calm\.css[^>]*>', "", s)
     s = s.replace("</head>", '  <link rel="stylesheet" href="calm.css?v=1">\n</head>', 1)
+    for f, v in VERSIONS.items():
+        s = re.sub(rf'(?<=["/]){re.escape(f)}\?v=\d+', f"{f}?v={v}", s)
     # The WhatsApp button that stays at the bottom right of every page.
-    wa = f'<!--wa--><a class="wa-float" href="https://wa.me/60164397178?text={quote(t["wa_text"], safe="")}" rel="noopener" target="_blank" aria-label="{t["wa"]}">{WA_ICON}<span>{t["wa_short"]}</span></a><!--/wa-->'
+    wa = f'<!--wa--><a class="wa-float" href="{wa_url}" rel="noopener" target="_blank" aria-label="{t["wa"]}">{WA_ICON}<span>{t["wa_short"]}</span></a><!--/wa-->'
     s = re.sub(r"\s*<!--wa-->.*?<!--/wa-->", "", s, flags=re.S)
     i = s.index("  <footer"); s = s[:i] + "  " + wa + "\n" + s[i:]
     # Homepage: the directory, straight after the opening.
     if "<!--dir-->" in s:
-        lists = "".join(f'<div class="dir-group"><h3>{title}</h3><ul>' + "".join(f'<li><a href="{f}"><span>{l}</span>{ARROW}</a></li>' for f, l in items) + "</ul></div>" for _k, title, items in groups)
+        # Three columns: premises and food, works and company, then industry with the license check under it.
+        lists = lambda cards: "".join(f'<div class="dir-group"><h3>{title}</h3><ul>' + "".join(f'<li><a href="{f}"><span>{l}</span>{ARROW}</a></li>' for f, l in items) + "</ul></div>" for _k, title, items in cards)
         block = f'''<!--dir-->
     <section id="services" class="dir" aria-labelledby="dir-title">
       <div class="container">
@@ -68,9 +90,8 @@ for p in sorted(OUT.glob("*.html")):
           <div><h2 id="dir-title">{t["dir_h"]}</h2><p class="lead">{t["dir_lead"]}</p></div>
           <label class="dir-find" hidden><span class="visually-hidden">{t["find"]}</span><input type="search" placeholder="{t["find_ph"]}" autocomplete="off"></label>
         </header>
-        <div class="dir-groups">{lists}</div>
         <p class="dir-none" hidden>{t["none"]}</p>
-        <a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a>
+        <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-col">{lists(groups[2:4])}</div><div class="dir-col">{lists(groups[4:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
       </div>
     </section>
     <!--/dir-->'''
@@ -80,7 +101,7 @@ for p in sorted(OUT.glob("*.html")):
         s = s.replace('<section class="sv-handle"', '<section id="handle" class="sv-handle"', 1)
         parts = [(i, re.search(rf'<section id="{i}".*?<h2[^>]*>(.*?)</h2>', s, re.S)) for i in ("handle", "glance", "docs", "steps", "before", "faq")]
         items = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", m[1])}</a></li>' for i, m in parts if m)
-        a = s.index('<section class="svc-hero"'); b = s.index("</section>", a) + len("</section>")
+        b = s.index('<div class="gd-flow">') + len('<div class="gd-flow">')
         s = s[:b] + f'\n    <nav class="gd-toc" aria-label="{t["toc"]}"><ol>{items}</ol></nav>' + s[b:]
     p.write_text(s, encoding="utf-8", newline="\n"); done += 1
 print("ok", done, "pages")

@@ -19,12 +19,38 @@
     boxes.forEach((b) => b.addEventListener('change', update));
     foot.hidden = false;
     update();
+    // Phones: every group folds up behind its heading, which becomes a button. On wider screens the groups are plain lists.
+    const phone = window.matchMedia('(max-width: 40rem)');
+    const folds = [...docs.querySelectorAll('.gd-docs-group')].map((g, k) => {
+      const title = g.querySelector('.gd-docs-title'), list = g.querySelector('.gd-doc-list');
+      if (!title) return null;
+      const words = [...title.childNodes], b = document.createElement('button'), label = document.createElement('span');
+      list.id = `docs-group-${k + 1}`;
+      b.type = 'button'; b.className = 'gd-fold'; b.setAttribute('aria-controls', list.id);
+      const plus = document.querySelector('.svc-plus')?.cloneNode(true);
+      b.append(label, ...(plus ? [plus] : []));
+      const set = (open) => { b.setAttribute('aria-expanded', String(open)); list.hidden = !open; };
+      b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+      return (on) => { if (on) { label.append(...words); title.append(b); set(false); } else { b.remove(); title.append(...words); list.hidden = false; } };
+    }).filter(Boolean);
+    const fold = () => folds.forEach((f) => f(phone.matches));
+    if (phone.matches) fold();
+    phone.addEventListener('change', fold);
     // Announce the count when a box is ticked (set after the first update, so nothing is read out on load).
     count.setAttribute('aria-live', 'polite');
   }
 
+  // ---------- Common questions: open on wide screens, folded behind the question on phones ----------
+  const asks = [...document.querySelectorAll('.svc-faq .svc-q')];
+  if (asks.length) {
+    const small = window.matchMedia('(max-width: 40rem)');
+    const settle = () => asks.forEach((q) => { q.open = !small.matches; });
+    settle();
+    small.addEventListener('change', settle);
+  }
+
   // ---------- Contents: mark the section you are reading ----------
-  const links = [...document.querySelectorAll('.gd-toc a')];
+  const links = [...document.querySelectorAll('.gd-toc a, .lp-side a')];
   const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if (secs.length) {
     let now = null, queued = false, chosen = null; // chosen: a clicked link wins when the page can't scroll far enough

@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
-  <link rel="stylesheet" href="calm.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="calm.css?v=3">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">跳至内容</a>
@@ -43,6 +43,7 @@
             </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
+          <li class="menu-check"><a href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
@@ -71,8 +72,10 @@
         </div>
       </div>
     </section>
-    <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#handle">我们办理的项目</a></li><li><a href="#glance">重点一览</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#before">开始之前请注意</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
+    <!-- Everything the jump bar lists (chrome.py puts the bar first in here), so the bar leaves with the last of it. -->
+    <div class="gd-flow">
+    <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#handle">我们办理的项目</a></li><li><a href="#glance">重点一览</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#before">开始之前请注意</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
     <!-- The licenses, each as a stamped sheet. -->
     <section id="handle" class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
@@ -159,11 +162,10 @@
       <div class="container">
         <h2 id="h-before">开始之前请注意</h2>
         <ol class="stickies">
-          <li><p>先获批准再动工。未经批准的工程日后可能卡住您的执照。</p></li>
-          <li><p>夹层和扩建常常引起执照问题，加建之前先检查。</p></li>
-          <li><p>图则和执照相互关联。更改格局可能影响现有执照。</p></li>
+          <li><div class="note"><p>先获批准再动工。未经批准的工程日后可能卡住您的执照。</p></div><p class="note-more"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>各市政局的准证名称、表格及文件清单不同，您的确切清单取决于场所所在地。</span></p></li>
+          <li><div class="note"><p>夹层和扩建常常引起执照问题，加建之前先检查。</p></div><p class="note-more"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>如果地契用途不符，业主须通过土地局向州政府申请更改（Tukar Syarat Tanah）。</span></p></li>
+          <li><div class="note"><p>图则和执照相互关联。更改格局可能影响现有执照。</p></div></li>
         </ol>
-        <ul class="sv-know"><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>各市政局的准证名称、表格及文件清单不同，您的确切清单取决于场所所在地。</span></li><li><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>如果地契用途不符，业主须通过土地局向州政府申请更改（Tukar Syarat Tanah）。</span></li></ul>
       </div>
     </section>
 
@@ -183,6 +185,7 @@
       </div>
     </section>
 
+    </div>
     <!-- Closing call to action. -->
     <section class="svc-cta" aria-label="WhatsApp 发送您的装修计划">
       <div class="container svc-cta-row">
@@ -206,6 +209,8 @@
         </ol>
       </div>
     </nav>
+    <!-- Phones: WhatsApp and Call stay at the bottom of the screen. -->
+    <div class="gd-bar"><a class="btn btn-primary" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E9%9C%80%E8%A6%81%E7%94%B3%E8%AF%B7%E5%9B%BE%E7%BA%B8%E3%80%82%E4%BB%A5%E4%B8%8B%E6%98%AF%E6%88%91%E7%9A%84%E8%A3%85%E4%BF%AE%E8%AE%A1%E5%88%92%EF%BC%9A" rel="noopener" target="_blank">WhatsApp</a><a class="btn" href="tel:+60391082871">致电</a></div>
   </main>
 
   <!--wa--><a class="wa-float" href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank" aria-label="用 WhatsApp 联系我们"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>WhatsApp 咨询</span></a><!--/wa-->
@@ -215,7 +220,6 @@
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>吉隆坡商业执照咨询公司，始于1997年。</p>
-          <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">服务</p><ul class="foot-list">
           <li><a href="service-business-zh.html">营业执照与工厂许可证</a></li>
@@ -230,18 +234,29 @@
           <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
-        </ul></nav>
-        <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">政策</p><ul class="foot-list">
           <li><a href="privacy-zh.html">隐私政策</a></li>
         </ul></nav>
+        <!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">联系我们</p><ul class="foot-list">
+          <li><a href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>致电</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul><address lang="en">
+                B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
+                Centre Point Medan, Jln 3/144a,<br>
+                Taman Connaught, 56000 Cheras,<br>
+                Kuala Lumpur
+              </address><dl class="foot-hours" aria-label="营业时间">
+                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
+                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
+              </dl></div><!--/reach-->
       </div>
       <p class="foot-legal">© 2026 Toh’s Sign Informatic Sdn Bhd (713854-H) · Toh’s Sign Consultancy Sdn Bhd (1563660-H)</p>
     </div>
   </footer>
 
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
   <script src="cert.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
 </body>
 </html>

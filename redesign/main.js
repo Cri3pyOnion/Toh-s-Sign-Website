@@ -7,6 +7,7 @@ if (toggle && menu) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? (toggle.dataset.close || 'Close') : (toggle.dataset.open || 'Menu');
     menu.classList.toggle('is-open', open);
+    if (!open) menu.dispatchEvent(new Event('menuclose')); // Services folds up again
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
@@ -19,19 +20,23 @@ if (toggle && menu) {
 // Everything below only adds movement; the page reads the same without it.
 const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
-// Services list in the menu: opens on hover or click. In the phone menu it is always shown (styles.css).
+// Services list in the menu: on the wide bar it opens on hover or click. In the phone and tablet menu it is a row that
+// a tap or Enter opens and closes, and it stays as it is until then or until the menu closes.
 document.querySelectorAll('.has-sub').forEach((li) => {
   const btn = li.querySelector('.sub-toggle'), hover = window.matchMedia('(hover: hover)').matches;
+  const folded = window.matchMedia('(max-width: 68rem)');
   let wait = 0;
   const set = (on) => { li.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); };
-  btn.addEventListener('click', () => set(hover ? true : !li.classList.contains('is-open')));
+  btn.addEventListener('click', () => set(hover && !folded.matches ? true : !li.classList.contains('is-open')));
   if (hover) {
-    li.addEventListener('pointerenter', () => { clearTimeout(wait); set(true); });
-    li.addEventListener('pointerleave', () => { wait = setTimeout(() => set(false), 180); });
+    li.addEventListener('pointerenter', () => { clearTimeout(wait); if (!folded.matches) set(true); });
+    li.addEventListener('pointerleave', () => { if (!folded.matches) wait = setTimeout(() => set(false), 180); });
   }
-  li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) set(false); });
-  document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && li.classList.contains('is-open')) { set(false); btn.focus(); } });
+  li.addEventListener('focusout', (e) => { if (!folded.matches && !li.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('click', (e) => { if (!folded.matches && !li.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !folded.matches && li.classList.contains('is-open')) { set(false); btn.focus(); } });
+  menu?.addEventListener('menuclose', () => set(false));
+  folded.addEventListener('change', () => set(false));
 });
 
 // Masthead: always in view, a little slimmer once the page has moved.

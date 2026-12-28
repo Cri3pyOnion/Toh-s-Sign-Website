@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
-  <link rel="stylesheet" href="calm.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="calm.css?v=3">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -43,6 +43,7 @@
             </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
+          <li class="menu-check"><a href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
@@ -71,7 +72,8 @@
       </div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <!-- Contents: stays in reach while reading, the current part marked, and leaves with the last part it lists. -->
+    <div class="gd-flow">
     <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#notes">注意事项</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
@@ -85,7 +87,7 @@
     <section id="who" class="sv-who" aria-labelledby="h-who">
       <div class="container">
         <h2 id="h-who">谁需要申请</h2>
-        <ul><li>设有客梯或货梯、扶梯或自动人行道的建筑业主</li><li>设有桥式起重机（天车）、提升机（hoist）、塔式起重机或移动式及车载起重机的工厂和工地</li><li>高空作业平台的业主，例如高空作业车和载人剪式升降机</li><li>设有汽车立柱式或剪式升降机的汽车维修厂</li><li>不包括：叉车及其他物料搬运设备、输送带、尾板、登车桥、车辆绞盘、起升高度不超过9米且工作载荷不超过80公斤的小型起重机、500公斤以下的气动升降机，以及手动起重机械</li></ul>
+        <ul><li><p>设有客梯或货梯、扶梯或自动人行道的建筑业主</p></li><li><p>设有桥式起重机（天车）、提升机（hoist）、塔式起重机或移动式及车载起重机的工厂和工地</p></li><li><p>高空作业平台的业主，例如高空作业车和载人剪式升降机</p></li><li><p>设有汽车立柱式或剪式升降机的汽车维修厂</p></li><li><p>不包括：叉车及其他物料搬运设备、输送带、尾板、登车桥、车辆绞盘、起升高度不超过9米且工作载荷不超过80公斤的小型起重机、500公斤以下的气动升降机，以及手动起重机械</p></li></ul>
       </div>
     </section>
 
@@ -129,7 +131,7 @@
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
         <h2 id="h-notes">注意事项</h2>
-        <ul class="stickies is-wide"><li><p>进口二手起重机械另有规定：只有制造不超过五年的可移动（portable）起重机械，在事先与 DOSH 商讨后才能申请核实，并须附加 K1 进口表格、使用记录，以及授权检验机构出具的完整性和剩余寿命报告等。二手塔式起重机、桥式起重机和提升机不获准进口。</p></li></ul>
+        <ul class="stickies is-wide"><li><div class="note"><p>进口二手起重机械另有规定：只有制造不超过五年的可移动（portable）起重机械，在事先与 DOSH 商讨后才能申请核实，并须附加 K1 进口表格、使用记录，以及授权检验机构出具的完整性和剩余寿命报告等。二手塔式起重机、桥式起重机和提升机不获准进口。</p></div></li></ul>
       </div>
     </section>
 
@@ -142,6 +144,7 @@
         <div class="svc-faq"><details class="svc-q" open><summary><span>汽车维修厂的立柱式或剪式升降机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>需要。DOSH 把汽车立柱式和剪式升降机列为起重机械。</p></details><details class="svc-q" open><summary><span>合格证书有效多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>每次发出，都是自检查日起有效15个月。</p></details><details class="svc-q" open><summary><span>可以引进二手起重机或高空作业车吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>只限制造不超过五年的可移动（portable）起重机械，并须事先与 DOSH 商讨。二手塔式起重机、桥式起重机、提升机等不获准。</p></details><details class="svc-q" open><summary><span>电梯取得证书后要做什么？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>每月保养一次，由合格人员至少每三个月进行一次全面检查，并与合格人员签订至少一年的保养合约。扶梯和自动人行道也一样。</p></details><details class="svc-q" open><summary><span>机械出售、搬迁或维修怎么办？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>出售或转让须在30天内通知 DOSH；维修前须事先通知；改装前须获批准。机械拆除、维修或损坏时，证书即告终止。可移动的机械如未拆除而搬迁，证书仍然有效；不可移动的机械搬到新地点，须重新申请安装批准。</p></details></div>
       </div>
     </section>
+    </div>
 
     <section class="svc-cta" aria-label="WhatsApp 发送您的机械资料">
       <div class="container svc-cta-row">
@@ -177,7 +180,6 @@
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>吉隆坡商业执照咨询公司，始于1997年。</p>
-          <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">服务</p><ul class="foot-list">
           <li><a href="service-business-zh.html">营业执照与工厂许可证</a></li>
@@ -192,18 +194,29 @@
           <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
-        </ul></nav>
-        <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">政策</p><ul class="foot-list">
           <li><a href="privacy-zh.html">隐私政策</a></li>
         </ul></nav>
+        <!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">联系我们</p><ul class="foot-list">
+          <li><a href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>致电</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul><address lang="en">
+                B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
+                Centre Point Medan, Jln 3/144a,<br>
+                Taman Connaught, 56000 Cheras,<br>
+                Kuala Lumpur
+              </address><dl class="foot-hours" aria-label="营业时间">
+                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
+                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
+              </dl></div><!--/reach-->
       </div>
       <p class="foot-legal">© 2026 Toh’s Sign Informatic Sdn Bhd (713854-H) · Toh’s Sign Consultancy Sdn Bhd (1563660-H)</p>
     </div>
   </footer>
 
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
 </html>

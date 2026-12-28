@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
-  <link rel="stylesheet" href="calm.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="calm.css?v=3">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
             </div></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li class="menu-check"><a href="check.html"><span>Not sure which one you need? Take the license check</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
@@ -71,7 +72,8 @@
       </div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <!-- Contents: stays in reach while reading, the current part marked, and leaves with the last part it lists. -->
+    <div class="gd-flow">
     <nav class="gd-toc" aria-label="On this page"><ol><li><a href="#what">What it is</a></li><li><a href="#who">Who needs it</a></li><li><a href="#help">How we help</a></li><li><a href="#docs">Documents to prepare</a></li><li><a href="#steps">How the process works</a></li><li><a href="#notes">Good to know</a></li><li><a href="#faq">Common questions</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
@@ -85,7 +87,7 @@
     <section id="who" class="sv-who" aria-labelledby="h-who">
       <div class="container">
         <h2 id="h-who">Who needs it</h2>
-        <ul><li>Anyone planning work that may create an emission source, new premises that may create one, changes to plant that materially change emissions, or changes to an existing air pollution control system</li><li>Factories installing fuel burning equipment such as boilers, furnaces, ovens or engines. DOE’s guidance says generators, including standby sets, using more than 15 kg/h of liquid fuel need a Written Notification before installation starts.</li><li>Premises that discharge industrial effluent to soil, inland waters or Malaysian waters, other than those listed in the First Schedule of the Industrial Effluent Regulations 2009</li><li>Any premises that generates scheduled waste</li><li>Projects listed in the EIA Order 2015, by activity and size threshold</li></ul>
+        <ul><li><p>Anyone planning work that may create an emission source, new premises that may create one, changes to plant that materially change emissions, or changes to an existing air pollution control system</p></li><li><p>Factories installing fuel burning equipment such as boilers, furnaces, ovens or engines. DOE’s guidance says generators, including standby sets, using more than 15 kg/h of liquid fuel need a Written Notification before installation starts.</p></li><li><p>Premises that discharge industrial effluent to soil, inland waters or Malaysian waters, other than those listed in the First Schedule of the Industrial Effluent Regulations 2009</p></li><li><p>Any premises that generates scheduled waste</p></li><li><p>Projects listed in the EIA Order 2015, by activity and size threshold</p></li></ul>
       </div>
     </section>
 
@@ -129,7 +131,7 @@
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
         <h2 id="h-notes">Good to know</h2>
-        <ul class="stickies is-wide"><li><p>Scheduled waste is classified by the actual waste, not by a general label.</p></li><li><p>Workplace noise exposure is a DOSH matter, under the OSH (Noise Exposure) Regulations 2019. DOE deals with environmental noise at the boundary.</p></li></ul>
+        <ul class="stickies is-wide"><li><div class="note"><p>Scheduled waste is classified by the actual waste, not by a general label.</p></div></li><li><div class="note"><p>Workplace noise exposure is a DOSH matter, under the OSH (Noise Exposure) Regulations 2019. DOE deals with environmental noise at the boundary.</p></div></li></ul>
       </div>
     </section>
 
@@ -142,6 +144,7 @@
         <div class="svc-faq"><details class="svc-q" open><summary><span>How early must we notify DOE?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>At least 30 days before the work starts.</p></details><details class="svc-q" open><summary><span>Do we need a Professional Engineer?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Yes. The owner or occupier must appoint a PE to design and supervise the air pollution control system, and the PE signs the Written Declaration.</p></details><details class="svc-q" open><summary><span>When is the Written Declaration due?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Within 30 days after operations at the premises start, together with <span class="nb">as-built</span> drawings of the control system.</p></details><details class="svc-q" open><summary><span>Is SW 311 the code for paint waste?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>No. SW 311 is waste oil or oily sludge. Paint and ink wastes fall under SW 416, SW 417 or SW 418, depending on the waste.</p></details><details class="svc-q" open><summary><span>How long can we keep scheduled waste on site?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Up to 180 days after it is generated, as long as no more than 20 tonnes is stored. More than 20 tonnes needs DOE’s written permission.</p></details><details class="svc-q" open><summary><span>Do we have to <span class="nb">stack-test</span> every year?</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>Only where the Regulations require periodic monitoring. It is then yearly by default, and new facilities do the first test between three and six months after starting operation.</p></details></div>
       </div>
     </section>
+    </div>
 
     <section class="svc-cta" aria-label="WhatsApp us about your factory">
       <div class="container svc-cta-row">
@@ -177,7 +180,6 @@
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>Business licensing consultancy in Kuala Lumpur since 1997.</p>
-          <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">Services</p><ul class="foot-list">
           <li><a href="service-business.html">Business and factory license</a></li>
@@ -192,18 +194,29 @@
           <li><a href="about.html#careers">Careers</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
-        </ul></nav>
-        <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">Policies</p><ul class="foot-list">
           <li><a href="privacy.html">Privacy policy</a></li>
         </ul></nav>
+        <!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">Contact</p><ul class="foot-list">
+          <li><a href="https://wa.me/60164397178?text=Hi%20Toh%E2%80%99s%20Sign%2C%20I%E2%80%99d%20like%20a%20free%20licensing%20consultation." rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>Call</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul><address>
+                B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
+                Centre Point Medan, Jln 3/144a,<br>
+                Taman Connaught, 56000 Cheras,<br>
+                Kuala Lumpur
+              </address><dl class="foot-hours" aria-label="Opening hours">
+                <div><dt>Monday to Friday</dt><dd class="num">8:30 am to 6:00 pm</dd></div>
+                <div><dt>Saturday and Sunday</dt><dd>Closed</dd></div>
+              </dl></div><!--/reach-->
       </div>
       <p class="foot-legal">© 2026 Toh’s Sign Informatic Sdn Bhd (713854-H) · Toh’s Sign Consultancy Sdn Bhd (1563660-H)</p>
     </div>
   </footer>
 
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
 </html>

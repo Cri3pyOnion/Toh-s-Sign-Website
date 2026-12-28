@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
-  <link rel="stylesheet" href="calm.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="calm.css?v=3">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -43,6 +43,7 @@
             </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
+          <li class="menu-check"><a href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
@@ -71,7 +72,8 @@
       </div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <!-- Contents: stays in reach while reading, the current part marked, and leaves with the last part it lists. -->
+    <div class="gd-flow">
     <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
@@ -85,7 +87,7 @@
     <section id="who" class="sv-who" aria-labelledby="h-who">
       <div class="container">
         <h2 id="h-who">谁需要申请</h2>
-        <ul><li>位于主要关税区（Principal Customs Area）、持有制造执照或 ICA10 豁免信的制造商</li><li>机械必须是全新、未使用过的，并直接用于您获批场所内的制造</li></ul>
+        <ul><li><p>位于主要关税区（Principal Customs Area）、持有制造执照或 ICA10 豁免信的制造商</p></li><li><p>机械必须是全新、未使用过的，并直接用于您获批场所内的制造</p></li></ul>
       </div>
     </section>
 
@@ -135,6 +137,7 @@
         <div class="svc-faq"><details class="svc-q" open><summary><span>机械到了才申请可以吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不可以。SPM 申请和海关许可申请都必须在进口或购买之前提出。</p></details><details class="svc-q" open><summary><span>SPM 本身就是豁免吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。SPM 是 MIDA 的确认信；豁免由海关批准，进口税用许可信，销售税用豁免证书。</p></details><details class="svc-q" open><summary><span>所有申请都在 MySST 办理吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>只有销售税部分。进口税部分要递交给您所在州的海关监管站。</p></details><details class="svc-q" open><summary><span>需要银行担保吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自我申报机制让货物无须银行担保也能清关。</p></details><details class="svc-q" open><summary><span>原料也包括在内吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不包括。原料和零部件另有 MIDA 的申请。</p></details><details class="svc-q" open><summary><span>不确定机械的 HS 编码？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>您可以向海关申请税则分类的正式裁定。</p></details></div>
       </div>
     </section>
+    </div>
 
     <section class="svc-cta" aria-label="WhatsApp 发送您的机械清单">
       <div class="container svc-cta-row">
@@ -170,7 +173,6 @@
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>吉隆坡商业执照咨询公司，始于1997年。</p>
-          <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">服务</p><ul class="foot-list">
           <li><a href="service-business-zh.html">营业执照与工厂许可证</a></li>
@@ -185,18 +187,29 @@
           <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
-        </ul></nav>
-        <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">政策</p><ul class="foot-list">
           <li><a href="privacy-zh.html">隐私政策</a></li>
         </ul></nav>
+        <!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">联系我们</p><ul class="foot-list">
+          <li><a href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>致电</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul><address lang="en">
+                B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
+                Centre Point Medan, Jln 3/144a,<br>
+                Taman Connaught, 56000 Cheras,<br>
+                Kuala Lumpur
+              </address><dl class="foot-hours" aria-label="营业时间">
+                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
+                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
+              </dl></div><!--/reach-->
       </div>
       <p class="foot-legal">© 2026 Toh’s Sign Informatic Sdn Bhd (713854-H) · Toh’s Sign Consultancy Sdn Bhd (1563660-H)</p>
     </div>
   </footer>
 
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
 </html>

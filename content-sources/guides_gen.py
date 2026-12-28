@@ -106,7 +106,7 @@ def build(gi, lang):
     sid = [k for k in ("what", "who", "help", "docs", "steps", "notes", "faq") if d.get(k)]
     toc = "".join(f'<li><a href="#{k}">{u["s"][k]}</a></li>' for k in sid)
     first, others = d["what"][0], "".join(f"<p>{p}</p>" for p in d["what"][1:])
-    who = "".join(f"<li>{x}</li>" for x in d.get("who", []))
+    who = "".join(f"<li><p>{x}</p></li>" for x in d.get("who", []))
     helps = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in d.get("help", []))
     points = "".join(f"<li>{TICK}<span>{p}</span></li>" for p in u["points"])
     n, groups = 0, []
@@ -118,7 +118,7 @@ def build(gi, lang):
         head = f'<p class="gd-docs-title">{title}</p>' if title else ""
         groups.append(f'<div class="gd-docs-group">{head}<ul class="gd-doc-list">{"".join(lis)}</ul></div>')
     steps = "".join(f'<li class="sv-step"><p class="sv-step-title">{t}</p><p class="sv-step-text">{x}</p></li>' for t, x in d.get("steps", []))
-    notes = "".join(f"<li><p>{x}</p></li>" for x in d.get("notes", []))
+    notes = "".join(f'<li><div class="note"><p>{x}</p></div></li>' for x in d.get("notes", []))
     notes_html = f"""
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
@@ -153,8 +153,8 @@ def build(gi, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
   <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -197,7 +197,8 @@ def build(gi, lang):
       </div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <!-- Contents: stays in reach while reading, the current part marked, and leaves with the last part it lists. -->
+    <div class="gd-flow">
     <nav class="gd-toc" aria-label="{u['toc']}"><ol>{toc}</ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
@@ -261,6 +262,7 @@ def build(gi, lang):
         <div class="svc-faq">{faq}</div>
       </div>
     </section>
+    </div>
 
     <section class="svc-cta" aria-label="{d['btn']}">
       <div class="container svc-cta-row">
@@ -312,7 +314,7 @@ def build(gi, lang):
 
   <script src="main.js?v=38" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
 </html>

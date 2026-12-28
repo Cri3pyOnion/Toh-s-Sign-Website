@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
-  <link rel="stylesheet" href="calm.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="calm.css?v=3">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -43,6 +43,7 @@
             </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
+          <li class="menu-check"><a href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
@@ -71,7 +72,8 @@
       </div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <!-- Contents: stays in reach while reading, the current part marked, and leaves with the last part it lists. -->
+    <div class="gd-flow">
     <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
@@ -85,7 +87,7 @@
     <section id="who" class="sv-who" aria-labelledby="h-who">
       <div class="container">
         <h2 id="h-who">谁需要申请</h2>
-        <ul><li>蒸汽锅炉的业主和占用者，包括高压灭菌器（autoclave）、蒸汽管烤炉和电蒸汽锅炉</li><li>储气罐等压力容器的业主和占用者，属于豁免范围的除外</li><li>不受管制的容器包括：设计压力不超过15 psig、内径（或宽、高、对角线）不超过6英寸、建筑冷水机组内的容器、气瓶和板式换热器</li></ul>
+        <ul><li><p>蒸汽锅炉的业主和占用者，包括高压灭菌器（autoclave）、蒸汽管烤炉和电蒸汽锅炉</p></li><li><p>储气罐等压力容器的业主和占用者，属于豁免范围的除外</p></li><li><p>不受管制的容器包括：设计压力不超过15 psig、内径（或宽、高、对角线）不超过6英寸、建筑冷水机组内的容器、气瓶和板式换热器</p></li></ul>
       </div>
     </section>
 
@@ -135,6 +137,7 @@
         <div class="svc-faq"><details class="svc-q" open><summary><span>合格证书有效多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>每次发出，都是自检查日起有效15个月。</p></details><details class="svc-q" open><summary><span>我的空气压缩机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>储气罐属于压力容器，通常需要，除非属于豁免范围；压缩机本身不是受管制类别。</p></details><details class="svc-q" open><summary><span>我们的烤炉、熔炉或搅拌机需要证书吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>本身不需要。只有当它们包含蒸汽锅炉、压力容器或起重机械时才需要。</p></details><details class="svc-q" open><summary><span>设备出售、搬迁或维修怎么办？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>出售或转让须在30天内通知 DOSH；维修前须事先通知；改装前须获批准。设备拆除、维修或损坏时，证书即告终止。可移动的设备如未拆除而搬迁，证书仍然有效；不可移动的设备搬到新地点，须重新申请安装批准。</p></details><details class="svc-q" open><summary><span>2024年6月之前的旧证书还有效吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>有效，直到到期为止。</p></details></div>
       </div>
     </section>
+    </div>
 
     <section class="svc-cta" aria-label="WhatsApp 发送您的设备清单">
       <div class="container svc-cta-row">
@@ -170,7 +173,6 @@
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>吉隆坡商业执照咨询公司，始于1997年。</p>
-          <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">服务</p><ul class="foot-list">
           <li><a href="service-business-zh.html">营业执照与工厂许可证</a></li>
@@ -185,18 +187,29 @@
           <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
-        </ul></nav>
-        <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">政策</p><ul class="foot-list">
           <li><a href="privacy-zh.html">隐私政策</a></li>
         </ul></nav>
+        <!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">联系我们</p><ul class="foot-list">
+          <li><a href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>致电</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul><address lang="en">
+                B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
+                Centre Point Medan, Jln 3/144a,<br>
+                Taman Connaught, 56000 Cheras,<br>
+                Kuala Lumpur
+              </address><dl class="foot-hours" aria-label="营业时间">
+                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
+                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
+              </dl></div><!--/reach-->
       </div>
       <p class="foot-legal">© 2026 Toh’s Sign Informatic Sdn Bhd (713854-H) · Toh’s Sign Consultancy Sdn Bhd (1563660-H)</p>
     </div>
   </footer>
 
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
 </html>

@@ -19,10 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
-  <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
-  <link rel="stylesheet" href="calm.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="calm.css?v=3">
 </head>
 <body class="page-guide">
   <a class="skip" href="#main">跳至内容</a>
@@ -43,6 +43,7 @@
             </div></li>
           <li><a href="about-zh.html">关于我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
+          <li class="menu-check"><a href="check-zh.html"><span>不确定需要哪一种？做个执照测试</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a></li>
         </ul><!--/menu-->
       </nav>
       <div class="mast-actions">
@@ -71,7 +72,8 @@
       </div>
     </section>
 
-    <!-- Contents: stays in reach while reading, the current part marked. -->
+    <!-- Contents: stays in reach while reading, the current part marked, and leaves with the last part it lists. -->
+    <div class="gd-flow">
     <nav class="gd-toc" aria-label="本页内容"><ol><li><a href="#what">这是什么</a></li><li><a href="#who">谁需要申请</a></li><li><a href="#help">我们能帮您什么</a></li><li><a href="#docs">需要准备的文件</a></li><li><a href="#steps">申请流程</a></li><li><a href="#notes">注意事项</a></li><li><a href="#faq">常见问题</a></li></ol></nav>
 
     <section id="what" class="sv-what" aria-labelledby="h-what">
@@ -85,7 +87,7 @@
     <section id="who" class="sv-who" aria-labelledby="h-who">
       <div class="container">
         <h2 id="h-who">谁需要申请</h2>
-        <ul><li>计划进行可能产生排放源的工程、兴建可能产生新排放源的场所、改动设备导致排放出现实质改变，或修改现有空气污染控制系统的人</li><li>安装锅炉、熔炉、烤炉或引擎等燃料燃烧设备的工厂。DOE 的指南指出，每小时使用超过15公斤液体燃料的发电机（包括备用发电机），须在安装前提交书面通知。</li><li>把工业废水排放到土壤、内陆水域或马来西亚水域的场所（《2009年工业废水条例》第一附表所列场所除外）</li><li>任何产生表列废物的场所</li><li>按活动类别和规模门槛列入《2015年 EIA 命令》的项目</li></ul>
+        <ul><li><p>计划进行可能产生排放源的工程、兴建可能产生新排放源的场所、改动设备导致排放出现实质改变，或修改现有空气污染控制系统的人</p></li><li><p>安装锅炉、熔炉、烤炉或引擎等燃料燃烧设备的工厂。DOE 的指南指出，每小时使用超过15公斤液体燃料的发电机（包括备用发电机），须在安装前提交书面通知。</p></li><li><p>把工业废水排放到土壤、内陆水域或马来西亚水域的场所（《2009年工业废水条例》第一附表所列场所除外）</p></li><li><p>任何产生表列废物的场所</p></li><li><p>按活动类别和规模门槛列入《2015年 EIA 命令》的项目</p></li></ul>
       </div>
     </section>
 
@@ -129,7 +131,7 @@
     <section id="notes" class="sv-before" aria-labelledby="h-notes">
       <div class="container">
         <h2 id="h-notes">注意事项</h2>
-        <ul class="stickies is-wide"><li><p>表列废物按实际废物分类，不能凭一般名称归类。</p></li><li><p>工作场所的噪音暴露由 DOSH 根据《2019年职业安全与卫生（噪音暴露）条例》管辖；DOE 负责的是场界的环境噪音。</p></li></ul>
+        <ul class="stickies is-wide"><li><div class="note"><p>表列废物按实际废物分类，不能凭一般名称归类。</p></div></li><li><div class="note"><p>工作场所的噪音暴露由 DOSH 根据《2019年职业安全与卫生（噪音暴露）条例》管辖；DOE 负责的是场界的环境噪音。</p></div></li></ul>
       </div>
     </section>
 
@@ -142,6 +144,7 @@
         <div class="svc-faq"><details class="svc-q" open><summary><span>要提前多久通知 DOE？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在动工前至少30天。</p></details><details class="svc-q" open><summary><span>一定要有专业工程师吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>是的。业主或占用者必须委任专业工程师设计和监督空气污染控制系统，并由专业工程师签署书面声明。</p></details><details class="svc-q" open><summary><span>书面声明什么时候要交？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>在场所开始运作后30天内，连同控制系统的竣工图一起提交。</p></details><details class="svc-q" open><summary><span>SW 311 是油漆废物的编码吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>不是。SW 311 是废油或含油污泥。油漆和油墨废物按实际情况属于 SW 416、SW 417 或 SW 418。</p></details><details class="svc-q" open><summary><span>表列废物可以在厂内存放多久？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>自产生起最多可存放180天，前提是累积量不超过20公吨；超过20公吨须取得 DOE 的书面批准。</p></details><details class="svc-q" open><summary><span>每年都要做烟囱测试吗？</span><svg class="ico svc-plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"/></svg></summary><p>只有条例规定须定期监测时才需要，届时默认每年一次；新设施须在开始运作后三至六个月内进行首次测试。</p></details></div>
       </div>
     </section>
+    </div>
 
     <section class="svc-cta" aria-label="WhatsApp 咨询您的工厂">
       <div class="container svc-cta-row">
@@ -177,7 +180,6 @@
         <div class="foot-brand">
           <img class="foot-logo" src="assets/images/logo.png" width="600" height="68" alt="Toh’s Sign" loading="lazy">
           <p>吉隆坡商业执照咨询公司，始于1997年。</p>
-          <p class="foot-contact"><a class="num" href="tel:+60391082871">03-9108 2871</a> · <a href="mailto:info@tohssign.my">info@tohssign.my</a></p>
         </div>
         <nav aria-labelledby="ft-services"><p id="ft-services" class="foot-title">服务</p><ul class="foot-list">
           <li><a href="service-business-zh.html">营业执照与工厂许可证</a></li>
@@ -192,18 +194,29 @@
           <li><a href="about-zh.html#careers">加入我们</a></li>
           <li><a href="contact-zh.html">联系我们</a></li>
           <li><a href="https://www.facebook.com/tohssignlicense.my" rel="noopener" target="_blank">Facebook</a></li>
-        </ul></nav>
-        <nav aria-labelledby="ft-help"><p id="ft-help" class="foot-title">政策</p><ul class="foot-list">
           <li><a href="privacy-zh.html">隐私政策</a></li>
         </ul></nav>
+        <!--reach--><div class="foot-reach" role="group" aria-labelledby="ft-reach"><p id="ft-reach" class="foot-title">联系我们</p><ul class="foot-list">
+          <li><a href="https://wa.me/60164397178?text=%E6%82%A8%E5%A5%BD%20Toh%E2%80%99s%20Sign%EF%BC%8C%E6%88%91%E6%83%B3%E9%A2%84%E7%BA%A6%E5%85%8D%E8%B4%B9%E7%9A%84%E6%89%A7%E7%85%A7%E5%92%A8%E8%AF%A2%E3%80%82" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li>
+          <li><a href="tel:+60391082871"><span>致电</span> <b class="num">03-9108 2871</b></a></li>
+          <li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li>
+        </ul><address lang="en">
+                B-2-5, B-3-5, B-4-5 &amp; B-5-5,<br>
+                Centre Point Medan, Jln 3/144a,<br>
+                Taman Connaught, 56000 Cheras,<br>
+                Kuala Lumpur
+              </address><dl class="foot-hours" aria-label="营业时间">
+                <div><dt>星期一至星期五</dt><dd class="num">上午 8:30 至下午 6:00</dd></div>
+                <div><dt>星期六及星期日</dt><dd>休息</dd></div>
+              </dl></div><!--/reach-->
       </div>
       <p class="foot-legal">© 2026 Toh’s Sign Informatic Sdn Bhd (713854-H) · Toh’s Sign Consultancy Sdn Bhd (1563660-H)</p>
     </div>
   </footer>
 
-  <script src="main.js?v=38" defer></script>
+  <script src="main.js?v=39" defer></script>
   <script src="cert.js?v=6" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
 </body>
 </html>

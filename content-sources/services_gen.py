@@ -494,10 +494,12 @@ def build(i, lang):
     </section>
 """
     sits = "\n".join(f'          <li>{TICK}<span>{s}</span></li>' for s in d["situations"])
-    know = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in det.get("notes", [])) if det else ""
+    # Each note carries its explanation, so the pair stays together at every width; an explanation without a note of its own goes under the row.
+    extra = det.get("notes", []) if det else []
+    know = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in extra[len(d["before"]):])
     know = f'\n        <ul class="sv-know">{know}</ul>' if know else ""
     tasks = "".join(f"<li>{TICK}<span>{x}</span></li>" for x in WE[lang][i])
-    before = "\n".join(f'          <li><p>{b}</p></li>' for b in d["before"])
+    before = "\n".join(f'          <li><div class="note"><p>{b}</p></div>' + (f'<p class="note-more">{TICK}<span>{extra[k]}</span></p>' if k < len(extra) else "") + "</li>" for k, b in enumerate(d["before"]))
     faq = "\n".join(
         f'          <details class="svc-q" open><summary><span>{q}</span>{PLUS}</summary><p>{a}</p></details>' for q, a in d["faq"])
     data = EN if lang == "en" else ZH
@@ -530,8 +532,8 @@ def build(i, lang):
   <link rel="stylesheet" href="tokens.css?v=3">
   <link rel="stylesheet" href="base.css?v=4">
   <link rel="stylesheet" href="styles.css?v=57">
-  <link rel="stylesheet" href="service.css?v=15">
-  <link rel="stylesheet" href="guide.css?v=10">
+  <link rel="stylesheet" href="service.css?v=16">
+  <link rel="stylesheet" href="guide.css?v=11">
 </head>
 <body class="page-service">
   <a class="skip" href="#main">{u['skip']}</a>
@@ -575,6 +577,8 @@ def build(i, lang):
       </div>
     </section>
 
+    <!-- Everything the jump bar lists (chrome.py puts the bar first in here), so the bar leaves with the last of it. -->
+    <div class="gd-flow">
     <!-- The licenses, each as a stamped sheet. -->
     <section class="sv-handle" aria-labelledby="h-handle">
       <div class="container">
@@ -629,6 +633,7 @@ def build(i, lang):
       </div>
     </section>
 
+    </div>
     <!-- Closing call to action. -->
     <section class="svc-cta" aria-label="{d['btn']}">
       <div class="container svc-cta-row">
@@ -649,6 +654,8 @@ def build(i, lang):
         </ol>
       </div>
     </nav>
+    <!-- Phones: WhatsApp and Call stay at the bottom of the screen. -->
+    <div class="gd-bar"><a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">WhatsApp</a><a class="btn" href="tel:+60391082871">{'Call' if lang == 'en' else '致电'}</a></div>
   </main>
 
   <footer class="foot">
@@ -680,7 +687,7 @@ def build(i, lang):
   <script src="main.js?v=38" defer></script>
   <script src="cert.js?v=6" defer></script>
   <script src="service.js?v=3" defer></script>
-  <script src="guide.js?v=5" defer></script>
+  <script src="guide.js?v=6" defer></script>
 </body>
 </html>
 """
