@@ -6,6 +6,8 @@ A section is (id, heading, [(kind, items), ...]); heading None takes the standar
 Kinds: p, ticks, steps [(title, text)], rows [(label, text)], fine (figure, text), docs [(group, [items])], faq [(q, a)], h3.
 [[page-id]] in a text becomes a link to that page, using its name."""
 
+from approvals_content import APPROVALS
+
 PAGES = [
  # ------------------------------------------------------------------ Business premises
  dict(id="service-business", art="business",
@@ -421,31 +423,32 @@ PAGES = [
  # ------------------------------------------------------------------ Everything else
  dict(id="service-compliance", art="other",
   en=dict(name="Other approvals and certifications",
-   lead="Import and export permits, HALAL, HACCP and other approvals that don’t have a page of their own yet. Tell us your product and we’ll map out which agencies apply.",
+   lead="Approvals that don’t have a page of their own yet, from pet shops and rubber to electrical goods and medical devices. Tell us your product and we’ll map out which agencies apply.",
    wa="Hi Toh’s Sign, I’d like help with regulatory approvals. My business type is: ",
    sections=[
     ("handle", None, [("rows", [
-      ("Company and trade", "KPDN retail and wholesale (WRT) licenses, [[license-company-registration]], [[license-trademark]]"),
-      ("Ministries and investment", "MITI, MIDA, MOF, MOTAC"), ("Health and food", "MOH (KKM), NPRA, FoSIM, food handling certificate"), ("Certifications", "HALAL, HACCP, GMP, MESTI"),
-      ("Import, export and customs", "Import and export permits, MAQIS, LMW, RMK, HS code, duty-free"), ("Environment and safety", "DOE, DOSH (JKKP), fire extinguisher, pest control"),
+      ("Company and trade", "[[license-wrt]], [[license-company-registration]], [[license-trademark]]"),
+      ("Ministries and investment", "MITI, MIDA, MOF, MOTAC"), ("Health and food", "MOH (KKM), NPRA, FoSIM, food handling certificate"), ("Certifications", "[[license-halal]], [[license-haccp]], [[license-gmp]], [[license-mesti]]"),
+      ("Import, export and customs", "[[license-import-export]], [[license-maqis]], LMW, RMK, HS code, duty-free"), ("Environment and safety", "DOE, DOSH (JKKP), fire extinguisher, pest control"),
       ("Industry boards", "DVS (meat, dairy, pet industry), MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST"), ("Utilities and construction", "TNB, Air Selangor, CIDB"), ("Others", "KDN printing license, Dewan Bahasa dan Pustaka")])]),
-    ("who", None, [("ticks", ["You import or export products and need permits or HS code classification", "You manufacture food, cosmetics, medical devices or electrical products", "Your buyer or supermarket requires HALAL, HACCP or GMP certification", "You’re applying for government tenders or investment incentives", "You run a pet shop, meat or dairy business that needs DVS approval"])]),
+    ("who", None, [("ticks", ["You import or export products and need permits or HS code classification", "You manufacture food, cosmetics, medical devices or electrical products", "You’re applying for government tenders or investment incentives", "You run a pet shop, meat or dairy business that needs DVS approval"])]),
     ("we", "What we do for you", [("ticks", ["Identify which agencies apply", "Prepare the applications and documentation", "Submit and follow up", "Keep track of renewals"])]),
     ("know", None, [("ticks", ["One product can involve several agencies. Find out all of them before you launch or import.", "Some certifications depend on your premise and process, not only on paperwork.", "Start early if a buyer or tender has a deadline."])]),
    ]),
   zh=dict(name="其他审批与认证",
-   lead="进出口准证、HALAL、HACCP 及其他尚未有独立页面的审批。告诉我们您的产品，我们为您列出涉及的部门。",
+   lead="尚未有独立页面的审批，涵盖宠物店、橡胶、电器及医疗器材等。告诉我们您的产品，我们为您列出涉及的部门。",
    wa="您好 Toh’s Sign，我想咨询监管审批与认证。我的业务类型是：",
    sections=[
     ("handle", None, [("rows", [
-      ("公司与贸易", "KPDN 零售及批发（WRT）执照、[[license-company-registration]]、[[license-trademark]]"), ("部门与投资", "MITI、MIDA、MOF、MOTAC"), ("卫生与食品", "MOH（KKM）、NPRA、FoSIM、食品处理证书"), ("认证", "HALAL、HACCP、GMP、MESTI"),
-      ("进出口与关税", "进出口准证、MAQIS、LMW、RMK、HS 编码、免税"), ("环境与安全", "DOE、DOSH（JKKP）、灭火器、虫害防治"), ("行业局", "DVS（肉类、乳制品、宠物业）、MPOB、MTIB、LGM（橡胶）、MDA、SIRIM、ST"),
+      ("公司与贸易", "[[license-wrt]]、[[license-company-registration]]、[[license-trademark]]"), ("部门与投资", "MITI、MIDA、MOF、MOTAC"), ("卫生与食品", "MOH（KKM）、NPRA、FoSIM、食品处理证书"), ("认证", "[[license-halal]]、[[license-haccp]]、[[license-gmp]]、[[license-mesti]]"),
+      ("进出口与关税", "[[license-import-export]]、[[license-maqis]]、LMW、RMK、HS 编码、免税"), ("环境与安全", "DOE、DOSH（JKKP）、灭火器、虫害防治"), ("行业局", "DVS（肉类、乳制品、宠物业）、MPOB、MTIB、LGM（橡胶）、MDA、SIRIM、ST"),
       ("公用事业与建筑", "TNB、Air Selangor、CIDB"), ("其他", "KDN 印刷执照、Dewan Bahasa dan Pustaka")])]),
-    ("who", None, [("ticks", ["您进口或出口产品，需要准证或 HS 编码分类", "您生产食品、化妆品、医疗器材或电器产品", "您的买家或超市要求 HALAL、HACCP 或 GMP 认证", "您要申请政府招标或投资奖励", "您经营宠物店、肉类或乳制品生意，需要 DVS 批准"])]),
+    ("who", None, [("ticks", ["您进口或出口产品，需要准证或 HS 编码分类", "您生产食品、化妆品、医疗器材或电器产品", "您要申请政府招标或投资奖励", "您经营宠物店、肉类或乳制品生意，需要 DVS 批准"])]),
     ("we", "我们为您做什么", [("ticks", ["确定涉及哪些部门", "准备申请和文件", "提交并跟进", "跟踪更新日期"])]),
     ("know", None, [("ticks", ["一种产品可能涉及多个部门。在推出或进口之前，先弄清楚所有相关部门。", "有些认证取决于您的场所和流程，不只是文件。", "如果买家或招标有截止日期，请尽早开始。"])]),
    ])),
 ]
+PAGES += APPROVALS
 
 # ---------------------------------------------------------------------------------------------------------------
 # Additions to the pages kept in licenses_content.py: glance rows, and facts that came from the old broad pages.

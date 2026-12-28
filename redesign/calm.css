@@ -6,7 +6,7 @@
 /* ---------- Services panel: every license by name, in groups ---------- */
 .sub { display: block; max-height: calc(100dvh - var(--nav-h) - 48px); overflow-y: auto; }
 /* Three columns of two groups, the same order as the directory on the homepage. */
-.sub-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 3vw, 48px); } .sub-col + .sub-col ul { columns: 1; } .sub-col + .sub-col { margin-top: 16px; }
+.sub-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(20px, 2.4vw, 40px); } .sub-col + .sub-col ul { columns: 1; } .sub-col + .sub-col { margin-top: 16px; }
 .sub-foot { width: fit-content; min-height: 48px; margin: 16px 0 0 auto; padding: 8px 22px; border-radius: 999px; font-size: var(--text-sm); }
 .sub li a { min-height: 36px; padding: 7px 12px; font-size: var(--text-sm); }
 @media (max-width: 68rem) {
@@ -26,7 +26,8 @@
 .wa-float span { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: opacity 240ms ease-out; } .wa-float span::before, .wa-float span::after { content: ""; display: inline-block; width: 10px; }
 @media (hover: hover) { .wa-float:is(:hover, :focus-visible) { grid-template-columns: 28px 1fr; background: #0a6c3d; } .wa-float:is(:hover, :focus-visible) span { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .wa-float, .wa-float span { transition: none !important; } }
-@media (max-width: 48rem) { .wa-float { right: 14px; bottom: 14px; } .foot { padding-bottom: 88px; } }
+@media (max-width: 48rem) { .wa-float { right: 14px; bottom: 14px; }
+  .page-contact .wa-float { display: none; } /* the whole phone page is already a WhatsApp form */ .foot { padding-bottom: 88px; } }
 @media print { .wa-float { display: none; } }
 
 /* ---------- Homepage: the opening, then the directory straight away ---------- */
@@ -44,8 +45,8 @@
 .dir { background: #fff; scroll-margin-top: var(--nav-h); }
 .dir-head h2 { color: var(--color-field); } .dir-head .lead { max-width: 54ch; color: var(--color-ink-2); }
 .dir-find:not([hidden]) { display: block; max-width: 32.5rem; margin-top: 24px; } .dir-find input { width: 100%; height: 54px; padding: 0 22px; border: 1.5px solid var(--color-rule-strong); border-radius: 999px; background: #fff; color: var(--color-ink); font: inherit; word-spacing: inherit; text-overflow: ellipsis; } .dir-find input:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
-/* Three columns that end on the same line. The rows of a card share out the few spare pixels, so nothing looks stretched; the license check closes the third column. */
-.dir-groups { --g: clamp(20px, 2.25vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); }
+/* Four columns that end on the same line. The rows of a card share out the few spare pixels, so nothing looks stretched; the license check closes the last column. */
+.dir-groups { --g: clamp(16px, 1.7vw, 24px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
 .dir-col { display: flex; flex-direction: column; gap: var(--g); min-width: 0; }
 .dir-group { scroll-margin-top: calc(var(--nav-h) + 20px); display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--color-rule); border-radius: 20px; background: #fff; }
 .dir-group h3 { margin-bottom: 10px; font-size: 1.1875rem; line-height: 1.25; color: var(--color-field); }
@@ -61,9 +62,9 @@
 .dir-check { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 16px clamp(20px, 2vw, 28px); border-radius: 20px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color 200ms; } .dir-check:hover { background: var(--color-accent-2); } .dir-check .ico { flex: none; width: 20px; height: 20px; }
 /* While searching, only the matching cards are left, side by side from the left. */
 .dir-groups.is-filtered { align-items: start; } .is-filtered .dir-col { display: contents; }
-/* Narrower screens: the first two columns, then the third across the full width with its list in two. */
-@media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dir-col:nth-child(3) { grid-column: 1 / -1; } .dir-groups:not(.is-filtered) .dir-col:nth-child(3) ul { grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: calc(var(--g) + 2 * clamp(20px, 2vw, 28px)); } }
-@media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-groups:not(.is-filtered) .dir-col:nth-child(3) ul { grid-template-rows: none; grid-auto-flow: row; } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
+/* Narrower screens: two by two, then one column. */
+@media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
 
 /* Track record: four plain figures in a row. */
 .home .record { padding-block: calc(var(--band) / 2); background: var(--pale); }

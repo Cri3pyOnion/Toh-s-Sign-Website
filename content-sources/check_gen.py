@@ -23,7 +23,7 @@ T = {
      ("has", "Which of these apply?", True,
       [("board", "A signboard outside"), ("alcohol", "Selling alcohol"), ("music", "Live music, karaoke or performances"),
        ("reno", "Renovating or changing the layout"), ("boiler", "A boiler or pressure vessel"), ("lift", "A lift, crane or vehicle lifter"), ("waste", "Smoke, dust, waste water or scheduled waste"),
-       ("export", "Exporting goods made in Malaysia"), ("halal", "HALAL, HACCP, GMP or MESTI certification"), ("ssm", "Company not registered with SSM yet"), ("none", "None of these")]),
+       ("export", "Exporting goods made in Malaysia"), ("halal", "HALAL certification"), ("food", "Making or packing food"), ("import", "Importing goods"), ("foreign", "Foreign shareholders"), ("ssm", "Company not registered with SSM yet"), ("none", "None of these")]),
      ("where", "Where is it?", False, [("kl", "Kuala Lumpur"), ("sel", "Selangor"), ("other", "Another state"), ("unsure", "Not decided yet")]),
      ("stage", "Where are you now?", False,
       [("look", "Still looking for a unit"), ("signed", "Tenancy signed, not open yet"), ("open", "Already open, no license yet"),
@@ -42,7 +42,10 @@ T = {
      ("kind:factory", "g-machinery", "It depends on the size of your operation. The page explains who needs the licence and who gets an exemption letter.", "guide-mida-manufacturing-licence", "docs"),
      ("has:export", "g-origin", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", "docs"),
      ("has:ssm", "l-company", "Every business license is issued to a registered business, so SSM registration comes first.", "license-company-registration", ""),
-     ("has:halal", "other", "We assist with the application and documentation.", "service-compliance", "")],
+     ("has:halal", "l-food", "You need the certificate to use the Malaysian halal logo. We get your documents and team ready.", "license-halal", "docs"),
+     ("kind:food has:food", "l-mesti", "Food premises register with the Ministry of Health. Food makers also need a food safety programme such as MeSTI.", "license-mesti", "docs"),
+     ("has:import", "l-truck", "Some goods need a permit before they arrive. It depends on the product and its HS code.", "license-import-export", "docs"),
+     ("has:foreign", "l-trade", "Companies with more than 50% foreign ownership need KPDN’s approval to trade.", "license-wrt", "docs")],
   st=[("look", "Send us the address before you sign. Not every unit can be licensed for every business."),
       ("signed", "Don’t renovate first. Some layout changes need approval before a license can be issued."),
       ("open", "Talk to us soon. The council can issue a compound for operating without a license."),
@@ -61,7 +64,7 @@ T = {
      ("has", "以下哪些适用于您？", True,
       [("board", "店外有招牌"), ("alcohol", "售卖酒类"), ("music", "现场音乐、卡拉OK或表演"),
        ("reno", "装修或更改间隔"), ("boiler", "锅炉或压力容器"), ("lift", "电梯、起重机或汽车升降机"), ("waste", "烟、粉尘、废水或受管制废物"),
-       ("export", "出口马来西亚制造的产品"), ("halal", "HALAL、HACCP、GMP 或 MESTI 认证"), ("ssm", "公司还没有注册 SSM"), ("none", "以上皆无")]),
+       ("export", "出口马来西亚制造的产品"), ("halal", "HALAL 清真认证"), ("food", "制造或包装食品"), ("import", "进口货物"), ("foreign", "有外资股东"), ("ssm", "公司还没有注册 SSM"), ("none", "以上皆无")]),
      ("where", "地点在哪里？", False, [("kl", "吉隆坡"), ("sel", "雪兰莪"), ("other", "其他州属"), ("unsure", "还没决定")]),
      ("stage", "您目前在哪个阶段？", False,
       [("look", "还在找单位"), ("signed", "已签租约，还没开业"), ("open", "已经营业，但没有执照"),
@@ -80,7 +83,10 @@ T = {
      ("kind:factory", "g-machinery", "视您的营运规模而定，页面会说明谁需要执照，谁可申请豁免信。", "guide-mida-manufacturing-licence", "docs"),
      ("has:export", "g-origin", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", "docs"),
      ("has:ssm", "l-company", "所有营业执照都发给已注册的企业，所以第一步是向 SSM 注册。", "license-company-registration", ""),
-     ("has:halal", "other", "我们协助申请和准备文件。", "service-compliance", "")],
+     ("has:halal", "l-food", "使用马来西亚清真标志必须取得证书。我们协助备妥文件和团队。", "license-halal", "docs"),
+     ("kind:food has:food", "l-mesti", "食品场所须向卫生部登记；食品制造商还需要 MeSTI 等食品安全计划。", "license-mesti", "docs"),
+     ("has:import", "l-truck", "部分货物须在抵达前取得准证，视产品及 HS 编码而定。", "license-import-export", "docs"),
+     ("has:foreign", "l-trade", "外资超过 50% 的公司，须取得 KPDN 批准才可经营贸易。", "license-wrt", "docs")],
   st=[("look", "签约前请先把地址发给我们。并非每个单位都能申请每种生意的执照。"),
       ("signed", "请先不要装修。部分间隔更改必须获批后，才能发出执照。"),
       ("open", "请尽快联系我们。无执照营业，市政局可以开出罚单。"),
@@ -88,7 +94,7 @@ T = {
       ("renew", "如果营业性质、业主或场所资料有变，请告诉我们，以便正确更改执照。")]),
 }
 
-LOOK = {"g-pressure": "entertainment", "g-lifting": "business", "g-environment": "environment", "g-factory": "business", "g-machinery": "engineering", "g-origin": "advertisement", "l-bottle": "entertainment", "l-music": "entertainment", "l-sign": "advertisement", "l-company": "compliance", "other": "compliance"}
+LOOK = {"g-pressure": "entertainment", "g-lifting": "business", "g-environment": "environment", "g-factory": "business", "g-machinery": "engineering", "g-origin": "advertisement", "l-bottle": "entertainment", "l-music": "entertainment", "l-sign": "advertisement", "l-company": "compliance", "other": "compliance", "l-food": "entertainment", "l-mesti": "business", "l-truck": "advertisement", "l-trade": "compliance"}
 
 for lang, t in T.items():
     shell = (Path(__file__).parent / "parts" / f"shell{t['sfx']}.html").read_text(encoding="utf-8")

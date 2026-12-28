@@ -8,6 +8,7 @@ GROUPS = [
     ("signs", "Signboards and advertising", "招牌与广告", ["service-advertisement", "license-billboard", "license-led-screen", "license-banner", "license-structural-drawings"]),
     ("works", "Building and road works", "建筑与道路工程", ["license-renovation", "service-engineering", "license-land-conversion", "license-road-closure", "license-cidb"]),
     ("company", "Company and brand", "公司与品牌", ["license-company-registration", "license-trademark", "license-cosmetic"]),
+    ("trade", "Food safety and trade", "食品安全与贸易", ["license-halal", "license-haccp", "license-gmp", "license-mesti", "license-wrt", "license-import-export", "license-maqis"]),
     ("industry", "Industry compliance", "行业合规", ["guide-" + g for g in GUIDE_NAMES] + ["service-compliance"]),
 ]
 
@@ -21,7 +22,10 @@ SEARCH = {
     "license-structural-drawings": "engineer plan 工程师 图纸", "license-renovation": "partition interior drawing permit kerja kecil 隔间 图纸", "service-engineering": "extension mezzanine drawing architect engineer CCC 扩建 夹层 图纸",
     "license-land-conversion": "tukar syarat tanah zoning 土地", "license-road-closure": "scaffolding permit guna jalan 脚手架", "license-cidb": "G1 G7 construction 建筑", "license-company-registration": "sdn bhd sole proprietor partnership 独资 合伙",
     "license-trademark": "brand logo 品牌 标志", "license-cosmetic": "beauty skincare 美容",
-    "service-compliance": "HALAL HACCP GMP MESTI WRT KPDN import export permit customs MAQIS LMW HS code food handling MOH KKM FoSIM DVS pet MPOB MTIB MDA SIRIM TNB KDN pest 进口 出口 准证 食品 认证 宠物 海关",
+    "license-halal": "JAKIM JAIS MYeHALAL SPHM muslim logo 清真", "license-haccp": "food safety MS 1480 export 食品安全", "license-gmp": "good manufacturing practice MS 1514 food factory 食品工厂",
+    "license-mesti": "KKM MOH FoSIM food handler typhoid restaurant stall kitchen home 食品处理 伤寒 餐厅 厨房", "license-wrt": "KPDN foreign wholesale retail distributive ecommerce online shop 外资 批发 零售 外国人 网店",
+    "license-import-export": "AP customs HS code ePermit MITI kastam 海关 进口 出口", "license-maqis": "quarantine pet dog cat fruit meat vegetable agriculture 检疫 宠物 水果 肉类 农产品",
+    "service-compliance": "customs LMW HS code DVS pet MPOB MTIB rubber MDA medical device SIRIM TNB KDN pest 宠物 海关 医疗器材",
     "guide-mida-manufacturing-licence": "factory manufacturing 工厂", "guide-mida-machinery-exemption": "MIDA customs sales tax 海关", "guide-certificate-of-origin": "export 出口", "guide-dosh-workplace": "safety JKKP PEMTK 安全",
     "guide-dosh-cf-pressure-plant": "JKKP air receiver compressor 空气压缩机", "guide-dosh-cf-lifting": "JKKP skylift escalator car hoist 升降机 扶梯", "guide-doe-environmental": "environment waste emission effluent 环境 废物 废水",
 }

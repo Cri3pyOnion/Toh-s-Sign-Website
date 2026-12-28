@@ -2,6 +2,8 @@
 The first ones come from the old service pages; the rest are answered only with facts already on the site.
 The industry guides keep their own questions in guides_content.py. [[page-id]] becomes a link."""
 
+from approvals_content import FAQ_APPROVALS
+
 FAQ = {
  "service-business": ([
    ("I already registered with SSM. Do I still need a business license?", "Yes. SSM registers your business. The council license allows you to operate at that premise."),
@@ -179,10 +181,11 @@ FAQ = {
  "service-compliance": ([
    ("Which approvals does my product need?", "It depends on the product, how it’s made and where it’s sold. Tell us your product and we’ll map it out."),
    ("Can I import first and apply later?", "That’s risky. Some goods need a permit before they arrive, otherwise they can be held at customs."),
-   ("Do you handle certifications like HALAL and HACCP?", "Yes, we assist with the application and documentation."),
+   ("Do you handle certifications like HALAL and HACCP?", "Yes, we help you prepare for them. See [[license-halal]] and [[license-haccp]]."),
    ("Do I need to deal with the agencies myself?", "We handle the submission and follow-up. You may only need to attend where the agency requires you in person, such as some inspections.")],
   [("我的产品需要哪些批准？", "视产品本身、生产方式和销售地点而定。告诉我们您的产品，我们帮您逐一列出。"),
    ("可以先进口，之后再申请吗？", "有风险。有些货物必须在抵达前取得准证，否则可能被海关扣留。"),
-   ("你们办理 HALAL 和 HACCP 等认证吗？", "办理，我们协助申请和准备文件。"),
+   ("你们办理 HALAL 和 HACCP 等认证吗？", "可以，我们协助您做好准备。请参阅[[license-halal]]和[[license-haccp]]。"),
    ("我需要亲自和各部门打交道吗？", "提交和跟进由我们处理。只有部门要求本人出席时，例如某些检查，您才需要到场。")]),
 }
+FAQ.update(FAQ_APPROVALS)

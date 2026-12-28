@@ -48,3 +48,5 @@
 }
 @media print { .gd-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-faq summary::after, .gd-fold::after, .gd-doc, .gd-doc input { transition: none; } }
+/* Chinese page names only break between phrases, never inside a word. */
+.lp-hero h1:lang(zh) { word-break: keep-all; overflow-wrap: break-word; }

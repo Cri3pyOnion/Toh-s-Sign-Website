@@ -64,7 +64,7 @@ def from_guide(g, lang, t):
         ("docs", None, [("docs", d["docs"])]), ("steps", None, [("steps", d["steps"])]), *know, ("faq", None, [("faq", d["faq"])])])
 
 
-def block(kind, items, t, name, wa):
+def block(kind, items, t, name, wa, docs_lead=None):
     if kind == "p":
         return "".join(f"<p>{x}</p>" for x in items)
     if kind == "h3":
@@ -87,7 +87,7 @@ def block(kind, items, t, name, wa):
                 k += 1
                 li += f'<li class="gd-doc"><input type="checkbox" id="doc-{k}"><label for="doc-{k}">{x}</label></li>'
             groups += '<div class="gd-docs-group">' + (f'<h3 class="gd-docs-title">{title}</h3>' if title else "") + f'<ul class="gd-doc-list">{li}</ul></div>'
-        return (f'<p>{t["docs_lead"]}</p><div class="lp-docs" data-docs data-intro="{escape(t["docs_intro"].format(name))}" data-have="{escape(t["have"])}" data-missing="{escape(t["missing"])}" data-count-text="{escape(t["count"])}">{groups}'
+        return (f'<p>{docs_lead or t["docs_lead"]}</p><div class="lp-docs" data-docs data-intro="{escape(t["docs_intro"].format(name))}" data-have="{escape(t["have"])}" data-missing="{escape(t["missing"])}" data-count-text="{escape(t["count"])}">{groups}'
                 f'<div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{t["send"]}</a><p class="gd-docs-note">{t["docs_note"]}</p></div></div>')
     raise ValueError(kind)
 
@@ -127,12 +127,12 @@ for z, t in T.items():
             h = re.sub(r"<title>.*?</title>", f"<title>{name} · Toh’s Sign</title>", head0)
             h = re.sub(r'(<meta name="description" content=")[^"]*', lambda x: x[1] + escape(plain), h)
             h = h.replace("service-business", pid).replace('<body class="page-service">', '<body class="page-license">')
-            h = re.sub(r'  <link rel="stylesheet" href="(?:guide|service)\.css[^\n]*\n', "", h).replace("</head>", '  <link rel="stylesheet" href="detail.css?v=1">\n</head>')
+            h = re.sub(r'  <link rel="stylesheet" href="(?:guide|service)\.css[^\n]*\n', "", h).replace("</head>", '  <link rel="stylesheet" href="detail.css?v=2">\n</head>')
             f = re.sub(r'  <script src="(?:service|cert)\.js[^\n]*\n', "", foot0)
             secs, toc = "", ""
             for sid, head, blocks in d["sections"]:
                 head = head or t["h"][sid]
-                secs += f'        <section id="{sid}"><h2>{head}</h2>{"".join(block(k, x, t, name, wa) for k, x in blocks)}</section>\n'
+                secs += f'        <section id="{sid}"><h2>{head}</h2>{"".join(block(k, x, t, name, wa, d.get("docs_lead")) for k, x in blocks)}</section>\n'
                 toc += f'<li><a href="#{sid}">{head}</a></li>'
             toc += f'<li><a href="#related">{t["related"]}</a></li>'
             near = [items[(i + k) % len(items)] for k in range(1, min(4, len(items)))]
