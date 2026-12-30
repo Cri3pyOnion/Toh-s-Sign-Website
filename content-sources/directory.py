@@ -3,11 +3,11 @@ Names live with each page's wording (detail_content.py), so the menu, directory,
 from detail_content import EXTRA, GUIDE_NAMES, PAGES
 
 GROUPS = [
-    ("premises", "Business premises", "营业场所", ["service-business", "license-factory", "license-warehouse", "license-hotel", "license-fire-safety", "license-dvs", "license-dvs-meat"]),
+    ("premises", "Business premises", "营业场所", ["service-business", "license-factory", "license-warehouse", "license-hotel", "license-fire-safety", "license-dvs"]),
     ("fnb", "Food, drink and entertainment", "餐饮与娱乐", ["license-liquor", "license-entertainment", "license-music", "license-event"]),
     ("signs", "Signboards and advertising", "招牌与广告", ["service-advertisement", "license-billboard", "license-led-screen", "license-banner", "license-structural-drawings"]),
     ("works", "Building and road works", "建筑与道路工程", ["license-renovation", "service-engineering", "license-land-conversion", "license-road-closure", "license-cidb"]),
-    ("trade", "Food and other safety", "食品与其他安全", ["license-halal", "license-haccp", "license-gmp", "license-mesti", "license-fosim", "license-wrt", "license-import-export", "license-maqis", "license-cosmetic"]),
+    ("trade", "Food and other safety", "食品与其他安全", ["license-halal", "license-haccp", "license-gmp", "license-mesti", "license-fosim", "license-dvs-meat", "license-wrt", "license-import-export", "license-maqis", "license-cosmetic"]),
     ("industry", "Industry compliance", "行业合规", ["guide-" + g for g in GUIDE_NAMES] + ["service-compliance"]),
 ]
 
@@ -16,8 +16,8 @@ SEARCH = {
     "service-business": "shop office store retail council DBKL MBPJ MBSA composite komposit lesen premis 店铺 办公室 商店 营业执照 cafe café kopitiam coffee restaurant salon barber hair spa clinic dental pharmacy gym school tuition centre center kindergarten laundry workshop bakery supermarket mini mart minimarket trading trade business sme kedai perniagaan pejabat restoran klinik sekolah 商业执照 营业牌照 咖啡馆 咖啡店 餐厅 餐馆 美容院 美发 理发 诊所 牙科 药房 健身房 学校 补习中心 补习 幼儿园 洗衣店 面包店 超市 便利店 hawker 理发店 美发 奶茶店 奶茶 开店 小贩 餐馆 餐厅",
     "license-factory": "manufacturing workshop processing industrial 制造 加工 工业 kilang plant production bakery central kitchen perusahaan 工厂 厂房 生产", "license-hotel": "Qibla star rating 星级 homestay guesthouse guest house hostel resort inn budget penginapan rumah tumpangan 旅馆 民宿 宾馆 旅店 airbnb short stay", "license-warehouse": "storage store 存放 gudang logistics stor depot fulfilment 货仓 仓储 物流", "license-fire-safety": "extinguisher 灭火器 bomba fire exit emergency light extinguishers alat pemadam 消防 火灾 出口",
     "license-dvs": "DVS pet shop pets animal animals veterinary veterinar haiwan lesen kedai haiwan pet hotel boarding daycare kennel cattery grooming groomer breeder dog cat horse stable shelter 宠物 宠物店 宠物酒店 寄宿 寄养 动物 兽医 兽医局 猫 狗 马房 收容所",
-    "license-dvs-meat": "DVS import meat frozen chilled beef buffalo mutton lamb goat pork chicken poultry cold storage cold room freezer butcher daging sejuk beku lembu kerbau kambing babi ayam 冻肉 冷冻肉 进口肉类 牛肉 羊肉 猪肉 鸡肉 冷库 冷藏 兽医",
-    "license-fosim": "FoSIM KKM MOH ministry of health food import importer imported snacks drinks beverage makanan minuman kastam customs clearance 进口食品 食品进口 零食 饮料 卫生部 清关",
+    "license-dvs-meat": "DVS import meat frozen chilled wagyu duck turkey 鸭肉 beef buffalo mutton lamb goat pork chicken poultry cold storage cold room freezer butcher daging sejuk beku lembu kerbau kambing babi ayam 冻肉 冷冻肉 进口肉类 牛肉 羊肉 猪肉 鸡肉 冷库 冷藏 兽医",
+    "license-fosim": "FoSIM KKM MOH BKKM ministry of health restaurant cafe catering central kitchen food premises 餐厅 咖啡馆 食品场所 中央厨房 food import importer imported snacks drinks beverage makanan minuman kastam customs clearance 进口食品 食品进口 零食 饮料 卫生部 清关",
     "license-liquor": "alcohol bar pub beer wine restaurant minuman keras 酒吧 餐厅 啤酒 arak bistro cafe hotel supermarket whisky pubs liquors 酒牌 卖酒 酒类 餐馆 咖啡馆", "license-entertainment": "karaoke ktv live band dj snooker game cyber cafe hiburan 卡拉OK 桌球 游戏 网吧 club nightclub disco dancing busker billiard arcade family entertainment centre massage 夜店 夜总会 娱乐 舞厅 台球 按摩 按摩院 massage parlour",
     "license-music": "background music cafe gym 背景音乐 muzik song playing spa salon shop 播放音乐 歌曲", "license-event": "concert party roadshow mall canopy 演唱会 派对 路演 商场 acara festival exhibition fair bazaar expo pop up popup wedding 展览 市集 活动 庆典", 
     "service-advertisement": "advertisement iklan shop sign DBP 广告执照 signage sign board signboards shopfront name board lightbox papan tanda papan iklan 看板 店名 灯箱 招牌", "license-billboard": "advertisement outdoor 户外广告 billboards pylon unipole papan iklan 大型广告 signage", "license-led-screen": "digital display 数码 led lcd video wall tv 电子屏 荧幕 显示屏 signage", "license-banner": "promotion 促销 bunting banners flag kain rentang sale 布条 旗帜 横幅 signage",
