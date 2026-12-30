@@ -1,5 +1,5 @@
-"""Builds the About page, the privacy policy and the "page not found" page, in English and Chinese.
-Wording comes from about_text.json and parts/privacy.html; header and footer from the service pages.
+"""Builds the About page, the privacy policy, the terms of service and the "page not found" page, in English and Chinese.
+Wording comes from about_text.json, parts/privacy.html and parts/terms.html; header and footer from the service pages.
 Run from redesign/ after services_gen.py: python -I ../content-sources/pages_gen.py ."""
 import json, re, sys
 from pathlib import Path
@@ -15,11 +15,13 @@ T = {
   since="Since", h1="Licensing consultancy in Kuala Lumpur since 1997",
   cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
   privacy="Privacy policy", privacy_desc="How Toh’s Sign handles your personal data under the Personal Data Protection Act 2010.", toc="On this page",
+  terms="Terms of service", terms_desc="The terms for using the Toh’s Sign website, and how work with us is agreed.",
   gone="Page not found", gone_h="We can’t find that page", gone_p="The address may have changed. Every license and approval is listed on the homepage, or tell us what you need and we’ll point you to it.", gone_all="Find your license", gone_check="Take the license check", other=("zh.html", "zh-Hans", "中文首页")),
  "-zh": dict(sfx=" · Toh’s Sign", about="关于我们", about_desc="Toh’s Sign 是吉隆坡的执照咨询公司，由 CK Toh 于 1997 年创办。",
   since="始于", h1="自 1997 年起，<wbr>吉隆坡的<wbr>执照咨询公司",
   cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
   privacy="隐私政策", privacy_desc="Toh’s Sign 如何根据《2010 年个人资料保护法令》处理您的个人资料。", toc="本页内容",
+  terms="服务条款", terms_desc="使用 Toh’s Sign 网站的条款，以及与我们合作的约定方式。",
   gone="找不到页面", gone_h="我们找不到这个页面", gone_p="网址可能已经更改。首页列出了所有执照与审批，您也可以告诉我们您的需要，我们会为您指路。", gone_all="查找您需要的执照", gone_check="做执照测试", other=("./", "en", "English homepage")),
 }
 
@@ -90,13 +92,14 @@ for z, t in T.items():
     <!-- The same closing band as the license pages. -->
     <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{t['cta']}</p><a class="btn btn-primary" href="{wa_free}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
   </main>""")
-    # ---------- Privacy policy: one reading column in the license pages' layout ----------
-    pv = (Path(__file__).parent / "parts" / f"privacy{z}.html").read_text(encoding="utf-8")
-    lead = one(r'<p class="lead">(.*?)</p>', pv)
-    secs = re.findall(r'<section id="(p\d)"[^>]*><h2[^>]*>(.*?)</h2>(.*?)</section>', pv, re.S)
-    toc = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h, _b in secs)
-    page("privacy", t["privacy_desc"], f"""  <main id="main">
-    <section class="lp-hero" aria-labelledby="pv-title"><div class="container"><h1 id="pv-title">{t['privacy']}</h1><p class="lead">{lead}</p></div></section>
+    # ---------- Privacy policy and terms of service: one reading column in the license pages' layout ----------
+    for doc in ("privacy", "terms"):
+        pv = (Path(__file__).parent / "parts" / f"{doc}{z}.html").read_text(encoding="utf-8")
+        lead = one(r'<p class="lead">(.*?)</p>', pv)
+        secs = re.findall(r'<section id="(p\d+)"[^>]*><h2[^>]*>(.*?)</h2>(.*?)</section>', pv, re.S)
+        toc = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h, _b in secs)
+        page(doc, t[f"{doc}_desc"], f"""  <main id="main">
+    <section class="lp-hero" aria-labelledby="pv-title"><div class="container"><h1 id="pv-title">{t[doc]}</h1><p class="lead">{lead}</p></div></section>
     <div class="container lp-body">
       <div class="lp-main pv-main">
         <details class="lp-jump"><summary><span>{t['toc']}</span></summary><nav aria-label="{t['toc']}"><ol>{toc}</ol></nav></details>

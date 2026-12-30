@@ -17,12 +17,12 @@ Work happens on the branch [`try/5th-design-3d`](https://github.com/Cri3pyOnion/
 
 ## What’s on the new site
 
-There are 86 pages, 43 in each language:
+There are 88 pages, 44 in each language:
 
 - **37 license and approval pages**, in six groups: business premises; food, drink and entertainment; signboards and advertising; building and road works; food and other safety; industry compliance. Each has its own checklist of documents, steps and common questions.
 - **Homepage** with the full license list and a search box that understands English, Chinese and common Malay words.
 - **License check**, a few questions that point a visitor to the licenses they may need.
-- **About, Contact, Privacy policy** and a “page not found” page.
+- **About, Contact, Privacy policy, Terms of service** and a “page not found” page.
 
 It is plain HTML, CSS and JavaScript, with no framework and nothing to install. The font and images are served from the site itself.
 
@@ -63,6 +63,7 @@ Most pages are built from the files in `content-sources/`. Change the wording th
 | License check | `check_gen.py` |
 | About page | `about_text.json` |
 | Privacy policy | `parts/privacy.html`, `parts/privacy-zh.html` |
+| Terms of service | `parts/terms.html`, `parts/terms-zh.html` |
 | License groups, their order and the search words | `directory.py` |
 | Menu, footer and WhatsApp button | `chrome.py` |
 | Sharing picture | `parts/share.html` (how to make it again is written at the top of the file) |
@@ -103,4 +104,5 @@ The workflow publishes `main` at the site root and every `try/<name>` branch und
 - [ ] Change `SITE` in `chrome.py` to the final address, or let the WordPress SEO plugin take over the sharing tags, robots.txt and sitemap
 - [ ] Remove the “keep search engines away” line from the top of every page, so the site can appear on Google
 - [ ] Turn on the custom “page not found” page at the new host
-- [ ] Decide on a terms of service page and on visitor statistics
+- [ ] A lawyer reviews the terms of service
+- [ ] Decide on visitor statistics
