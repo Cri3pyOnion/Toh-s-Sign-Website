@@ -55,7 +55,8 @@ T = {
      ("kind:factory", "g-machinery", "It depends on the size of your operation. The page explains who needs the license and who gets an exemption letter.", "guide-mida-manufacturing-licence", "docs"),
      ("has:export", "g-origin", "It lets your buyer claim a lower import duty under a free trade agreement.", "guide-certificate-of-origin", "docs"),
      ("has:halal", "l-food", "You need the certificate to use the Malaysian halal logo. We help you prepare, and your company applies.", "license-halal", "docs"),
-     ("kind:food has:food", "l-mesti", "Food premises usually register with the Ministry of Health. Food makers also need a food safety programme such as MeSTI.", "license-mesti", "docs"),
+     ("kind:food has:food", "l-fosim", "Places that make, prepare or sell food usually register with the Ministry of Health.", "license-fosim", "docs"),
+     ("has:food", "l-mesti", "Food makers need a food safety programme. MeSTI is the entry-level certificate for it.", "license-mesti", "docs"),
      ("has:import", "l-truck", "Some goods need a permit before they arrive. It depends on the product and its HS code.", "license-import-export", "docs"),
      ("has:foreign", "l-trade", "Foreign-owned businesses should get KPDN’s approval before they start, and again before they expand or move.", "license-wrt", "docs")],
   st=[("look", "Send us the address before you sign. Not every unit can be licensed for every business."),
@@ -108,7 +109,8 @@ T = {
      ("kind:factory", "g-machinery", "视您的营运规模而定，页面会说明谁需要执照，谁可申请豁免信。", "guide-mida-manufacturing-licence", "docs"),
      ("has:export", "g-origin", "让您的买家可以在自由贸易协定下享有较低的进口税。", "guide-certificate-of-origin", "docs"),
      ("has:halal", "l-food", "使用马来西亚清真标志必须取得证书。我们协助您准备，由贵公司提出申请。", "license-halal", "docs"),
-     ("kind:food has:food", "l-mesti", "食品场所通常须向卫生部登记；食品制造商还需要 MeSTI 等食品安全计划。", "license-mesti", "docs"),
+     ("kind:food has:food", "l-fosim", "制造、准备或售卖食品的场所，通常须向卫生部登记。", "license-fosim", "docs"),
+     ("has:food", "l-mesti", "食品制造商必须有食品安全计划，MeSTI 是入门级的认证。", "license-mesti", "docs"),
      ("has:import", "l-truck", "部分货物须在抵达前取得准证，视产品及 HS 编码而定。", "license-import-export", "docs"),
      ("has:foreign", "l-trade", "外资企业应在开始营业之前取得 KPDN 的批准，扩充或搬迁之前也应再次申请。", "license-wrt", "docs")],
   st=[("look", "签约前请先把地址发给我们。并非每个单位都能申请每种生意的执照。"),
@@ -119,7 +121,7 @@ T = {
 }
 
 # Pages worth a look for the same answers, as short links under the results. One already in the results is left out (check.js).
-ALSO = [("kind:food has:import", "license-fosim"), ("kind:shop kind:food kind:night kind:factory kind:warehouse kind:hotel", "license-fire-safety"), ("kind:sign has:screen", "license-structural-drawings"), ("has:reno", "service-engineering"), ("has:reno", "license-road-closure"),
+ALSO = [("has:import", "license-fosim"), ("kind:shop kind:food kind:night kind:factory kind:warehouse kind:hotel", "license-fire-safety"), ("kind:sign has:screen", "license-structural-drawings"), ("has:reno", "service-engineering"), ("has:reno", "license-road-closure"),
         ("has:food", "license-haccp"), ("has:food", "license-gmp"), ("has:import", "license-dvs-meat"), ("has:import", "license-maqis"), ("has:import", "license-cosmetic"),
         ("kind:factory", "guide-dosh-workplace"), ("kind:factory", "license-land-conversion")]
 WHERE = {"en": [("kl", "In Kuala Lumpur, one council covers the whole city."), ("sel", "In Selangor, the council depends on the address, and requirements differ between them. Send us the address and we’ll tell you which one applies."),

@@ -178,10 +178,12 @@ FAQ = {
  "license-fosim": ([
    ("Is a FoSIM certificate a license?", "No. It confirms that your food business is registered with the Ministry of Health. You still need a business license from the local council."),
    ("I run a small café. Do I need to register?", "Yes. Places that prepare, store or serve food for sale have to register, including cafés and restaurants."),
+   ("I cook at home to sell. Do I have to register?", "It depends on what you make and how you sell it. Tell us and we’ll confirm what applies."),
    ("My forwarding agent is registered. Do I still need to register to import?", "Usually yes. The importer and the agent register separately. We check your status and register what is missing."),
    ("Do I need an import permit as well?", "Most processed food doesn’t need one. Some foods need a permit from another agency such as MAQIS. See [[license-maqis]].")],
   [("FoSIM 证书是执照吗？", "不是。它确认您的食品业务已向卫生部登记。您仍需要市政局发出的营业执照。"),
    ("我只经营小咖啡馆，也要登记吗？", "需要。凡制备、存放或供应食品售卖的场所都须登记，包括咖啡馆和餐厅。"),
+   ("我在家煮食售卖，需要登记吗？", "视您制作什么和如何售卖而定。告诉我们，我们会确认适用的要求。"),
    ("我的货运代理已登记，进口时我还需要登记吗？", "通常需要。进口商和代理分别登记。我们会查明您的情况，补办缺少的部分。"),
    ("还需要进口准证吗？", "大多数加工食品不需要。部分食品须向 MAQIS 等其他部门申请准证，请参阅[[license-maqis]]。")]),
  "service-compliance": ([

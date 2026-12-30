@@ -484,8 +484,8 @@ PAGES = [
    sections=[
     ("glance", None, [("p", ["FoSIM has two sides. One registers food businesses in Malaysia. The other checks and clears food that comes in from overseas."]),
       ("rows", [("Full name", "Food Safety Information System of Malaysia"), ("Run by", "The Ministry of Health"), ("For food businesses", "Registration of the premises, with a certificate you can print"), ("For importers", "Registration, then checks on each shipment")])]),
-    ("who", None, [("ticks", ["Restaurants, cafés and caterers", "Central kitchens and food manufacturers", "Importers of food, drinks or ingredients", "Forwarding agents that clear food shipments"])]),
-    ("handle", None, [("ticks", ["Registering your food premises in FoSIM", "Registering your company as a food importer", "Checking which documents your imported food needs", "Checking the label against Malaysian food rules", "Submitting the application and following up"])]),
+    ("who", None, [("ticks", ["Restaurants, cafés, canteens and caterers", "Food stalls and food trucks", "Central kitchens and food manufacturers", "Importers of food, drinks or ingredients", "Forwarding agents that clear food shipments"])]),
+    ("handle", None, [("ticks", ["Registering your food premises in FoSIM, and renewing it", "Registering your company as a food importer", "Checking which documents your imported food needs", "Checking the label against Malaysian food rules", "Submitting the application and following up"])]),
     ("docs", None, [("docs", [("To register", ["SSM registration documents", "Address and contact details of the business", "Details of the person in charge", "What food you make, sell or import"]),
       ("For imported food", ["Health certificate from the exporting country", "Certificate of analysis", "Certificate of origin", "Product photo and label"])])]),
     ("steps", None, [("steps", [("Free consultation", "Tell us whether you run food premises, import food, or both."), ("Register in FoSIM", "We set up the registration with your company details."), ("Submit the documents", "For imports, we send in the product documents and the label."), ("Review", "Ministry of Health officers check the information."), ("Approval", "Food premises can print their certificate. Importers can go ahead, and each shipment is declared and checked at entry.")])]),
@@ -498,8 +498,8 @@ PAGES = [
    sections=[
     ("glance", None, [("p", ["FoSIM 分两部分：一部分为本地食品业者登记，另一部分检查并放行从海外进口的食品。"]),
       ("rows", [("全称", "马来西亚食品安全资讯系统（Food Safety Information System of Malaysia）"), ("管理机构", "卫生部"), ("食品业者", "登记场所，可自行打印证书"), ("进口商", "先登记，之后每批货物须接受检查")])]),
-    ("who", None, [("ticks", ["餐厅、咖啡馆和餐饮承办商", "中央厨房和食品制造商", "进口食品、饮料或原料者", "为食品货物办理清关的货运代理"])]),
-    ("handle", None, [("ticks", ["在 FoSIM 登记您的食品场所", "为贵公司登记为食品进口商", "查明进口食品需要哪些文件", "按马来西亚食品规定检查标签", "提交申请并跟进"])]),
+    ("who", None, [("ticks", ["餐厅、咖啡馆、食堂和餐饮承办商", "食品摊位和餐车", "中央厨房和食品制造商", "进口食品、饮料或原料者", "为食品货物办理清关的货运代理"])]),
+    ("handle", None, [("ticks", ["在 FoSIM 登记您的食品场所，并办理续期", "为贵公司登记为食品进口商", "查明进口食品需要哪些文件", "按马来西亚食品规定检查标签", "提交申请并跟进"])]),
     ("docs", None, [("docs", [("登记所需", ["SSM 注册文件", "业务地址和联络资料", "负责人资料", "您制造、售卖或进口的食品"]),
       ("进口食品", ["出口国发出的卫生证书", "化验分析证书", "原产地证明", "产品照片和标签"])])]),
     ("steps", None, [("steps", [("免费咨询", "告诉我们您经营食品场所、进口食品，还是两者都有。"), ("在 FoSIM 登记", "我们用贵公司的资料办理登记。"), ("提交文件", "如属进口，我们提交产品文件和标签。"), ("审核", "卫生部官员审核资料。"), ("批准", "食品场所可打印证书；进口商可着手进口，每批货物在入境时申报并接受检查。")])]),
