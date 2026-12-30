@@ -33,7 +33,7 @@ T = {
                 docs_lead="各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。", docs_note="勾选您已经有的文件。勾选记录只保留在此浏览器标签页，关闭后即删除；按下按钮之前，不会发送任何资料。",
                 docs_intro="您好 Toh’s Sign，我想咨询：{}。", have="我已经准备好：", missing="我还需要协助：", count="已准备 {n} / {t} 项", send="用 WhatsApp 发送这份清单"),
 }
-GUIDE_ART = {"mida-manufacturing-licence": "machinery", "mida-machinery-exemption": "machinery", "certificate-of-origin": "origin", "dosh-workplace": "workplace", "dosh-cf-pressure-plant": "pressure", "dosh-cf-lifting": "lifting", "doe-environmental": "environment"}
+GUIDE_ART = {"mida-manufacturing-licence": "machinery", "certificate-of-origin": "origin", "dosh-workplace": "workplace", "dosh-cf-pressure-plant": "pressure", "dosh-cf-lifting": "lifting", "doe-environmental": "environment"}
 
 
 def from_license(lic, lang):

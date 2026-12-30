@@ -3,25 +3,6 @@ Summarised from the firm's own knowledge base. No fees or prices appear here: th
 Each section is (id, heading, kind, items); kind is "p" (paragraphs), "ticks" (a list) or "steps" (numbered, (title, text))."""
 
 LICENSES = [
- dict(slug="artist-permit", art="l-artist",
-  en=dict(name="Foreign artist events", h1="Licenses for Events With Foreign Artists",
-   lead="When a foreign singer, band or actor performs in Malaysia, the event needs its own licenses on top of the PUSPAL permit. We handle those licenses for you.",
-   wa="Hi Toh’s Sign, I’m planning an event with a foreign artist. The venue and date are: ",
-   sections=[
-    ("what", "What PUSPAL is", "p", ["PUSPAL is the government agency that handles applications for foreign artists to perform in Malaysia. The event itself still needs its own licenses."]),
-    ("where", "Where these events take place", "ticks", ["Hotels and entertainment centres", "Exhibition halls and cultural centres", "Stadiums and other suitable venues"]),
-    ("kinds", "Activities that are covered", "ticks", ["Performances and concerts, indoors or outdoors", "Promotion of an artist’s album or film", "Promotion of goods or products"]),
-    ("we", "What we handle", "ticks", ["Liquor license for the event", "Event permit", "Entertainment license"]),
-    ("know", "Good to know", "ticks", ["We do not process the PUSPAL application or the artist’s visa. Please give us the artist’s pass or visa early, so we can apply for the other licenses.", "License fees and government charges are paid separately."])]),
-  zh=dict(name="外国艺人活动", h1="外国艺人活动的执照申请",
-   lead="外国歌手、乐队或演员在马来西亚演出时，除了 PUSPAL 准证，活动本身也需要执照。这些执照由我们为您办理。",
-   wa="您好 Toh’s Sign，我正在筹办有外国艺人的活动。场地和日期是：",
-   sections=[
-    ("what", "什么是 PUSPAL", "p", ["PUSPAL 是处理外国艺人在马来西亚演出申请的政府机构。活动本身仍须另外申请执照。"]),
-    ("where", "活动场地", "ticks", ["酒店及娱乐中心", "展览馆及文化中心", "体育场及其他合适的场地"]),
-    ("kinds", "涵盖的活动", "ticks", ["室内或户外的表演和演唱会", "宣传艺人的专辑或电影", "推广商品或产品"]),
-    ("we", "我们办理的项目", "ticks", ["活动的酒类执照", "活动准证", "娱乐执照"]),
-    ("know", "须知", "ticks", ["我们不办理 PUSPAL 申请或艺人签证。请提早提供艺人的通行证或签证，以便我们申请其他执照。", "执照费和政府收费另计。"])])),
 
  dict(slug="factory", art="g-factory",
   en=dict(name="Factory license", h1="Factory License Application",
@@ -72,14 +53,14 @@ LICENSES = [
     ("extra", "视情况另外办理", "ticks", ["图纸和图则费", "消防、环境及安全与卫生要求", "虫害防治"])])),
 
  dict(slug="hotel", art="l-hotel",
-  en=dict(name="Hotel license", h1="Hotel License Application",
+  en=dict(name="Hotel license (MOTAC)", h1="Hotel License Application",
    lead="For hotels and other paid lodging. We work out which approvals your premises need and guide you through each one.",
    wa="Hi Toh’s Sign, I’d like help with a hotel license. The hotel is at: ",
    sections=[
     ("what", "What it is", "p", ["A hotel needs its own license from the local council, and has to register with the tourism ministry (MOTAC). Planning, building and fire safety approvals usually come first."]),
     ("before", "What is usually needed", "ticks", ["Planning and building approval for hotel use", "Fire safety support from Bomba", "The hotel license from the local council", "Registration with MOTAC", "A star rating or a Qibla direction certificate, where the council asks for one"]),
     ("know", "Good to know", "ticks", ["A temporary license may be possible while other approvals are still pending.", "Check the building before you buy or rent. Not every building may be used as a hotel.", "Hostels, homestays and short stays can have different rules, so ask us first."])]),
-  zh=dict(name="酒店执照", h1="酒店执照申请",
+  zh=dict(name="酒店执照（MOTAC）", h1="酒店执照申请",
    lead="适用于酒店及其他收费住宿。我们厘清您的场所需要哪些批准，并逐项协助您办理。",
    wa="您好 Toh’s Sign，我想申请酒店执照。酒店地址是：",
    sections=[
@@ -202,52 +183,6 @@ LICENSES = [
     ("who", "谁需要注册", "ticks", ["所有承包商，在开始建筑工程之前", "外资承包商：按另外的类别注册，要求更严格"]),
     ("ask", "我们会向您了解", "ticks", ["公司的业务", "公司类型及实缴资本", "股东是谁，是否有外资", "一般工程的规模", "有多少员工具备建筑相关资历或经验", "是否承接政府工程"]),
     ("know", "须知", "ticks", ["承接政府工程，还需要 CIDB 的另一项证书。", "工地人员也须各自向 CIDB 注册。"])])),
-
- dict(slug="company-registration", art="l-company",
-  en=dict(name="Company registration (SSM)", h1="Company Registration With SSM",
-   lead="Register your business before you apply for its licenses. We help you choose between a sole proprietorship, a partnership and a Sdn Bhd, and handle the registration.",
-   wa="Hi Toh’s Sign, I’d like to register a company. The business is: ",
-   sections=[
-    ("what", "What it is", "p", ["Most business licenses are issued to a registered business, so SSM registration usually comes first. The right structure depends on who owns the business and what it will do."]),
-    ("who", "Which one suits you", "ticks", ["Sole proprietorship or partnership: for Malaysian citizens and permanent residents", "Sdn Bhd: a separate company with its own shareholders and directors. Foreigners can own shares in one"]),
-    ("sdn", "What we handle", "ticks", ["Checking and applying for the name", "Preparing the documents", "Registration with SSM", "The licenses your business needs next"]),
-    ("know", "Good to know", "ticks", ["A Sdn Bhd needs at least one director who lives in Malaysia, and must appoint a company secretary.", "Some licenses ask for a higher paid-up capital, so tell us your plans before you decide.", "Registration is not a license to operate. See [[service-business]]."])]),
-  zh=dict(name="公司注册（SSM）", h1="向 SSM 注册公司",
-   lead="申请执照之前，先注册您的企业。我们协助您选择独资、合伙或 Sdn Bhd，并办理注册。",
-   wa="您好 Toh’s Sign，我想注册公司。业务性质是：",
-   sections=[
-    ("what", "这是什么", "p", ["大多数营业执照都发给已注册的企业，所以通常先向 SSM 注册。选择哪种公司结构，取决于业主身份和业务性质。"]),
-    ("who", "哪一种适合您", "ticks", ["独资或合伙：适用于马来西亚公民及永久居民", "Sdn Bhd：独立的公司，有自己的股东和董事，外国人也可以持股"]),
-    ("sdn", "我们办理的项目", "ticks", ["查询并申请名称", "准备文件", "向 SSM 注册", "企业接下来所需的执照"]),
-    ("know", "须知", "ticks", ["Sdn Bhd 须至少有一名居住在马来西亚的董事，并须委任公司秘书。", "部分执照要求较高的实缴资本，决定之前请先告诉我们您的计划。", "注册并不等于营业执照，请参阅[[service-business]]。"])])),
-
- dict(slug="trademark", art="l-mark",
-  en=dict(name="Trademark registration", h1="Trademark Registration",
-   lead="Protect your brand name and logo. We search first, tell you plainly whether it is worth filing, then prepare and follow the application to the certificate.",
-   wa="Hi Toh’s Sign, I’d like to register a trademark. The brand is: ",
-   sections=[
-    ("who", "Who can apply", "ticks", ["Anyone who owns the brand and uses it, or plans to use it: a person, a business or a company", "Owners who want to stop others using a similar name or logo"]),
-    ("steps", "How the process works", "steps", [
-      ("Search", "Send us the name or logo. We check for similar marks first."),
-      ("You decide", "We share the result, and you choose whether to go ahead."),
-      ("Prepare and file", "We prepare the application and file it. You receive an application number."),
-      ("Examination", "MyIPO reviews the application and may ask for changes."),
-      ("Publication", "An accepted mark is published, and others may object during that time."),
-      ("Registration", "If there is no objection, MyIPO registers the mark.")]),
-    ("know", "Good to know", "ticks", ["List the specific goods or services you want covered. Protection is limited to those.", "Timing depends on MyIPO and on whether anyone objects.", "A trademark and a signboard license are separate applications. One does not replace the other."])]),
-  zh=dict(name="商标注册", h1="商标注册",
-   lead="保护您的品牌名称和标志。我们先做检索，坦白告诉您是否值得申请，再准备文件并跟进至取得证书。",
-   wa="您好 Toh’s Sign，我想注册商标。品牌是：",
-   sections=[
-    ("who", "谁可以申请", "ticks", ["拥有该品牌并正在使用或打算使用的人：个人、企业或公司都可以", "希望阻止他人使用相似名称或标志的业主"]),
-    ("steps", "申请流程", "steps", [
-      ("检索", "把名称或标志发给我们，我们先查是否有相似的商标。"),
-      ("由您决定", "我们告知检索结果，由您决定是否继续申请。"),
-      ("准备并提交", "我们准备并提交申请，之后您会收到申请编号。"),
-      ("审查", "MyIPO 审核申请，并可能要求修改。"),
-      ("公告", "获接受的商标会公告，期间他人可提出异议。"),
-      ("注册", "如无异议，MyIPO 便会注册商标。")]),
-    ("know", "须知", "ticks", ["请列明要保护的具体商品或服务，保护范围只限于这些项目。", "所需时间取决于 MyIPO 的审核，以及是否有人提出异议。", "商标和招牌执照是两项独立的申请，不能互相代替。"])])),
 
  dict(slug="cosmetic", art="l-health",
   en=dict(name="Cosmetic product notification", h1="Cosmetic Product Notification (NPRA)",

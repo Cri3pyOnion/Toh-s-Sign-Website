@@ -33,7 +33,7 @@ for p in sorted(OUT.glob("*.html")):
     inside = name.startswith(("service-", "guide-", "license-", "check"))
     cur = lambda f: ' aria-current="page"' if p.name == f else ""
     col = lambda key, title, items: f'<div class="sub-col"><p class="sub-title">{title}</p><ul>' + "".join(f'<li><a href="{f}"{cur(f)}>{l}</a></li>' for f, l in items) + "</ul></div>"
-    cols = "".join('<div class="sub-stack">' + "".join(col(*g) for g in groups[i:i + 2]) + "</div>" for i in (0, 2, 4, 6))
+    cols = "".join('<div class="sub-stack">' + "".join(col(*g) for g in groups[i[0]:i[1]]) + "</div>" for i in ((0, 2), (2, 4), (4, 5), (5, 6)))
     menu = f'''<!--menu--><ul id="menu" class="menu">
           <li class="has-sub"><button class="sub-toggle{" is-current" if inside else ""}" type="button" aria-expanded="false" aria-controls="sub-services">{t["services"]}{DOWN}</button>
             <div class="sub" id="sub-services">
@@ -102,7 +102,7 @@ for p in sorted(OUT.glob("*.html")):
         </header>
         <p class="dir-count" role="status" data-many="{t["count"]}" data-one="{t["one"]}" data-zero="{t["zero"]}"></p>
         <div class="dir-none" hidden><p>{t["none"]}</p><a class="btn btn-ink" href="https://wa.me/60164397178" data-text="{t["none_wa"]}" rel="noopener" target="_blank">{t["none_btn"]}</a></div>
-        <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-col">{lists(groups[2:4])}</div><div class="dir-col">{lists(groups[4:6])}</div><div class="dir-col">{lists(groups[6:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
+        <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-col">{lists(groups[2:4])}</div><div class="dir-col">{lists(groups[4:5])}</div><div class="dir-col">{lists(groups[5:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
       </div>
     </section>
     <!--/dir-->'''

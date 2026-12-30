@@ -197,10 +197,10 @@ PAGES = [
    wa="Hi Toh’s Sign, I’m planning an event. The date, venue and details are: ",
    sections=[
     ("glance", None, [("p", ["A short event the public can attend needs a license, even when it is held only once. Contact us early with the date, venue and event details."]),
-      ("rows", [("Issued by", "Your local council"), ("If you serve alcohol", "You also need a temporary liquor license"), ("If you close a road", "You also need a [[license-road-closure]]"), ("If a foreign artist performs", "See [[license-artist-permit]]")])]),
+      ("rows", [("Issued by", "Your local council"), ("If you serve alcohol", "You also need a temporary liquor license"), ("If you close a road", "You also need a [[license-road-closure]]")])]),
     ("who", None, [("ticks", ["Concerts, parties and public performances", "Roadshows, outdoor events and mall events", "Events that use tables, car parking spaces, canopies or a closed road"])]),
     ("handle", None, [("ticks", ["The event proposal for public events and performances", "Outdoor and mall event licenses", "Permission for tables, car parking and canopies outdoors", "The road closure for your event", "Temporary liquor license, if you serve alcohol"])]),
-    ("docs", None, [("docs", [(None, ["Event date, venue and programme", "For a stage or tent: structure plan and an engineer’s certificate", "For shows: list of organisers and performers, and a summary of the show", "For foreign artists: PUSPAL approval"])])]),
+    ("docs", None, [("docs", [(None, ["Event date, venue and programme", "For a stage or tent: structure plan and an engineer’s certificate", "For shows: list of organisers and performers, and a summary of the show"])])]),
     ("know", None, [("ticks", ["Banners for the event need their own license. See [[license-banner]]."])]),
    ]),
   zh=dict(name="活动执照",
@@ -208,10 +208,10 @@ PAGES = [
    wa="您好 Toh’s Sign，我正在筹办活动。日期、场地和详情是：",
    sections=[
     ("glance", None, [("p", ["公众可参加的短期活动，即使只办一次，也需要执照。请尽早把日期、场地和活动详情告诉我们。"]),
-      ("rows", [("审批机构", "所属市政局"), ("如提供酒类", "还须申请临时酒类执照"), ("如需封路", "还须申请[[license-road-closure]]"), ("如有外国艺人演出", "请参阅[[license-artist-permit]]")])]),
+      ("rows", [("审批机构", "所属市政局"), ("如提供酒类", "还须申请临时酒类执照"), ("如需封路", "还须申请[[license-road-closure]]")])]),
     ("who", None, [("ticks", ["演唱会、派对及公众表演", "路演、户外活动及商场活动", "需要摆桌、使用停车位、搭帐篷或封路的活动"])]),
     ("handle", None, [("ticks", ["公众活动及表演的活动申请", "户外及商场活动执照", "户外摆桌、停车位及帐篷的申请", "活动封路申请", "临时酒类执照（如提供酒类）"])]),
-    ("docs", None, [("docs", [(None, ["活动日期、场地及节目内容", "如搭建舞台或帐篷：结构图及工程师证明", "如属演出：主办方与表演者名单，以及内容简介", "如有外国艺人：PUSPAL 批准"])])]),
+    ("docs", None, [("docs", [(None, ["活动日期、场地及节目内容", "如搭建舞台或帐篷：结构图及工程师证明", "如属演出：主办方与表演者名单，以及内容简介"])])]),
     ("know", None, [("ticks", ["活动的横幅需要另外申请执照，请参阅[[license-banner]]。"])]),
    ])),
 
@@ -409,30 +409,63 @@ PAGES = [
     ("know", None, [("ticks", ["程序视州属而定。", "土地上的建筑工程须另外申请批准，请参阅[[service-engineering]]。"])]),
    ])),
 
+ # ------------------------------------------------------------------ Animals: DVS (Animal Welfare Act 2015, and the department's licensing portal)
+ dict(id="license-dvs", art="l-pet",
+  en=dict(name="DVS license (animals and pets)",
+   lead="For pet shops, pet boarding, stables and animal shelters. The Department of Veterinary Services (DVS) licenses these activities to protect the animals. We prepare your application and follow it through.",
+   wa="Hi Toh’s Sign, I’d like help with a DVS license. My activity and premises address are: ",
+   docs_lead="The list depends on the activity and the animals you keep. We confirm yours in the free consultation.",
+   sections=[
+    ("glance", None, [("p", ["A business that sells, boards or shelters animals usually needs a license from DVS under the Animal Welfare Act 2015. It is separate from the license your council issues for the premises."]),
+      ("rows", [("Issued by", "The Department of Veterinary Services (DVS)"), ("Applied for", "Online, in DVS’s own system"), ("Also needed", "A [[service-business]] from your local council"), ("Transferable", "No. The license is issued to the applicant")])]),
+    ("who", None, [("ticks", ["Pet shops that sell live animals kept in cages", "Paid boarding or care for pets, such as a pet hotel", "Stables, and premises that offer horse riding", "Shelters and other places that keep stray, rescued or surrendered animals"])]),
+    ("handle", None, [("ticks", ["Checking whether your activity needs the license", "Preparing the floor plan, photos and cage measurements", "Filling in the application with you and submitting it", "Answering questions from DVS", "Reminding you before the license is due for renewal"])]),
+    ("docs", None, [("docs", [("About you and your business", ["Copy of the applicant’s IC", "SSM registration documents", "Your council business license, if you have it"]),
+      ("About the premises", ["Floor plan", "Photos of the premises and its facilities", "Photos of the cages, with their measurements"]),
+      ("About the animals", ["The types of animals, and how many of each", "How you feed them, clean the cages and check their health", "The name of the veterinarian you refer to"])])]),
+    ("steps", None, [("steps", [("Free consultation", "Tell us what you do with the animals, and where."), ("Prepare the documents", "We put together the plan, the photos and the details of the animals."), ("Register and apply", "You need an account in DVS’s online system. We complete the application with you."), ("Answer DVS", "DVS may ask for more documents or changes to the form."), ("Payment and license", "Once it is approved, the official fee is paid and the license is issued.")])]),
+    ("know", None, [("ticks", ["The license has to be displayed at the premises.", "DVS officers may visit from time to time to check that the conditions are being followed.", "Apply for renewal well before the license expires.", "Importing animals needs its own permit. See [[license-maqis]].", "For meat, dairy and other DVS approvals, ask us which ones apply."])]),
+   ]),
+  zh=dict(name="DVS 执照（动物与宠物）",
+   lead="适用于宠物店、宠物寄宿、马房和动物收容所。兽医服务局（DVS）为保障动物福利，对这些活动发出执照。我们为您准备申请并全程跟进。",
+   wa="您好 Toh’s Sign，我想申请 DVS 执照。我的业务和场所地址是：",
+   docs_lead="清单取决于业务性质和饲养的动物。我们会在免费咨询时确认。",
+   sections=[
+    ("glance", None, [("p", ["售卖、寄养或收容动物的业务，通常须根据《2015年动物福利法令》向 DVS 申请执照。这与市政局发出的场所执照是分开的。"]),
+      ("rows", [("审批机构", "兽医服务局（DVS）"), ("申请方式", "在 DVS 的网上系统申请"), ("还需要", "所属市政局的[[service-business]]"), ("可否转让", "不可以，执照只发给申请人")])]),
+    ("who", None, [("ticks", ["售卖笼养活体动物的宠物店", "收费的宠物寄宿或照顾，例如宠物酒店", "马房，以及提供骑马服务的场所", "收容流浪、获救或弃养动物的收容所及其他场所"])]),
+    ("handle", None, [("ticks", ["确认您的业务是否需要此执照", "准备平面图、照片和笼子尺寸", "和您一起填写并提交申请", "回应 DVS 的提问", "执照到期前提醒您续期"])]),
+    ("docs", None, [("docs", [("您与企业的资料", ["申请人身份证副本", "SSM 注册文件", "市政局营业执照（如有）"]),
+      ("场所资料", ["平面图", "场所及设施的照片", "笼子的照片及尺寸"]),
+      ("动物资料", ["动物的种类及各类数量", "喂食、清洁笼子和检查健康的方式", "您所咨询的兽医姓名"])])]),
+    ("steps", None, [("steps", [("免费咨询", "告诉我们您的业务涉及哪些动物，以及场所地点。"), ("准备文件", "我们整理平面图、照片和动物资料。"), ("注册并申请", "您需要在 DVS 的网上系统开设账户，我们和您一起完成申请。"), ("回应 DVS", "DVS 可能要求补交文件或修改表格。"), ("付款与领取执照", "获批并缴付官方费用后，即可领取执照。")])]),
+    ("know", None, [("ticks", ["执照须在场所内展示。", "DVS 官员可能不时到场，检查是否遵守执照条件。", "请在执照到期之前尽早申请续期。", "进口动物需要另外的准证，请参阅[[license-maqis]]。", "肉类、乳制品及其他 DVS 审批，请向我们查询适用哪些。"])]),
+   ])),
+
  # ------------------------------------------------------------------ Everything else
  dict(id="service-compliance", art="other",
   en=dict(name="Other approvals and certifications",
-   lead="Approvals that don’t have a page of their own yet, from pet shops and rubber to electrical goods and medical devices. Tell us your product and we’ll map out which agencies apply.",
+   lead="Approvals that don’t have a page of their own yet, from rubber and timber to electrical goods and medical devices. Tell us your product and we’ll map out which agencies apply.",
    wa="Hi Toh’s Sign, I’d like help with regulatory approvals. My business type is: ",
    sections=[
     ("handle", None, [("rows", [
-      ("Company and trade", "[[license-wrt]], [[license-company-registration]], [[license-trademark]]"),
+      ("Foreign ownership", "[[license-wrt]]"),
       ("Ministries and investment", "MITI, MIDA, MOF, MOTAC"), ("Health and food", "Ministry of Health, NPRA, FoSIM, food handling certificate"), ("Certifications", "[[license-halal]], [[license-haccp]], [[license-gmp]], [[license-mesti]]"),
       ("Import, export and customs", "[[license-import-export]], [[license-maqis]], LMW, RMK, HS code, duty-free"), ("Environment and safety", "DOE, DOSH, fire extinguisher, pest control"),
-      ("Industry boards", "DVS (meat, dairy, pet industry), MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST"), ("Utilities and construction", "TNB, Air Selangor, CIDB"), ("Others", "Home Ministry printing license, signboard wording (DBP)")])]),
-    ("who", None, [("ticks", ["You import or export products and need permits or HS code classification", "You manufacture food, cosmetics, medical devices or electrical products", "You’re applying for government tenders or investment incentives", "You run a pet shop, meat or dairy business that needs DVS approval"])]),
+      ("Industry boards", "MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST"), ("Utilities and construction", "TNB, Air Selangor, CIDB"), ("Others", "Home Ministry printing license, signboard wording (DBP)")])]),
+    ("who", None, [("ticks", ["You import or export products and need permits or HS code classification", "You manufacture food, cosmetics, medical devices or electrical products", "You’re applying for government tenders or investment incentives"])]),
     ("we", "What we do for you", [("ticks", ["Identify which agencies apply", "Prepare the applications and documentation", "Submit and follow up", "Keep track of renewals"])]),
     ("know", None, [("ticks", ["One product can involve several agencies. Find out all of them before you launch or import.", "Some certifications depend on your premises and process, not only on paperwork.", "Start early if a buyer or tender has a deadline."])]),
    ]),
   zh=dict(name="其他审批与认证",
-   lead="尚未有独立页面的审批，涵盖宠物店、橡胶、电器及医疗器材等。告诉我们您的产品，我们为您列出涉及的部门。",
+   lead="尚未有独立页面的审批，涵盖橡胶、木材、电器及医疗器材等。告诉我们您的产品，我们为您列出涉及的部门。",
    wa="您好 Toh’s Sign，我想咨询监管审批与认证。我的业务类型是：",
    sections=[
     ("handle", None, [("rows", [
-      ("公司与贸易", "[[license-wrt]]、[[license-company-registration]]、[[license-trademark]]"), ("部门与投资", "MITI、MIDA、MOF、MOTAC"), ("卫生与食品", "卫生部、NPRA、FoSIM、食品处理证书"), ("认证", "[[license-halal]]、[[license-haccp]]、[[license-gmp]]、[[license-mesti]]"),
-      ("进出口与关税", "[[license-import-export]]、[[license-maqis]]、LMW、RMK、HS 编码、免税"), ("环境与安全", "DOE、DOSH、灭火器、虫害防治"), ("行业局", "DVS（肉类、乳制品、宠物业）、MPOB、MTIB、LGM（橡胶）、MDA、SIRIM、ST"),
+      ("外资企业", "[[license-wrt]]"), ("部门与投资", "MITI、MIDA、MOF、MOTAC"), ("卫生与食品", "卫生部、NPRA、FoSIM、食品处理证书"), ("认证", "[[license-halal]]、[[license-haccp]]、[[license-gmp]]、[[license-mesti]]"),
+      ("进出口与关税", "[[license-import-export]]、[[license-maqis]]、LMW、RMK、HS 编码、免税"), ("环境与安全", "DOE、DOSH、灭火器、虫害防治"), ("行业局", "MPOB、MTIB、LGM（橡胶）、MDA、SIRIM、ST"),
       ("公用事业与建筑", "TNB、Air Selangor、CIDB"), ("其他", "内政部印刷执照、招牌文字审核（DBP）")])]),
-    ("who", None, [("ticks", ["您进口或出口产品，需要准证或 HS 编码分类", "您生产食品、化妆品、医疗器材或电器产品", "您要申请政府招标或投资奖励", "您经营宠物店、肉类或乳制品生意，需要 DVS 批准"])]),
+    ("who", None, [("ticks", ["您进口或出口产品，需要准证或 HS 编码分类", "您生产食品、化妆品、医疗器材或电器产品", "您要申请政府招标或投资奖励"])]),
     ("we", "我们为您做什么", [("ticks", ["确定涉及哪些部门", "准备申请和文件", "提交并跟进", "跟踪更新日期"])]),
     ("know", None, [("ticks", ["一种产品可能涉及多个部门。在推出或进口之前，先弄清楚所有相关部门。", "有些认证取决于您的场所和流程，不只是文件。", "如果买家或招标有截止日期，请尽早开始。"])]),
    ])),
@@ -454,14 +487,11 @@ EXTRA = {
   en=dict(name="Warehouse license", rows=[("Issued by", "Your local council"), ("Often applied for with", "[[service-advertisement]]")]),
   zh=dict(name="仓库执照", rows=[("审批机构", "所属市政局"), ("通常一并申请", "[[service-advertisement]]")])),
  "hotel": dict(
-  en=dict(name="Hotel license", rows=[("Issued by", "Your local council"), ("Register with", "MOTAC, the tourism ministry"), ("Also involved", "Bomba, and the council’s planning and building departments")]),
-  zh=dict(name="酒店执照", rows=[("审批机构", "所属市政局"), ("登记机构", "旅游部（MOTAC）"), ("其他相关部门", "消防局（Bomba），以及市政局的规划和建筑部门")])),
+  en=dict(name="Hotel license (MOTAC)", rows=[("Issued by", "Your local council"), ("Register with", "MOTAC, the tourism ministry"), ("Also involved", "Bomba, and the council’s planning and building departments")]),
+  zh=dict(name="酒店执照（MOTAC）", rows=[("审批机构", "所属市政局"), ("登记机构", "旅游部（MOTAC）"), ("其他相关部门", "消防局（Bomba），以及市政局的规划和建筑部门")])),
  "fire-safety": dict(
   en=dict(name="Fire safety inspection (Bomba)", rows=[("Checked by", "The Fire and Rescue Department (Bomba)"), ("Often needed for", "[[service-business]], and other licenses for the premises")]),
   zh=dict(name="消防检查（Bomba）", rows=[("检查单位", "消防与拯救局（Bomba）"), ("通常用于", "[[service-business]]及场所的其他执照")])),
- "artist-permit": dict(
-  en=dict(name="Foreign artist events", rows=[("For the artist", "An application to PUSPAL"), ("For the event", "Licenses from the local council")]),
-  zh=dict(name="外国艺人活动", rows=[("艺人", "向 PUSPAL 申请"), ("活动", "向市政局申请执照")])),
  "billboard": dict(
   en=dict(name="Billboard and pylon sign", rows=[("Issued by", "Your local council"), ("Also involved", "An engineer, Dewan Bahasa dan Pustaka (DBP) and, for some locations, other departments")],
     new=[("docs", None, [("docs", [
@@ -482,12 +512,6 @@ EXTRA = {
  "cidb": dict(
   en=dict(name="CIDB contractor registration", docs_lead="The list depends on your grade. We confirm yours in the free consultation.", rows=[("Registered with", "CIDB, the Construction Industry Development Board"), ("Grades", "G1 to G7, by the size of project you may take on"), ("Valid for", "A limited period, then renewed")]),
   zh=dict(name="CIDB 承包商注册", docs_lead="清单取决于您的等级。我们会在免费咨询时确认。", rows=[("注册机构", "CIDB（建筑工业发展局）"), ("等级", "G1 至 G7，决定可承接的工程规模"), ("有效期", "有一定期限，之后须续期")])),
- "company-registration": dict(
-  en=dict(name="Company registration (SSM)", docs_lead="The list depends on the type of company. We confirm yours in the free consultation.", rows=[("Registered with", "SSM, the Companies Commission of Malaysia"), ("Types we register", "Sole proprietorship, partnership and Sdn Bhd")]),
-  zh=dict(name="公司注册（SSM）", docs_lead="清单取决于公司类型。我们会在免费咨询时确认。", rows=[("注册机构", "SSM（马来西亚公司委员会）"), ("可办理类型", "独资、合伙及 Sdn Bhd")])),
- "trademark": dict(
-  en=dict(name="Trademark registration", rows=[("Registered with", "MyIPO, the Intellectual Property Corporation of Malaysia"), ("Who can apply", "Anyone who owns the brand"), ("Valid for", "10 years, and can be renewed")]),
-  zh=dict(name="商标注册", rows=[("注册机构", "MyIPO（马来西亚知识产权局）"), ("申请人", "任何拥有该品牌的人"), ("有效期", "10 年，可以续期")])),
  "cosmetic": dict(
   en=dict(name="Cosmetic notification (NPRA)", rows=[("Notified to", "NPRA, online"), ("Submitted by", "A company in Malaysia")]),
   zh=dict(name="化妆品备案（NPRA）", rows=[("备案机构", "NPRA，网上提交"), ("提交人", "在马来西亚的公司")])),
@@ -496,7 +520,6 @@ EXTRA = {
 # Short names for the menu, the directory and page titles of the industry pages (the full wording stays in guides_content.py).
 GUIDE_NAMES = {
  "mida-manufacturing-licence": ("MIDA Manufacturing Licence and ICA10", "MIDA 制造执照与 ICA10 豁免信"),
- "mida-machinery-exemption": ("Machinery duty and tax exemption", "机械进口税与销售税豁免"),
  "certificate-of-origin": ("Certificate of Origin (MITI)", "原产地证明（MITI）"),
  "dosh-workplace": ("DOSH workplace notification (MyKKP)", "DOSH 职场责任与 MyKKP 通报"),
  "dosh-cf-pressure-plant": ("DOSH certificate: boilers and pressure vessels", "DOSH 合格证书：锅炉与压力容器"),

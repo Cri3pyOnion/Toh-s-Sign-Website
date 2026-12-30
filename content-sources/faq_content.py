@@ -80,13 +80,6 @@ FAQ = {
   [("一次性的活动也能办吗？", "可以。请尽早把日期、场地和活动详情告诉我们。"),
    ("申请期间可以先售票吗？", "建议先等待。执照获批之前宣传或售票，可能不被允许。"),
    ("封路也能一起办理吗？", "可以。请尽早把日期、地点和活动详情告诉我们。")]),
- "license-artist-permit": ([
-   ("Do you handle the PUSPAL application or the artist’s visa?", "No. We handle the event’s own licenses. Please give us the artist’s pass or visa early, so we can apply for them."),
-   ("The artist has been approved. Is that enough?", "No. The event itself still needs licenses from the local council."),
-   ("Is it one application?", "Usually not. The event permit, entertainment and liquor licenses are separate, and we handle them together.")],
-  [("你们办理 PUSPAL 申请或艺人签证吗？", "不办理。我们负责活动本身的执照。请提早提供艺人的通行证或签证，以便我们申请。"),
-   ("艺人已获批准，这样就足够吗？", "不足够。活动本身仍须向地方政府申请执照。"),
-   ("只需要申请一次吗？", "通常不是。活动准证、娱乐执照和酒类执照各自独立，我们会一并处理。")]),
  "service-advertisement": ([
    ("Does a small shop signboard need a license?", "In most councils, yes, including standard shopfront signs."),
    ("Why do councils reject signboard designs?", "Common reasons are the size, the wording or language, the position, or missing landlord or building management consent."),
@@ -157,22 +150,6 @@ FAQ = {
   [("外资公司可以注册吗？", "可以。外资承包商按另外的类别注册，要求更严格。"),
    ("我应该申请哪一个等级？", "等级决定可承接的工程规模，而每家公司的条件不同，我们会先做简单分析。"),
    ("需要多少资本？", "视等级而定。等级越高，所需的资本和合格技术人员越多。")]),
- "license-company-registration": ([
-   ("Can you register my company and handle the licenses together?", "Yes, from SSM registration through to your premises and industry licenses."),
-   ("Can foreigners register a company?", "Foreign directors and shareholders can register a Sdn Bhd. Which business activities are open to them depends on the nature of the business."),
-   ("What is the minimum paid-up capital for a Sdn Bhd?", "The legal minimum is very low, but some licenses ask for more. Tell us your plans before you decide.")],
-  [("公司注册和执照可以一起办吗？", "可以，从 SSM 注册到场所及行业执照都可以。"),
-   ("外国人可以注册公司吗？", "外国董事和股东可以注册 Sdn Bhd。可从事的业务范围，视业务性质而定。"),
-   ("Sdn Bhd 的最低实缴资本是多少？", "法定最低额很低，但部分执照要求更高的资本。决定之前，请先告诉我们您的计划。")]),
- "license-trademark": ([
-   ("How long is a trademark valid?", "10 years, and it can be renewed."),
-   ("Can it be done faster?", "In some cases you can ask MyIPO for a faster examination. We tell you whether it is worth it for you."),
-   ("Can an individual apply?", "Yes. Anyone who owns the brand can apply, whether a person, a business or a company."),
-   ("What if the application is refused?", "MyIPO gives its reasons, and you may be able to reply or appeal. We go through the options with you.")],
-  [("商标的有效期是多久？", "10 年，可以续期。"),
-   ("可以加快吗？", "在某些情况下，可向 MyIPO 申请加快审查。我们会告诉您是否值得。"),
-   ("个人可以申请吗？", "可以。任何拥有该品牌的人都可以申请，不论是个人、企业或公司。"),
-   ("申请被驳回怎么办？", "MyIPO 会说明理由，您或可回应或上诉。我们会和您一起分析可行的做法。")]),
  "license-cosmetic": ([
    ("Can an overseas company submit the notification?", "No. A company in Malaysia has to submit it, such as the importer or an appointed distributor."),
    ("Does a notification number mean NPRA has tested the product?", "No. NPRA’s screening is a compliance check. It is not an assessment of the product’s safety or how well it works."),
@@ -180,6 +157,15 @@ FAQ = {
   [("外国公司可以提交备案吗？", "不可以。须由在马来西亚的公司提交，例如进口商或指定的分销商。"),
    ("取得备案编号，代表 NPRA 已测试产品吗？", "不代表。NPRA 的筛查属于合规检查，并非对产品安全性或功效的评估。"),
    ("产品上市后由谁负责？", "由持有备案的公司负责，包括产品安全、标签和质量。")]),
+ "license-dvs": ([
+   ("I already have a council license. Do I still need one from DVS?", "If you sell, board or shelter animals, usually yes. The council licenses the premises, and DVS licenses the activity with animals."),
+   ("I only groom pets. Do I need the license?", "Grooming is not on the list of activities DVS names at the moment. If you also sell or board animals, the license usually applies. Tell us what you do and we’ll check."),
+   ("Can I take over the previous owner’s license?", "No. The license can’t be transferred, so a new owner applies again."),
+   ("What if I operate without it?", "It is an offence under the Animal Welfare Act, and the penalties can be heavy. Talk to us before you open.")],
+  [("我已经有市政局执照，还需要 DVS 执照吗？", "如果您售卖、寄养或收容动物，通常需要。市政局管的是场所，DVS 管的是涉及动物的活动。"),
+   ("我只做宠物美容，需要这个执照吗？", "目前 DVS 列出的活动不包括宠物美容。如果您也售卖或寄养动物，通常就需要。告诉我们您的业务，我们为您确认。"),
+   ("可以沿用前业主的执照吗？", "不可以。执照不能转让，新业主须重新申请。"),
+   ("没有执照就经营会怎样？", "这违反《动物福利法令》，处罚可以很重。开业之前请先和我们谈谈。")]),
  "service-compliance": ([
    ("Which approvals does my product need?", "It depends on the product, how it’s made and where it’s sold. Tell us your product and we’ll map it out."),
    ("Can I import first and apply later?", "That’s risky. Some goods need a permit before they arrive, otherwise they can be held at customs."),

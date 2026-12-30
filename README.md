@@ -17,9 +17,9 @@ Work happens on the branch [`try/5th-design-3d`](https://github.com/Cri3pyOnion/
 
 ## What’s on the new site
 
-There are 88 pages, 44 in each language:
+There are 82 pages, 41 in each language:
 
-- **38 license and approval pages**, in seven groups: business premises; food, drink and entertainment; signboards and advertising; building and road works; company and brand; food safety and trade; industry compliance. Each has its own checklist of documents, steps and common questions.
+- **35 license and approval pages**, in six groups: business premises; food, drink and entertainment; signboards and advertising; building and road works; food and other safety; industry compliance. Each has its own checklist of documents, steps and common questions.
 - **Homepage** with the full license list and a search box that understands English, Chinese and common Malay words.
 - **License check**, a few questions that point a visitor to the licenses they may need.
 - **About, Contact, Privacy policy** and a “page not found” page.
