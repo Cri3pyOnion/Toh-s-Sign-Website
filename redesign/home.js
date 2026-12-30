@@ -1,4 +1,4 @@
-// The homepage directory: the search box and, on phones, groups that fold.
+// The homepage directory: the search box, and the covers that lift to show each group’s list.
 {
   const dir = document.querySelector('.dir'), box = dir?.querySelector('.dir-find');
   if (box) {
@@ -74,21 +74,41 @@
     document.querySelectorAll('.sub-find').forEach((a) => a.addEventListener('click', () => setTimeout(land))); // again, when the address already ends in #search
     if (input.value) search(); // the browser may put the words back after "Back"
 
-    // ---------- Phones: each group folds behind its heading ----------
-    const phone = window.matchMedia('(max-width: 40rem)');
-    const folds = groups.map((g) => {
-      const h = g.querySelector('h3'), ul = g.querySelector('ul'), words = h.textContent, b = document.createElement('button');
-      ul.id = `${g.id}-list`; b.type = 'button'; b.className = 'dir-fold'; b.textContent = words;
-      b.setAttribute('aria-controls', ul.id);
-      const open = (on) => { g.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on)); };
-      b.addEventListener('click', () => open(!g.classList.contains('is-open')));
-      open(false);
-      return { g, h, b, words, open };
+    // ---------- Covers: each group sits behind a cover that lifts to show its list ----------
+    // On a wide screen the cover lifts while the pointer is on the group or the keyboard is in its list, and stays up after a tap or Enter.
+    // On a phone the cover is a row, and a tap opens or closes the list under it.
+    const wide = window.matchMedia('(min-width: 40.0625rem)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    list.classList.add('has-covers');
+    const covers = groups.map((g) => {
+      const b = g.querySelector('.dir-cover'), ul = g.querySelector('ul'), arts = [...b.querySelectorAll('img')].map((img) => [img, img.getAttribute('src')]);
+      const on = { tap: false, point: false, keys: false };
+      let turn = 0;
+      const replay = () => { if (!calm.matches) { turn += 1; arts.forEach(([img, src]) => { img.src = `${src}?play=${turn}`; }); } }; // a fresh address plays the drawing’s own animation again
+      const show = () => {
+        const up = on.tap || on.point || on.keys;
+        if (up === g.classList.contains('is-up')) return;
+        g.classList.toggle('is-up', up); b.setAttribute('aria-expanded', String(up));
+        if (!up && wide.matches) replay();
+      };
+      b.hidden = false;
+      b.addEventListener('click', (ev) => {
+        if (wide.matches) covers.forEach((c) => { c.on.tap = c.g === g; c.show(); }); else { on.tap = !on.tap; show(); } // a tablet keeps one group open at a time
+        if (wide.matches && ev.detail === 0) ul.querySelector('a').focus(); // opened from the keyboard: carry on into the list
+      });
+      g.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse' && wide.matches) { on.point = true; show(); } });
+      g.addEventListener('pointerleave', () => { on.point = false; show(); });
+      ul.addEventListener('focusin', () => { on.keys = true; show(); });
+      ul.addEventListener('focusout', (ev) => { on.keys = ul.contains(ev.relatedTarget); show(); });
+      g.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && g.classList.contains('is-up')) { on.tap = false; on.keys = false; show(); b.focus(); } });
+      return { g, on, show, replay };
     });
-    const settle = () => folds.forEach(({ h, b, words }) => { if (phone.matches) h.replaceChildren(b); else h.replaceChildren(words); });
-    phone.addEventListener('change', settle); settle();
+    // The drawing on a cover moves when the cover first comes into view.
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { covers.find((c) => c.g === e.target).replay(); seen.unobserve(e.target); } }), { threshold: 0.4 });
+      covers.forEach((c) => seen.observe(c.g));
+    }
     // A link from the footer or a license page to one group opens it.
-    const jump = () => { const f = folds.find(({ g }) => `#${g.id}` === location.hash); if (f && phone.matches) { f.open(true); f.g.scrollIntoView({ block: 'start', behavior: 'instant' }); } };
+    const jump = () => { const c = covers.find(({ g }) => `#${g.id}` === location.hash); if (c) { c.on.tap = true; c.show(); c.g.scrollIntoView({ block: 'start', behavior: 'instant' }); } };
     window.addEventListener('hashchange', jump); jump();
   }
 }

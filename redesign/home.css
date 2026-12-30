@@ -160,7 +160,7 @@
 .home :is(.dir-head, .clients, #why, #contact) h2 { color: var(--color-field); } .dir-head .lead { max-width: 54ch; color: var(--color-ink-2); }
 .dir-find:not([hidden]) { display: block; max-width: 32.5rem; margin-top: 24px; } .dir-find input { width: 100%; height: 54px; padding: 0 22px; border: 1.5px solid var(--c-slate-4); border-radius: 999px; background: var(--c-white); color: var(--color-ink); font: inherit; word-spacing: inherit; text-overflow: ellipsis; } .dir-find input:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
 /* Four columns that end on the same line. The rows of a card share out the few spare pixels, so nothing looks stretched; the license check closes the last column. */
-.dir-groups { --g: clamp(16px, 1.7vw, 24px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
+.dir-groups { --g: clamp(16px, 1.7vw, 24px); --ease-shut: cubic-bezier(0.32, 0.72, 0, 1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
 .dir-col { display: flex; flex-direction: column; gap: var(--g); min-width: 0; }
 .dir-group { scroll-margin-top: calc(var(--nav-h) + 20px); display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--color-rule); border-radius: 20px; background: var(--c-white); }
 .dir-group h3 { margin-bottom: 10px; font-size: 1.1875rem; line-height: 1.25; color: var(--c-amber-deep); }
@@ -181,15 +181,44 @@
 .dir-groups.is-filtered { align-items: start; } .is-filtered .dir-col { display: contents; }
 /* Narrower screens: two by two, then one column. */
 @media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Phones: only the group names, so the whole list fits on one screen; a tap opens a group. A search shows its matches open. */
-.dir-fold { border-radius: 10px; position: relative; width: 100%; min-height: 56px; padding: 8px 36px 8px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; }
-.dir-fold::after { content: ""; position: absolute; right: 6px; top: calc(50% - 8px); width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 200ms, translate 200ms; } .dir-fold[aria-expanded="true"]::after { rotate: 225deg; translate: 0 5px; } .dir-fold:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
-@media (max-width: 40rem) {
-  .js .dir-groups, .js .dir-col { gap: 10px; } .js .dir-group { padding: 0 20px; } .js .dir-group h3 { min-height: 56px; margin: 0; }
-  .js .dir-groups:not(.is-filtered) .dir-group:not(.is-open) ul { display: none; } .js .dir-group:is(.is-open, .is-filtered *) { padding-bottom: 12px; }
-  .is-filtered .dir-fold { pointer-events: none; } .is-filtered .dir-fold::after { content: none; }
+/* Covers: with the script running, each group sits behind a cover with its drawing, name and count. Pointing at a group, tapping its cover or
+   reaching it with the keyboard lifts the cover like a shop shutter, and the rows follow one after another. A search puts the covers away. */
+.dir-cover { margin: 0; border: 0; background: var(--c-white); color: inherit; font: inherit; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dir-cover[hidden], .is-filtered .dir-cover { display: none; }
+.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: var(--c-sky-1); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; } .dir-cover-art img + img { display: none; }
+.dir-cover-words { display: grid; gap: 4px; min-width: 0; } .dir-cover-title { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; color: var(--c-amber-deep); } .dir-cover-count { font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
+.dir-cover-go { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color 200ms; } .dir-cover-go .ico { width: 20px; height: 20px; color: inherit; transition: rotate 260ms var(--ease-out); }
+.dir-cover:focus-visible { outline: 3px solid var(--color-field); outline-offset: -3px; }
+.has-covers .dir-group { position: relative; overflow: clip; }
+@media (min-width: 40.0625rem) {
+  .dir-cover { position: absolute; inset: 0; z-index: 1; display: grid; grid-template: "art art" minmax(0, 1fr) "words go" auto / minmax(0, 1fr) auto; align-items: end; gap: 18px 12px; padding: 14px 14px 22px; border-radius: 19px; transition: translate 420ms var(--ease-shut), visibility 0s; }
+  .dir-cover-art { grid-area: art; container-type: size; height: 100%; gap: 28px; padding: 14px 12px; } .dir-cover-words { grid-area: words; padding-left: 10px; } .dir-cover-go { grid-area: go; margin-right: 6px; }
+  @container (min-height: 30rem) { .dir-cover-art img { max-height: calc(50% - 14px); } .dir-cover-art img + img { display: block; } }
+  .dir-group.is-up .dir-cover { translate: 0 -102%; visibility: hidden; transition: translate 640ms var(--ease-shut) 50ms, visibility 0s 690ms; }
+  /* Behind a cover the list can’t be reached; once the cover lifts, the name and the rows come in from just below, one after another. */
+  .has-covers:not(.is-filtered) .dir-group :is(h3, li) { transition: opacity 360ms ease var(--d, 0ms), translate 560ms var(--ease-out) var(--d, 0ms), border-color 160ms; }
+  .has-covers:not(.is-filtered) .dir-group:not(.is-up) :is(h3, ul) { visibility: hidden; transition: visibility 0s 420ms; }
+  .has-covers:not(.is-filtered) .dir-group:not(.is-up) :is(h3, li) { opacity: 0; translate: 0 14px; transition: opacity 200ms, translate 200ms, visibility 0s 420ms; }
+  .dir-group.is-up h3 { --d: 70ms; } .dir-group.is-up li { --d: calc(110ms + var(--i, 0) * 34ms); }
+  .dir-group li:nth-child(2) { --i: 1; } .dir-group li:nth-child(3) { --i: 2; } .dir-group li:nth-child(4) { --i: 3; } .dir-group li:nth-child(5) { --i: 4; } .dir-group li:nth-child(6) { --i: 5; }
+  .dir-group li:nth-child(7) { --i: 6; } .dir-group li:nth-child(8) { --i: 7; } .dir-group li:nth-child(9) { --i: 8; } .dir-group li:nth-child(n + 10) { --i: 9; }
+  .dir-cover:hover .dir-cover-go { background: var(--c-night); }
 }
-@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) { .js .dir-group.is-open ul { animation: unfold 260ms var(--ease-out); } }
+@media (min-width: 40.0625rem) and (prefers-reduced-motion: reduce) {
+  .dir-cover, .dir-group.is-up .dir-cover { translate: none; transition: opacity 150ms, visibility 0s 150ms; } .dir-group.is-up .dir-cover { opacity: 0; }
+  .has-covers .dir-group :is(h3, li) { translate: none; transition: opacity 150ms, border-color 160ms; }
+}
+/* Phones: the cover is a row with the drawing, the name and the count, so all six fit on one screen; a tap opens the list under it. A search shows its matches open. */
+@media (max-width: 40rem) {
+  .has-covers, .has-covers .dir-col { gap: 10px; } .has-covers .dir-group { padding: 0; } .has-covers .dir-group ul { padding: 0 20px 12px; }
+  .dir-cover { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px 14px 10px 10px; border-radius: 19px; }
+  .dir-cover-art { width: 56px; height: 56px; padding: 6px; border-radius: 12px; } .dir-cover-art img { width: 100%; height: 100%; } .dir-cover-go { width: 36px; height: 36px; }
+  .dir-group.is-up .dir-cover-go .ico { rotate: 180deg; }
+  .has-covers:not(.is-filtered) .dir-group h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .has-covers.is-filtered .dir-group h3 { margin: 0; padding: 18px 20px 8px; }
+  .has-covers:not(.is-filtered) .dir-group:not(.is-up) ul { display: none; }
+}
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) { .has-covers .dir-group.is-up ul { animation: unfold 260ms var(--ease-out); } }
 @media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
 
 /* Track record: four plain figures in a row. */
