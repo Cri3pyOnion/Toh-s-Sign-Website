@@ -102,6 +102,14 @@
       g.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && g.classList.contains('is-up')) { on.tap = false; on.keys = false; show(); b.focus(); } });
       return { g, on, show, replay };
     });
+    // A name that takes two lines would leave its picture shorter than its neighbours’, so the covers in one row all keep room for that row’s tallest name.
+    const names = covers.map(({ g }) => [g, g.querySelector('.dir-cover-words')]);
+    const even = () => {
+      names.forEach(([g]) => g.style.removeProperty('--words')); if (!wide.matches) return;
+      const rows = new Map(); names.forEach(([g, n]) => rows.set(g.offsetTop, Math.max(rows.get(g.offsetTop) || 0, n.offsetHeight)));
+      names.forEach(([g]) => g.style.setProperty('--words', `${rows.get(g.offsetTop)}px`));
+    };
+    even(); if ('ResizeObserver' in window) new ResizeObserver(even).observe(list); if (document.fonts) document.fonts.ready.then(even);
     // The drawing on a cover moves when the cover first comes into view.
     if ('IntersectionObserver' in window) {
       const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { covers.find((c) => c.g === e.target).replay(); seen.unobserve(e.target); } }), { threshold: 0.4 });

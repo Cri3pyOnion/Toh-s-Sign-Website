@@ -163,13 +163,11 @@
 .dir { background: var(--c-white); scroll-margin-top: var(--nav-h); }
 .home :is(.dir-head, .clients, #why, #contact) h2 { color: var(--color-field); } .dir-head .lead { max-width: 54ch; color: var(--color-ink-2); }
 .dir-find:not([hidden]) { display: block; max-width: 32.5rem; margin-top: 24px; } .dir-find input { width: 100%; height: 54px; padding: 0 22px; border: 1.5px solid var(--c-slate-4); border-radius: 999px; background: var(--c-white); color: var(--color-ink); font: inherit; word-spacing: inherit; text-overflow: ellipsis; } .dir-find input:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
-/* Four columns that end on the same line. The rows of a card share out the few spare pixels, so nothing looks stretched; the license check closes the last column. */
+/* Even rows of boxes: four across, then the two longest groups as two wide boxes, then the license check as a bar. Boxes in a row are the same height, and the rows of a short list share out the spare room. */
 .dir-groups { --g: clamp(16px, 1.7vw, 24px); --ease-shut: cubic-bezier(0.32, 0.72, 0, 1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
-.dir-col { display: flex; flex-direction: column; gap: var(--g); min-width: 0; }
-/* The middle holds two boxes side by side and, under them, the group with the most licenses as one wide box with its rows in two columns. */
-.dir-mid { display: grid; grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); min-width: 0; }
+/* The two groups with the most licenses are two boxes wide, with their rows in two columns. */
 @media (min-width: 40.0625rem) {
-  .dir-groups:not(.is-filtered) .dir-wide { grid-column: 1 / -1; }
+  .dir-groups:not(.is-filtered) .dir-wide { grid-column: span 2; }
   .dir-groups:not(.is-filtered) .dir-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: clamp(28px, 3.4vw, 52px); }
   .dir-groups:not(.is-filtered) .dir-wide li { grid-column: 1; } .dir-groups:not(.is-filtered) .dir-wide :is(li.dir-top, li.dir-top ~ li) { grid-column: 2; }
   .dir-groups:not(.is-filtered) .dir-wide li:is(:hover, :focus-within) + li.dir-top { border-top-color: var(--color-rule); }
@@ -188,30 +186,42 @@
 .sub li a:hover, .sub li a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); } .dir-group .ico { flex: none; width: 18px; height: 18px; color: var(--color-field); }
 .dir-count { min-height: 1.5em; margin: -20px 0 16px; font-weight: 600; color: var(--color-field); } .dir-count:empty { min-height: 0; margin: 0; }
 .dir-none:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; padding: 24px 28px; border-radius: 20px; background: var(--pale); } .dir-none p { max-width: 46ch; } .dir-none .btn { min-height: 52px; }
-.dir-check { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 16px clamp(20px, 2vw, 28px); border-radius: 20px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color 200ms; } .dir-check:hover { background: var(--color-accent-2); } .dir-check .ico { flex: none; width: 20px; height: 20px; }
-/* While searching, only the matching cards are left, side by side from the left. */
-.dir-groups.is-filtered { align-items: start; } .is-filtered :is(.dir-col, .dir-mid) { display: contents; }
-/* Narrower screens: two boxes a row, with the two longest groups and the license check running the full width; then one column. */
-@media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 40.0625rem) and (max-width: 75rem) {
-  .dir-groups:not(.is-filtered) :is(.dir-col, .dir-mid) { display: contents; } .dir-groups:not(.is-filtered) :is(.dir-wide-md, .dir-check) { grid-column: 1 / -1; }
-  .dir-groups:not(.is-filtered) .dir-wide-md ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: clamp(28px, 3.4vw, 52px); }
-  .dir-groups:not(.is-filtered) .dir-wide-md li { grid-column: 1; } .dir-groups:not(.is-filtered) .dir-wide-md :is(li.dir-top, li.dir-top ~ li) { grid-column: 2; }
-  .dir-groups:not(.is-filtered) .dir-wide-md li:is(:hover, :focus-within) + li.dir-top { border-top-color: var(--color-rule); }
+/* The license check closes the grid as an amber bar across the full width: picture, words, round arrow. */
+.dir-check { display: grid; grid-template: "art words go" auto / 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 76px; padding: 10px 14px 10px 10px; border-radius: 20px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color 200ms; } .dir-check:hover { background: var(--color-accent-2); }
+.dir-check-art { grid-area: art; display: grid; place-items: center; width: 56px; height: 56px; min-height: 0; padding: 6px; border-radius: 12px; background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sand-1) 72%); overflow: hidden; } .dir-check-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dir-check-words { grid-area: words; min-width: 0; } .dir-check-go { grid-area: go; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color 200ms; } .dir-check-go .ico { width: 20px; height: 20px; } .dir-check:hover .dir-check-go { background: var(--c-night); }
+.dir-check:focus-visible { outline: 3px solid var(--color-field); outline-offset: 3px; }
+@media (min-width: 40.0625rem) {
+  .dir-groups:not(.is-filtered) .dir-check { grid-column: 1 / -1; }
+  .dir-check { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 22px; min-height: 100px; padding: 12px 24px 12px 12px; }
+  .dir-check-art { width: 76px; height: 76px; padding: 7px; border-radius: 14px; } .dir-check-words { font-size: 1.125rem; } .dir-check-go { width: 40px; height: 40px; }
 }
+.is-filtered .dir-check { grid-template: "words go" auto / minmax(0, 1fr) auto; align-items: center; padding: 16px 20px; } .is-filtered .dir-check-art { display: none; } .is-filtered .dir-check-words { padding-left: 0; }
+/* While searching, only the matching cards are left, side by side from the left. */
+.dir-groups.is-filtered { align-items: start; }
+/* Narrower screens: two boxes a row, with the two wide groups and the license check running the full width; then one column. */
+@media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Rows of boxes are all one height, so every cover is the same size: two rows on a wide screen, four where boxes sit two a row. The license check bar keeps its own height. */
+@media (min-width: 75.0625rem) { .dir-groups:not(.is-filtered) { grid-template-rows: 1fr 1fr; } }
+@media (min-width: 40.0625rem) and (max-width: 75rem) { .dir-groups:not(.is-filtered) { grid-template-rows: repeat(4, 1fr); } }
 /* Covers: with the script running, each group sits behind a cover with its drawing, name and count. Pointing at a group, tapping its cover or
    reaching it with the keyboard lifts the cover like a shop shutter, and the rows follow one after another. A search puts the covers away. */
 .dir-cover { margin: 0; border: 0; background: var(--c-white); color: inherit; font: inherit; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dir-cover[hidden], .is-filtered .dir-cover { display: none; }
-.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sky-1) 55%, var(--c-sky-2) 100%); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; } .dir-cover-art img + img { display: none; }
+.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sky-1) 55%, var(--c-sky-2) 100%); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; }
 .dir-cover-words { display: grid; gap: 4px; min-width: 0; } .dir-cover-title { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; color: var(--c-amber-deep); } .dir-cover-count { font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
 .dir-cover-go { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color 200ms; } .dir-cover-go .ico { width: 20px; height: 20px; color: inherit; transition: rotate 260ms var(--ease-out); }
 .dir-cover:focus-visible { outline: 3px solid var(--color-field); outline-offset: -3px; }
 .has-covers .dir-group { position: relative; overflow: clip; }
 @media (min-width: 40.0625rem) {
   .dir-cover { position: absolute; inset: 0; z-index: 1; container: cover / size; display: grid; grid-template: "art art" minmax(0, 1fr) "words go" auto / minmax(0, 1fr) auto; align-items: end; gap: 18px 12px; padding: 14px 14px 22px; border-radius: 19px; transition: translate 420ms var(--ease-shut), visibility 0s; }
-  .dir-cover-art { grid-area: art; container-type: size; height: 100%; gap: 28px; padding: 14px 12px; } .dir-cover-words { grid-area: words; padding-left: 10px; } .dir-cover-go { grid-area: go; margin-right: 6px; }
-  @container cover (min-width: 26rem) { .dir-cover-art { flex-direction: row; gap: clamp(32px, 12%, 88px); } .dir-cover-art img { min-width: 0; max-width: min(42%, 17rem); } .dir-cover-art img + img { display: block; } }
+  .dir-cover-art { grid-area: art; container-type: size; height: 100%; gap: 28px; padding: 14px 12px; } .dir-cover-words { grid-area: words; align-content: end; min-height: var(--words, 0); padding-left: 10px; } /* --words: the script keeps room for the tallest name, so every picture ends on the same line */ .dir-cover-go { grid-area: go; margin-right: 6px; }
+  /* The two wide covers open like double doors: each half slides aside with its drawing, and slides back when the pointer leaves. */
+  .dir-doors { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 18px 0; padding: 0; background: none; }
+  .dir-door { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; align-items: end; padding: 14px 7px 22px 14px; background: var(--c-white); transition: translate 420ms var(--ease-shut); }
+  .dir-door + .dir-door { padding-inline: 7px 14px; } .dir-door > * { grid-area: auto; } .dir-door .dir-cover-go { justify-self: end; }
+  .dir-group.is-up .dir-cover.dir-doors { translate: none; pointer-events: none; }
+  .dir-group.is-up .dir-door { translate: -101% 0; transition: translate 640ms var(--ease-shut) 50ms; } .dir-group.is-up .dir-door + .dir-door { translate: 101% 0; }
   .dir-group.is-up .dir-cover { translate: 0 -102%; visibility: hidden; transition: translate 640ms var(--ease-shut) 50ms, visibility 0s 690ms; }
   /* Behind a cover the list can’t be reached; once the cover lifts, the name and the rows come in from just below, one after another. */
   .has-covers:not(.is-filtered) .dir-group :is(h3, li) { transition: opacity 360ms ease var(--d, 0ms), translate 560ms var(--ease-out) var(--d, 0ms), border-color 160ms; }
@@ -225,19 +235,21 @@
 @media (min-width: 40.0625rem) and (prefers-reduced-motion: reduce) {
   .dir-cover, .dir-group.is-up .dir-cover { translate: none; transition: opacity 150ms, visibility 0s 150ms; } .dir-group.is-up .dir-cover { opacity: 0; }
   .has-covers .dir-group :is(h3, li) { translate: none; transition: opacity 150ms, border-color 160ms; }
+  .dir-door, .dir-group.is-up .dir-door, .dir-group.is-up .dir-door + .dir-door { translate: none; transition: none; }
 }
 /* Phones: the cover is a row with the drawing, the name and the count, so all six fit on one screen; a tap opens the list under it. A search shows its matches open. */
 @media (max-width: 40rem) {
-  .has-covers, .has-covers :is(.dir-col, .dir-mid) { gap: 10px; } .has-covers .dir-group { padding: 0; } .has-covers .dir-group ul { padding: 0 20px 12px; }
+  .has-covers { gap: 10px; } .has-covers .dir-group { padding: 0; } .has-covers .dir-group ul { padding: 0 20px 12px; }
   .dir-cover { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px 14px 10px 10px; border-radius: 19px; }
   .dir-cover-art { width: 56px; height: 56px; padding: 6px; border-radius: 12px; } .dir-cover-art img { width: 100%; height: 100%; } .dir-cover-go { width: 36px; height: 36px; }
   .dir-group.is-up .dir-cover-go .ico { rotate: 180deg; }
+  .dir-door { display: contents; } .dir-door + .dir-door .dir-cover-art { display: none; }
   .has-covers:not(.is-filtered) .dir-group h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .has-covers.is-filtered .dir-group h3 { margin: 0; padding: 18px 20px 8px; }
   .has-covers:not(.is-filtered) .dir-group:not(.is-up) ul { display: none; }
 }
 @media (max-width: 40rem) and (prefers-reduced-motion: no-preference) { .has-covers .dir-group.is-up ul { animation: unfold 260ms var(--ease-out); } }
-@media (max-width: 40rem) { .dir-groups, .dir-mid { grid-template-columns: minmax(0, 1fr); } .dir-mid { grid-column: auto; } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
+@media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
 
 /* Track record: four plain figures in a row. */
 .home .record { padding-block: calc(var(--band) / 2); background: var(--pale); }

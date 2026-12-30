@@ -1,4 +1,5 @@
-"""The six cover pictures on the homepage license list, drawn with light and depth to match the 3D license at the top of the page.
+"""Not used on the site at present: the homepage covers show the flat drawings (art-*.svg). Kept so this set can be made again.
+The cover pictures on the homepage license list and its license check card, drawn with light and depth to match the 3D license at the top of the page.
 Run from this folder: python -X utf8 covers.py  (writes redesign/assets/images/cover-*.svg). Light comes from the top left in every picture."""
 from pathlib import Path
 
@@ -134,3 +135,24 @@ svg("industry", ".s{animation:s 4s ease-out both}@keyframes s{from{transform:tra
 <clipPath id='v'><rect x='42' y='260' width='316' height='44'/></clipPath><g clip-path='url(#v)'><g class='b'><g transform='translate(-104 0)'>{boxes}</g>{boxes}</g></g>
 {"".join(f"<circle cx='{x}' cy='309' r='5' fill='url(#gd)'/>" for x in range(58, 350, 36))}
 <path d='M70 318v14M330 318v14' stroke='#00143c' stroke-width='8'/>""")
+
+# ---------- The license check card: a checklist under a magnifying glass ----------
+svg("check", ".k{stroke-dasharray:1;animation:k 1s ease both}@keyframes k{from{stroke-dashoffset:1}}.m{animation:m 4.6s ease-in-out}@keyframes m{30%{transform:translate(-12px,-10px)}70%{transform:translate(6px,4px)}}", """
+<ellipse cx='204' cy='350' rx='160' ry='13' fill='url(#sh)'/>
+<rect x='98' y='68' width='216' height='276' rx='18' fill='url(#nd)'/><rect x='92' y='62' width='216' height='276' rx='18' fill='url(#nv)'/><path d='M110 62h60l-46 276h-14a18 18 0 0 1-18-18V80a18 18 0 0 1 18-18z' fill='#fff' opacity='.07'/>
+<rect x='112' y='90' width='180' height='232' rx='6' fill='#001233' opacity='.2'/><rect x='108' y='86' width='180' height='232' rx='6' fill='url(#pp)'/>
+<rect x='150' y='68' width='100' height='22' rx='7' fill='url(#gk)'/><rect x='160' y='40' width='80' height='42' rx='12' fill='url(#gd)'/><circle cx='200' cy='58' r='8' fill='#001d52'/><path d='M168 50a8 8 0 0 1 8-6h20' fill='none' stroke='#fff' stroke-width='3' opacity='.6'/>
+<circle cx='142' cy='138' r='17' fill='url(#gr)'/><path class='k' pathLength='1' d='M134 138l6 6 11-12' fill='none' stroke='#fff' stroke-width='5' style='animation-delay:0.5s'/><path d='M174 131h88' stroke='#00357a' stroke-width='8'/><path d='M174 147h54' stroke='#8fb9ee' stroke-width='7'/><circle cx='142' cy='196' r='17' fill='url(#gr)'/><path class='k' pathLength='1' d='M134 196l6 6 11-12' fill='none' stroke='#fff' stroke-width='5' style='animation-delay:1.0s'/><path d='M174 189h70' stroke='#00357a' stroke-width='8'/><path d='M174 205h62' stroke='#8fb9ee' stroke-width='7'/><circle cx='142' cy='254' r='17' fill='url(#gd)'/><path d='M136 249a6 6 0 1 1 9 5.2q-3 1.8-3 4.8' fill='none' stroke='#fff' stroke-width='4'/><circle cx='142' cy='264.5' r='2.4' fill='#fff'/><path d='M174 247h80' stroke='#00357a' stroke-width='8'/><path d='M174 263h44' stroke='#8fb9ee' stroke-width='7'/>
+<g class='m'><path d='M318 306l34 34' stroke='#00143c' stroke-width='18'/><path d='M316 302l32 32' stroke='#2d63c2' stroke-width='5' opacity='.8'/>
+<circle cx='292' cy='280' r='37' fill='url(#gl)' opacity='.5'/><circle cx='292' cy='280' r='37' fill='none' stroke='url(#gk)' stroke-width='12'/><circle cx='291' cy='278' r='37' fill='none' stroke='url(#gd)' stroke-width='8'/><path d='M270 268a26 26 0 0 1 20-14' fill='none' stroke='#fff' stroke-width='6' opacity='.85'/></g>""")
+
+# ---------- Industry compliance, second picture: a gear, a hard hat and a pass mark ----------
+svg("safety", ".g{transform-origin:150px 176px;animation:g 4.6s ease-in-out}@keyframes g{to{transform:rotate(90deg)}}.k{stroke-dasharray:1;animation:k 1s ease .8s both}@keyframes k{from{stroke-dashoffset:1}}", """
+<ellipse cx='214' cy='340' rx='170' ry='14' fill='url(#sh)'/>
+<g class='g'><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(0 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(45 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(90 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(135 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(180 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(225 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(270 150 176)'/><rect x='137' y='78' width='26' height='30' rx='5' fill='url(#nv)' transform='rotate(315 150 176)'/><path fill-rule='evenodd' d='M150 100a76 76 0 1 0 .1 0zM150 142a34 34 0 1 1-.1 0z' fill='url(#nv)'/><path d='M150 142a34 34 0 1 0 .1 0' fill='none' stroke='#00143c' stroke-width='5' opacity='.5'/><path d='M98 150a58 58 0 0 1 40-36' fill='none' stroke='#6d9be6' stroke-width='5' opacity='.6'/></g>
+<rect x='150' y='296' width='212' height='26' rx='13' fill='url(#gk)'/>
+<path d='M168 300a88 96 0 0 1 176 0z' fill='url(#gd)'/><path d='M168 300a88 96 0 0 1 176 0z' fill='url(#ds)' opacity='.35'/>
+<path d='M240 206h32v94h-32z' fill='#ffe9b5' opacity='.75'/><path d='M236 300v-92a16 16 0 0 1 4-2v94zM272 206a16 16 0 0 1 4 2v92h-4z' fill='#d7861a' opacity='.6'/>
+<path d='M190 268a66 70 0 0 1 34-50' fill='none' stroke='#fff' stroke-width='9' opacity='.8'/>
+<rect x='144' y='290' width='224' height='24' rx='12' fill='url(#gd)'/><path d='M158 296h196' stroke='#fff' stroke-width='3' opacity='.6'/>
+<circle cx='330' cy='250' r='36' fill='#fff'/><circle cx='330' cy='250' r='30' fill='url(#gr)'/><path class='k' pathLength='1' d='M316 251l10 10 19-21' fill='none' stroke='#fff' stroke-width='8'/>""")
