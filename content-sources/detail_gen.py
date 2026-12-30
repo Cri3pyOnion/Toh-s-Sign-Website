@@ -21,14 +21,14 @@ T = {
     "": dict(lang="en", home="./", services="Services", crumb="Breadcrumb", ask="WhatsApp us about this", check="Not sure? Take the license check", toc="On this page",
              related="Related licenses", talk="Talk to us about this", call="Call", all="See all licenses and approvals", cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
              h=dict(glance="At a glance", who="Who needs it", handle="What we handle", docs="Documents to prepare", steps="How the process works", know="Good to know", faq="Common questions"),
-             agency="Agency", fine="Fine of up to", criteria="What MIDA looks at", send_h="What to send us first", send_lead="Send what you have. We confirm your exact list in the free consultation.",
+             agency="Agency", criteria="What MIDA looks at", send_h="What to send us first", send_lead="Send what you have. We confirm your exact list in the free consultation.",
              guide_lead="Requirements depend on your type of application. We confirm your exact list in the free consultation.",
              docs_lead="Requirements differ by council and by trade. We confirm your exact list in the free consultation.", docs_note="Tick what you already have. Your ticks stay in this browser tab until you close it, and nothing is sent until you press the button.",
              docs_intro="Hi Toh’s Sign, I’m asking about: {}.", have="I already have:", missing="I still need help with:", count="{n} of {t} ready", send="Send this list on WhatsApp"),
     "-zh": dict(lang="zh", home="zh.html", services="服务", crumb="面包屑导航", ask="用 WhatsApp 咨询此项", check="不确定？做个执照测试", toc="本页内容",
                 related="相关执照", talk="和我们聊聊", call="致电", all="查看所有执照与审批", cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
                 h=dict(glance="重点一览", who="哪些情况需要", handle="我们办理的项目", docs="需要准备的文件", steps="申请流程", know="须知", faq="常见问题"),
-                agency="主管部门", fine="最高罚款", criteria="MIDA 审核的标准", send_h="请先发给我们的资料", send_lead="请先提供手上已有的资料。我们会在免费咨询时确认您的确切清单。",
+                agency="主管部门", criteria="MIDA 审核的标准", send_h="请先发给我们的资料", send_lead="请先提供手上已有的资料。我们会在免费咨询时确认您的确切清单。",
                 guide_lead="所需文件视申请类型而定。我们会在免费咨询时确认您的确切清单。",
                 docs_lead="各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。", docs_note="勾选您已经有的文件。勾选记录只保留在此浏览器标签页，关闭后即删除；按下按钮之前，不会发送任何资料。",
                 docs_intro="您好 Toh’s Sign，我想咨询：{}。", have="我已经准备好：", missing="我还需要协助：", count="已准备 {n} / {t} 项", send="用 WhatsApp 发送这份清单"),
@@ -56,7 +56,10 @@ def from_license(lic, lang):
         secs.insert(at, list(new))
     if x.get("know"):
         next(s for s in secs if s[0] == "know")[2].append(("ticks", x["know"]))
-    return dict(name=x["name"], lead=d["lead"], wa=d["wa"], sections=secs)
+    ids = [s[0] for s in secs]
+    if "docs" in ids and "steps" in ids and ids.index("docs") > ids.index("steps"):  # documents first, as on every other page
+        secs.insert(ids.index("steps"), secs.pop(ids.index("docs")))
+    return dict(name=x["name"], lead=d["lead"], wa=d["wa"], sections=secs) | ({"docs_lead": x["docs_lead"]} if x.get("docs_lead") else {})
 
 
 def from_guide(g, lang, t):
@@ -102,10 +105,8 @@ def block(kind, items, t, name, wa, docs_lead=None, mark=""):
         return '<ol class="lp-steps">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in items) + "</ol>"
     if kind == "rows":
         return '<dl class="lp-rows">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in items) + "</dl>"
-    if kind == "fine":
-        return f'<div class="lp-fine"><p class="lp-fine-sum">{t["fine"]} <b class="num">{items[0]}</b></p><p>{items[1]}</p></div>'
     if kind == "faq":
-        return '<div class="lp-faq">' + "".join(f"<details open><summary><span>{q}</span></summary><p>{a}</p></details>" for q, a in items) + "</div>"
+        return '<div class="lp-faq">' + "".join(f"<details><summary><span>{q}</span></summary><p>{a}</p></details>" for q, a in items) + "</div>"
     if kind == "docs":
         k, groups = 0, ""
         for title, docs in items:
@@ -143,15 +144,6 @@ for z, t in T.items():
     assert set(pages) == set(names), set(pages) ^ set(names)
     for pid, (_art, d) in pages.items():
         prepared(pid, d, lang, t)
-        # The fine comes after who it applies to, not in the opening summary.
-        secs = [[s0, h0, list(b0)] for s0, h0, b0 in d["sections"]]
-        who = next((x for x in secs if x[0] == "who"), None)
-        if who:
-            for x in secs:
-                if x[0] == "glance":
-                    who[2] += [b0 for b0 in x[2] if b0[0] == "fine"]
-                    x[2] = [b0 for b0 in x[2] if b0[0] != "fine"]
-        d["sections"] = secs
         assert {"docs", "steps"} <= {x[0] for x in d["sections"]}, pid
     for pid, qa in FAQ.items():  # every license page ends with its questions; the guides bring their own
         pages[pid][1]["sections"] = list(pages[pid][1]["sections"]) + [("faq", None, [("faq", qa[1 if z else 0])])]

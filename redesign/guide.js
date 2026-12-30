@@ -44,15 +44,9 @@
     count.setAttribute('aria-live', 'polite');
   }
 
-  // ---------- Common questions: open on wide screens, folded behind the question on phones ----------
-  const asks = [...document.querySelectorAll('.lp-faq details')];
-  if (asks.length) {
-    const small = window.matchMedia('(max-width: 40rem)');
-    const settle = () => asks.forEach((q) => { q.open = !small.matches; });
-    settle();
-    small.addEventListener('change', settle);
-    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.lp-faq').classList.add('is-live')));
-  }
+  // ---------- Common questions: closed until pressed; the opening moves only once the page has settled ----------
+  const asks = document.querySelector('.lp-faq');
+  if (asks) requestAnimationFrame(() => requestAnimationFrame(() => asks.classList.add('is-live')));
 
   // ---------- Contents: mark the section you are reading ----------
   const links = [...document.querySelectorAll('.gd-toc a, .lp-side a')];

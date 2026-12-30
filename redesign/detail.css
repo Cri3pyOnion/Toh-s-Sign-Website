@@ -6,11 +6,6 @@
 .lp-rows dt { color: var(--color-ink-2); } .lp-rows dd { margin: 0; font-weight: 500; color: var(--color-ink); }
 .lp-main :is(p, dd, li) a { color: var(--color-field); text-underline-offset: 3px; }
 
-/* The penalty, where the law states one. */
-.lp-fine { margin-top: 28px; padding: clamp(22px, 2.4vw, 32px); border-radius: 24px 24px 24px 8px; background: var(--c-sand-1); }
-.lp-main .lp-fine p { color: var(--c-slate-2); } .lp-main .lp-fine p + p { margin-top: 10px; }
-.lp-main .lp-fine-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-weight: 600; } .lp-main .lp-fine-sum b { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--dark-ink); }
-
 .lp-main .lp-ticks + p, .lp-main .lp-ticks + .lp-ticks { margin-top: 14px; } .lp-main .lp-ticks + .lp-ticks { margin-top: 12px; }
 
 /* Documents: tick what you have, then send the list. */
