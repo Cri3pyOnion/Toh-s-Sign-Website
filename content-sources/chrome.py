@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from directory import SEARCH, directory, labels
 OUT = Path(sys.argv[1])
 # Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
-VERSIONS = {"tokens.css": 6, "base.css": 6, "styles.css": 61, "home.css": 25, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 5, "calm.css": 11,
+VERSIONS = {"tokens.css": 6, "base.css": 6, "styles.css": 61, "home.css": 26, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 5, "calm.css": 11,
             "main.js": 43, "home.js": 14, "cert.js": 7, "guide.js": 10, "check.js": 4, "contact.js": 4}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
@@ -134,8 +134,8 @@ for p in sorted(OUT.glob("*.html")):
         # Two groups on the left; two side by side with the wide ten-license group under them in the middle; the last group and the license check on the right.
         other = labels("" if z else "-zh")  # the name in the other language is a search word too
         # Each group has a cover: its drawing, name and how many licenses it holds. The script on the page shows the cover and lifts it.
-        art = dict(premises=["business"], fnb=["entertainment"], signs=["l-sign"], works=["engineering"], trade=["l-food", "l-trade"], industry=["g-factory"])  # a second drawing shows only where the cover is wide
-        draw = lambda k: "".join(f'<img src="assets/images/art-{a}.svg" width="400" height="380" alt="" loading="lazy">' for a in art[k])
+        art = dict(premises=["premises"], fnb=["fnb"], signs=["signs"], works=["works"], trade=["food", "trade"], industry=["industry"])  # a second drawing shows only where the cover is wide
+        draw = lambda k: "".join(f'<img src="assets/images/cover-{a}.svg" width="400" height="380" alt="" loading="lazy">' for a in art[k])  # drawn by art/covers.py
         cover = lambda k, title, n: f'<button class="dir-cover" type="button" aria-expanded="false" aria-controls="dir-{k}-list" hidden><span class="dir-cover-art">{draw(k)}</span><span class="dir-cover-words"><span class="dir-cover-title">{title}</span> <span class="dir-cover-count">{t["cover_n"].replace("{n}", str(n))}</span></span><span class="dir-cover-go">{DOWN}</span></button>'
         wide = dict(trade=" dir-wide", industry=" dir-wide-md")  # two columns of rows: always, or only where the screen shows two boxes a row
         top = lambda i, n: ' class="dir-top"' if i == (n + 1) // 2 else ""  # the row that starts the second column of a wide box

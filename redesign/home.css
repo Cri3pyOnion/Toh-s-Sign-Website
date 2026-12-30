@@ -14,6 +14,10 @@
 .home .stage { --bg: var(--c-night); position: relative; color: var(--color-ink); background: var(--bg); overflow: clip; }
 /* The colour change is one screen-sized layer behind the text; the text switches at once. (Fading every heading by itself made scrolling stutter.) */
 .home .stage::before { content: ""; position: sticky; top: 0; display: block; height: 100svh; margin-bottom: -100svh; background: var(--bg); transition: background-color 500ms var(--ease-out); }
+/* Light falls on the wall behind the license, so the sheet sits in a room and not on a flat colour. */
+.home .stage::before { background-image: radial-gradient(58% 72% at 74% 40%, color-mix(in oklab, var(--c-field) 62%, transparent), color-mix(in oklab, var(--c-field) 18%, transparent) 55%, transparent 78%); }
+@media (max-width: 48rem) { .home .stage::before { background-image: radial-gradient(95% 46% at 52% 74%, color-mix(in oklab, var(--c-field) 62%, transparent), color-mix(in oklab, var(--c-field) 18%, transparent) 55%, transparent 80%); } }
+.cert-pin::before { content: ""; position: absolute; inset: 14% 4% 4% 18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c-black) 62%, transparent), color-mix(in oklab, var(--c-black) 26%, transparent) 55%, transparent); translate: 5% 7%; }
 
 .home .hero { background: none; position: relative; isolation: auto; overflow: visible; color: inherit; }
 .home .hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: calc(var(--nav-h) + 40px) 48px; }
@@ -199,7 +203,7 @@
    reaching it with the keyboard lifts the cover like a shop shutter, and the rows follow one after another. A search puts the covers away. */
 .dir-cover { margin: 0; border: 0; background: var(--c-white); color: inherit; font: inherit; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dir-cover[hidden], .is-filtered .dir-cover { display: none; }
-.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: var(--c-sky-1); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; } .dir-cover-art img + img { display: none; }
+.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sky-1) 55%, var(--c-sky-2) 100%); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; } .dir-cover-art img + img { display: none; }
 .dir-cover-words { display: grid; gap: 4px; min-width: 0; } .dir-cover-title { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; color: var(--c-amber-deep); } .dir-cover-count { font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
 .dir-cover-go { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color 200ms; } .dir-cover-go .ico { width: 20px; height: 20px; color: inherit; transition: rotate 260ms var(--ease-out); }
 .dir-cover:focus-visible { outline: 3px solid var(--color-field); outline-offset: -3px; }
