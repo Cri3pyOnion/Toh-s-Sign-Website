@@ -65,8 +65,11 @@ Most pages are built from the files in `content-sources/`. Change the wording th
 | Privacy policy | `parts/privacy.html`, `parts/privacy-zh.html` |
 | License groups, their order and the search words | `directory.py` |
 | Menu, footer and WhatsApp button | `chrome.py` |
+| Sharing picture | `parts/share.html` (how to make it again is written at the top of the file) |
 
 The homepages (`index.html`, `zh.html`) and contact pages (`contact.html`, `contact-zh.html`) are edited directly in `redesign/`. The build only fills in their menu, footer and license list.
+
+The build also writes `robots.txt`, `sitemap.xml` and the tags that give a shared link its title, text and picture. All three use the address in `SITE` at the top of `chrome.py`, which is the preview address for now. Page descriptions come from the opening sentences of each page, cut back to a length that search results show in full.
 
 Then rebuild every page:
 
@@ -97,3 +100,7 @@ The workflow publishes `main` at the site root and every `try/<name>` branch und
 - [ ] Test on real iPhone and Android phones, and in Safari and Firefox
 - [ ] Test with a screen reader
 - [ ] Move the approved design to WordPress, on a staging copy first
+- [ ] Change `SITE` in `chrome.py` to the final address, or let the WordPress SEO plugin take over the sharing tags, robots.txt and sitemap
+- [ ] Remove the “keep search engines away” line from the top of every page, so the site can appear on Google
+- [ ] Turn on the custom “page not found” page at the new host
+- [ ] Decide on a terms of service page and on visitor statistics

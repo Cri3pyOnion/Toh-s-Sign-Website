@@ -25,7 +25,23 @@ T = {
                 wa="用 WhatsApp 联系我们", wa_short="WhatsApp 咨询", wa_text="您好 Toh’s Sign，我想预约免费的执照咨询。"),
 }
 from urllib.parse import quote
-done = 0
+# The address the site is published at, ending in a slash. The sharing tags, robots.txt and sitemap.xml are built from it.
+# Change it when the site moves, for example to its own domain.
+SITE = "https://cri3pyonion.github.io/Toh-s-Sign-Website/try/5th-design-3d/"
+LIMIT = {"": 170, "-zh": 85}  # about the longest description a search result shows in full
+
+
+def short(text, z):
+    """The description, cut back to whole sentences that fit a search result. The first sentence always stays."""
+    parts = [x for x in re.split(r"(?<=。)" if z else r"(?<=[.?!])\s+", text) if x]
+    out = parts[0]
+    for x in parts[1:]:
+        if len(out) + len(x) + (0 if z else 1) > LIMIT[z]: break
+        out += ("" if z else " ") + x
+    return out
+
+
+done, listed = 0, []
 for p in sorted(OUT.glob("*.html")):
     s = p.read_text(encoding="utf-8")
     z = "-zh" if 'lang="zh-Hans"' in s[:300] else ""
@@ -77,6 +93,30 @@ for p in sorted(OUT.glob("*.html")):
     assert n == 1, p
     a, b = s.index('<div class="foot-brand">'), s.index('<nav aria-labelledby="ft-services">')
     s = s[:a] + re.sub(r'\s*<(address class="foot-address"|p class="foot-contact").*?</(?:address|p)>', "", s[a:b], flags=re.S) + s[b:]
+    # A description short enough to show in full, and the title, text and picture a shared link shows.
+    file = "" if name == "index" else p.name
+    s, n = re.subn(r'(<meta name="description" content=")([^"]*)', lambda m: m[1] + short(m[2], z), s, count=1)
+    assert n == 1, p
+    s = re.sub(r"\s*<!--share-->.*?<!--/share-->", "", s, flags=re.S)
+    if not name.startswith("404"):
+        desc, page = re.search(r'<meta name="description" content="([^"]*)', s)[1], re.search(r"<title>(.*?)</title>", s)[1]
+        pic = f'{SITE}assets/images/share-{"zh" if z else "en"}.jpg'
+        share = f'''<!--share-->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toh’s Sign">
+  <meta property="og:locale" content="{"zh_CN" if z else "en_US"}">
+  <meta property="og:title" content="{page}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{SITE}{file}">
+  <meta property="og:image" content="{pic}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{"Toh’s Sign：执照一站式咨询" if z else "Toh’s Sign: licensing one-stop consultancy"}">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--/share-->'''
+        s, n = re.subn(r'(<meta name="description" content="[^"]*">)', lambda m: m[1] + "\n  " + share, s, count=1)
+        assert n == 1, p
+        listed.append((file, z))
     # The calmer layer, always the last stylesheet.
     s = re.sub(r'\s*<link rel="stylesheet" href="calm\.css[^>]*>', "", s)
     s = s.replace("</head>", '  <link rel="stylesheet" href="calm.css?v=1">\n</head>', 1)
@@ -108,4 +148,10 @@ for p in sorted(OUT.glob("*.html")):
     <!--/dir-->'''
         s = re.sub(r"<!--dir-->.*?<!--/dir-->", lambda m: block, s, flags=re.S)
     p.write_text(s, encoding="utf-8", newline="\n"); done += 1
+# robots.txt and sitemap.xml: every page except the not-found ones, each with its other language.
+pair = lambda f, z: ("zh.html" if f == "" else f.replace(".html", "-zh.html")) if not z else ("" if f == "zh.html" else f.replace("-zh.html", ".html"))
+urls = "".join(f'''  <url><loc>{SITE}{f}</loc><xhtml:link rel="alternate" hreflang="{"zh-Hans" if z else "en"}" href="{SITE}{f}"/><xhtml:link rel="alternate" hreflang="{"en" if z else "zh-Hans"}" href="{SITE}{pair(f, z)}"/></url>\n''' for f, z in listed)
+assert all((pair(f, z), "" if z else "-zh") in listed for f, z in listed)
+(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n', encoding="utf-8", newline="\n")
+(OUT / "robots.txt").write_text(f"# Every search engine and AI assistant may read the whole site.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8", newline="\n")
 print("ok", done, "pages")

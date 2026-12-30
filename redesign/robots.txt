@@ -1,0 +1,5 @@
+# Every search engine and AI assistant may read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://cri3pyonion.github.io/Toh-s-Sign-Website/try/5th-design-3d/sitemap.xml
