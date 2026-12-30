@@ -17,7 +17,9 @@ Work happens on the branch [`try/5th-design-3d`](https://github.com/Cri3pyOnion/
 
 ## What’s on the new site
 
-There are 88 pages, 44 in each language:
+There are 88 pages, 44 in each language. The site opens in English; a visitor whose phone or computer is set to Chinese is taken to the Chinese page, and choosing EN or 中文 in the menu is remembered after that.
+
+The pages:
 
 - **37 license and approval pages**, in six groups: business premises; food, drink and entertainment; signboards and advertising; building and road works; food and other safety; industry compliance. Each has its own checklist of documents, steps and common questions.
 - **Homepage** with the full license list and a search box that understands English, Chinese and common Malay words. The six license groups sit in even rows, four boxes and then two wide ones, each behind a cover with a drawing. A cover lifts to show its list when a visitor points at it, taps it or reaches it with the keyboard; the two wide covers open sideways like double doors.
