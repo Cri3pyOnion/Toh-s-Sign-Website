@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from directory import SEARCH, directory, labels
 OUT = Path(sys.argv[1])
 # Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
-VERSIONS = {"tokens.css": 6, "base.css": 6, "styles.css": 61, "home.css": 24, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 5, "calm.css": 11,
+VERSIONS = {"tokens.css": 6, "base.css": 6, "styles.css": 61, "home.css": 25, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 5, "calm.css": 11,
             "main.js": 43, "home.js": 14, "cert.js": 7, "guide.js": 10, "check.js": 4, "contact.js": 4}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
@@ -131,13 +131,15 @@ for p in sorted(OUT.glob("*.html")):
     i = s.index("  <footer"); s = s[:i] + "  " + wa + "\n" + s[i:]
     # Homepage: the directory, straight after the opening.
     if "<!--dir-->" in s:
-        # Three columns of two groups, with the license check under the last.
+        # Two groups on the left; two side by side with the wide ten-license group under them in the middle; the last group and the license check on the right.
         other = labels("" if z else "-zh")  # the name in the other language is a search word too
         # Each group has a cover: its drawing, name and how many licenses it holds. The script on the page shows the cover and lifts it.
-        art = dict(premises=["business"], fnb=["entertainment"], signs=["l-sign"], works=["engineering"], trade=["l-food", "l-trade"], industry=["g-factory"])  # a second drawing shows only where the cover is tall
+        art = dict(premises=["business"], fnb=["entertainment"], signs=["l-sign"], works=["engineering"], trade=["l-food", "l-trade"], industry=["g-factory"])  # a second drawing shows only where the cover is wide
         draw = lambda k: "".join(f'<img src="assets/images/art-{a}.svg" width="400" height="380" alt="" loading="lazy">' for a in art[k])
         cover = lambda k, title, n: f'<button class="dir-cover" type="button" aria-expanded="false" aria-controls="dir-{k}-list" hidden><span class="dir-cover-art">{draw(k)}</span><span class="dir-cover-words"><span class="dir-cover-title">{title}</span> <span class="dir-cover-count">{t["cover_n"].replace("{n}", str(n))}</span></span><span class="dir-cover-go">{DOWN}</span></button>'
-        lists = lambda cards: "".join(f'<div class="dir-group" id="dir-{_k}"><h3>{title}</h3>{cover(_k, title, len(items))}<ul id="dir-{_k}-list">' + "".join(f'<li data-find="{SEARCH[f[:-len(z + ".html")]]} {other[f[:-len(z + ".html")]]}"><a href="{f}"><span>{l}</span>{ARROW}</a></li>' for f, l in items) + "</ul></div>" for _k, title, items in cards)
+        wide = dict(trade=" dir-wide", industry=" dir-wide-md")  # two columns of rows: always, or only where the screen shows two boxes a row
+        top = lambda i, n: ' class="dir-top"' if i == (n + 1) // 2 else ""  # the row that starts the second column of a wide box
+        lists = lambda cards: "".join(f'<div class="dir-group{wide.get(_k, "")}" id="dir-{_k}"><h3>{title}</h3>{cover(_k, title, len(items))}<ul id="dir-{_k}-list">' + "".join(f'<li{top(i, len(items))} data-find="{SEARCH[f[:-len(z + ".html")]]} {other[f[:-len(z + ".html")]]}"><a href="{f}"><span>{l}</span>{ARROW}</a></li>' for i, (f, l) in enumerate(items)) + "</ul></div>" for _k, title, items in cards)
         block = f'''<!--dir-->
     <section id="services" class="dir" aria-labelledby="dir-title">
       <div class="container">
@@ -147,7 +149,7 @@ for p in sorted(OUT.glob("*.html")):
         </header>
         <p class="dir-count" role="status" data-many="{t["count"]}" data-one="{t["one"]}" data-zero="{t["zero"]}"></p>
         <div class="dir-none" hidden><p>{t["none"]}</p><a class="btn btn-ink" href="https://wa.me/60164397178" data-text="{t["none_wa"]}" rel="noopener" target="_blank">{t["none_btn"]}</a></div>
-        <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-col">{lists(groups[2:4])}</div><div class="dir-col">{lists(groups[4:5])}</div><div class="dir-col">{lists(groups[5:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
+        <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-mid">{lists(groups[2:5])}</div><div class="dir-col">{lists(groups[5:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
       </div>
     </section>
     <!--/dir-->'''
