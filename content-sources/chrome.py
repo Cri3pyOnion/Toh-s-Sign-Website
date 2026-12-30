@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from directory import SEARCH, directory, labels
 OUT = Path(sys.argv[1])
 # Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
-VERSIONS = {"tokens.css": 5, "base.css": 6, "styles.css": 61, "home.css": 21, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 5, "calm.css": 10,
+VERSIONS = {"tokens.css": 6, "base.css": 6, "styles.css": 61, "home.css": 22, "pages.css": 11, "contact.css": 2, "check.css": 8, "detail.css": 5, "calm.css": 11,
             "main.js": 43, "home.js": 13, "cert.js": 7, "guide.js": 10, "check.js": 4, "contact.js": 4}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
@@ -102,7 +102,8 @@ for p in sorted(OUT.glob("*.html")):
         </header>
         <p class="dir-count" role="status" data-many="{t["count"]}" data-one="{t["one"]}" data-zero="{t["zero"]}"></p>
         <div class="dir-none" hidden><p>{t["none"]}</p><a class="btn btn-ink" href="https://wa.me/60164397178" data-text="{t["none_wa"]}" rel="noopener" target="_blank">{t["none_btn"]}</a></div>
-        <div class="dir-groups"><div class="dir-col">{lists(groups[:2])}</div><div class="dir-col">{lists(groups[2:4])}</div><div class="dir-col">{lists(groups[4:6])}</div><div class="dir-col">{lists(groups[6:])}<a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a></div></div>
+        <div class="dir-groups">{lists(groups)}</div>
+        <a class="dir-check" href="check{z}.html"><span>{t["check"]}</span>{ARROW}</a>
       </div>
     </section>
     <!--/dir-->'''

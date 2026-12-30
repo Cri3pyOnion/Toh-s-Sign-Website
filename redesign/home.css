@@ -159,38 +159,31 @@
 .dir { background: var(--c-white); scroll-margin-top: var(--nav-h); }
 .home :is(.dir-head, .clients, #why, #contact) h2 { color: var(--color-field); } .dir-head .lead { max-width: 54ch; color: var(--color-ink-2); }
 .dir-find:not([hidden]) { display: block; max-width: 32.5rem; margin-top: 24px; } .dir-find input { width: 100%; height: 54px; padding: 0 22px; border: 1.5px solid var(--c-slate-4); border-radius: 999px; background: var(--c-white); color: var(--color-ink); font: inherit; word-spacing: inherit; text-overflow: ellipsis; } .dir-find input:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
-/* Four columns that end on the same line. The rows of a card share out the few spare pixels, so nothing looks stretched; the license check closes the last column. */
-.dir-groups { --g: clamp(16px, 1.7vw, 24px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
-.dir-col { display: flex; flex-direction: column; gap: var(--g); min-width: 0; }
-.dir-group { scroll-margin-top: calc(var(--nav-h) + 20px); display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--color-rule); border-radius: 20px; background: var(--c-white); }
-.dir-group h3 { margin-bottom: 10px; font-size: 1.1875rem; line-height: 1.25; color: var(--color-field); }
-.dir-group ul { display: grid; flex: 1; list-style: none; margin: 0; padding: 0; } .dir-group li[hidden] { display: none; }
-.dir-group a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; min-height: 46px; padding: 9px 0; color: var(--color-ink); font-weight: 500; line-height: 1.35; text-decoration: none; }
-/* The row under the pointer (or keyboard focus) is highlighted in the brand yellow; its box takes a yellow edge. */
-.dir-group { transition: border-color 200ms, box-shadow 200ms; } .dir-group:hover, .dir-group:focus-within { border-color: var(--color-accent); box-shadow: 0 14px 30px -22px color-mix(in oklab, var(--c-amber-shadow) 90%, transparent); }
-/* The line belongs to the row and the round corners to the link at all times, so the yellow never shows a square corner as it fades. */
-.dir-group li { border-top: 1px solid var(--color-rule); transition: border-color 160ms; }
-.dir-group a { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; transition: background-color 160ms, color 160ms; }
-.dir-group a:hover, .dir-group a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); } .dir-group li:is(:hover, :focus-within), .dir-group li:is(:hover, :focus-within) + li { border-top-color: transparent; }
-.dir-group a:hover .ico, .dir-group a:focus-visible .ico { color: var(--color-accent-ink); }
-.sub li a:hover, .sub li a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); } .dir-group .ico { flex: none; width: 18px; height: 18px; color: var(--color-field); }
+/* One category to a row: a large title in the deep amber on the left, its licenses in two open columns beside it. */
+.dir-group { scroll-margin-top: calc(var(--nav-h) + 20px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 20px clamp(32px, 5vw, 80px); padding-block: clamp(32px, 3.2vw, 48px); border-top: 1px solid var(--color-rule-strong); }
+.dir-group h3 { padding-top: 8px; font-size: clamp(1.5rem, 0.9vw + 1rem, 1.875rem); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; color: var(--c-amber-deep); } .dir-group h3:lang(zh) { letter-spacing: 0; }
+.dir-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px clamp(24px, 3vw, 48px); list-style: none; margin: 0; padding: 0; } .dir-group li[hidden] { display: none; }
+/* The row under the pointer (or keyboard focus) is highlighted in the brand yellow. */
+.dir-group li a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; min-height: 52px; margin-inline: -16px; padding: 10px 16px; border-radius: 12px; color: var(--color-ink); font-size: 1.0625rem; font-weight: 500; line-height: 1.35; text-decoration: none; transition: background-color 160ms; }
+.dir-group li a:hover, .dir-group li a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); }
+.dir-group .ico { flex: none; width: 18px; height: 18px; color: var(--color-field); } .dir-group a:hover .ico, .dir-group a:focus-visible .ico { color: var(--color-accent-ink); }
+.sub li a:hover, .sub li a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); }
 .dir-count { min-height: 1.5em; margin: -20px 0 16px; font-weight: 600; color: var(--color-field); } .dir-count:empty { min-height: 0; margin: 0; }
 .dir-none:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; padding: 24px 28px; border-radius: 20px; background: var(--pale); } .dir-none p { max-width: 46ch; } .dir-none .btn { min-height: 52px; }
-.dir-check { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 16px clamp(20px, 2vw, 28px); border-radius: 20px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color 200ms; } .dir-check:hover { background: var(--color-accent-2); } .dir-check .ico { flex: none; width: 20px; height: 20px; }
-/* While searching, only the matching cards are left, side by side from the left. */
-.dir-groups.is-filtered { align-items: start; } .is-filtered .dir-col { display: contents; }
-/* Narrower screens: two by two, then one column. */
-@media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dir-check { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 16px clamp(20px, 2.4vw, 32px); border-radius: 20px; background: var(--color-accent); color: var(--color-accent-ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color 200ms; } .dir-check:hover { background: var(--color-accent-2); } .dir-check .ico { flex: none; width: 20px; height: 20px; }
+/* Tablets: the title goes above its licenses. */
+@media (max-width: 60rem) { .dir-group { grid-template-columns: minmax(0, 1fr); gap: 12px; } .dir-group h3 { padding-top: 0; } }
 /* Phones: only the group names, so the whole list fits on one screen; a tap opens a group. A search shows its matches open. */
 .dir-fold { border-radius: 10px; position: relative; width: 100%; min-height: 56px; padding: 8px 36px 8px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; }
 .dir-fold::after { content: ""; position: absolute; right: 6px; top: calc(50% - 8px); width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 200ms, translate 200ms; } .dir-fold[aria-expanded="true"]::after { rotate: 225deg; translate: 0 5px; } .dir-fold:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
 @media (max-width: 40rem) {
-  .js .dir-groups, .js .dir-col { gap: 10px; } .js .dir-group { padding: 0 20px; } .js .dir-group h3 { min-height: 56px; margin: 0; }
-  .js .dir-groups:not(.is-filtered) .dir-group:not(.is-open) ul { display: none; } .js .dir-group:is(.is-open, .is-filtered *) { padding-bottom: 12px; }
+  .dir-group ul { grid-template-columns: minmax(0, 1fr); } .dir-group li a { margin-inline: -8px; padding-inline: 8px; } .dir-group h3 { font-size: 1.3125rem; } .dir-check { margin-top: 12px; }
+  .js .dir-group { gap: 0; padding-block: 0; } .js .dir-group h3 { display: grid; min-height: 68px; align-items: center; } .dir-group .dir-fold { min-height: 68px; }
+  .js .dir-groups:not(.is-filtered) .dir-group:not(.is-open) ul { display: none; } .js .dir-group:is(.is-open, .is-filtered *) { padding-bottom: 20px; }
   .is-filtered .dir-fold { pointer-events: none; } .is-filtered .dir-fold::after { content: none; }
 }
 @media (max-width: 40rem) and (prefers-reduced-motion: no-preference) { .js .dir-group.is-open ul { animation: unfold 260ms var(--ease-out); } }
-@media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
+@media (max-width: 40rem) { .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
 
 /* Track record: four plain figures in a row. */
 .home .record { padding-block: calc(var(--band) / 2); background: var(--pale); }

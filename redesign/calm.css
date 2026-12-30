@@ -5,21 +5,22 @@
 /* ---------- Services panel: every license by name, in groups ---------- */
 .sub { display: block; max-height: calc(100dvh - var(--nav-h) - 48px); overflow-y: auto; }
 /* Four columns, the same order as the directory on the homepage. */
-.sub-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(20px, 2.4vw, 40px); } .sub-col + .sub-col ul { columns: 1; } .sub-col + .sub-col { margin-top: 16px; }
+.sub-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(24px, 3vw, 52px); } .sub-col + .sub-col ul { columns: 1; } .sub-col + .sub-col { margin-top: 28px; }
+.sub .sub-title { margin-bottom: 8px; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; color: var(--c-amber-deep); } .sub-title:lang(zh) { letter-spacing: 0; }
 .sub-end { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; background: var(--color-paper); }
 .sub-find { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); font-weight: 600; color: var(--color-field); text-underline-offset: 4px; }
 .sub-foot { width: fit-content; min-height: 48px; padding: 8px 22px; border-radius: 999px; font-size: var(--text-sm); }
-.sub li a { min-height: 36px; padding: 7px 12px; font-size: var(--text-sm); }
+.sub li a { min-height: 40px; padding: 9px 12px; font-size: 0.9375rem; }
 /* Short laptop screens: tighter rows, and the license check stays in view at the bottom of the panel. */
 @media (min-width: 68.01rem) { .sub { padding-block: 24px 0; } .sub-end { position: sticky; bottom: 0; padding-block: 4px 20px; } }
-@media (min-width: 68.01rem) and (max-height: 48rem) { .sub { max-height: calc(100dvh - var(--nav-h) - 32px); padding-top: 16px; } .sub li a { min-height: 30px; padding-block: 4px; } .sub-col + .sub-col { margin-top: 8px; } .sub-title { margin-bottom: 2px; } .sub-end { margin-top: 4px; padding-bottom: 12px; } .sub-foot { min-height: 44px; } }
+@media (min-width: 68.01rem) and (max-height: 48rem) { .sub { max-height: calc(100dvh - var(--nav-h) - 32px); padding-top: 16px; } .sub li a { min-height: 34px; padding-block: 6px; font-size: var(--text-sm); } .sub-col + .sub-col { margin-top: 18px; } .sub .sub-title { margin-bottom: 4px; font-size: 1.0625rem; } .sub-end { margin-top: 4px; padding-bottom: 12px; } .sub-foot { min-height: 44px; } }
 @media (max-width: 68rem) {
   .js .sub { max-height: none; overflow: visible; } .sub-groups { gap: 12px 24px; margin-bottom: 0; } .js .sub-title { margin-top: 14px; } .js .sub-col + .sub-col { margin-top: 0; }
   .js .sub li a { min-height: 44px; padding-block: 10px; font-size: var(--text-md); }
 }
 /* Phones: the groups come first, and a tap opens one (main.js turns each title into a button). */
 @media (max-width: 43.75rem) { .sub-groups { grid-template-columns: minmax(0, 1fr); gap: 0; } .js .sub-title:has(.sub-fold) { margin: 0; } }
-.sub-fold { border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 4px; border: 0; background: none; color: var(--color-ink); font: inherit; font-size: var(--text-md); font-weight: 600; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; }
+.sub-fold { border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.0625rem; font-weight: 600; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; }
 .sub-fold .ico { flex: none; width: 18px; height: 18px; transition: rotate 200ms; } .sub-fold[aria-expanded="true"] .ico { rotate: 180deg; } .sub-fold:focus-visible { outline: 3px solid var(--color-field); outline-offset: -2px; }
 .js .sub ul[hidden] { display: none; }
 @media (max-width: 43.75rem) and (prefers-reduced-motion: no-preference) { .js .sub-col ul { animation: unfold 260ms var(--ease-out); } }

@@ -32,7 +32,7 @@
   --c-black: #000; --c-sky-2: #dcebfd; --c-sky-1: #eaf3fe;
   --c-grey-1: #e9eef6; --c-pale: #f4f7fb;
   --c-whatsapp: #0c7d47; --c-whatsapp-press: #0a6c3d; --c-open: #17a05f;
-  --c-sand-1: #fff3d6;
+  --c-sand-1: #fff3d6; --c-amber-deep: oklch(55% 0.14 55); /* the amber, dark enough to read as text on white */
   --c-sheet: #fffdf6; --c-license: #fbf7ec; --c-gold: #c9974a; --c-sheet-4: #ece6d6; --c-shadow: oklch(20% 0.05 264);
   --c-shadow-deep: oklch(15% 0.05 264); --c-field: oklch(34.5% 0.128 258); --c-amber-shadow: oklch(60% 0.12 75); --c-sand-shadow: oklch(30% 0.06 60);
   --font-display: "Plus Jakarta Sans", "Jakarta stand-in", "Jakarta stand-in R", ui-sans-serif, system-ui, sans-serif; --font-body: "Plus Jakarta Sans", "Jakarta stand-in", "Jakarta stand-in R", ui-sans-serif, system-ui, sans-serif;
