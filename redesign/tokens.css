@@ -62,6 +62,7 @@
   --c-sand-1: #fff3d6; --c-amber-deep: oklch(55% 0.14 55); /* the amber, dark enough to read as text on white */
   --c-sheet: #fffdf6; --c-license: #fbf7ec; --c-gold: #c9974a; --c-sheet-4: #ece6d6; --c-shadow: oklch(20% 0.05 264);
   --c-shadow-deep: oklch(15% 0.05 264); --c-field: oklch(34.5% 0.128 258); --c-sand-shadow: oklch(30% 0.06 60);
+  --c-face-plum: #7b1fa2; --c-face-violet: #5e35b1; --c-face-slate: #546e7a; --c-face-blue: #01579b; --c-face-rose: #c2185b; /* the reviewers’ initials, in the colours Google gives them */
   /* On navy grounds: a thin line, and a surface one step lighter. */
   --line-on-field: color-mix(in oklab, var(--c-white) 18%, transparent); --tint-on-field: color-mix(in oklab, var(--c-white) 9%, transparent);
   --font-display: "Plus Jakarta Sans", "Jakarta stand-in", "Jakarta stand-in R", ui-sans-serif, system-ui, sans-serif; --font-body: "Plus Jakarta Sans", "Jakarta stand-in", "Jakarta stand-in R", ui-sans-serif, system-ui, sans-serif;

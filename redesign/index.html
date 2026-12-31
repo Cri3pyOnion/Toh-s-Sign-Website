@@ -32,10 +32,10 @@
   <!-- Only for visitors who ask for less motion: they see the still license, the largest thing on the first screen. -->
   <link rel="preload" as="image" href="assets/images/licence-still-en.webp" media="(prefers-reduced-motion: reduce)" fetchpriority="high">
   <link rel="icon" type="image/png" href="assets/images/mark-informatic.png">
-  <link rel="stylesheet" href="tokens.css?v=12">
+  <link rel="stylesheet" href="tokens.css?v=13">
   <link rel="stylesheet" href="base.css?v=9">
   <link rel="stylesheet" href="styles.css?v=66">
-  <link rel="stylesheet" href="home.css?v=39">
+  <link rel="stylesheet" href="home.css?v=40">
   <link rel="stylesheet" href="calm.css?v=16">
 </head>
 <body class="home">
@@ -197,60 +197,76 @@
           <h2 id="reviews-title">Google reviews</h2>
           <p class="lead">How clients rate working with us, on Google.</p>
         </header>
-        <div class="rv">
-          <div class="rv-score">
-            <p class="rv-num"><span class="num">4.9</span><span class="visually-hidden"> out of 5</span></p>
-            <svg class="rv-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><g class="rv-stars-off"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g><g class="rv-stars-on"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g></svg>
-            <p class="rv-count">From 426 reviews on Google</p>
+        <div class="rv-wall">
+          <div class="rv">
+            <div class="rv-score">
+              <p class="rv-num"><span class="num">4.9</span><span class="visually-hidden"> out of 5</span></p>
+              <span class="rv-badge"><img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>
+              <svg class="rv-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><g class="rv-stars-off"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g><g class="rv-stars-on"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g></svg>
+              <p class="rv-count">From 426 reviews on Google</p>
+            </div>
+            <div class="rv-said">
+              <h3>What the reviews mention most</h3>
+              <ul>
+              <li><span class="rv-topic">Business license applications</span><span class="rv-hits num">35<span class="visually-hidden"> mentions</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h100v6H0z"/></svg></li>
+              <li><span class="rv-topic">Professional team</span><span class="rv-hits num">31<span class="visually-hidden"> mentions</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h89v6H0z"/></svg></li>
+              <li><span class="rv-topic">Clear explanations</span><span class="rv-hits num">26<span class="visually-hidden"> mentions</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h74v6H0z"/></svg></li>
+              <li><span class="rv-topic">Smooth process</span><span class="rv-hits num">23<span class="visually-hidden"> mentions</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h66v6H0z"/></svg></li>
+              <li><span class="rv-topic">License renewal</span><span class="rv-hits num">22<span class="visually-hidden"> mentions</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h63v6H0z"/></svg></li>
+              <li><span class="rv-topic">Responsive staff</span><span class="rv-hits num">17<span class="visually-hidden"> mentions</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h49v6H0z"/></svg></li>
+              </ul>
+            </div>
+            <div class="rv-go">
+              <a class="btn btn-primary btn-lg" href="https://share.google/ew2D0JP6aMFK3JRyj" rel="noopener" target="_blank">See all reviews on Google</a>
+              <p class="rv-asof">As of 31 December 2026</p>
+            </div>
           </div>
-          <div class="rv-said">
-            <h3>Mentioned most in the reviews</h3>
-            <ul><li>Professional team</li><li>Clear explanations</li><li>Smooth process</li><li>Responsive staff</li><li><span class="nb">Step-by-step</span> guidance</li><li>License renewal</li></ul>
-          </div>
-          <div class="rv-go">
-            <a class="btn btn-ink btn-lg" href="https://share.google/ew2D0JP6aMFK3JRyj" rel="noopener" target="_blank">Read the reviews on Google</a>
-            <p class="rv-asof">Rating as of 31 December 2026</p>
-          </div>
+          <ul class="rv-cards">
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-plum" aria-hidden="true">N</span><span class="rv-name">NovaNine</span><span class="rv-when">November 2026</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
+              <p class="rv-sum">Thanks Tiffany for patient, clear and prompt answers to every question along the way.</p>
+              <a class="link-arrow rv-read" href="https://share.google/Gg4QRHyLGADfMvSJD" rel="noopener" target="_blank"><span>Read the full review<span class="visually-hidden"> by NovaNine on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-violet" aria-hidden="true">DJ</span><span class="rv-name">DJ Yeoh</span><span class="rv-when">October 2026</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
+              <p class="rv-sum">Found the business license application quick and easy, and has been happy with us over the years.</p>
+              <a class="link-arrow rv-read" href="https://share.google/CxKcTKA089Z9Eci5Z" rel="noopener" target="_blank"><span>Read the full review<span class="visually-hidden"> by DJ Yeoh on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-slate" aria-hidden="true">K</span><span class="rv-name">Kelvin Tan</span><span class="rv-when">August 2026</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
+              <p class="rv-sum">Got a fast, friendly reply from Kingsley when updating the company’s information.</p>
+              <a class="link-arrow rv-read" href="https://share.google/5Lsw6Q59zr8mNpnS8" rel="noopener" target="_blank"><span>Read the full review<span class="visually-hidden"> by Kelvin Tan on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-blue" aria-hidden="true">S</span><span class="rv-name">Sharon Kek</span><span class="rv-when">June 2026</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
+              <p class="rv-sum">A client since 2019, with the trading license renewed through us every year.</p>
+              <a class="link-arrow rv-read" href="https://share.google/3WVXjULaeZ3on5PWR" rel="noopener" target="_blank"><span>Read the full review<span class="visually-hidden"> by Sharon Kek on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-ink" aria-hidden="true">O</span><span class="rv-name">On.CPY_4311</span><span class="rv-when">July 2026</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
+              <p class="rv-sum">Got the business licenses approved smoothly, and rates the team as responsive and efficient.</p>
+              <a class="link-arrow rv-read" href="https://share.google/6HbJRa2HwJA7ueZTJ" rel="noopener" target="_blank"><span>Read the full review<span class="visually-hidden"> by On.CPY_4311 on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-rose" aria-hidden="true">Y</span><span class="rv-name">Yee Stepyan</span><span class="rv-when">July 2026</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
+              <p class="rv-sum">Renewed the business license in time after a reminder from Vera, with no late fee to pay.</p>
+              <a class="link-arrow rv-read" href="https://share.google/Pn4efMi7hzi96EfKe" rel="noopener" target="_blank"><span>Read the full review<span class="visually-hidden"> by Yee Stepyan on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+          </ul>
         </div>
-        <p class="rv-note">Six of the reviews, in brief. Each one opens in full on Google.</p>
-        <ul class="rv-cards">
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
-            <h3>Helpful, patient replies all through the process</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">N</span><span class="rv-name">NovaNine</span><span class="rv-on">Google review</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/Gg4QRHyLGADfMvSJD" rel="noopener" target="_blank"><span>Read the review<span class="visually-hidden"> by NovaNine on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
-            <h3>A fast, <span class="nb">hassle-free</span> business license application</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">D</span><span class="rv-name">DJ Yeoh</span><span class="rv-on">Google review</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/CxKcTKA089Z9Eci5Z" rel="noopener" target="_blank"><span>Read the review<span class="visually-hidden"> by DJ Yeoh on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
-            <h3>Quick, friendly help with a company update</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">K</span><span class="rv-name">Kelvin Tan</span><span class="rv-on">Google review</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/5Lsw6Q59zr8mNpnS8" rel="noopener" target="_blank"><span>Read the review<span class="visually-hidden"> by Kelvin Tan on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
-            <h3>A client since 2019, renewing every year</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">S</span><span class="rv-name">Sharon Kek</span><span class="rv-on">Google review</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/3WVXjULaeZ3on5PWR" rel="noopener" target="_blank"><span>Read the review<span class="visually-hidden"> by Sharon Kek on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
-            <h3>Responsive, efficient help securing licenses</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">O</span><span class="rv-name">On.CPY_4311</span><span class="rv-on">Google review</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/6HbJRa2HwJA7ueZTJ" rel="noopener" target="_blank"><span>Read the review<span class="visually-hidden"> by On.CPY_4311 on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 out of 5 stars</span>
-            <h3>A timely reminder to renew the license</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">Y</span><span class="rv-name">Yee Stepyan</span><span class="rv-on">Google review</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/Pn4efMi7hzi96EfKe" rel="noopener" target="_blank"><span>Read the review<span class="visually-hidden"> by Yee Stepyan on Google</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-        </ul>
+        <p class="rv-note">Short summaries in our words. Each card opens the client’s own review on Google.</p>
       </div>
     </section>
 

@@ -44,46 +44,50 @@
 .js .cloud-run.is-away .cloud { animation-play-state: paused; }
 @keyframes cloud-run { to { translate: -50% 0; } }
 
-/* ---------- Google reviews: the rating, what the reviews mention most, and the way to read them ---------- */
+/* ---------- Google reviews: the rating on a navy panel, with six reviews beside it, laid out as they look on Google ---------- */
 .home .reviews { background: var(--pale-blue); } .home .reviews h2 { color: var(--color-field); }
-.rv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-xl) var(--space-2xl); padding: var(--space-xl); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--c-white); }
-.rv-num { font-size: clamp(3.5rem, 6vw, 5rem); font-weight: var(--weight-medium); letter-spacing: var(--tracking-title); line-height: 1; color: var(--color-field); }
-.rv-stars { display: block; width: 10rem; max-width: 100%; height: auto; margin-top: var(--space-sm); overflow: visible; stroke-width: 1; stroke-linejoin: round; }
-.rv-stars-off { fill: var(--color-paper-3); stroke: var(--color-rule-strong); } .rv-stars-on { fill: var(--c-amber); stroke: var(--c-amber-deep); clip-path: inset(-2px 1.9% -2px -2px); } /* 4.9 of the five stars */
-.rv-count { margin-top: var(--space-sm); font-size: var(--text-md); color: var(--color-ink-2); }
-.rv-said { align-self: stretch; display: grid; align-content: center; padding-inline-start: var(--space-2xl); border-inline-start: 1px solid var(--color-rule); }
-.rv-said h3 { font-size: var(--text-plus); line-height: var(--lh-snug); color: var(--color-field); }
-.rv-said ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: var(--space-sm) var(--space-xl); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
-.rv-said li { position: relative; padding-inline-start: var(--space-md); font-size: var(--text-md); line-height: var(--lh-label); }
-.rv-said li::before { content: ""; position: absolute; inset: calc(0.5lh - 4px) auto auto 0; width: 8px; height: 8px; border-radius: 50%; background: var(--c-amber); }
-.rv-go { display: grid; justify-items: start; gap: var(--space-sm); } .rv-asof { font-size: var(--text-sm); color: var(--color-muted); }
-/* Six reviews in brief: cards of one height, three across (two on a tablet, one on a phone). The line on each is ours, on what the review is about;
-   the whole card opens that review on Google, and takes the yellow edge under the pointer like the boxes of the license list. */
-.rv-note { margin-top: var(--space-xl); font-size: var(--text-md); color: var(--color-ink-2); }
-.rv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-card); list-style: none; margin: var(--space-md) 0 0; padding: 0; }
-.rv-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: end; gap: var(--space-md) var(--space-md); padding: var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--c-white); transition: border-color var(--dur-short), box-shadow var(--dur-short); }
-.rv-card:hover, .rv-card:focus-within { border-color: var(--color-accent); box-shadow: var(--shadow-1); }
-.rv-card-stars { grid-column: 1 / -1; width: 6rem; max-width: 100%; height: auto; overflow: visible; fill: var(--c-amber); stroke: var(--c-amber-deep); stroke-width: 1; stroke-linejoin: round; }
-.rv-card h3 { grid-column: 1 / -1; align-self: start; max-width: 22ch; font-size: var(--text-lg); line-height: var(--lh-snug); color: var(--color-field); text-wrap: balance; }
-.rv-who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-sm); max-width: none; }
-.rv-initial { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pale-blue); color: var(--color-field); font-size: var(--text-plus); font-weight: var(--weight-semibold); }
-.rv-name { font-weight: var(--weight-semibold); line-height: var(--lh-snug); overflow-wrap: break-word; } .rv-on { font-size: var(--text-sm); color: var(--color-muted); }
-.rv-read { min-height: 44px; color: var(--color-field); } .rv-read::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole card is the link */
+.rv-wall { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: var(--gap-card); }
+.rv { --color-focus: var(--color-focus-on-field); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-lg); background: var(--color-field); color: var(--c-white); }
+.rv-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.rv-num { font-size: clamp(4.5rem, 7vw, 6rem); font-weight: var(--weight-medium); letter-spacing: var(--tracking-title); line-height: 0.9; }
+.rv-badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--c-white); } .rv-badge .rv-g { width: 30px; height: 30px; }
+.rv-stars { grid-column: 1 / -1; display: block; width: 11rem; max-width: 100%; height: auto; margin-top: var(--space-md); overflow: visible; }
+.rv-stars-off { fill: var(--line-on-field); } .rv-stars-on { fill: var(--c-amber); clip-path: inset(-2px 1.9% -2px -2px); } /* 4.9 of the five stars */
+.rv-count { grid-column: 1 / -1; margin-top: var(--space-sm); font-size: var(--text-md); color: var(--c-mist-1); }
+.rv-said h3 { max-width: none; font-size: var(--text-plus); line-height: var(--lh-snug); }
+.rv-said ul { display: grid; gap: var(--space-md); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.rv-said li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-sm); font-size: var(--text-ui); line-height: var(--lh-label); }
+.rv-hits { font-weight: var(--weight-semibold); }
+.rv-bar { grid-column: 1 / -1; display: block; width: 100%; height: 6px; border-radius: var(--radius-pill); overflow: hidden; } .rv-bar-off { fill: var(--line-on-field); } .rv-bar-on { fill: var(--c-amber); }
+.rv-go { display: grid; gap: var(--space-sm); } .rv-asof { font-size: var(--text-sm); color: var(--c-mist-4); text-align: center; }
+/* The cards: two across beside the panel, in rows of one height. The whole card opens that review on Google. */
+.rv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--gap-card); list-style: none; margin: 0; padding: 0; }
+.rv-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr auto; gap: var(--space-sm) var(--space-md); padding: var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-1); transition: border-color var(--dur-short), box-shadow var(--dur-short); }
+.rv-card:hover, .rv-card:focus-within { border-color: var(--color-accent); box-shadow: var(--shadow-2); }
+.rv-who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-sm); }
+.rv-face { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--c-white); font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.rv-plum { background: var(--c-face-plum); } .rv-violet { background: var(--c-face-violet); } .rv-slate { background: var(--c-face-slate); } .rv-blue { background: var(--c-face-blue); } .rv-ink { background: var(--c-ink); } .rv-rose { background: var(--c-face-rose); }
+.rv-name { align-self: end; font-weight: var(--weight-semibold); line-height: var(--lh-snug); overflow-wrap: break-word; } .rv-when { align-self: start; font-size: var(--text-sm); color: var(--color-muted); }
+.rv-g { width: 24px; height: 24px; } .rv-card > .rv-g { margin-top: var(--space-2xs); }
+.rv-card-stars { grid-column: 1 / -1; width: 6.75rem; max-width: 100%; height: auto; margin-top: var(--space-2xs); overflow: visible; fill: var(--c-amber); stroke: var(--c-amber-deep); stroke-width: 1; stroke-linejoin: round; }
+.rv-sum { grid-column: 1 / -1; font-size: var(--text-md); line-height: var(--lh-read); color: var(--color-ink-2); text-wrap: pretty; }
+.rv-read { grid-column: 1 / -1; justify-self: start; min-height: 32px; color: var(--color-field); } .rv-read::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole card is the link */
 .rv-card:hover .rv-read .ico { transform: translateX(4px); }
-@media (max-width: 68rem) { .rv-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Narrow cards: the link takes a line of its own, so a name is never squeezed into breaking. */
-@media (max-width: 52rem) { .rv-card { grid-template-rows: auto 1fr auto auto; row-gap: var(--space-sm); } .rv-who, .rv-read { grid-column: 1 / -1; } .rv-read { justify-self: start; } }
-@media (max-width: 40rem) { .rv-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .rv-card { padding: var(--space-md) var(--space-lg); } .rv-card h3 { max-width: none; } }
-/* The stars fill once, and the figure settles, when the rating comes into view (home.js holds them back only when the rating starts below the screen). */
+.rv-note { margin-top: var(--space-lg); font-size: var(--text-ui); color: var(--color-ink-2); }
+/* The stars and the bars fill once, and the figure settles, when the rating comes into view (home.js holds them back only when it starts below the screen). */
 @media (prefers-reduced-motion: no-preference) {
   .rv-stars-on { transition: clip-path var(--dur-enter) var(--ease-out) 200ms; } .rv-num { transition: opacity var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out); }
+  .rv-bar-on { transform-origin: 0 50%; transition: transform var(--dur-enter) var(--ease-out) 300ms; } .rv.is-held .rv-bar-on { transform: scaleX(0); transition: none; }
   .rv.is-held .rv-stars-on { clip-path: inset(-2px 100% -2px -2px); transition: none; } .rv.is-held .rv-num { opacity: 0; translate: 0 -10px; transition: none; }
 }
-@media (max-width: 68rem) { .rv { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xl); } .rv-said { padding-inline-start: var(--space-xl); } .rv-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); } }
-@media (max-width: 40rem) {
-  .rv { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); }
-  .rv-said { padding: var(--space-lg) 0 0; border-inline-start: 0; border-top: 1px solid var(--color-rule); } .rv-said ul { grid-template-columns: minmax(0, 1fr); }
-  .rv-go { display: grid; } .rv-go .btn { width: 100%; }
+/* Tablet: the panel lies across the top, the rating on its left and what is mentioned on its right. */
+@media (max-width: 68rem) {
+  .rv-wall { grid-template-columns: minmax(0, 1fr); } .rv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-lg) var(--space-2xl); }
+  .rv-said { grid-column: 2; grid-row: 1 / span 2; } .rv-go { align-self: end; }
+}
+@media (max-width: 44rem) {
+  .rv { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); } .rv-said { grid-column: 1; grid-row: auto; }
+  .rv-cards { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--space-sm); }
 }
 
 /* ---------- Team: held like a hand of cards ---------- */

@@ -32,10 +32,10 @@
   <!-- Only for visitors who ask for less motion: they see the still license, the largest thing on the first screen. -->
   <link rel="preload" as="image" href="assets/images/licence-still-zh.webp" media="(prefers-reduced-motion: reduce)" fetchpriority="high">
   <link rel="icon" type="image/png" href="assets/images/mark-informatic.png">
-  <link rel="stylesheet" href="tokens.css?v=12">
+  <link rel="stylesheet" href="tokens.css?v=13">
   <link rel="stylesheet" href="base.css?v=9">
   <link rel="stylesheet" href="styles.css?v=66">
-  <link rel="stylesheet" href="home.css?v=39">
+  <link rel="stylesheet" href="home.css?v=40">
   <link rel="stylesheet" href="calm.css?v=16">
 </head>
 <body class="home">
@@ -193,60 +193,76 @@
           <h2 id="reviews-title">Google 评价</h2>
           <p class="lead">客户在 Google 上对我们服务的评分。</p>
         </header>
-        <div class="rv">
-          <div class="rv-score">
-            <p class="rv-num"><span class="num">4.9</span><span class="visually-hidden">（满分 5 分）</span></p>
-            <svg class="rv-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><g class="rv-stars-off"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g><g class="rv-stars-on"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g></svg>
-            <p class="rv-count">来自 Google 上的 426 则评价</p>
+        <div class="rv-wall">
+          <div class="rv">
+            <div class="rv-score">
+              <p class="rv-num"><span class="num">4.9</span><span class="visually-hidden">（满分 5 分）</span></p>
+              <span class="rv-badge"><img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="" loading="lazy" decoding="async"></span>
+              <svg class="rv-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><g class="rv-stars-off"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g><g class="rv-stars-on"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></g></svg>
+              <p class="rv-count">来自 Google 上的 426 则评价</p>
+            </div>
+            <div class="rv-said">
+              <h3>评价中最常提到</h3>
+              <ul>
+              <li><span class="rv-topic">营业执照申请</span><span class="rv-hits num">35<span class="visually-hidden"> 次</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h100v6H0z"/></svg></li>
+              <li><span class="rv-topic">专业团队</span><span class="rv-hits num">31<span class="visually-hidden"> 次</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h89v6H0z"/></svg></li>
+              <li><span class="rv-topic">讲解清楚</span><span class="rv-hits num">26<span class="visually-hidden"> 次</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h74v6H0z"/></svg></li>
+              <li><span class="rv-topic">流程顺利</span><span class="rv-hits num">23<span class="visually-hidden"> 次</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h66v6H0z"/></svg></li>
+              <li><span class="rv-topic">执照更新</span><span class="rv-hits num">22<span class="visually-hidden"> 次</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h63v6H0z"/></svg></li>
+              <li><span class="rv-topic">回复迅速</span><span class="rv-hits num">17<span class="visually-hidden"> 次</span></span><svg class="rv-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rv-bar-off" d="M0 0h100v6H0z"/><path class="rv-bar-on" d="M0 0h49v6H0z"/></svg></li>
+              </ul>
+            </div>
+            <div class="rv-go">
+              <a class="btn btn-primary btn-lg" href="https://share.google/ew2D0JP6aMFK3JRyj" rel="noopener" target="_blank">到 Google 查看全部评价</a>
+              <p class="rv-asof">截至 2026 年 12 月 31 日</p>
+            </div>
           </div>
-          <div class="rv-said">
-            <h3>评价中最常提到</h3>
-            <ul><li>专业团队</li><li>讲解清楚</li><li>流程顺利</li><li>回复迅速</li><li>一步步指导</li><li>执照更新</li></ul>
-          </div>
-          <div class="rv-go">
-            <a class="btn btn-ink btn-lg" href="https://share.google/ew2D0JP6aMFK3JRyj" rel="noopener" target="_blank">到 Google 查看评价</a>
-            <p class="rv-asof">评分截至 2026 年 12 月 31 日</p>
-          </div>
+          <ul class="rv-cards">
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-plum" aria-hidden="true">N</span><span class="rv-name">NovaNine</span><span class="rv-when">2026 年 11 月</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
+              <p class="rv-sum">感谢 Tiffany 全程耐心、清楚又及时地解答每个问题。</p>
+              <a class="link-arrow rv-read" href="https://share.google/Gg4QRHyLGADfMvSJD" rel="noopener" target="_blank"><span>阅读完整评价<span class="visually-hidden">：NovaNine 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-violet" aria-hidden="true">DJ</span><span class="rv-name">DJ Yeoh</span><span class="rv-when">2026 年 10 月</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
+              <p class="rv-sum">认为执照申请快速又省心，多年来一直满意。</p>
+              <a class="link-arrow rv-read" href="https://share.google/CxKcTKA089Z9Eci5Z" rel="noopener" target="_blank"><span>阅读完整评价<span class="visually-hidden">：DJ Yeoh 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-slate" aria-hidden="true">K</span><span class="rv-name">Kelvin Tan</span><span class="rv-when">2026 年 8 月</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
+              <p class="rv-sum">更新公司资料时，Kingsley 回复迅速又亲切。</p>
+              <a class="link-arrow rv-read" href="https://share.google/5Lsw6Q59zr8mNpnS8" rel="noopener" target="_blank"><span>阅读完整评价<span class="visually-hidden">：Kelvin Tan 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-blue" aria-hidden="true">S</span><span class="rv-name">Sharon Kek</span><span class="rv-when">2026 年 6 月</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
+              <p class="rv-sum">自 2019 年起的客户，每年由我们代办执照更新。</p>
+              <a class="link-arrow rv-read" href="https://share.google/3WVXjULaeZ3on5PWR" rel="noopener" target="_blank"><span>阅读完整评价<span class="visually-hidden">：Sharon Kek 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-ink" aria-hidden="true">O</span><span class="rv-name">On.CPY_4311</span><span class="rv-when">2026 年 7 月</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
+              <p class="rv-sum">营业执照顺利获批，认为团队反应快、效率高。</p>
+              <a class="link-arrow rv-read" href="https://share.google/6HbJRa2HwJA7ueZTJ" rel="noopener" target="_blank"><span>阅读完整评价<span class="visually-hidden">：On.CPY_4311 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+            <li class="rv-card">
+              <p class="rv-who"><span class="rv-face rv-rose" aria-hidden="true">Y</span><span class="rv-name">Yee Stepyan</span><span class="rv-when">2026 年 7 月</span></p>
+              <img class="rv-g" src="assets/images/google-g.svg" width="24" height="24" alt="Google" loading="lazy" decoding="async">
+              <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
+              <p class="rv-sum">收到 Vera 提醒后及时更新执照，没有逾期费用。</p>
+              <a class="link-arrow rv-read" href="https://share.google/Pn4efMi7hzi96EfKe" rel="noopener" target="_blank"><span>阅读完整评价<span class="visually-hidden">：Yee Stepyan 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            </li>
+          </ul>
         </div>
-        <p class="rv-note">以下是其中六则评价的摘要，点开即可在 Google 阅读全文。</p>
-        <ul class="rv-cards">
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
-            <h3>全程耐心解答，回复迅速</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">N</span><span class="rv-name">NovaNine</span><span class="rv-on">Google 评价</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/Gg4QRHyLGADfMvSJD" rel="noopener" target="_blank"><span>阅读评价<span class="visually-hidden">：NovaNine 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
-            <h3>营业执照申请快速又省心</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">D</span><span class="rv-name">DJ Yeoh</span><span class="rv-on">Google 评价</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/CxKcTKA089Z9Eci5Z" rel="noopener" target="_blank"><span>阅读评价<span class="visually-hidden">：DJ Yeoh 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
-            <h3>公司资料更新，回复快又亲切</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">K</span><span class="rv-name">Kelvin Tan</span><span class="rv-on">Google 评价</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/5Lsw6Q59zr8mNpnS8" rel="noopener" target="_blank"><span>阅读评价<span class="visually-hidden">：Kelvin Tan 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
-            <h3>自 2019 年起，每年续办执照</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">S</span><span class="rv-name">Sharon Kek</span><span class="rv-on">Google 评价</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/3WVXjULaeZ3on5PWR" rel="noopener" target="_blank"><span>阅读评价<span class="visually-hidden">：Sharon Kek 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
-            <h3>办理执照反应快、效率高</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">O</span><span class="rv-name">On.CPY_4311</span><span class="rv-on">Google 评价</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/6HbJRa2HwJA7ueZTJ" rel="noopener" target="_blank"><span>阅读评价<span class="visually-hidden">：On.CPY_4311 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-          <li class="rv-card">
-            <svg class="rv-card-stars" viewBox="0 0 128 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(26)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(52)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(78)"/><path d="M12 1.8l3 6.4 7 .9-5.2 4.8 1.4 6.9-6.2-3.4-6.2 3.4 1.4-6.9L2 9.1l7-.9z" transform="translate(104)"/></svg><span class="visually-hidden">5 星（满分 5 星）</span>
-            <h3>及时提醒续办执照</h3>
-            <p class="rv-who"><span class="rv-initial" aria-hidden="true">Y</span><span class="rv-name">Yee Stepyan</span><span class="rv-on">Google 评价</span></p>
-            <a class="link-arrow rv-read" href="https://share.google/Pn4efMi7hzi96EfKe" rel="noopener" target="_blank"><span>阅读评价<span class="visually-hidden">：Yee Stepyan 在 Google 上的评价</span></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-          </li>
-        </ul>
+        <p class="rv-note">以下是我们整理的摘要，点开卡片即可在 Google 阅读客户的原文。</p>
       </div>
     </section>
 
