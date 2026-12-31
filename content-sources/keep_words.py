@@ -14,6 +14,8 @@ for p in sorted(Path(sys.argv[1]).glob("*.html")):
     if 'lang="zh-Hans"' in s[:300]:
         parts = [x if k % 2 else GAP.sub(" ", x) for k, x in enumerate(parts)]
     out = "".join(x if k % 2 else WORD.sub(r'<span class="nb">\g<0></span>', x) for k, x in enumerate(parts))
+    # A mark next to such a word stays with it: without this a comma could start the next line.
+    out = re.sub(r'([(“‘（「]*)<span class="nb">([^<]*)</span>([,.;:!?)”’，。、；：！？）」]*)', r'<span class="nb">\1\2\3</span>', out)
     if out != s[i:]:
         p.write_text(s[:i] + out, encoding="utf-8", newline="\n"); done += 1
 print("ok", done, "pages")

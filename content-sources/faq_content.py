@@ -8,12 +8,10 @@ FAQ = {
  "service-business": ([
    ("I already registered with SSM. Do I still need a business license?", "Yes. SSM registers your business. The council license allows you to operate at that premises."),
    ("Can every shop lot be licensed?", "No. It depends on the land use and building approval of the unit. That’s why we always check the address first."),
-   ("How long does it take?", "It depends on the council, your business type, and whether an inspection or other agency approvals are needed. We’ll give you a clearer picture after checking your case."),
    ("What if I operate without a license?", "The council can take action against the business and the premises, which may include a fine."),
    ("Can you take over an application I started myself?", "Yes. Send us what you’ve submitted and any letters from the council.")],
   [("我已经在 SSM 注册了，还需要营业执照吗？", "需要。SSM 注册的是您的生意；市政局执照才允许您在该场所营业。"),
    ("每间店屋都能申请执照吗？", "不能。这取决于单位的土地用途和建筑批准，所以我们总是先查地址。"),
-   ("需要多长时间？", "视市政局、您的业务类型，以及是否需要检查或其他部门的批准而定。查看您的个案后，我们会给您更清楚的估计。"),
    ("没有执照就营业会怎样？", "市政局可以对企业和场所采取行动，包括罚款。"),
    ("我自己已经开始申请了，你们可以接手吗？", "可以。把您已提交的资料和市政局的来信发给我们。")]),
  "license-factory": ([
@@ -51,19 +49,15 @@ FAQ = {
  "license-liquor": ([
    ("I have a business license. Can I sell alcohol?", "Not with that alone. Selling alcohol needs its own liquor license."),
    ("Can any shop lot become a bar?", "No. The location, the surroundings and the authority’s policies all matter, so check with us first."),
-   ("How long does it take?", "Allow several months for a new license, because several departments have to give their support."),
    ("Can I serve alcohol at a one-off event?", "Yes, with a temporary license. See [[license-event]].")],
   [("我有营业执照，可以卖酒吗？", "单凭营业执照不行。卖酒需要另外申请酒类执照。"),
    ("任何店屋都能开酒吧吗？", "不能。地点、周边环境和主管机构的政策都有影响，所以请先咨询我们。"),
-   ("需要多长时间？", "新执照请预留数个月，因为须先取得多个部门的支持。"),
    ("一次性的活动可以提供酒类吗？", "可以，须申请临时执照，请参阅[[license-event]]。")]),
  "license-entertainment": ([
-   ("How long does it take?", "Allow several months or longer. The location and the supporting approvals decide most of it."),
    ("Can I open a snooker or game centre anywhere?", "No. Not every area allows them. We recommend a location proposal first, before you sign a tenancy."),
    ("My documents are complete. Can the application still be refused?", "Yes, if the location does not meet the rules."),
    ("Does my business license cover live music or karaoke?", "No. Business license, signboard, liquor and entertainment are separate applications. One doesn’t cover the others.")],
-  [("需要多长时间？", "请预留数个月或更长时间，主要取决于地点和所需的批准。"),
-   ("桌球室或游戏中心可以开在任何地方吗？", "不可以。不是每个地区都允许。建议在签租约之前，先做选址评估。"),
+  [("桌球室或游戏中心可以开在任何地方吗？", "不可以。不是每个地区都允许。建议在签租约之前，先做选址评估。"),
    ("文件齐全，申请还会被拒吗？", "如果地点不符合规定，仍可能被拒。"),
    ("营业执照涵盖现场音乐或卡拉OK吗？", "不涵盖。营业执照、招牌、酒类和娱乐是各自独立的申请，一项并不涵盖其他。")]),
  "license-music": ([

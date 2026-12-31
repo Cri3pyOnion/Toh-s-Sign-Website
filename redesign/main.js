@@ -1,19 +1,48 @@
-// Phone menu toggle. Without this script the links show inline.
+// Phone and tablet menu. Without this script the links show inline.
 const toggle = document.querySelector('.menu-toggle');
 const menu = document.getElementById('menu');
 
 if (toggle && menu) {
+  const bar = toggle.closest('.mast'), isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  let behind = [];
   const setOpen = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? (toggle.dataset.close || 'Close') : (toggle.dataset.open || 'Menu');
     menu.classList.toggle('is-open', open);
-    if (!open) menu.dispatchEvent(new Event('menuclose')); // Services folds up again
+    if (open) { // the page behind can’t be reached until the menu closes, by keyboard, by screen reader or by a stray tap
+      behind = [...document.body.children].filter((el) => !el.contains(menu) && !el.inert);
+    }
+    behind.forEach((el) => { el.inert = open; });
+    if (!open) { behind = []; menu.dispatchEvent(new Event('menuclose')); } // Services folds up again
   };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); } });
+  // A tap beside the menu closes it, and so does focus moving out of the header.
+  document.addEventListener('click', (e) => { if (isOpen() && !bar.contains(e.target)) setOpen(false); });
+  bar.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setOpen(false); });
+  // Widening the window brings back the full bar, and the Back button brings back a page as it was left: the menu closes in both cases.
+  const narrow = window.matchMedia('(max-width: 68rem)');
+  narrow.addEventListener('change', () => { if (!narrow.matches && isOpen()) setOpen(false); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted && isOpen()) setOpen(false); });
+}
+
+// ---------- Header order ----------
+// The wide bar shows the links before the language switch and WhatsApp, so there they come in that order in the page too and the Tab key
+// follows the eye in every browser. Narrower, the buttons come before the menu, as chrome.py writes them.
+{
+  const actions = document.querySelector('.mast-actions'), links = document.querySelector('.mast-nav');
+  if (actions && links) {
+    const wide = window.matchMedia('(min-width: 68.0625rem)');
+    const place = () => {
+      if (wide.matches ? links.nextElementSibling === actions : actions.nextElementSibling === links) return;
+      const held = document.activeElement;
+      if (wide.matches) links.after(actions); else links.before(actions);
+      if (actions.contains(held)) held.focus({ preventScroll: true }); // moving an element drops its focus
+    };
+    place();
+    wide.addEventListener('change', place);
+  }
 }
 
 // ---------- Motion ----------
@@ -62,26 +91,39 @@ document.querySelectorAll('.has-sub').forEach((li) => {
 }
 
 if (motionOK && 'IntersectionObserver' in window) {
-  // The team cards are held together and dealt out once, when they come into view.
-  const hand = document.querySelector('.hand .people');
-  if (hand && hand.getBoundingClientRect().top > window.innerHeight) {
-    hand.classList.add('is-held');
-    const deal = new IntersectionObserver(([e]) => { if (e.isIntersecting) { hand.classList.remove('is-held'); deal.disconnect(); } }, { threshold: 0.35 });
-    deal.observe(hand);
-  }
-
-  // The letter rises out of its envelope once (About, Careers).
-  const letter = document.querySelector('.cr-envelope');
-  if (letter && letter.getBoundingClientRect().top > window.innerHeight) {
-    letter.classList.add('is-held');
-    const post = new IntersectionObserver(([e]) => { if (e.isIntersecting) { letter.classList.remove('is-held'); post.disconnect(); } }, { threshold: 0.6 });
-    post.observe(letter);
-  }
-
-  // The record: each number rises into place once. The real figure is always what is shown, never a number on its way there.
+  // Something below the first screen waits in its starting place and moves once, when enough of it (share) is in view. The observer’s first
+  // report says where it is, so nothing has to be measured while the page is still being drawn. What is in view already just stays as it is.
+  const once = (el, share, wait, go) => {
+    if (!el) return;
+    let first = true;
+    const eye = new IntersectionObserver((all) => {
+      const e = all.at(-1);
+      if (first && !e.isIntersecting && e.boundingClientRect.top > (e.rootBounds ? e.rootBounds.height : window.innerHeight)) wait();
+      else if (e.isIntersecting) { if (!first) go(); eye.disconnect(); }
+      else if (first) eye.disconnect();
+      first = false;
+    }, { threshold: share });
+    eye.observe(el);
+  };
+  const held = (el, share) => once(el, share, () => el.classList.add('is-held'), () => el.classList.remove('is-held'));
+  held(document.querySelector('.hand .people'), 0.35); // the team cards are held together, then dealt out
+  held(document.querySelector('.cr-envelope'), 0.6); // the letter rises out of its envelope (About)
+  // The record: each number rises into place. The real figure is always what is shown, never a number on its way there.
   const record = document.querySelector('.figures');
-  if (record && record.getBoundingClientRect().top > window.innerHeight) {
-    const rise = new IntersectionObserver(([e]) => { if (e.isIntersecting) { record.classList.add('is-in'); rise.disconnect(); } });
-    rise.observe(record);
+  once(record, 0, () => {}, () => record.classList.add('is-in'));
+}
+
+// ---------- The round WhatsApp button ----------
+// It steps aside while another WhatsApp button or link on the page itself is in view, and comes back when none is.
+{
+  const chat = document.querySelector('.wa-float'), others = document.querySelectorAll('main a[href*="//wa.me/"]');
+  if (chat && others.length && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    chat.classList.add('is-dup'); // out of sight until the first report, so it does not show for a moment and go again
+    const eye = new IntersectionObserver((all) => {
+      all.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      chat.classList.toggle('is-dup', seen.size > 0);
+    }, { rootMargin: '-72px 0px 0px 0px', threshold: 0.5 }); // 72px: what is under the menu bar is not in view
+    others.forEach((a) => eye.observe(a));
   }
 }

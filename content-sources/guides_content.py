@@ -123,7 +123,7 @@ en=dict(
   wa="Hi Toh’s Sign, I’d like help with a Certificate of Origin. My product and export country are: ",
   cta="Exporting under a free trade agreement? Tell us your product and the destination, and we’ll check which origin rule applies.",
   what=[  # CO-02, CO-03
-    "A <strong>preferential certificate</strong> proves your product was made in Malaysia under a free trade agreement’s rules, so your overseas buyer can claim a lower import duty. MITI issues it online.",
+    "A <strong>preferential certificate</strong> proves your product was made in Malaysia under a free trade agreement’s rules, so your overseas buyer can claim a lower import duty. The Ministry of Investment, Trade and Industry (MITI) issues it online.",
     "A <strong>non-preferential certificate</strong> only shows where the goods come from and gives no tariff benefit. Appointed chambers and trade associations issue it, and MITI does for some markets.",
   ],
   who=[  # CO-11, CO-08
@@ -142,7 +142,7 @@ en=dict(
     "Invoices showing where the raw materials came from, with certificates of origin where they apply",
     "Production flow chart",
     "Production costing, profit margin and FOB price",
-    "Manufacturing licence and factory address",
+    "Manufacturing Licence and factory address",
     "Product photos or catalogue",
   ]), ("For each shipment", [  # CO-10
     "Invoice and packing list",

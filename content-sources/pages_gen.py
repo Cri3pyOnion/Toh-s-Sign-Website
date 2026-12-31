@@ -12,17 +12,17 @@ MAPS = "https://www.google.com/maps/search/?api=1&amp;query=Centre+Point+Medan%2
 
 T = {
  "": dict(sfx=" · Toh’s Sign", about="About us", about_desc="Toh’s Sign is a licensing consultancy in Kuala Lumpur, founded in 1997 by CK Toh.",
-  since="Since", h1="Licensing consultancy in Kuala Lumpur since 1997",
+  h1="Licensing consultancy in Kuala Lumpur since 1997",
   cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
   privacy="Privacy policy", privacy_desc="How Toh’s Sign handles your personal data under the Personal Data Protection Act 2010.", toc="On this page",
   terms="Terms of service", terms_desc="The terms for using the Toh’s Sign website, and how work with us is agreed.",
   gone="Page not found", gone_h="We can’t find that page", gone_p="The address may have changed. Every license and approval is listed on the homepage, or tell us what you need and we’ll point you to it.", gone_all="Find your license", gone_check="Take the license check", other=("zh.html", "zh-Hans", "中文首页")),
  "-zh": dict(sfx=" · Toh’s Sign", about="关于我们", about_desc="Toh’s Sign 是吉隆坡的执照咨询公司，由 CK Toh 于 1997 年创办。",
-  since="始于", h1="自 1997 年起，<wbr>吉隆坡的<wbr>执照咨询公司",
+  h1="自 1997 年起，<wbr>吉隆坡的<wbr>执照咨询公司",
   cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
   privacy="隐私政策", privacy_desc="Toh’s Sign 如何根据《2010 年个人资料保护法令》处理您的个人资料。", toc="本页内容",
   terms="服务条款", terms_desc="使用 Toh’s Sign 网站的条款，以及与我们合作的约定方式。",
-  gone="找不到页面", gone_h="我们找不到这个页面", gone_p="网址可能已经更改。首页列出了所有执照与审批，您也可以告诉我们您的需要，我们会为您指路。", gone_all="查找您需要的执照", gone_check="做执照测试", other=("./", "en", "English homepage")),
+  gone="找不到页面", gone_h="我们找不到<wbr>这个页面", gone_p="网址可能已经更改。首页列出了所有执照与审批，您也可以告诉我们您的需要，我们会为您指路。", gone_all="查找您需要的执照", gone_check="做执照测试", other=("./", "en", "English homepage")),
 }
 
 
@@ -59,18 +59,17 @@ for z, t in T.items():
     d = json.loads((Path(__file__).parent / "about_text.json").read_text(encoding="utf-8"))[z]
     fact_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in d["facts"])
     co_html = "".join(f"""<article class="ab-co"><img src="{c['img']}" width="192" height="192" alt="" loading="lazy"><p class="ab-kind">{c['kind']} · {c['est']}</p><h3>{c['name']}</h3><p class="ab-reg">{c['reg']} <b class="num">{c['num']}</b></p><p>{c['text']}</p><ul>{"".join(f"<li>{TICK}<span>{x}</span></li>" for x in c['list'])}</ul></article>""" for c in d["cos"])
-    mem = "".join(f'<li class="member"><div class="member-photo"><img src="{i}" width="480" height="797" alt="{n}" loading="lazy"></div><h3 class="member-name">{n}</h3><p class="member-role">{r}</p></li>' for i, n, r in d["members"])
+    mem = "".join(f'<li><div class="member-photo"><img src="{i}" width="480" height="797" alt="{n}" loading="lazy"></div><p class="member-name">{n}</p><p class="member-role">{r}</p></li>' for i, n, r in d["members"])
     roles = "".join(f"<li>{x}</li>" for x in d["roles"])
     page("about", t["about_desc"], f"""  <main id="main">
     <section class="ab-hero" aria-labelledby="ab-title">
       <div class="container">
         <div><h1 id="ab-title">{t['h1']}</h1><p class="lead">{d['lead']}</p></div>
-        <figure><img src="assets/team/ck-toh.jpg" width="480" height="797" alt="CK Toh"></figure>
+        <figure><img src="assets/team/ck-toh.webp" width="480" height="797" alt="CK Toh" fetchpriority="high"></figure>
       </div>
-      <p class="ab-year" aria-hidden="true"><span>{t['since']}</span>1997</p>
     </section>
 
-    <section class="ab-text"><div class="container">{"".join(f"<p>{x}</p>" for x in d['paras'])}</div></section>
+    <section class="ab-text"><div class="container">{"".join(f'<p{"" if i else chr(32) + chr(99) + "lass=" + chr(34) + "lead" + chr(34)}>{x}</p>' for i, x in enumerate(d['paras']))}</div></section>
 
     <section class="ab-facts"><div class="container"><dl>{fact_html}</dl></div></section>
 
@@ -90,7 +89,7 @@ for z, t in T.items():
     </section>
 
     <!-- The same closing band as the license pages. -->
-    <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{t['cta']}</p><a class="btn btn-primary" href="{wa_free}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
+    <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{t['cta']}</p><a class="btn btn-primary btn-lg" href="{wa_free}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
   </main>""")
     # ---------- Privacy policy and terms of service: one reading column in the license pages' layout ----------
     for doc in ("privacy", "terms"):
@@ -101,11 +100,11 @@ for z, t in T.items():
         page(doc, t[f"{doc}_desc"], f"""  <main id="main">
     <section class="lp-hero" aria-labelledby="pv-title"><div class="container"><h1 id="pv-title">{t[doc]}</h1><p class="lead">{lead}</p></div></section>
     <div class="container lp-body">
+      <div class="lp-aside"><nav class="lp-side" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav></div>
       <div class="lp-main pv-main">
         <details class="lp-jump"><summary><span>{t['toc']}</span></summary><nav aria-label="{t['toc']}"><ol>{toc}</ol></nav></details>
         {"".join(f'<section id="{i}"><h2>{h}</h2>{b.strip()}</section>' for i, h, b in secs)}
       </div>
-      <div class="lp-aside"><nav class="lp-side" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav></div>
     </div>
   </main>""", css='  <link rel="stylesheet" href="detail.css?v=3">\n', js='  <script src="guide.js?v=8" defer></script>\n')
 
@@ -113,10 +112,10 @@ for z, t in T.items():
     first = "zh.html" if z else "./"
     href, hl, words = t["other"]
     page("404", t["gone_p"], f"""  <main id="main">
-    <section class="lp-hero nf" aria-labelledby="nf-title"><div class="container lp-hero-row">
+    <section class="lp-hero" aria-labelledby="nf-title"><div class="container lp-hero-row">
       <div><h1 id="nf-title">{t['gone_h']}</h1><p class="lead">{t['gone_p']}</p>
-        <div class="lp-actions"><a class="btn btn-primary" href="{first}#services">{t['gone_all']}</a><a class="link-arrow" href="check{z}.html"><span>{t['gone_check']}</span>{ARROW}</a><a class="link-arrow" href="{href}" hreflang="{hl}" lang="{hl}"><span>{words}</span>{ARROW}</a></div></div>
-      <img class="lp-art" src="assets/images/art-w-map.svg" width="400" height="380" alt="">
+        <div class="lp-actions"><a class="btn btn-primary btn-lg" href="{first}#services">{t['gone_all']}</a><a class="link-arrow" href="check{z}.html"><span>{t['gone_check']}</span>{ARROW}</a><a class="link-arrow" href="{href}" hreflang="{hl}" lang="{hl}"><span>{words}</span>{ARROW}</a></div></div>
+      <img class="lp-art" src="assets/images/art-w-map.svg" width="400" height="380" alt="" fetchpriority="high">
     </div></section>
   </main>""")
 print("ok 6 pages")

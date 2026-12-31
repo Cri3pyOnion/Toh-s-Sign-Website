@@ -1,206 +1,210 @@
-/* Homepage of the 3D version, on top of styles.css. Each part has its own shape and colour:
- * the stage (3D licence, colour changes per service), one huge figure, chat bubbles, a field of logos,
- * a dark letter about the firm, the team fanned like cards, and an amber ending. */
-@property --arc { syntax: "<number>"; inherits: false; initial-value: 1; }
+/* Homepage of the 3D version, on top of styles.css: the opening with the 3D license, the figures, the directory,
+ * how a case runs, the clients, the firm with its team, and how to reach us. */
 .home { background: var(--c-white); overflow-x: clip; }
 /* Text on dark and on light grounds, by scope. */
-.home .stage { --color-ink: var(--c-white); --color-ink-2: var(--c-mist-1); --color-muted: var(--c-mist-3); --color-brand: var(--c-white); --color-rule: color-mix(in oklab, var(--c-white) 18%, transparent); --color-rule-strong: color-mix(in oklab, var(--c-white) 32%, transparent); --color-focus: var(--color-focus-on-field); --color-accent: var(--c-amber); }
+.home .stage { --color-ink: var(--c-white); --color-ink-2: var(--c-mist-1); --color-muted: var(--c-mist-3); --color-brand: var(--c-white); --color-rule: var(--line-on-field); --color-rule-strong: color-mix(in oklab, var(--c-white) 32%, transparent); --color-focus: var(--color-focus-on-field); --color-accent: var(--c-amber); }
 .home #contact {
   --color-ink: var(--c-ink); --color-ink-2: var(--c-slate-1); --color-muted: var(--c-slate-2); --color-brand: var(--color-field); --color-focus: var(--c-ink);
   --color-rule: color-mix(in oklab, var(--c-ink) 18%, transparent); --color-rule-strong: color-mix(in oklab, var(--c-ink) 35%, transparent);
 }
 
 /* ---------- The stage ---------- */
-.home .stage { --bg: var(--c-night); position: relative; color: var(--color-ink); background: var(--bg); overflow: clip; }
-/* The colour change is one screen-sized layer behind the text; the text switches at once. (Fading every heading by itself made scrolling stutter.) */
-.home .stage::before { content: ""; position: sticky; top: 0; display: block; height: 100svh; margin-bottom: -100svh; background: var(--bg); transition: background-color 500ms var(--ease-out); }
+.home .stage { position: relative; color: var(--color-ink); background: var(--c-night); overflow: clip; }
 /* Light falls on the wall behind the license, so the sheet sits in a room and not on a flat colour. */
-.home .stage::before { background-image: radial-gradient(58% 72% at 74% 40%, color-mix(in oklab, var(--c-field) 62%, transparent), color-mix(in oklab, var(--c-field) 18%, transparent) 55%, transparent 78%); }
+.home .stage::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 100svh; background: radial-gradient(58% 72% at 74% 40%, color-mix(in oklab, var(--c-field) 62%, transparent), color-mix(in oklab, var(--c-field) 18%, transparent) 55%, transparent 78%); }
 @media (max-width: 48rem) { .home .stage::before { background-image: radial-gradient(95% 46% at 52% 74%, color-mix(in oklab, var(--c-field) 62%, transparent), color-mix(in oklab, var(--c-field) 18%, transparent) 55%, transparent 80%); } }
 .cert-pin::before { content: ""; position: absolute; inset: 14% 4% 4% 18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c-black) 62%, transparent), color-mix(in oklab, var(--c-black) 26%, transparent) 55%, transparent); translate: 5% 7%; }
 
 .home .hero { background: none; position: relative; isolation: auto; overflow: visible; color: inherit; }
-.home .hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: calc(var(--nav-h) + 40px) 48px; }
-.home .hero-main { position: relative; z-index: 1; }
+.home .hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: calc(var(--nav-h) + var(--space-xl)) var(--space-xl); }
+.home .hero-main { position: relative; z-index: var(--z-raised); }
 /* Sized so the headline always ends clear of the licence beside it, on every screen width and height. */
-.home .hero-title-main { font-size: clamp(min(4rem, 17vw), 9.8vw, 9.75rem); }
-.home .hero-title-sub { color: var(--color-accent); }
+.home .hero-title-main { font-size: min(17vw, max(4rem, var(--text-hero) * 0.89)); } /* 0.89: the name leaves room for the licence. 17vw keeps the word whole when a visitor doubles the text size on a phone. */
+.home .hero-title-sub { font-size: min(var(--text-hero-sub), 14vw); color: var(--color-accent); } /* the cap only bites when a visitor doubles the text size on a small phone */
 .home .hero-lead { max-width: 32ch; }
 /* The licence keeps to the page width and stops growing at 60rem, so on a very large screen, or zoomed out, it stays beside the text and in proportion to it. */
 .cert { --side: max(0px, (100% - var(--container)) / 2); position: absolute; inset: 0 var(--side) 0 calc(var(--side) + min(100%, var(--container)) * 0.44); pointer-events: none; }
-.cert-pin { position: sticky; top: 0; display: grid; align-items: center; height: 100svh; }
+.cert-pin { position: relative; display: grid; align-items: center; height: 100%; }
 .cert-canvas { position: relative; height: min(100%, 60rem); }
 
-/* ---------- Track record: one figure as large as the page allows ---------- */
-.record { padding-block: clamp(88px, 11vw, 176px) clamp(56px, 6vw, 96px); overflow: clip; }
-.home .figures { border: 0; }
-.home .figure, .home .figure + .figure { padding: 0; border: 0; }
-.home .figure:nth-child(2) { order: -1; grid-column: 1 / -1; }
-.home .figure:nth-child(2) dd { font-size: clamp(4.25rem, 21vw, 19.5rem); line-height: 0.8; letter-spacing: -0.045em; margin-left: -0.04em; color: var(--color-field); }
-.home .figure:nth-child(2) dt { margin-top: clamp(20px, 3vw, 44px); font-size: clamp(1.25rem, 2.4vw, 2.25rem); letter-spacing: -0.012em; color: var(--color-ink); }
-.home .figure dd { font-size: clamp(2.5rem, 5vw, 4.75rem); color: var(--color-ink); }
+/* ---------- Clients: the logos in colour, each on a canvas of one size ---------- */
+/* Without script, or for a visitor who asks for less motion, an even grid: 40 logos in rows of 8, 5 or 4. */
+.cloud { --tile: clamp(12rem, 21vw, 19rem); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-md); list-style: none; margin: 0; padding: 0; }
+.cloud li { display: grid; place-items: center; }
+.cloud img { width: 100%; height: auto; pointer-events: none; } .cloud { user-select: none; -webkit-user-select: none; } /* locked: a logo cannot be dragged out or selected */
+@media (max-width: 75rem) { .cloud { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .cloud { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); } }
+/* With script and motion: two rows across the whole width that glide past each other and fade out at both edges. The two rows are in place before the
+   script runs (the list fills them column by column); the script then splits the list in two and repeats each row once, so it runs on without a seam.
+   It never stops while it is on screen; it only rests while it is out of view. */
+.js:not(.still) .cloud-run { display: grid; gap: var(--space-xs); max-width: none; padding-inline: 0; overflow: clip; mask-image: linear-gradient(90deg, transparent, var(--c-black) 10%, var(--c-black) 90%, transparent); }
+.js:not(.still) .cloud { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: var(--tile); gap: var(--space-xs) var(--space-lg); width: max-content; padding-inline-end: var(--space-lg); }
+.js:not(.still) .is-live .cloud { grid-template-rows: none; animation: cloud-run 110s linear infinite; }
+.js:not(.still) .is-live .cloud + .cloud { animation-direction: reverse; animation-duration: 130s; }
+.js .cloud-run.is-away .cloud { animation-play-state: paused; }
+@keyframes cloud-run { to { translate: -50% 0; } }
 
-/* ---------- Everything handled: each line opens its page; the plate on the left follows the pointer ---------- */
-
- /* shown beside the plate instead; still read aloud with the link */
-
-/* ---------- Promises: said the way the firm talks to clients, in chat bubbles ---------- */
-.home #why { margin-inline: 12px; }
-.home #why .sec-head { display: block; }
-.home #why .sec-head h2 { font-size: var(--h-section); line-height: 1.02; }
-.home #why .sec-head .lead { margin-top: var(--space-md); }
-
-.home #why .sec-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-.home #why .btn { background: var(--color-ink); border-color: var(--color-ink); color: var(--c-white); } .home #why .btn:hover { background: var(--color-field); }
-
-/* The path of a case, under the promises. */
-
-/* ---------- Clients: a loose field of logos ---------- */
-.home .clients .sec-head { align-items: end; } .home .clients .sec-head h2 { font-size: var(--h-section); line-height: 1.02; }
-.cloud { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) clamp(16px, 3vw, 48px); list-style: none; margin: 0; padding: 0; }
-.cloud li { display: grid; place-items: center; height: 108px; translate: 0 calc(var(--dy, 0) * 1px); }
-.cloud li:nth-child(6n + 1) { --dy: 26; } .cloud li:nth-child(6n + 2) { --dy: -14; } .cloud li:nth-child(6n + 3) { --dy: 40; } .cloud li:nth-child(6n + 4) { --dy: 2; } .cloud li:nth-child(6n + 5) { --dy: 48; } .cloud li:nth-child(6n) { --dy: 12; }
-.cloud img { max-width: min(150px, 100%); max-height: 84px; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; }
-
-/* ---------- About: a letter on navy ---------- */
-
-/* The founder and the firm, picked out in the accent colour. */
+/* ---------- Google reviews: the rating, what the reviews mention most, and the way to read them ---------- */
+.home .reviews { background: var(--pale-blue); } .home .reviews h2 { color: var(--color-field); }
+.rv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-xl) var(--space-2xl); padding: var(--space-xl); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--c-white); }
+.rv-num { font-size: clamp(3.5rem, 6vw, 5rem); font-weight: var(--weight-medium); letter-spacing: var(--tracking-title); line-height: 1; color: var(--color-field); }
+.rv-stars { display: block; width: 10rem; max-width: 100%; height: auto; margin-top: var(--space-sm); overflow: visible; stroke-width: 1; stroke-linejoin: round; }
+.rv-stars-off { fill: var(--color-paper-3); stroke: var(--color-rule-strong); } .rv-stars-on { fill: var(--c-amber); stroke: var(--c-amber-deep); clip-path: inset(-2px 1.9% -2px -2px); } /* 4.9 of the five stars */
+.rv-count { margin-top: var(--space-sm); font-size: var(--text-md); color: var(--color-ink-2); }
+.rv-said { align-self: stretch; display: grid; align-content: center; padding-inline-start: var(--space-2xl); border-inline-start: 1px solid var(--color-rule); }
+.rv-said h3 { font-size: var(--text-plus); line-height: var(--lh-snug); color: var(--color-field); }
+.rv-said ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: var(--space-sm) var(--space-xl); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.rv-said li { position: relative; padding-inline-start: var(--space-md); font-size: var(--text-md); line-height: var(--lh-label); }
+.rv-said li::before { content: ""; position: absolute; inset: calc(0.5lh - 4px) auto auto 0; width: 8px; height: 8px; border-radius: 50%; background: var(--c-amber); }
+.rv-go { display: grid; justify-items: start; gap: var(--space-sm); } .rv-asof { font-size: var(--text-sm); color: var(--color-muted); }
+/* Six reviews in brief: cards of one height, three across (two on a tablet, one on a phone). The line on each is ours, on what the review is about;
+   the whole card opens that review on Google, and takes the yellow edge under the pointer like the boxes of the license list. */
+.rv-note { margin-top: var(--space-xl); font-size: var(--text-md); color: var(--color-ink-2); }
+.rv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-card); list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.rv-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: end; gap: var(--space-md) var(--space-md); padding: var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--c-white); transition: border-color var(--dur-short), box-shadow var(--dur-short); }
+.rv-card:hover, .rv-card:focus-within { border-color: var(--color-accent); box-shadow: var(--shadow-1); }
+.rv-card-stars { grid-column: 1 / -1; width: 6rem; max-width: 100%; height: auto; overflow: visible; fill: var(--c-amber); stroke: var(--c-amber-deep); stroke-width: 1; stroke-linejoin: round; }
+.rv-card h3 { grid-column: 1 / -1; align-self: start; max-width: 22ch; font-size: var(--text-lg); line-height: var(--lh-snug); color: var(--color-field); text-wrap: balance; }
+.rv-who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-sm); max-width: none; }
+.rv-initial { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pale-blue); color: var(--color-field); font-size: var(--text-plus); font-weight: var(--weight-semibold); }
+.rv-name { font-weight: var(--weight-semibold); line-height: var(--lh-snug); overflow-wrap: break-word; } .rv-on { font-size: var(--text-sm); color: var(--color-muted); }
+.rv-read { min-height: 44px; color: var(--color-field); } .rv-read::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole card is the link */
+.rv-card:hover .rv-read .ico { transform: translateX(4px); }
+@media (max-width: 68rem) { .rv-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Narrow cards: the link takes a line of its own, so a name is never squeezed into breaking. */
+@media (max-width: 52rem) { .rv-card { grid-template-rows: auto 1fr auto auto; row-gap: var(--space-sm); } .rv-who, .rv-read { grid-column: 1 / -1; } .rv-read { justify-self: start; } }
+@media (max-width: 40rem) { .rv-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .rv-card { padding: var(--space-md) var(--space-lg); } .rv-card h3 { max-width: none; } }
+/* The stars fill once, and the figure settles, when the rating comes into view (home.js holds them back only when the rating starts below the screen). */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-stars-on { transition: clip-path var(--dur-enter) var(--ease-out) 200ms; } .rv-num { transition: opacity var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out); }
+  .rv.is-held .rv-stars-on { clip-path: inset(-2px 100% -2px -2px); transition: none; } .rv.is-held .rv-num { opacity: 0; translate: 0 -10px; transition: none; }
+}
+@media (max-width: 68rem) { .rv { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xl); } .rv-said { padding-inline-start: var(--space-xl); } .rv-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); } }
+@media (max-width: 40rem) {
+  .rv { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); }
+  .rv-said { padding: var(--space-lg) 0 0; border-inline-start: 0; border-top: 1px solid var(--color-rule); } .rv-said ul { grid-template-columns: minmax(0, 1fr); }
+  .rv-go { display: grid; } .rv-go .btn { width: 100%; }
+}
 
 /* ---------- Team: held like a hand of cards ---------- */
 .home #team { background: var(--c-night); color: var(--c-white); --color-ink: var(--c-white); --color-muted: var(--c-mist-4); --color-focus: var(--color-focus-on-field); overflow: clip; }
-.home #team .sec-head { display: block; } .home #team .sec-head h2 { font-size: var(--h-section); line-height: 1.02; } .home #team .sec-head .lead { margin-top: var(--space-md); }
-
-/* --w is one card. Six of them, fanned out, stay inside the page width. */
-.home .people { --w: clamp(9rem, 15.4vw, 14.25rem); display: flex; justify-content: center; gap: 0; padding: 24px 0 40px; }
-.home .person { --k: calc(var(--n) - 2.5); position: relative; width: var(--w); flex: none; margin-inline: calc(var(--w) * -0.06); } .home .person > p { padding-inline: calc(var(--w) * 0.07); }
+/* --w is one card and --lap how much of it, on each side, may lie under its neighbour. Six of them, fanned out, stay inside the page width. */
+.home .people { --w: clamp(9rem, 15vw, 13.5rem); --lap: 0.03; display: flex; justify-content: center; gap: 0; padding: var(--space-lg) 0 var(--space-xl); }
+.home .person { --k: calc(var(--n) - 2.5); position: relative; width: var(--w); flex: none; margin-inline: calc(var(--w) * var(--lap) * -1); }
+/* Names and roles keep to the part of the card that is never covered; every role has room for two lines, so a long one wraps instead of running into the next. */
+.home .person > p { padding-inline: calc(var(--w) * var(--lap) + var(--space-xs)); }
 .home .person:nth-child(1) { --n: 0; } .home .person:nth-child(2) { --n: 1; } .home .person:nth-child(3) { --n: 2; } .home .person:nth-child(4) { --n: 3; } .home .person:nth-child(5) { --n: 4; } .home .person:nth-child(6) { --n: 5; }
-.home .person { transform: translateY(calc(var(--k) * var(--k) * 11px * var(--fan, 1))) rotate(calc(var(--k) * 4.2deg * var(--fan, 1))); transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--n) * 55ms); }
-.home .people.is-held .person { transform: translateX(calc(var(--k) * var(--w) * -0.88)) translateY(90px) rotate(calc(var(--k) * 1.6deg)); } .home .people.is-held .person > p { opacity: 0; } .home .person > p { transition: opacity 300ms 250ms; }
-.home .person-photo { aspect-ratio: 3 / 4; border-radius: 22px; border: 6px solid var(--c-white); background: var(--c-white); box-shadow: 0 30px 50px -28px var(--c-black); transition: transform 700ms var(--ease-out); }
-.home .person-photo img { border-radius: 15px; }
-.home .person:hover { z-index: 2; } .home .person:hover .person-photo { transform: translateY(-26px) rotate(calc(var(--k) * -4.2deg)) scale(1.06); }
-.home .person-name { margin-top: 16px; text-align: center; font-size: var(--text-lg); letter-spacing: -0.012em; } .home .person-role { text-align: center; font-size: var(--text-sm); }
+/* A card comes to the front the moment the pointer reaches it and goes back only once it has settled down again, so it never cuts under its neighbour in mid-air. */
+.home .person { z-index: 0; transform: translateY(calc(var(--k) * var(--k) * 11px)) rotate(calc(var(--k) * 4.2deg)); transition: transform var(--dur-enter) var(--ease-out) calc(var(--stagger) * var(--n)), z-index 0s linear var(--dur-long); }
+.home .people.is-held .person { transform: translateX(calc(var(--k) * var(--w) * -0.94)) translateY(90px) rotate(calc(var(--k) * 1.6deg)); } .home .people.is-held .person > p { opacity: 0; } .home .person > p { transition: opacity var(--dur-short) var(--dur-short); }
+.home .person-photo { aspect-ratio: 3 / 4; border-radius: var(--radius-lg); border: 6px solid var(--c-white); background: var(--c-white); box-shadow: var(--shadow-2); transition: transform var(--dur-long) var(--ease-lift); will-change: transform; backface-visibility: hidden; }
+.home .person-photo img { border-radius: calc(var(--radius-lg) - 6px); }
+.home .person:hover { z-index: var(--z-raised); transition-delay: calc(var(--stagger) * var(--n)), 0s; } .home .person:hover .person-photo { transform: translateY(-22px) rotate(calc(var(--k) * -4.2deg)) scale(1.05); }
+.home .person-photo img, .home .person:hover .person-photo img { transform: none; transition: none; } /* one movement only: the card rises, the picture inside it stays still */
+.home .person-name { margin-top: var(--space-md); text-align: center; font-size: var(--text-lg); line-height: var(--lh-snug); letter-spacing: var(--tracking-title); } .home .person-role { min-height: 2lh; margin-top: var(--space-2xs); text-align: center; text-wrap: balance; font-size: var(--text-sm); line-height: var(--lh-label); }
 
-.home #team .container { display: flex; flex-direction: column; } .home #team .people { order: 1; } .home #team .sec-cta { order: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; }
+.home #team .container { display: flex; flex-direction: column; } .home #team .people { order: 1; } .home #team .sec-cta { order: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
 
-/* ---------- Contact: the amber ending ---------- */
-.home #contact { position: relative; color: var(--color-ink); overflow: clip; }
-
-.home #contact::after { display: none; }
-.home #contact .sec-head { display: block; text-align: center; } .home #contact .sec-head :is(h2, .lead) { margin-inline: auto; } .home #contact .sec-head .lead { color: var(--color-ink-2); }
+/* ---------- Contact ---------- */
+.home #contact { position: relative; color: var(--color-ink); background: var(--c-white); }
+.home #contact .sec-head .lead { color: var(--color-ink-2); }
 .home .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home .contact-info { grid-column: 1 / -1; }
-.home .contact-lines { border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .home .contact-lines li { border: 0; }
-.home .contact-line { min-height: 84px; padding-inline: 28px; border-radius: 28px; transition: background-color 250ms; }
+.home .contact-lines { border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); } .home .contact-lines li { border: 0; }
+.home .contact-line { min-height: 84px; padding-inline: var(--space-lg); border-radius: var(--radius-lg); background: var(--pale); transition: background-color var(--dur-short); } .home .contact-line:hover { background: var(--pale-blue); }
+/* WhatsApp comes first, across the whole row and in amber: the main way to reach us. Same parts in the same places as the two boxes under it. */
 .home .contact-lines li:first-child { grid-column: 1 / -1; }
-.home .contact-lines li:first-child .contact-line { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 0; padding: 0 0 20px; background: none; }
-.home .contact-lines li:first-child .ico { display: none; }
-.home .contact-lines li:first-child .contact-label { font-size: var(--text-lg); font-weight: 600; color: var(--color-ink); }
-.home .contact-lines li:first-child .contact-value { line-height: 1; white-space: nowrap; transition: letter-spacing 700ms var(--ease-out), color 300ms; }
-.home .contact-lines li:first-child .contact-line:hover .contact-value { letter-spacing: -0.032em; color: var(--color-field); }
-/* The same two columns as the cards above: the address under Call, the hours under Email. */
-.home .office { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; border: 0; padding-top: 0; } .home .office .eyebrow { grid-column: 1 / -1; } .home .hours { width: 100%; max-width: 20rem; }
-.home .contact-value { white-space: nowrap; } .home .office address { margin: 0; } .home .hours { margin: 0; padding: 0; border: 0; align-content: start; }
-.home .foot { border: 0; }
-
-/* ---------- Chinese: characters need more line height and no tightening ---------- */
-.home:lang(zh) .sec-head .lead { letter-spacing: 0 !important; line-height: 1.65 !important; }
-.home:lang(zh) .sec-head h2 { letter-spacing: 0 !important; line-height: 1.25 !important; }
-
-/* ---------- Motion ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  /* A bubble pops up from its own corner as it comes in; browsers without scroll timelines show it in place. */
-  @supports (animation-timeline: view()) {
-
-  }
-}
+.home .contact-lines li:first-child .contact-line { background: var(--color-accent); color: var(--color-accent-ink); } .home .contact-lines li:first-child .contact-line:hover { background: var(--color-accent-2); }
+.home .contact-lines li:first-child :is(.contact-label, .contact-value) { color: inherit; } .home .contact-value { font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
+/* The same two columns as the boxes above: the address under Call, the hours under Email. Both end on the same line. */
+.home .office { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-md); border: 0; padding-top: 0; }
+.office-part { display: flex; flex-direction: column; } .office-part h3 { color: var(--color-field); } .home .office address { margin: var(--space-sm) 0 0; }
+.home .hours { flex: 1; grid-auto-rows: 1fr; gap: 0; margin: var(--space-sm) 0 0; padding: 0; border: 0; } .home .hours div { align-items: center; padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); } .home .hours div:last-child { border-bottom: 1px solid var(--color-rule); } .home .hours :is(dt, dd) { font-size: var(--text-md); }
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 64rem) {
-
   /* Label above the number, so a long email address has the whole card. */
-  .home .contact-lines li:not(:first-child) .contact-line { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding-block: 18px; } .home .contact-lines li:not(:first-child) .contact-value { grid-row: 2; } .home .contact-lines li:not(:first-child) .ico { grid-area: 1 / 2 / span 2; }
-  .cloud { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home .contact-line { grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-md); } .home .contact-value { grid-row: 2; } .home .contact-line .ico { grid-area: 1 / 2 / span 2; }
 }
 @media (max-width: 48rem) {
-
-  /* The hand of cards becomes a strip to swipe. */
-  .home .people { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 24px 26vw 32px; scrollbar-width: none; }
-  .home .people { --w: 58vw; } .home .person { margin-inline: -8px; scroll-snap-align: center; transform: rotate(calc(var(--k) * 1.4deg)); } .home .people.is-held .person { transform: translateX(calc(var(--n) * -34%)) rotate(calc(var(--k) * 1.4deg)); }
-
+  /* The hand of cards becomes a strip to swipe: it starts on the page’s left edge, and the next card shows in part, so it reads as a row that goes on. */
+  .home .people { --w: 58vw; --lap: 0; justify-content: flex-start; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: var(--space-lg) var(--gutter) var(--space-xl); scrollbar-width: none; }
+  .home .person { scroll-snap-align: start; transform: rotate(calc(var(--k) * 0.8deg)); } .home .people.is-held .person { transform: translateX(calc(var(--n) * -34%)) rotate(calc(var(--k) * 0.8deg)); }
 }
 @media (max-width: 40rem) {
 
-.home .figure:nth-child(n):not(:nth-child(2)) dd { font-size: clamp(min(1.625rem, 8vw), 8vw, 2.5rem); } .home .figure:nth-child(n+3) { border: 0; }
-
-  .cloud { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-inline: 4px; } .cloud li { height: 84px; } .cloud img { max-height: 62px; }
-
-  .home .contact-lines { grid-template-columns: minmax(0, 1fr); } .home .contact-line { padding-inline: 20px; } .home .office { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .home .contact-lines { grid-template-columns: minmax(0, 1fr); } .home .office { grid-template-columns: minmax(0, 1fr); }
+  .home #team .sec-cta { flex-direction: column; align-items: flex-start; gap: var(--space-xs); } /* the button, and the link right under it on the same left edge, as in the opening */
 }
 /* Tablets: the fan in two rows of three, so the names and roles have room. */
-@media (min-width: 48.01rem) and (max-width: 64rem) {
-  .home .people { --w: min(27vw, 15rem); flex-wrap: wrap; gap: 28px 0; }
+@media (min-width: 48.0625rem) and (max-width: 64rem) {
+  .home .people { --w: min(27vw, 15rem); --lap: 0; flex-wrap: wrap; gap: var(--space-lg) var(--space-sm); }
   .home .person:nth-child(3n + 1) { --k: -1; } .home .person:nth-child(3n + 2) { --k: 0; } .home .person:nth-child(3n) { --k: 1; }
 }
-/* Still version on desktop: the finished licence stays beside the headline, each service shows its drawing. */
-@media (min-width: 64.01rem) {
-  .is-still .cert { bottom: auto; height: 100svh; }
-  .is-still .cert-still { width: 82%; margin: auto 0 auto auto; }
-}
+/* The still license (reduced motion, data saver, no script): between the menu bar and the end of the opening, never cut off at either edge.
+   head.js adds the class "still" before the first paint, so the picture loads at once; cert.js adds "is-still" when 3D turns out not to work. */
+.still .cert-still { display: block; } .still .cert-canvas { display: none; }
+@media (min-width: 64.0625rem) { .cert-still { inset: calc(var(--nav-h) + var(--space-lg)) 0 auto auto; margin: 0; width: 82%; height: calc(100% - var(--nav-h) - var(--space-lg) * 2); } }
 
 /* ---------- Homepage: the opening, then the directory straight away ---------- */
-.home .hero { min-height: max(34rem, 80svh); } .home .cert-pin { height: 100%; }
+.home .hero { min-height: max(34rem, 80svh); }
 /* Tablets: the licence beside the text, as on a wide screen. */
-@media (max-width: 64rem) { .home .hero { min-height: 36rem; padding-block: calc(var(--nav-h) + 40px) 48px; } .cert { inset: calc(var(--nav-h) + 12px) 0 0 52%; } }
+@media (max-width: 64rem) { .home .hero { min-height: 36rem; padding-block: calc(var(--nav-h) + var(--space-xl)) var(--space-xl); } .cert { inset: calc(var(--nav-h) + var(--space-sm)) 0 0 52%; } }
 /* Phones: the text starts just under the bar and the licence takes what is left of the first screen. */
-@media (max-width: 48rem) { .home .hero { min-height: 0; padding-block: calc(var(--nav-h) + 36px) 0; } .home .hero-actions { margin-top: 28px; gap: 8px 24px; } .cert { position: relative; inset: auto; } .home .cert-pin { position: relative; height: clamp(17rem, 100svh - 30.5rem, 24rem); } }
+@media (max-width: 48rem) { .home .hero { min-height: 0; padding-block: calc(var(--nav-h) + var(--band-open)) 0; } .home .hero-actions { margin-top: var(--space-lg); gap: var(--space-xs) var(--space-lg); } .cert { position: relative; inset: auto; } .home .cert-pin { height: clamp(17rem, 100svh - 30.5rem, 24rem); } }
 
-/* One rhythm for every section of the homepage: the same space above and below, one heading size, everything on the left edge except the contact ending. */
-.home :is(.dir, .section, #about, #team, #contact) { padding-block: var(--band); }
-.home :is(.dir-head, .sec-head) { display: block; margin-bottom: clamp(32px, 4vw, 56px); } .home :is(.dir-head, .sec-head) h2 { font-size: var(--h-section); line-height: 1.05; } .home :is(.dir-head, .sec-head) .lead { margin-top: 16px; }
-.home .sec-cta { margin-top: clamp(32px, 3.6vw, 52px); } .home .sec-cta .link-arrow { min-height: 44px; }
+/* One rhythm for every section of the homepage: the same space above and below, one heading size, one opening-paragraph size, everything on the left edge.
+   The grounds take turns (white, pale blue, white, navy, white), so each section is seen to begin. */
+.home :is(.dir, .section) { padding-block: var(--band); } .home .record { padding-block: clamp(var(--space-xl), 4.5vw, var(--space-2xl)); }
+.home :is(.dir-head, .sec-head) { display: block; margin-bottom: var(--space-xl); } .home :is(#services, .section) :is(.dir-head, .sec-head) h2 { font-size: var(--text-section); line-height: var(--lh-tight); } .home :is(.dir-head, .sec-head) .lead { margin-top: var(--space-md); }
+.home .lead { font-size: var(--text-lead); line-height: var(--lh-lead); }
+.home .sec-cta { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); } .home .sec-cta .link-arrow { min-height: 44px; }
 
 .dir { background: var(--c-white); scroll-margin-top: var(--nav-h); }
-.home :is(.dir-head, .clients, #why, #contact) h2 { color: var(--color-field); } .dir-head .lead { max-width: 54ch; color: var(--color-ink-2); }
-.dir-find:not([hidden]) { display: block; max-width: 32.5rem; margin-top: 24px; } .dir-find input { width: 100%; height: 54px; padding: 0 22px; border: 1.5px solid var(--c-slate-4); border-radius: 999px; background: var(--c-white); color: var(--color-ink); font: inherit; word-spacing: inherit; text-overflow: ellipsis; } .dir-find input:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
+.home :is(.dir-head, .clients, #why, #contact) h2 { color: var(--color-field); } .dir-head .lead { color: var(--color-ink-2); }
+.dir-find:not([hidden]) { display: block; max-width: 32.5rem; margin-top: var(--space-lg); } .dir-find input { width: 100%; height: var(--btn-h-lg); padding: 0 var(--space-lg); border: 1.5px solid var(--c-slate-4); border-radius: var(--radius-pill); background: var(--c-white); color: var(--color-ink); font: inherit; word-spacing: inherit; text-overflow: ellipsis; } .dir-find input::placeholder { color: var(--c-slate-3); opacity: 1; } .dir-find input:focus-visible { outline: 3px solid var(--color-field); outline-offset: 2px; }
 /* Even rows of boxes: four across, then the two longest groups as two wide boxes, then the license check as a bar. Boxes in a row are the same height, and the rows of a short list share out the spare room. */
-.dir-groups { --g: clamp(16px, 1.7vw, 24px); --ease-shut: cubic-bezier(0.32, 0.72, 0, 1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
+.dir-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-tile); }
 /* The two groups with the most licenses are two boxes wide, with their rows in two columns. */
 @media (min-width: 40.0625rem) {
   .dir-groups:not(.is-filtered) .dir-wide { grid-column: span 2; }
-  .dir-groups:not(.is-filtered) .dir-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: clamp(28px, 3.4vw, 52px); }
+  .dir-groups:not(.is-filtered) .dir-wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: clamp(var(--space-lg), 3.4vw, var(--space-xl)); }
   .dir-groups:not(.is-filtered) .dir-wide li { grid-column: 1; } .dir-groups:not(.is-filtered) .dir-wide :is(li.dir-top, li.dir-top ~ li) { grid-column: 2; }
-  .dir-groups:not(.is-filtered) .dir-wide li:is(:hover, :focus-within) + li.dir-top { border-top-color: var(--color-rule); }
+  .dir-groups:not(.is-filtered) .dir-wide li:is(:hover, :has(:focus-visible)) + li.dir-top { border-top-color: var(--color-rule); }
 }
-.dir-group { scroll-margin-top: calc(var(--nav-h) + 20px); display: flex; flex-direction: column; flex: 1 1 auto; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--color-rule); border-radius: 20px; background: var(--c-white); }
-.dir-group h3 { margin-bottom: 10px; font-size: 1.1875rem; line-height: 1.25; color: var(--c-amber-deep); }
-.dir-group ul { display: grid; flex: 1; list-style: none; margin: 0; padding: 0; } .dir-group li[hidden] { display: none; }
-.dir-group a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; min-height: 46px; padding: 9px 0; color: var(--color-ink); font-weight: 500; line-height: 1.35; text-decoration: none; }
+.dir-group { scroll-margin-top: calc(var(--nav-h) + var(--space-md)); display: flex; flex-direction: column; flex: 1 1 auto; padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-lg); background: var(--c-white); }
+.dir-group h3 { margin-bottom: var(--space-sm); font-size: var(--text-lg); line-height: var(--lh-snug); color: var(--c-amber-deep); }
+.dir-group ul { display: grid; flex: 1; list-style: none; margin: 0; padding: 0; } .dir-group li { min-width: 0; } .dir-group li[hidden] { display: none; }
+.dir-group a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); height: 100%; min-height: 46px; padding: var(--space-xs) 0; color: var(--color-ink); font-weight: var(--weight-medium); line-height: var(--lh-label); text-decoration: none; }
 /* The row under the pointer (or keyboard focus) is highlighted in the brand yellow; its box takes a yellow edge. */
-.dir-group { transition: border-color 200ms, box-shadow 200ms; } .dir-group:hover, .dir-group:focus-within { border-color: var(--color-accent); box-shadow: 0 14px 30px -22px color-mix(in oklab, var(--c-amber-shadow) 90%, transparent); }
+.dir-group { transition: border-color var(--dur-short), box-shadow var(--dur-short); } .dir-group:hover, .dir-group:focus-within { border-color: var(--color-accent); box-shadow: var(--shadow-1); }
 /* The line belongs to the row and the round corners to the link at all times, so the yellow never shows a square corner as it fades. */
-.dir-group li { border-top: 1px solid var(--color-rule); transition: border-color 160ms; }
-.dir-group a { margin-inline: -12px; padding-inline: 12px; border-radius: 12px; transition: background-color 160ms, color 160ms; }
-.dir-group a:hover, .dir-group a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); } .dir-group li:is(:hover, :focus-within), .dir-group li:is(:hover, :focus-within) + li { border-top-color: transparent; }
+.dir-group li { border-top: 1px solid var(--color-rule); transition: border-color var(--dur-short); }
+.dir-group a { margin-inline: calc(var(--space-sm) * -1); padding-inline: var(--space-sm); border-radius: calc(var(--radius-lg) - var(--space-sm)); transition: background-color var(--dur-short), color var(--dur-short); }
+.dir-group a:hover, .dir-group a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); } .dir-group li:is(:hover, :has(:focus-visible)), .dir-group li:is(:hover, :has(:focus-visible)) + li { border-top-color: transparent; }
 .dir-group a:hover .ico, .dir-group a:focus-visible .ico { color: var(--color-accent-ink); }
 .sub li a:hover, .sub li a:focus-visible { background: var(--color-accent); color: var(--color-accent-ink); } .dir-group .ico { flex: none; width: 18px; height: 18px; color: var(--color-field); }
-.dir-count { min-height: 1.5em; margin: -20px 0 16px; font-weight: 600; color: var(--color-field); } .dir-count:empty { min-height: 0; margin: 0; }
-.dir-none:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; padding: 24px 28px; border-radius: 20px; background: var(--pale); } .dir-none p { max-width: 46ch; } .dir-none .btn { min-height: 52px; }
+.dir-count { min-height: 1.5em; margin: calc(var(--space-lg) * -1) 0 var(--space-md); font-weight: var(--weight-semibold); color: var(--color-field); } .dir-count:empty { min-height: 0; margin: 0; }
+.dir-none:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-lg); margin-bottom: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--pale); } .dir-none p { max-width: 46ch; }
 /* The license check closes the grid as an amber bar across the full width: picture, words, round arrow. */
-.dir-check { display: grid; grid-template: "art words go" auto / 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 76px; padding: 10px 14px 10px 10px; border-radius: 20px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color 200ms; } .dir-check:hover { background: var(--color-accent-2); }
-.dir-check-art { grid-area: art; display: grid; place-items: center; width: 56px; height: 56px; min-height: 0; padding: 6px; border-radius: 12px; background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sand-1) 72%); overflow: hidden; } .dir-check-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.dir-check-words { grid-area: words; min-width: 0; } .dir-check-go { grid-area: go; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color 200ms; } .dir-check-go .ico { width: 20px; height: 20px; } .dir-check:hover .dir-check-go { background: var(--c-night); }
+.dir-check { display: grid; grid-template: "art words go" auto / 56px minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); min-height: 78px; padding: var(--space-xs); border: 1px solid var(--color-accent); border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-accent-ink); font-weight: var(--weight-semibold); line-height: var(--lh-label); text-decoration: none; transition: background-color var(--dur-short), border-color var(--dur-short); } .dir-check:hover { border-color: var(--color-accent-2); background: var(--color-accent-2); }
+.dir-check-art { grid-area: art; display: grid; place-items: center; width: 56px; height: 56px; min-height: 0; padding: var(--space-xs); border-radius: var(--radius-md); background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sand-1) 72%); overflow: hidden; } .dir-check-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+:lang(zh) .dir-check-words { word-break: keep-all; overflow-wrap: anywhere; /* a phrase longer than its line breaks (doubled text size) */ } .dir-check-words { grid-area: words; min-width: 0; text-wrap: balance; font-size: var(--text-ui); } .dir-check-go { grid-area: go; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color var(--dur-short); } .dir-check-go .ico { width: 20px; height: 20px; } .dir-check:hover .dir-check-go { background: var(--c-night); }
 .dir-check:focus-visible { outline: 3px solid var(--color-field); outline-offset: 3px; }
 @media (min-width: 40.0625rem) {
   .dir-groups:not(.is-filtered) .dir-check { grid-column: 1 / -1; }
-  .dir-check { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 22px; min-height: 100px; padding: 12px 24px 12px 12px; }
-  .dir-check-art { width: 76px; height: 76px; padding: 7px; border-radius: 14px; } .dir-check-words { font-size: 1.125rem; } .dir-check-go { width: 40px; height: 40px; }
+  .dir-check { grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--space-lg); min-height: 100px; padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md); } /* picture and arrow stand on the same lines as those of the covers above */
+  .dir-check-art { width: 76px; height: 76px; padding: var(--space-xs); border-radius: var(--radius-md); } .dir-check-words { font-size: var(--text-plus); } .dir-check-go { width: 40px; height: 40px; }
 }
-.is-filtered .dir-check { grid-template: "words go" auto / minmax(0, 1fr) auto; align-items: center; padding: 16px 20px; } .is-filtered .dir-check-art { display: none; } .is-filtered .dir-check-words { padding-left: 0; }
+/* While searching, the license check is a quiet line under the matches; with no match at all the question on WhatsApp is the one thing to do. */
+.is-filtered .dir-check { grid-column: 1 / -1; grid-template: "words go" auto / minmax(0, 1fr) auto; min-height: var(--btn-h-lg); padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-lg); border-color: var(--color-rule-strong); background: var(--c-white); color: var(--color-ink); } .is-filtered .dir-check:hover { border-color: var(--color-field); background: var(--c-white); }
+.is-filtered .dir-check-art { display: none; } .is-filtered .dir-check-words { font-size: var(--text-md); } .dir-none:not([hidden]) + .dir-groups .dir-check { display: none; }
+@media (forced-colors: active) { .dir-check { border-color: LinkText; } }
 /* While searching, only the matching cards are left, side by side from the left. */
 .dir-groups.is-filtered { align-items: start; }
 /* Narrower screens: two boxes a row, with the two wide groups and the license check running the full width; then one column. */
 @media (max-width: 75rem) { .dir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 68rem) { .dir-groups { gap: var(--space-md); } }
 /* Rows of boxes are all one height, so every cover is the same size: two rows on a wide screen, four where boxes sit two a row. The license check bar keeps its own height. */
 @media (min-width: 75.0625rem) { .dir-groups:not(.is-filtered) { grid-template-rows: 1fr 1fr; } }
 @media (min-width: 40.0625rem) and (max-width: 75rem) { .dir-groups:not(.is-filtered) { grid-template-rows: repeat(4, 1fr); } }
@@ -208,72 +212,81 @@
    reaching it with the keyboard lifts the cover like a shop shutter, and the rows follow one after another. A search puts the covers away. */
 .dir-cover { margin: 0; border: 0; background: var(--c-white); color: inherit; font: inherit; letter-spacing: inherit; word-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dir-cover[hidden], .is-filtered .dir-cover { display: none; }
-.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: 14px; background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sky-1) 55%, var(--c-sky-2) 100%); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; }
-.dir-cover-words { display: grid; gap: 4px; min-width: 0; } .dir-cover-title { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; color: var(--c-amber-deep); } .dir-cover-count { font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
-.dir-cover-go { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color 200ms; } .dir-cover-go .ico { width: 20px; height: 20px; color: inherit; transition: rotate 260ms var(--ease-out); }
+.dir-cover-art { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; border-radius: var(--radius-md); background: radial-gradient(120% 90% at 28% 12%, var(--c-white) 0, var(--c-sky-1) 55%, var(--c-sky-2) 100%); overflow: hidden; } .dir-cover-art img { display: block; flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: min(100%, 17rem); max-height: 100%; object-fit: contain; }
+.dir-cover-words { display: grid; gap: var(--space-2xs); min-width: 0; } .dir-cover-title { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--lh-snug); color: var(--c-amber-deep); } .dir-cover-count { font-size: var(--text-ui); line-height: var(--lh-label); color: var(--color-ink-2); }
+.dir-cover-go { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-field); color: var(--c-white); transition: background-color var(--dur-short); } .dir-cover-go .ico { width: 20px; height: 20px; color: inherit; transition: rotate var(--dur-short) var(--ease-out); }
 .dir-cover:focus-visible { outline: 3px solid var(--color-field); outline-offset: -3px; }
 .has-covers .dir-group { position: relative; overflow: clip; }
 @media (min-width: 40.0625rem) {
-  .dir-cover { position: absolute; inset: 0; z-index: 1; container: cover / size; display: grid; grid-template: "art art" minmax(0, 1fr) "words go" auto / minmax(0, 1fr) auto; align-items: end; gap: 18px 12px; padding: 14px 14px 22px; border-radius: 19px; transition: translate 420ms var(--ease-shut), visibility 0s; }
-  .dir-cover-art { grid-area: art; container-type: size; height: 100%; gap: 28px; padding: 14px 12px; } .dir-cover-words { grid-area: words; align-content: end; min-height: var(--words, 0); padding-left: 10px; } /* --words: the script keeps room for the tallest name, so every picture ends on the same line */ .dir-cover-go { grid-area: go; margin-right: 6px; }
+  .dir-cover { position: absolute; inset: 0; z-index: var(--z-raised); display: grid; grid-template: "art art" minmax(0, 1fr) "words go" auto / minmax(0, 1fr) auto; align-items: end; gap: var(--space-md) var(--space-sm); padding: var(--space-md) var(--space-md) var(--space-lg); border-radius: calc(var(--radius-lg) - 1px); transition: translate var(--dur-long) var(--ease-shut), visibility 0s; }
+  .dir-cover-art { grid-area: art; height: 100%; gap: var(--space-lg); padding: var(--space-sm); } .dir-cover-words { grid-area: words; align-content: space-between; min-height: var(--words, 0); padding-left: var(--space-xs); } /* --words: the script keeps room for the tallest name, so all six pictures are one height, and every name and every count starts on the same line */ .dir-cover-go { grid-area: go; margin-right: var(--space-xs); }
   /* The two wide covers open like double doors: each half slides aside with its drawing, and slides back when the pointer leaves. */
-  .dir-doors { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 18px 0; padding: 0; background: none; }
-  .dir-door { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; align-items: end; padding: 14px 7px 22px 14px; background: var(--c-white); transition: translate 420ms var(--ease-shut); }
-  .dir-door + .dir-door { padding-inline: 7px 14px; } .dir-door > * { grid-area: auto; } .dir-door .dir-cover-go { justify-self: end; }
-  .dir-group.is-up .dir-cover.dir-doors { translate: none; pointer-events: none; }
-  .dir-group.is-up .dir-door { translate: -101% 0; transition: translate 640ms var(--ease-shut) 50ms; } .dir-group.is-up .dir-door + .dir-door { translate: 101% 0; }
-  .dir-group.is-up .dir-cover { translate: 0 -102%; visibility: hidden; transition: translate 640ms var(--ease-shut) 50ms, visibility 0s 690ms; }
+  .dir-doors { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: var(--space-md) 0; padding: 0; background: none; }
+  .dir-door { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; align-items: end; padding: var(--space-md) var(--space-xs) var(--space-lg) var(--space-md); background: var(--c-white); transition: translate var(--dur-long) var(--ease-shut); }
+  .dir-door + .dir-door { padding-inline: var(--space-xs) var(--space-md); } .dir-door > * { grid-area: auto; } .dir-door .dir-cover-go { justify-self: end; }
+  /* A half door is wider than the picture of a narrow box by half the gap, one edge and one step of padding: its drawing leaves that free, so all the drawings are one size. */
+  .dir-door .dir-cover-art img { max-width: min(100% - var(--gap-tile) / 2 - var(--space-xs) - 1px, 17rem); }
+  .dir-group.is-up .dir-cover.dir-doors { translate: none; pointer-events: none; } .dir-group.is-up .dir-door { pointer-events: auto; } /* a click on a door that is still moving opens the box, as on the other covers; beside it the list can be used */
+  .dir-group.is-up .dir-door { translate: -101% 0; transition: translate var(--dur-slow) var(--ease-shut) var(--stagger); } .dir-group.is-up .dir-door + .dir-door { translate: 101% 0; }
+  .dir-group.is-up .dir-cover { translate: 0 -102%; visibility: hidden; transition: translate var(--dur-slow) var(--ease-shut) var(--stagger), visibility 0s calc(var(--dur-slow) + var(--stagger)); }
   /* Behind a cover the list can’t be reached; once the cover lifts, the name and the rows come in from just below, one after another. */
-  .has-covers:not(.is-filtered) .dir-group :is(h3, li) { transition: opacity 360ms ease var(--d, 0ms), translate 560ms var(--ease-out) var(--d, 0ms), border-color 160ms; }
-  .has-covers:not(.is-filtered) .dir-group:not(.is-up) :is(h3, ul) { visibility: hidden; transition: visibility 0s 420ms; }
-  .has-covers:not(.is-filtered) .dir-group:not(.is-up) :is(h3, li) { opacity: 0; translate: 0 14px; transition: opacity 200ms, translate 200ms, visibility 0s 420ms; }
-  .dir-group.is-up h3 { --d: 70ms; } .dir-group.is-up li { --d: calc(110ms + var(--i, 0) * 34ms); }
+  .has-covers:not(.is-filtered) .dir-group :is(h3, li) { transition: opacity var(--dur-long) var(--ease-out) var(--d, 0ms), translate var(--dur-slow) var(--ease-out) var(--d, 0ms), border-color var(--dur-short); }
+  .has-covers:not(.is-filtered) .dir-group:not(.is-up) :is(h3, ul) { visibility: hidden; transition: visibility 0s var(--dur-long); }
+  .has-covers:not(.is-filtered) .dir-group:not(.is-up) :is(h3, li) { opacity: 0; translate: 0 14px; transition: opacity var(--dur-short), translate var(--dur-short); }
+  .dir-group.is-up h3 { --d: var(--stagger); } .dir-group.is-up li { --d: calc(var(--stagger) * (2 + var(--i, 0) * 0.5)); } /* half steps between the rows: ten of them would take too long at full ones */
   .dir-group li:nth-child(2) { --i: 1; } .dir-group li:nth-child(3) { --i: 2; } .dir-group li:nth-child(4) { --i: 3; } .dir-group li:nth-child(5) { --i: 4; } .dir-group li:nth-child(6) { --i: 5; }
   .dir-group li:nth-child(7) { --i: 6; } .dir-group li:nth-child(8) { --i: 7; } .dir-group li:nth-child(9) { --i: 8; } .dir-group li:nth-child(n + 10) { --i: 9; }
   .dir-cover:hover .dir-cover-go { background: var(--c-night); }
 }
+/* Opened from the keyboard: the focus is already on the first license, so the cover is out of the way at once and the rows do not wait their turn. */
+@media (min-width: 40.0625rem) and (prefers-reduced-motion: no-preference) {
+  .dir-group.is-keys.is-up .dir-cover { transition: translate var(--dur-micro) var(--ease-shut), visibility 0s var(--dur-micro); } .dir-group.is-keys.is-up .dir-door { transition: translate var(--dur-micro) var(--ease-shut); }
+  .has-covers .dir-group.is-keys.is-up :is(h3, li) { transition: border-color var(--dur-short); }
+}
 @media (min-width: 40.0625rem) and (prefers-reduced-motion: reduce) {
-  .dir-cover, .dir-group.is-up .dir-cover { translate: none; transition: opacity 150ms, visibility 0s 150ms; } .dir-group.is-up .dir-cover { opacity: 0; }
-  .has-covers .dir-group :is(h3, li) { translate: none; transition: opacity 150ms, border-color 160ms; }
+  .dir-cover, .dir-group.is-up .dir-cover { translate: none; transition: opacity var(--dur-micro), visibility 0s var(--dur-micro); } .dir-group.is-up .dir-cover { opacity: 0; }
+  .has-covers .dir-group :is(h3, li) { translate: none; transition: opacity var(--dur-micro), border-color var(--dur-short); }
   .dir-door, .dir-group.is-up .dir-door, .dir-group.is-up .dir-door + .dir-door { translate: none; transition: none; }
 }
 /* Phones: the cover is a row with the drawing, the name and the count, so all six fit on one screen; a tap opens the list under it. A search shows its matches open. */
 @media (max-width: 40rem) {
-  .has-covers { gap: 10px; } .has-covers .dir-group { padding: 0; } .has-covers .dir-group ul { padding: 0 20px 12px; }
-  .dir-cover { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px 14px 10px 10px; border-radius: 19px; }
-  .dir-cover-art { width: 56px; height: 56px; padding: 6px; border-radius: 12px; } .dir-cover-art img { width: 100%; height: 100%; } .dir-cover-go { width: 36px; height: 36px; }
+  .has-covers { gap: var(--space-sm); } .has-covers .dir-group { padding: 0; } .has-covers .dir-group ul { padding: 0 var(--space-lg) var(--space-sm); }
+  .dir-cover { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); width: 100%; min-height: 76px; padding: var(--space-xs); border-radius: calc(var(--radius-lg) - 1px); }
+  .dir-cover-art { width: 56px; height: 56px; padding: var(--space-xs); border-radius: var(--radius-md); } .dir-cover-art img { width: 100%; height: 100%; } .dir-cover-go { width: 36px; height: 36px; } .dir-cover-title, .has-covers.is-filtered .dir-group h3 { font-size: var(--text-plus); }
+  .dir-cover-words { align-content: center; min-height: var(--words, 0); } /* the script keeps room for the longest name, so all six rows are one height */
   .dir-group.is-up .dir-cover-go .ico { rotate: 180deg; }
   .dir-door { display: contents; } .dir-door + .dir-door .dir-cover-art { display: none; }
   .has-covers:not(.is-filtered) .dir-group h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .has-covers.is-filtered .dir-group h3 { margin: 0; padding: 18px 20px 8px; }
+  .has-covers.is-filtered .dir-group h3 { margin: 0; padding: var(--space-md) var(--space-lg) var(--space-xs); }
   .has-covers:not(.is-filtered) .dir-group:not(.is-up) ul { display: none; }
 }
-@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) { .has-covers .dir-group.is-up ul { animation: unfold 260ms var(--ease-out); } }
-@media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-find input { padding-inline: 18px; } .dir-find input::placeholder { font-size: 0.8125rem; letter-spacing: -0.01em; } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) { .has-covers .dir-group.is-up ul { animation: unfold var(--dur-short) var(--ease-out); } }
+@media (max-width: 40rem) { .dir-groups { grid-template-columns: minmax(0, 1fr); } .dir-find input { padding-inline: var(--space-md); } .dir-find input:placeholder-shown::-webkit-search-cancel-button { display: none; } }
 
-/* Track record: four plain figures in a row. */
-.home .record { padding-block: calc(var(--band) / 2); background: var(--pale); }
-@media (prefers-reduced-motion: no-preference) { .figures.is-in dd { animation: figure-in 800ms var(--ease-out) backwards; } .figures.is-in .figure:nth-child(2) dd { animation-delay: 70ms; } .figures.is-in .figure:nth-child(3) dd { animation-delay: 140ms; } .figures.is-in .figure:nth-child(4) dd { animation-delay: 210ms; } }
+/* Track record: four plain figures in a row, two by two on phones. In the markup the label comes before its number, as a list of terms needs; on screen the number is on top. */
+.home .record { background: var(--pale); }
+@media (prefers-reduced-motion: no-preference) { .figures.is-in dd { animation: figure-in var(--dur-slow) var(--ease-out) backwards; } .figures.is-in .figure:nth-child(2) dd { animation-delay: var(--stagger); } .figures.is-in .figure:nth-child(3) dd { animation-delay: calc(var(--stagger) * 2); } .figures.is-in .figure:nth-child(4) dd { animation-delay: calc(var(--stagger) * 3); } }
 @keyframes figure-in { from { translate: 0 -10px; opacity: 0; } }
-.home .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } .home .figure:nth-child(n) { order: 0; grid-column: auto; }
-.home .figure:nth-child(n) dd { margin: 0; font-size: clamp(min(1.875rem, 8vw), 3.6vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-field); } .home .figure:nth-child(n) dt { margin-top: 10px; font-size: 1rem; line-height: 1.35; color: var(--color-ink-2); }
-@media (max-width: 48rem) { .home .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
+.home .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); border: 0; }
+.home .figure { display: flex; flex-direction: column; padding: 0; border: 0; }
+.home .figure dd { order: -1; font-size: max(min(var(--text-figure), 8.4vw), 1.45rem); color: var(--color-field); } .home .figure dt { margin-top: var(--space-xs); font-size: var(--text-md); line-height: var(--lh-label); color: var(--color-ink-2); overflow-wrap: anywhere; }
+/* Rows of equal height; with very large text there is one figure a row, so no label runs into the next. */
+@media (max-width: 48rem) { .home .figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); grid-auto-rows: 1fr; gap: var(--space-lg) var(--space-md); } }
 
 /* How a case runs: six numbered steps. Three across, then two, then a single line down the page on phones. */
-.home #why { margin: 0; border-radius: 0; background: var(--c-white); }
-.path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: clamp(20px, 2.25vw, 32px); list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.path li { counter-increment: s; padding: 26px; border-radius: 20px; background: var(--pale); }
-.path li::before { content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 18px; border-radius: 50%; background: var(--color-field); color: var(--c-white); font-weight: 600; }
-.path h3 { max-width: none; font-size: clamp(1.25rem, 1.2vw + 0.625rem, 1.5rem); line-height: 1.25; color: var(--color-field); } .path p { max-width: 38ch; margin-top: 8px; color: var(--color-ink-2); text-wrap: pretty; }
+.home #why { background: var(--pale-blue); }
+.path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--gap-card); list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.path li { --num: 38px; /* the round number */ counter-increment: s; padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--c-white); }
+.path li::before { content: counter(s); display: grid; place-items: center; width: var(--num); height: var(--num); margin-bottom: var(--space-md); border-radius: 50%; background: var(--color-field); color: var(--c-white); font-weight: var(--weight-semibold); }
+.path h3 { max-width: none; line-height: var(--lh-snug); color: var(--color-field); } .path p { max-width: 38ch; margin-top: var(--space-xs); color: var(--color-ink-2); text-wrap: pretty; }
 @media (max-width: 64rem) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) {
-  .path { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 0; } .path li { position: relative; padding: 0 0 26px 58px; border-radius: 0; background: none; } .path li:last-child { padding-bottom: 0; }
-  .path li::before { position: absolute; left: 0; top: 0; margin: 0; } .path li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 44px; bottom: 6px; width: 2px; background: var(--color-rule); } .path h3 { padding-top: 6px; } .path p { margin-top: 4px; }
+  .path { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 0; } .path li { position: relative; padding: 0 0 var(--space-lg) calc(var(--num) + var(--space-md)); border-radius: 0; background: none; } .path li:last-child { padding-bottom: 0; }
+  .path li::before { position: absolute; left: 0; top: 0; margin: 0; } .path li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--num) / 2 - 1px); top: calc(var(--num) + var(--space-xs)); bottom: var(--space-xs); width: 2px; background: var(--color-rule); } .path h3 { padding-top: var(--space-xs); } .path p { margin-top: var(--space-2xs); }
 }
-.home .cloud li { translate: none; }
 
 /* About and the team: one section. */
-.home #team .sec-head .lead { max-width: 34em; font-size: clamp(1.25rem, 1.8vw, 1.625rem); line-height: 1.45; } .home #team .hl { color: var(--color-accent); font-weight: 600; }
-/* Contact: white, with the number at a normal size. */
-.home .ending { background: none; } .home #contact { border-radius: 0; background: var(--c-white); }
-.home .contact-lines li:first-child .contact-value { font-size: clamp(min(2.5rem, 10.5vw), 6vw, 4.5rem); letter-spacing: -0.03em; color: var(--color-field); } .home .contact-line { background: var(--pale); } .home .contact-line:hover { background: var(--pale-blue); }
+.home #team .hl { color: var(--color-accent); font-weight: var(--weight-semibold); }
+
+/* Phones with the text size doubled: a word longer than its line breaks rather than running under the arrow. At normal sizes every word fits. */
+@media (max-width: 40rem) { .dir-cover-title, .path h3 { overflow-wrap: anywhere; } }

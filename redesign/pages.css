@@ -1,61 +1,56 @@
-/* Careers and privacy, on top of styles.css. */
-main h1 { max-width: 20ch; font-size: var(--h-page); line-height: 1.05; letter-spacing: -0.028em; }
-main h2 { letter-spacing: -0.024em; line-height: 1.08; }
+/* About, privacy, terms and the “page not found” page, on top of styles.css. */
 
-/* ---------- The envelope beside "How to apply" (About) ---------- */
-.cr-envelope { position: relative; width: min(100%, 26rem); aspect-ratio: 1.45; margin: 90px auto 0; background: color-mix(in oklab, var(--color-field) 78%, var(--c-black)); border-radius: 0 0 22px 22px; clip-path: inset(-100% -20% 0 round 0 0 22px 22px); } /* the letter never shows below the envelope */
-.cr-envelope i { position: absolute; left: 7%; right: 7%; bottom: 12%; height: 118%; border-radius: 10px; background: linear-gradient(var(--color-field), var(--color-field)) 26px 30px / 46% 14px no-repeat, linear-gradient(var(--color-accent), var(--color-accent)) 26px 56px / 24% 8px no-repeat, repeating-linear-gradient(var(--c-mist-5) 0 7px, transparent 7px 21px) 26px 88px / calc(100% - 52px) 54% no-repeat, var(--c-white); box-shadow: 0 10px 26px -10px color-mix(in oklab, var(--c-shadow) 40%, transparent); }
-.cr-envelope b { position: absolute; inset: 0; border-radius: 0 0 22px 22px; background: linear-gradient(33.5deg, var(--color-field) 50%, transparent 50.3%), linear-gradient(-33.5deg, var(--color-field) 50%, transparent 50.3%), linear-gradient(var(--color-field), var(--color-field)) 0 100% / 100% 32% no-repeat; filter: drop-shadow(0 -3px 5px color-mix(in oklab, var(--c-shadow-deep) 35%, transparent)); }
+/* ---------- The envelope beside “How to apply” (About) ---------- */
+.cr-envelope { position: relative; width: min(100%, 26rem); aspect-ratio: 1.45; margin: 90px auto 0; background: color-mix(in oklab, var(--color-field) 78%, var(--c-black)); border-radius: 0 0 var(--radius-lg) var(--radius-lg); clip-path: inset(-100% -20% 0 round 0 0 var(--radius-lg) var(--radius-lg)); } /* the letter never shows below the envelope */
+.cr-envelope i { position: absolute; left: 7%; right: 7%; bottom: 12%; height: 118%; border-radius: var(--radius-sm); background: linear-gradient(var(--color-field), var(--color-field)) 26px 30px / 46% 14px no-repeat, linear-gradient(var(--color-accent), var(--color-accent)) 26px 56px / 24% 8px no-repeat, repeating-linear-gradient(var(--c-mist-5) 0 7px, transparent 7px 21px) 26px 88px / calc(100% - 52px) 54% no-repeat, var(--c-white); box-shadow: var(--shadow-1); }
+.cr-envelope b { position: absolute; inset: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: linear-gradient(33.5deg, var(--color-field) 50%, transparent 50.3%), linear-gradient(-33.5deg, var(--color-field) 50%, transparent 50.3%), linear-gradient(var(--color-field), var(--color-field)) 0 100% / 100% 32% no-repeat; filter: drop-shadow(0 -3px 5px color-mix(in oklab, var(--c-shadow-deep) 35%, transparent)); }
 
-:lang(zh) main :is(h1, h2) { letter-spacing: 0; line-height: 1.25; } :lang(zh) main h1 { word-break: keep-all; overflow-wrap: break-word; }
+:lang(zh) main h1 { word-break: keep-all; overflow-wrap: break-word; }
 @media (prefers-reduced-motion: no-preference) {
   /* main.js holds the letter inside until the envelope is in view, then it rises once. */
-  .cr-envelope i { transition: translate 1100ms var(--ease-out); } .cr-envelope.is-held i { translate: 0 26%; }
+  .cr-envelope i { transition: translate var(--dur-enter) var(--ease-out); } .cr-envelope.is-held i { translate: 0 26%; }
 }
 
-/* ---------- Shared by Why us, About and Contact ---------- */
-
 /* ---------- About ---------- */
-.ab-hero { position: relative; isolation: isolate; padding-block: calc(var(--nav-h) + clamp(56px, 7vw, 120px)) clamp(150px, 21vw, 360px); background: var(--c-night); color: var(--c-white); overflow: clip; }
-.ab-hero .container { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); align-items: center; }
-.ab-hero .lead { max-width: 44ch; margin-top: 24px; color: var(--c-mist-0); }
-.ab-hero figure { justify-self: center; width: min(100%, 22rem); margin: 0; padding: 12px 12px 14px; border-radius: 34px; background: var(--c-white); box-shadow: 0 50px 70px -40px var(--c-black); } .ab-hero figure img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 12%; border-radius: 24px; }
-.ab-year { position: absolute; z-index: -1; left: 50%; bottom: -0.2em; translate: -50% 0; font-size: clamp(9rem, 37vw, 44rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.075em; white-space: nowrap; color: var(--color-accent); } .ab-year span { display: none; }
-.ab-text { padding-block: var(--band); } .ab-text .container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 104px); }
-.ab-text p { max-width: 34em; font-size: clamp(1.125rem, 1.5vw, 1.4375rem); line-height: 1.5; color: var(--color-ink-2); }
+.ab-hero { position: relative; isolation: isolate; padding-block: calc(var(--nav-h) + var(--band-open)) var(--band); background: var(--c-night); color: var(--c-white); overflow: clip; }
+.ab-hero .container { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--gap-col); align-items: start; }
+.ab-hero .lead { margin-top: var(--space-lg); color: var(--c-mist-0); }
+.ab-hero figure { justify-self: end; width: min(100%, 18rem); margin: 0; padding: var(--space-sm); border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-2); } .ab-hero figure img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 12%; border-radius: calc(var(--radius-lg) - var(--space-sm)); }
+.ab-text { padding-block: var(--band); } .ab-text .container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-card); }
+.ab-text p { max-width: none; font-size: var(--text-read); line-height: var(--lh-read); color: var(--color-ink-2); } .ab-text p, .ab-work h3 + p { text-wrap: pretty; } /* no single word left alone on the last line */ .ab-text p.lead { font-size: var(--text-lead); line-height: var(--lh-lead); }
 /* Vision, mission, promise, responsibility: four equal panels, the name of each as its heading, one of them in colour to start the eye. */
-.ab-facts { padding-bottom: var(--band); } .ab-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-card); margin: 0; } .ab-facts dl > div { padding: clamp(28px, 3.4vw, 56px); border-radius: clamp(30px, 3.6vw, 56px); background: var(--c-sky-1); }
+.ab-facts { padding-bottom: var(--band); } .ab-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-card); margin: 0; } .ab-facts dl > div { padding: clamp(var(--space-lg), 3.4vw, var(--space-2xl)); border-radius: var(--radius-lg); background: var(--c-sky-1); }
 .ab-facts dl > div:first-child { background: var(--color-field); color: var(--c-white); } .ab-facts dl > div:first-child dt { color: var(--c-white); } .ab-facts dl > div:first-child dd { color: var(--c-mist-0); }
-.ab-facts dt { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -0.024em; line-height: 1.1; color: var(--color-field); } .ab-facts dd { max-width: 36ch; margin: clamp(12px, 1.4vw, 20px) 0 0; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--color-ink-2); } :lang(zh) .ab-facts dt { letter-spacing: 0; }
-.ab-cos { padding-block: var(--band); background: var(--c-night); color: var(--c-white); overflow: clip; } .ab-cos .container > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-card); margin-top: clamp(36px, 4.5vw, 64px); }
-.ab-co { position: relative; padding: clamp(48px, 5vw, 84px) clamp(40px, 4.4vw, 76px) clamp(140px, 12vw, 190px); background: linear-gradient(158deg, var(--c-sheet), var(--c-sheet-4)); color: var(--c-ink); box-shadow: 0 60px 80px -56px var(--c-black); }
-.ab-co::before { content: ""; position: absolute; inset: 18px; border: 3px solid var(--color-accent); outline: 1px solid color-mix(in oklab, var(--c-field) 40%, transparent); outline-offset: -11px; pointer-events: none; } .ab-co::after { content: ""; position: absolute; right: 46px; bottom: 42px; width: clamp(92px, 9vw, 138px); aspect-ratio: 1; background: url("assets/images/seal.svg") center / contain no-repeat; filter: drop-shadow(0 10px 8px color-mix(in oklab, var(--c-sand-shadow) 35%, transparent)); }
-.ab-co img { width: 76px; height: 76px; object-fit: contain; } .ab-kind { margin-top: 24px; font-weight: 500; color: var(--c-slate-3); } .ab-co h3 { margin-top: 4px; font-size: clamp(1.5rem, 2.6vw, 2.5rem); letter-spacing: -0.024em; line-height: 1.08; color: var(--color-field); } .ab-reg { margin: 10px 0 18px; color: var(--c-slate-3); } .ab-reg b { color: var(--c-ink); }
-.ab-co ul { list-style: none; margin: 16px 0 0; padding: 0; } .ab-co li { display: flex; gap: 10px; padding: 7px 0; font-weight: 500; line-height: 1.35; } .ab-co .ico { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--color-field); stroke-width: 2.25; }
-.ab-members { margin-inline: 12px; padding-block: var(--band); border-radius: clamp(28px, 5vw, 72px); background: var(--c-sky-2); overflow: clip; } .ab-members > .container { padding-inline: max(16px, var(--panel-gutter)); } .ab-members h2 { color: var(--color-field); margin-bottom: clamp(40px, 5vw, 80px); font-size: var(--h-section); }
-.members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 2.8vw, 40px) var(--gap-card); list-style: none; margin: 0; padding: 0; }
-.member-photo { aspect-ratio: 4 / 5; overflow: hidden; border: 10px solid var(--c-white); border-radius: 34px; background: var(--c-white); box-shadow: 0 40px 60px -44px color-mix(in oklab, var(--c-shadow) 80%, transparent); }
-.member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; border-radius: 24px; } .member-name { margin-top: 20px; font-size: clamp(1.375rem, 2.3vw, 2.25rem); font-weight: 600; letter-spacing: -0.024em; line-height: 1.1; } .member-role { margin-top: 4px; font-size: clamp(0.9375rem, 1.1vw, 1.125rem); color: var(--color-ink-2); }
-.ab-work { padding-block: var(--band); } .ab-work .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(48px, 8vw, 136px); align-items: center; } .ab-work h2 { color: var(--color-field); font-size: var(--h-section); } .ab-work .lead { margin-top: 18px; } .ab-work p { max-width: 50ch; margin-top: 16px; font-size: 1.125rem; line-height: 1.55; }
-.roles { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 22px 0 0; padding: 0; } .roles li { padding: 10px 20px; border-radius: 999px; background: var(--c-sky-2); font-size: 1.125rem; font-weight: 600; }
-.ab-work h3 { margin-top: clamp(32px, 4vw, 56px); font-size: clamp(1.5rem, 2.4vw, 2.125rem); } .ab-work .btn { min-height: 56px; margin-top: 24px; padding-inline: 28px; } :lang(zh) .member-name { letter-spacing: 0; }
+.ab-facts dt { overflow-wrap: anywhere; font-size: var(--text-title); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); line-height: var(--lh-snug); color: var(--color-field); } .ab-facts dd { text-wrap: pretty; max-width: none; margin: var(--space-md) 0 0; font-size: var(--text-read); line-height: var(--lh-read); color: var(--color-ink-2); }
+.ab-cos { padding-block: var(--band); background: var(--c-night); color: var(--c-white); overflow: clip; } .ab-cos .container > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-card); margin-top: var(--space-xl); }
+.ab-cos :is(p, li) { text-wrap: pretty; }
+/* The seal stands beside the list, on the line where the text ends, so the sheet is only as tall as its words. */
+.ab-co { --frame: 18px; --seal: clamp(72px, 8.4vw, 120px); --pad-x: clamp(var(--space-xl), 4.4vw, 76px); --pad-y: clamp(48px, 5vw, 84px); position: relative; padding: var(--pad-y) var(--pad-x); background: linear-gradient(158deg, var(--c-sheet), var(--c-sheet-4)); color: var(--c-ink); box-shadow: var(--shadow-2); }
+.ab-co::before { content: ""; position: absolute; inset: var(--frame); border: 3px solid var(--color-accent); outline: 1px solid color-mix(in oklab, var(--c-field) 40%, transparent); outline-offset: -11px; pointer-events: none; } .ab-co::after { content: ""; position: absolute; right: var(--pad-x); bottom: var(--pad-y); width: var(--seal); aspect-ratio: 1; background: url("assets/images/seal.svg") center / contain no-repeat; filter: drop-shadow(0 10px 8px color-mix(in oklab, var(--c-sand-shadow) 35%, transparent)); }
+.ab-co img { width: 76px; height: 76px; object-fit: contain; } .ab-kind { margin-top: var(--space-lg); font-weight: var(--weight-medium); color: var(--c-slate-3); } .ab-co h3 { margin-top: var(--space-2xs); font-size: min(var(--text-title), 11vw); color: var(--color-field); overflow-wrap: anywhere; } .ab-reg { margin: var(--space-xs) 0 var(--space-md); color: var(--c-slate-3); } .ab-reg b { color: var(--c-ink); }
+.ab-co ul { list-style: none; margin: var(--space-md) 0 0; padding: 0 calc(var(--seal) + var(--space-sm)) 0 0; } .ab-co li { display: flex; gap: var(--space-sm); padding: var(--space-2xs) 0; font-weight: var(--weight-medium); } .ab-co .ico { flex: none; width: 20px; height: 1lh; color: var(--color-field); stroke-width: 2.25; }
+.ab-members { padding-block: var(--band); background: var(--c-sky-2); } .ab-members h2 { color: var(--color-field); margin-bottom: var(--space-xl); }
+.members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(var(--space-lg), 2.8vw, var(--space-xl)) var(--gap-card); list-style: none; margin: 0; padding: 0; }
+.member-photo { width: 100%; aspect-ratio: 4 / 5; max-height: 27.5rem; overflow: hidden; border: var(--space-xs) solid var(--c-white); border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-2); }
+.member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; border-radius: calc(var(--radius-lg) - var(--space-xs)); }
+/* The same name and role as under the team photos on the homepage. */
+.member-name { margin-top: var(--space-md); font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--lh-snug); letter-spacing: var(--tracking-title); overflow-wrap: anywhere; } .member-role { margin-top: var(--space-2xs); font-size: var(--text-sm); line-height: var(--lh-label); color: var(--color-ink-2); overflow-wrap: anywhere; }
+.ab-work { padding-block: var(--band); overflow-wrap: break-word; } .ab-work .container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-card); align-items: center; } .ab-work h2 { color: var(--color-field); } .ab-work .lead { margin-top: var(--space-md); } .ab-work p:not(.lead) { max-width: var(--measure); margin-top: var(--space-md); font-size: var(--text-read); line-height: var(--lh-read); color: var(--color-ink-2); }
+/* A plain list with the same dots as the license pages: nothing here can be pressed, so nothing looks like a button. */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-xs) var(--space-lg); list-style: none; margin: var(--space-lg) 0 0; padding: 0; } .roles li { position: relative; padding-left: calc(8px + var(--space-sm)); font-size: var(--text-read); font-weight: var(--weight-medium); line-height: var(--lh-read); } .roles li::before { content: ""; position: absolute; left: 0; top: calc(0.5lh - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--color-field); }
+.ab-work h3 { margin-top: clamp(var(--space-xl), 4vw, var(--space-2xl)); } .ab-work .btn { margin-top: var(--space-lg); }
 
 @media (max-width: 64rem) {
   .ab-work .container { grid-template-columns: minmax(0, 1fr); } /* The letter stands 21% of the envelope’s width above it: that space is kept, so its top is on the section’s own line. */ .ab-work .cr-envelope { margin-top: min(20.7%, 5.4rem); }
-  .ab-hero .container, .ab-text .container, .ab-cos .container > div { grid-template-columns: minmax(0, 1fr); }
-
+  .ab-text .container { grid-template-columns: minmax(0, 1fr); } .ab-co { --pad-x: min(38px, 9.7vw); --frame: min(18px, 4.6vw); }
+  .ab-co::after { top: var(--pad-y); bottom: auto; } .ab-co ul { padding-right: 0; } /* the seal goes up beside the company mark, so the list has the whole width */
 }
 
+/* The two sheets share their rows, so a name or a line that wraps in one keeps the other level with it. */
+@media (min-width: 40.0625rem) { .ab-cos .container > div { row-gap: 0; } .ab-co { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-items: start; } }
 @media (max-width: 40rem) {
   .ab-facts dl { grid-template-columns: minmax(0, 1fr); }
-  .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } .member-photo { border-width: 6px; border-radius: 24px; } .member-photo img { border-radius: 18px; }
+  .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); } .member-photo { border-width: 6px; } .member-photo img { border-radius: calc(var(--radius-lg) - 6px); }
 
-  .ab-co { padding: 48px 38px 140px; }
+  .ab-hero .container, .ab-cos .container > div { grid-template-columns: minmax(0, 1fr); } .ab-hero figure { width: 100%; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .ab-year { animation: year linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } @keyframes year { to { translate: -50% 16%; } }
-  }
-}
-.ab-hero figure { rotate: none; translate: none; animation: none; }
-.ab-year { display: none; } .ab-hero { padding-bottom: var(--band); }

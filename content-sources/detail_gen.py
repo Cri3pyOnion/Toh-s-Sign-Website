@@ -15,23 +15,24 @@ from directory import directory, labels
 
 OUT, PARTS = Path(sys.argv[1]), Path(__file__).parent / "parts"
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
+UP = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 12.5 10 7.5 15 12.5"/></svg>'
 TICK = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>'
 WA = "https://wa.me/60164397178?text="
 T = {
-    "": dict(lang="en", home="./", services="Services", crumb="Breadcrumb", ask="WhatsApp us about this", check="Not sure? Take the license check", toc="On this page",
-             related="Related licenses", talk="Talk to us about this", call="Call", all="See all licenses and approvals", cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
+    "": dict(lang="en", home="./", services="Services", crumb="Breadcrumb", sections="Sections", ask="WhatsApp us about this", check="Not sure? Take the license check", toc="On this page",
+             related="Related licenses", talk="Talk to us about this", call="Call", hours="Opening hours", all="See all licenses and approvals", cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
              h=dict(glance="At a glance", who="Who needs it", handle="What we handle", docs="Documents to prepare", steps="How the process works", know="Good to know", faq="Common questions"),
              agency="Agency", criteria="What MIDA looks at", send_h="What to send us first", send_lead="Send what you have. We confirm your exact list in the free consultation.",
              guide_lead="Requirements depend on your type of application. We confirm your exact list in the free consultation.",
              docs_lead="Requirements differ by council and by trade. We confirm your exact list in the free consultation.", docs_note="Tick what you already have. Your ticks stay in this browser tab until you close it, and nothing is sent until you press the button.",
-             docs_intro="Hi Toh’s Sign, I’m asking about: {}.", have="I already have:", missing="I still need help with:", count="{n} of {t} ready", send="Send this list on WhatsApp"),
-    "-zh": dict(lang="zh", home="zh.html", services="服务", crumb="面包屑导航", ask="用 WhatsApp 咨询此项", check="不确定？做个执照测试", toc="本页内容",
-                related="相关执照", talk="和我们聊聊", call="致电", all="查看所有执照与审批", cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
+             docs_intro="Hi Toh’s Sign, I’m asking about: {}.", have="I already have:", missing="I still need help with:", count="{n} of {t} ready", group="{n} of {t}", send="Send this list on WhatsApp"),
+    "-zh": dict(lang="zh", home="zh.html", services="服务", crumb="面包屑导航", sections="目录", ask="用 WhatsApp 咨询此项", check="不确定？做个执照测试", toc="本页内容",
+                related="相关执照", talk="和我们聊聊", call="致电", hours="营业时间", all="查看所有执照与审批", cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
                 h=dict(glance="重点一览", who="哪些情况需要", handle="我们办理的项目", docs="需要准备的文件", steps="申请流程", know="须知", faq="常见问题"),
                 agency="主管部门", criteria="MIDA 审核的标准", send_h="请先发给我们的资料", send_lead="请先提供手上已有的资料。我们会在免费咨询时确认您的确切清单。",
                 guide_lead="所需文件视申请类型而定。我们会在免费咨询时确认您的确切清单。",
                 docs_lead="各市政局及行业的要求不同。我们会在免费咨询时确认您的确切清单。", docs_note="勾选您已经有的文件。勾选记录只保留在此浏览器标签页，关闭后即删除；按下按钮之前，不会发送任何资料。",
-                docs_intro="您好 Toh’s Sign，我想咨询：{}。", have="我已经准备好：", missing="我还需要协助：", count="已准备 {n} / {t} 项", send="用 WhatsApp 发送这份清单"),
+                docs_intro="您好 Toh’s Sign，我想咨询：{}。", have="我已经准备好：", missing="我还需要协助：", count="已准备 {n} / {t} 项", group="{n} / {t}", send="用 WhatsApp 发送这份清单"),
 }
 GUIDE_ART = {"mida-manufacturing-licence": "machinery", "certificate-of-origin": "origin", "dosh-workplace": "workplace", "dosh-cf-pressure-plant": "pressure", "dosh-cf-lifting": "lifting", "doe-environmental": "environment"}
 
@@ -115,7 +116,7 @@ def block(kind, items, t, name, wa, docs_lead=None, mark=""):
                 k += 1
                 li += f'<li class="gd-doc"><input type="checkbox" id="doc-{k}"><label for="doc-{k}">{x}</label></li>'
             groups += '<div class="gd-docs-group">' + (f'<h3 class="gd-docs-title">{title}</h3>' if title else "") + f'<ul class="gd-doc-list">{li}</ul></div>'
-        return (f'<p>{docs_lead or t["docs_lead"]}</p><div class="lp-docs" data-docs data-intro="{escape(t["docs_intro"].format(name))}" data-have="{escape(t["have"])}" data-missing="{escape(t["missing"])}" data-count-text="{escape(t["count"])}">{groups}'
+        return (f'<p>{docs_lead or t["docs_lead"]}</p><div class="lp-docs" data-docs data-intro="{escape(t["docs_intro"].format(name))}" data-have="{escape(t["have"])}" data-missing="{escape(t["missing"])}" data-count-text="{escape(t["count"])}" data-group-text="{escape(t["group"])}">{groups}'
                 f'<div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{t["send"]}</a><p class="gd-docs-note">{t["docs_note"]}</p></div></div>')
     raise ValueError(kind)
 
@@ -136,7 +137,7 @@ for z, t in T.items():
     m = re.search(r'  <main id="main".*?</main>', shell, re.S)
     head0, foot0 = shell[:m.start()], shell[m.end():]
     home = (OUT / f"{'zh' if z else 'index'}.html").read_text(encoding="utf-8")
-    hours = re.search(r'<dl class="hours".*?</dl>', home, re.S)[0].replace('class="hours"', 'class="lp-hours"')
+    hours = re.search(r'<dl class="hours".*?</dl>', home, re.S)[0].replace('class="hours"', f'class="lp-hours" aria-label="{t["hours"]}"')
     names, groups = labels(z), directory(z)
     pages = {p["id"]: (p["art"], p[lang]) for p in PAGES}
     pages.update({"license-" + l["slug"]: (l["art"], from_license(l, lang)) for l in LICENSES if l["slug"] in EXTRA})
@@ -173,36 +174,36 @@ for z, t in T.items():
     <section class="lp-hero" aria-labelledby="lp-title">
       <div class="container lp-hero-row">
         <div>
-          <nav class="lp-crumb" aria-label="{t['crumb']}"><a href="{t['home']}#services">{t['services']}</a><span aria-hidden="true">/</span><a href="{t['home']}#dir-{key}">{title}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
+          <nav class="lp-crumb" aria-label="{t['crumb']}"><a href="{t['home']}#services">{t['services']}</a><span aria-hidden="true">/<wbr></span><a href="{t['home']}#dir-{key}">{title}</a><span aria-hidden="true">/<wbr></span><span aria-current="page">{name}</span></nav>
           <h1 id="lp-title">{name}</h1>
           <p class="lead">{d['lead']}</p>
-          <div class="lp-actions"><a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{t['ask']}</a><a class="link-arrow" href="check{z}.html"><span>{t['check']}</span>{ARROW}</a></div>
+          <div class="lp-actions"><a class="btn btn-primary btn-lg" href="{wa}" rel="noopener" target="_blank">{t['ask']}</a><a class="link-arrow" href="check{z}.html"><span>{t['check']}</span>{ARROW}</a></div>
         </div>
-        <img class="lp-art" src="assets/images/art-{art}.svg" width="400" height="380" alt="">
+        <img class="lp-art" src="assets/images/art-{art}.svg" width="400" height="380" alt="" fetchpriority="high">
       </div>
     </section>
 
     <div class="container lp-body">
-      <div class="lp-main">
-        <!-- Phones and tablets: the parts of the page, folded. Wide screens have them in the side column. -->
-        <details class="lp-jump"><summary><span>{t['toc']}</span></summary><nav aria-label="{t['toc']}"><ol>{toc}</ol></nav></details>
-{secs}        <section id="related" class="lp-related" aria-labelledby="lp-rel"><h2 id="lp-rel">{t['related']}</h2><ul>{rel}</ul><a class="link-arrow" href="{t['home']}#services"><span>{t['all']}</span>{ARROW}</a></section>
-      </div>
       <!-- Beside the text on wide screens: the parts of the page (marked by guide.js), then how to reach us. -->
       <div class="lp-aside">
         <nav class="lp-side" aria-label="{t['toc']}"><p>{t['toc']}</p><ol>{toc}</ol></nav>
         <div class="lp-card">
           <p class="lp-card-title">{t['talk']}</p>
-          <a class="btn btn-ink" href="{wa}" rel="noopener" target="_blank">{t['ask']}</a>
+          <a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{t['ask']}</a>
           <ul><li><a href="{wa}" rel="noopener" target="_blank"><span>WhatsApp</span> <b class="num">016-439 7178</b></a></li><li><a href="tel:+60391082871"><span>{t['call']}</span> <b class="num">03-9108 2871</b></a></li></ul>
           {hours}
         </div>
       </div>
+      <div class="lp-main">
+        <!-- Phones and tablets: the parts of the page, folded. Wide screens have them in the side column. -->
+        <details class="lp-jump"><summary><span>{t['toc']}</span></summary><nav aria-label="{t['toc']}"><ol>{toc}</ol></nav></details>
+{secs}        <section id="related" class="lp-related" aria-labelledby="lp-rel"><h2 id="lp-rel">{t['related']}</h2><ul>{rel}</ul><a class="link-arrow" href="{t['home']}#services"><span>{t['all']}</span>{ARROW}</a></section>
+      </div>
     </div>
 
-    <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{d.get('cta', t['cta'])}</p><a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
+    <section class="lp-cta" aria-label="{t['cta_btn']}"><div class="container"><p>{d.get('cta', t['cta'])}</p><a class="btn btn-primary btn-lg" href="{wa}" rel="noopener" target="_blank">{t['cta_btn']}</a></div></section>
   </main>
-  <!-- Phones: both ways to reach us, always at hand. -->
-  <div class="gd-bar"><a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">WhatsApp</a><a class="btn" href="tel:+60391082871">{t['call']}</a></div>'''
+  <!-- Phones and tablets: the parts of the page and both ways to reach us, always at hand. guide.js fills the list and shows its button. -->
+  <div class="gd-bar"><button class="btn gd-sections" type="button" aria-expanded="false" aria-controls="gd-panel" hidden>{t['sections']}{UP}</button><nav id="gd-panel" class="gd-panel" aria-label="{t['toc']}" hidden></nav><a class="btn btn-primary" href="{wa}" rel="noopener" target="_blank">WhatsApp</a><a class="btn" href="tel:+60391082871">{t['call']}</a></div>'''
             write(OUT / f"{pid}{z}.html", h + link(main) + f); n += 1
 print("ok", n, "pages")

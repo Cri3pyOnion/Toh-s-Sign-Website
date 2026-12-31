@@ -1,45 +1,72 @@
 /* Contact: a short chat that writes the WhatsApp message, every direct way to reach the office beside it,
  * then what to have ready and where to find us. Same pale opening, white cards and navy text as the license pages. */
-.ct-hero { padding-block: calc(var(--nav-h) + clamp(44px, 5vw, 76px)) clamp(48px, 5.4vw, 80px); background: var(--c-sky-1); }
-.ct-top { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: clamp(32px, 5vw, 80px); align-items: start; }
-.ct-chat h1 { max-width: 18ch; font-size: var(--h-page); line-height: 1.05; letter-spacing: -0.028em; color: var(--color-field); } .ct-chat > p { max-width: 46ch; margin-top: 18px; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); }
+.ct-hero { padding-block: calc(var(--nav-h) + var(--band-open)) var(--band-open); background: var(--c-sky-1); }
+.ct-top { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: var(--gap-col); }
+/* The chat fills the height of the column beside it, with the message box at the bottom, so both end on the same line. */
+.ct-chat { display: flex; flex-direction: column; } .ct-chat h1 { max-width: 13em; /* measured in em, not in the letters of the font: the lines break the same before and after the web font arrives */ font-size: var(--text-page); line-height: var(--lh-tight); letter-spacing: var(--tracking-display); color: var(--color-field); } .ct-chat .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
 
 /* ---------- The chat ---------- */
-.chat { display: grid; gap: 24px; margin-top: clamp(28px, 3vw, 44px); }
-.turn { display: grid; gap: 14px; } .turn[hidden] { display: none; }
-.bubble { justify-self: start; max-width: min(34rem, 92%); margin: 0; padding: 16px 22px; border-radius: 26px 26px 26px 6px; background: var(--c-white); color: var(--c-ink); font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
-.turn-pick { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding-left: clamp(0px, 6vw, 72px); }
+.chat { flex: 1; display: flex; flex-direction: column; gap: var(--space-lg); margin-top: clamp(var(--space-lg), 3vw, var(--space-xl)); }
+.turn { display: grid; gap: var(--space-md); scroll-margin-block: calc(var(--nav-h) + var(--space-lg)) var(--space-lg); } .turn[hidden] { display: none; }
+.bubble { justify-self: start; max-width: min(34rem, 92%); margin: 0; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm); background: var(--c-white); color: var(--c-ink); font-size: var(--text-plus); font-weight: var(--weight-medium); line-height: var(--lh-label); text-wrap: pretty; }
+/* The answers stand on the right, like a reply. Their row grows in steps of 5rem: at these widths the answers break into the same rows in the web font and in its stand-in,
+   so nothing moves when the web font arrives after the page is drawn. (Measured for all three questions; check again if an answer changes.) */
+.turn-pick { --room: calc(100% - clamp(0px, 6vw, 72px)); display: flex; flex-wrap: wrap; justify-content: flex-end; justify-self: end; gap: var(--space-xs); width: var(--room); }
+@supports (width: round(down, 1px, 1px)) { .turn-pick { width: min(round(down, var(--room) - 4rem, 5rem) + 4rem, 44rem); } }
 .ct-pill { position: relative; } .ct-pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.ct-pill span { display: flex; align-items: center; min-height: 50px; padding: 10px 22px; border: 1.5px solid color-mix(in oklab, var(--color-field) 45%, transparent); border-radius: 26px; color: var(--color-field); font-weight: 600; line-height: 1.3; transition: background-color 160ms, border-color 160ms, color 160ms; }
+/* The same box as an answer in the license check (.ck-opt in check.css). */
+.ct-pill span { display: flex; align-items: center; min-height: var(--btn-h); padding: var(--space-xs) var(--space-md); border: 1.5px solid color-mix(in oklab, var(--color-field) 45%, transparent); border-radius: var(--radius-lg); color: var(--color-field); font-size: var(--text-plus); font-weight: var(--weight-medium); line-height: var(--lh-label); transition: background-color var(--dur-short), border-color var(--dur-short), color var(--dur-short); }
 .ct-pill:hover span { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
-.ct-pill input:checked + span { transition: none; border-color: var(--color-field); border-radius: 26px 26px 6px 26px; background: var(--color-field); color: var(--c-white); } .ct-pill input:focus-visible + span { outline: 3px solid var(--c-ink); outline-offset: 3px; }
-.turn-edit { border-radius: 12px; display: none; order: -1; min-height: 50px; padding: 0 12px; border: 0; background: none; color: var(--color-field); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .turn-edit:focus-visible { outline: 3px solid var(--c-ink); }
+.ct-pill input:checked + span { transition: none; border-color: var(--color-field); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-lg); background: var(--color-field); color: var(--c-white); } .ct-pill input:focus-visible + span { outline: 3px solid var(--c-ink); outline-offset: 3px; }
+.turn-edit { border-radius: var(--radius-sm); display: none; order: -1; min-height: var(--btn-h); padding: 0 var(--space-sm); border: 0; background: none; color: var(--color-field); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .turn-edit:focus-visible { outline: 3px solid var(--c-ink); }
 .turn.is-done .ct-pill:not(:has(:checked)) { display: none; } .turn.is-done .turn-edit { display: block; }
-.turn textarea { justify-self: end; width: min(100%, 34rem); padding: 16px 22px; border: 1.5px solid color-mix(in oklab, var(--color-field) 55%, transparent); border-radius: 26px 26px 6px 26px; background: var(--c-white); color: var(--c-ink); font: inherit; line-height: 1.45; resize: vertical; } .turn textarea::placeholder { color: var(--c-slate-3); } .turn textarea:focus-visible { outline: 3px solid var(--color-field); outline-offset: 1px; }
-.composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 24px; scroll-margin-block: calc(var(--nav-h) + 24px) 24px; padding: 22px 22px 22px 26px; border-radius: 28px; background: var(--c-white); box-shadow: 0 24px 44px -34px color-mix(in oklab, var(--c-shadow) 80%, transparent); }
-.ct-label { grid-column: 1 / -1; font-size: var(--text-sm); font-weight: 600; color: var(--c-slate-2); } .ct-preview { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 1.0625rem; line-height: 1.55; } .composer .btn { min-height: 54px; padding-inline: 28px; }
+.turn textarea { justify-self: end; width: min(100%, 34rem); padding: var(--space-md) var(--space-lg); border: 1.5px solid color-mix(in oklab, var(--color-field) 55%, transparent); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-lg); background: var(--c-white); color: var(--c-ink); font: inherit; line-height: var(--lh-lead); resize: vertical; } .turn textarea::placeholder { color: var(--c-slate-3); } .turn textarea:focus-visible { outline: 3px solid var(--color-field); outline-offset: 1px; }
+.composer { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2xs) var(--space-lg); scroll-margin-block: calc(var(--nav-h) + var(--space-lg)) var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--c-white); box-shadow: var(--shadow-1); }
+.ct-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--c-slate-2); } .ct-preview { margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: var(--lh-body); } .ct-go { grid-area: 1 / 2 / span 2; }
+
+/* Answers kept from before: until contact.js has put them back, the chat and what it pushes down keep their place unseen (head.js). */
+.is-restoring :is(.chat, .ct-more, .lp-cta, .foot) { visibility: hidden; } @media (max-width: 64rem) { .is-restoring .ct-side { visibility: hidden; } }
 
 /* ---------- Beside it: open or closed with the hours, then the direct lines ---------- */
-.ct-side { display: grid; gap: 12px; } .ct-card, .ct-way { border-radius: 22px; background: var(--c-white); color: var(--c-ink); }
-.ct-card { padding: 24px 26px; } .ct-status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: var(--text-sm); color: var(--c-slate-2); } .ct-state { margin-right: auto; font-size: 1.25rem; font-weight: 600; color: var(--color-field); }
-.ct-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c-slate-4); } .is-open .ct-dot { background: var(--c-open); } .ct-now:not(.is-live) .ct-dot { display: none; }
-.ct-card .hours { display: grid; gap: 0; margin: 14px 0 0; padding: 0; border: 0; } .ct-card .hours div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding: 10px 0; border-top: 1px solid var(--color-rule); } .ct-card .hours :is(dt, dd) { margin: 0; font-size: var(--text-md); } .ct-card .hours div:last-child { padding-bottom: 0; }
-.ct-way { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; min-height: 84px; padding: 16px 26px; text-decoration: none; transition: background-color 180ms; } .ct-way > span { font-size: var(--text-sm); font-weight: 500; color: var(--c-slate-2); } .ct-way b { grid-row: 2; min-width: 0; font-size: min(1.375rem, 7vw); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--color-field); } .ct-way .ico { grid-area: 1 / 2 / 3; width: 22px; height: 22px; color: var(--color-field); transition: translate 300ms var(--ease-out); }
+.ct-side { display: grid; align-self: start; gap: var(--space-sm); } .ct-card, .ct-way { border-radius: var(--radius-lg); background: var(--c-white); color: var(--c-ink); }
+.ct-card { padding: var(--space-lg); } .ct-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); font-size: var(--text-sm); color: var(--c-slate-2); } .ct-state { margin-right: auto; font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-field); }
+.ct-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c-slate-4); } .is-open .ct-dot { background: var(--c-open); } /* The time and the dot keep their place from the first paint and show once the script has filled them in. head.js marks the page "is-after-hours" before
+   anything is drawn, so the extra line is there from the start or not at all, and nothing under it moves. */
+.js .ct-now:not(.is-live) :is(.ct-dot, .num) { visibility: hidden; } .no-js .ct-status :is(.ct-dot, .num) { display: none; }
+.ct-late { display: none; } .is-after-hours .ct-late { display: block; }
+.ct-late { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.ct-card .hours { display: grid; gap: 0; margin: var(--space-md) 0 0; padding: 0; border: 0; } .ct-card .hours div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid var(--color-rule); } .ct-card .hours :is(dt, dd) { margin: 0; font-size: var(--text-md); } .ct-card .hours div:last-child { padding-bottom: 0; }
+.ct-way { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 0 var(--space-md); min-width: 0; min-height: 84px; padding: var(--space-md) var(--space-lg); text-decoration: none; transition: background-color var(--dur-short); } .ct-way > span { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--c-slate-2); } .ct-way b { grid-row: 2; min-width: 0; overflow-wrap: anywhere; font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); line-height: var(--lh-snug); color: var(--color-field); } .ct-way .ico { grid-area: 1 / 2 / 3; width: 22px; height: 22px; color: var(--color-field); transition: translate var(--dur-short) var(--ease-out); }
 .ct-way:is(:hover, :focus-visible) { background: var(--color-accent); } .ct-way:is(:hover, :focus-visible) :is(span, b, .ico) { color: var(--color-accent-ink); } .ct-way:hover .ico { translate: 4px 0; } .ct-way:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 3px; }
-.ct-qr { display: flex; align-items: center; gap: 18px; padding: 4px 26px 8px; } .ct-qr img { flex: none; width: 92px; height: 92px; border-radius: 12px; } .ct-qr p { max-width: 18ch; font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); }
+.ct-qr { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-2xs) var(--space-lg) var(--space-xs); } .ct-qr img { flex: none; width: 92px; height: 92px; border-radius: var(--radius-sm); } .ct-qr p { max-width: 18ch; font-size: var(--text-sm); line-height: var(--lh-label); color: var(--color-ink-2); }
 
 /* ---------- Under it: what to have ready, and the office ---------- */
-.ct-more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: var(--band); }
-.ct-more h2 { margin-bottom: clamp(16px, 1.8vw, 24px); font-size: clamp(1.75rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: -0.026em; color: var(--color-field); }
-.ct-ready > p { max-width: 40em; margin-top: 24px; color: var(--color-ink-2); } .ready-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .ready-links .btn { min-height: 48px; padding-inline: 18px; }
-.ct-office { overflow: hidden; border: 1px solid var(--color-rule); border-radius: 28px; } .ct-office img { display: block; width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; object-position: 50% 0; background: var(--c-grey-1); } .ct-office > div { padding: clamp(24px, 2.6vw, 36px); } .ct-office address { font-style: normal; font-size: 1.125rem; line-height: 1.55; } .ct-office .link-arrow { min-height: 44px; margin-top: 12px; }
+.ct-more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-col); padding-block: var(--band); }
+.ct-more h2 { margin-bottom: var(--space-md); font-size: var(--text-sub); line-height: var(--lh-snug); letter-spacing: var(--tracking-display); color: var(--color-field); }
+.ct-list { display: grid; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; } .ct-list li { position: relative; padding-left: calc(22px + var(--space-sm)); } .ct-list li::before { content: ""; position: absolute; left: 7px; top: calc(0.5lh - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--color-field); }
+.ct-ready > p { margin-top: var(--space-lg); color: var(--color-ink-2); text-wrap: pretty; } .ready-links { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+/* The two headings start on one line. The office card under its heading is as tall as the list beside it: the map fills whatever the address leaves. */
+.ct-office { display: flex; flex-direction: column; }
+.ct-place { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) max-content; overflow: hidden; border: 1px solid var(--color-rule); border-radius: var(--radius-lg); } .ct-place img { width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 0; background: var(--c-grey-1); } .ct-place > div { align-self: center; padding: clamp(var(--space-lg), 2.6vw, var(--space-xl)); } .ct-place address { font-style: normal; line-height: var(--lh-body); } .ct-place .link-arrow { min-height: 44px; margin-top: var(--space-sm); }
 
-:lang(zh) :is(.ct-chat h1, .ct-more h2, .ct-way b) { letter-spacing: 0; line-height: 1.3; }
+/* Wide screens: the address starts on the same line as the text in the cards above it. */
+@media (min-width: 80.0625rem) { .ct-place { grid-template-columns: minmax(0, 1fr) calc(23rem - 1px); } .ct-place > div { padding-inline: var(--space-lg); } }
 @media (max-width: 64rem) { .ct-top { grid-template-columns: minmax(0, 1fr); } .ct-side { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ct-qr { display: none; } }
-@media (max-width: 48rem) { .ct-more { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 40rem) { .ct-side { grid-template-columns: minmax(0, 1fr); } .turn-pick { padding-left: 0; } .composer { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+/* Two cards side by side leave too little room for a day and its hours, or for the state and the time, on one line in either font: always one above the other. */
+@media (min-width: 40.0625rem) and (max-width: 48rem) { .ct-card .hours div { flex-direction: column; } .ct-status .num { flex-basis: 100%; } }
+/* Just wide enough for two columns: the title takes two lines in either font. */
+@media (min-width: 64.0625rem) and (max-width: 68rem) { .ct-chat h1 { max-width: 9em; } }
+/* Here the opening line of the message takes one or two lines, depending on the font: always room for two. */
+@media (min-width: 64.0625rem) and (max-width: 72rem) { .ct-preview { min-height: 2lh; } }
+@media (max-width: 72rem) { .ct-more { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .ct-place { grid-template-columns: minmax(0, 1fr); } .ct-place img { aspect-ratio: 2.1; height: auto; min-height: 0; } .ct-side { grid-template-columns: minmax(0, 1fr); } .ct-chat h1 { max-width: 9em; } .turn-pick { width: 100%; } .turn:not(.is-done) .ct-pill { width: 100%; } .composer { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } .ct-go { grid-area: auto; } }
 @media (pointer: coarse) { .ct-qr { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .turn { animation: say 500ms var(--ease-out) backwards; } @keyframes say { from { opacity: 0; translate: 0 18px; } }
-  .is-open .ct-dot { animation: pulse 1.8s ease-in-out 2; } @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in oklab, var(--c-open) 22%, transparent); } }
+  .turn { animation: say var(--dur-long) var(--ease-out) backwards; } @keyframes say { from { opacity: 0; translate: 0 18px; } }
+  .is-open .ct-dot { animation: pulse calc(var(--dur-enter) * 2) var(--ease-out) 2; } @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in oklab, var(--c-open) 22%, transparent); } }
 }
+/* The narrowest phones: each line of the address still fits on one line. */
+@media (max-width: 22.5rem) { .ct-place > div { padding: var(--space-md); } }
+/* Without the script the chat cannot write a message, so it goes, and the direct lines stand in a row right under the introduction. */
+.no-js :is(.chat, .ct-chat > .lead) { display: none; } .no-js .ct-top { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+@media (min-width: 64.0625rem) { .no-js .ct-side { grid-template-columns: repeat(3, minmax(0, 1fr)); } .no-js .ct-way { order: -1; } .no-js .ct-card { grid-column: span 2; } }

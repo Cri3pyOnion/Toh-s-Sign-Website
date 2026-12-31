@@ -5,12 +5,12 @@
   const now = document.querySelector('.ct-now');
   if (now) {
     const tick = () => {
-      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
-      const mins = Number(p.hour) * 60 + Number(p.minute), day = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday);
-      const open = day < 5 && mins >= 510 && mins < 1080;
+      const t = new Date(Date.now() + 288e5), mins = t.getUTCHours() * 60 + t.getUTCMinutes(), day = t.getUTCDay(); // Malaysia is 8 hours ahead all year; head.js does the same sum before the first paint
+      const open = day > 0 && day < 6 && mins >= 510 && mins < 1080;
       now.querySelector('.ct-state').textContent = open ? now.dataset.open : now.dataset.closed;
-      now.querySelector('.ct-time').textContent = `${p.hour}:${p.minute}`;
-      now.classList.toggle('is-open', open); now.classList.add('is-live'); now.querySelector('.ct-tz').hidden = false;
+      now.querySelector('.ct-time').textContent = t.toISOString().slice(11, 16);
+      now.classList.toggle('is-open', open); now.classList.add('is-live');
+      document.documentElement.classList.toggle('is-after-hours', !open); // shows the line that a message can still be sent
     };
     tick(); setInterval(tick, 30000);
   }
@@ -20,8 +20,8 @@
     const turns = [...form.querySelectorAll('.turn')], view = form.querySelector('.ct-preview'), go = form.querySelector('.ct-go'), composer = form.querySelector('.composer'), said = form.querySelector('.ct-said');
     const [hello, ...labels] = view.dataset.parts.split('|');
     const write = () => {
-      const f = new FormData(form);
-      const lines = ['topic', 'place', 'stage', 'more'].map((k, i) => [labels[i], (f.get(k) || '').toString().trim()]).filter(([, v]) => v).map(([l, v]) => l + v);
+      // Read from the fields themselves: collecting them with FormData makes the browser lay out the page, and this also runs while it loads.
+      const lines = ['topic', 'place', 'stage', 'more'].map((k, i) => [labels[i], form.elements[k].value.trim()]).filter(([, v]) => v).map(([l, v]) => l + v);
       const text = [hello, ...lines].join('\n');
       view.textContent = text; go.href = `${go.href.split('?')[0]}?text=${encodeURIComponent(text)}`;
     };
@@ -34,6 +34,8 @@
       turns.forEach((t, k) => { const i = t.querySelectorAll('input')[was.picks[k]]; if (i) { i.checked = true; t.classList.add('is-done'); } });
       more.value = was.more || '';
     };
+    // The shared speed and curve (tokens.css), read at the first answer: asking for them while the page loads would make the browser work out every style early.
+    let speed; const glide = () => { if (!speed) { const css = getComputedStyle(document.documentElement); speed = { duration: parseFloat(css.getPropertyValue('--dur-long')), easing: css.getPropertyValue('--ease-out').trim() }; } return speed; };
     const answered = (t) => !!t.querySelector('input:checked');
     const show = () => { let ok = true; turns.forEach((t) => { t.hidden = !ok; ok = ok && answered(t); }); };
     turns.forEach((t) => {
@@ -45,19 +47,30 @@
         // The answer and the message box glide to their new places instead of jumping there.
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => moved.forEach(([el, was]) => {
           const is = el.getBoundingClientRect(), x = was.left - is.left, y = was.top - is.top;
-          if (x || y) el.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+          if (x || y) el.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], glide());
         }));
       });
       t.addEventListener('focusout', (e) => { if (answered(t) && e.relatedTarget && !t.contains(e.relatedTarget)) t.classList.add('is-done'); });
       t.querySelector('.turn-edit')?.addEventListener('click', () => { t.classList.remove('is-done'); t.querySelector('input:checked')?.focus(); });
     });
-    form.addEventListener('input', () => { show(); write(); keep(); });
-    // Screen readers hear the finished message after each answer, not on every key press. After the last question the message box comes into view.
-    form.addEventListener('change', (e) => {
-      said.textContent = view.textContent;
-      if (e.target.name === 'stage') setTimeout(() => composer.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }), 380);
+    // A question that has just appeared comes into view, with the message box under it when both fit on the screen; after the last question, the message box itself. Focus stays where it is.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const reveal = (t) => setTimeout(() => {
+      if (form.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return; // from the keyboard the chosen answer stays in view, and the Tab key brings the next question
+      const from = t.getBoundingClientRect().top, to = composer.getBoundingClientRect().bottom, room = innerHeight - 120; // 120: the header and a little air
+      (t === turns.at(-1) || to - from <= room ? composer : t).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' });
+    }, calm.matches ? 0 : glide().duration); // after the answers have folded away
+    form.addEventListener('input', () => {
+      const waiting = turns.find((t) => t.hidden);
+      show(); write(); keep();
+      if (waiting && !waiting.hidden) reveal(waiting);
     });
+    // Reached with the Tab key, the last question is brought in whole: for a text box the browser itself only makes sure that the first line shows.
+    more.addEventListener('keyup', (e) => { if (e.key === 'Tab') more.closest('.turn').scrollIntoView({ block: 'nearest', behavior: 'instant' }); });
+    // Screen readers hear the finished message after each answer, not on every key press.
+    form.addEventListener('change', () => { said.textContent = view.textContent; });
     form.addEventListener('submit', (e) => e.preventDefault());
     restore(); show(); write();
+    document.documentElement.classList.remove('is-restoring'); // set in head.js: the answers are back, so the chat may show
   }
 }

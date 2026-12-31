@@ -42,7 +42,7 @@ APPROVALS = [
 
  # ------------------------------------------------------------------ HACCP
  dict(id="license-haccp", art="l-haccp",
-  en=dict(name="HACCP certification",
+  en=dict(name="HACCP certification (food safety)",
    lead="For food makers whose buyers, supermarkets or export markets ask for proof of food safety. We prepare the manual, the records and the application.",
    wa="Hi Toh’s Sign, I’d like help with HACCP certification. My food product is: ",
    docs_lead="The list depends on who certifies you. We confirm yours in the free consultation.",
@@ -58,7 +58,7 @@ APPROVALS = [
     ("steps", None, [("steps", [("Check the route", "We confirm which certification your buyer or market accepts."), ("Build the system", "We prepare the manual, and your team starts keeping records."), ("Apply", "We submit the application with the documents."), ("Audit", "The auditors check the manual and see the production for themselves."), ("Reply to the findings", "We help you correct what they raise."), ("Decision", "The certificate is issued once you are approved.")])]),
     ("know", None, [("ticks", ["HACCP builds on good hygiene practice. See [[license-gmp]].", "The records must come from real production, so start early.", "Tell us before you move or change your process. The certificate may be affected."])]),
    ]),
-  zh=dict(name="HACCP 认证",
+  zh=dict(name="HACCP 认证（食品安全）",
    lead="适用于买家、超市或出口市场要求食品安全证明的食品制造商。我们准备手册、记录和申请。",
    wa="您好 Toh’s Sign，我想咨询 HACCP 认证。我的食品产品是：",
    docs_lead="清单取决于由哪个机构认证。我们会在免费咨询时确认。",
@@ -112,7 +112,7 @@ APPROVALS = [
 
  # ------------------------------------------------------------------ MeSTI
  dict(id="license-mesti", art="l-mesti",
-  en=dict(name="MeSTI certification",
+  en=dict(name="MeSTI certification (small food makers)",
    lead="For businesses that make food in Malaysia. MeSTI is the Ministry of Health’s entry-level food safety certificate, and suits small and new food makers. We get you ready for it.",
    wa="Hi Toh’s Sign, I’d like help with MeSTI. The food we make is: ",
    docs_lead="The list depends on what you make. We confirm yours in the free consultation.",
@@ -128,7 +128,7 @@ APPROVALS = [
     ("steps", None, [("steps", [("Free consultation", "Tell us what you make and where you make it."), ("Check the premises", "We compare your premises and records with the requirements."), ("Prepare", "You make the changes, and we set up the procedures and records."), ("Submit the application", "We send it online with the supporting documents."), ("Audit", "Health officers visit the premises, and we help you correct what they raise."), ("Approval", "The Ministry of Health issues the certificate.")])]),
     ("know", None, [("ticks", ["Your premises need handwashing areas, a changing area, clean storage and pest control.", "Food handlers need recognised training and vaccination, and the employer keeps the records.", "Records matter as much as the premises. Start keeping them before you apply.", "MeSTI does not cover food label checks. Ask us if you need those too.", "Cafés and restaurants usually need [[license-fosim]] instead.", "Tell us before you move, renovate or change your process. The certificate may be affected."])]),
    ]),
-  zh=dict(name="MeSTI 认证",
+  zh=dict(name="MeSTI 认证（小型食品制造商）",
    lead="适用于在马来西亚制造食品的业者。MeSTI 是卫生部的入门级食品安全认证，适合小型和新创的食品制造商。我们协助您做好准备。",
    wa="您好 Toh’s Sign，我想咨询 MeSTI。我们制造的食品是：",
    docs_lead="清单取决于您制造的食品。我们会在免费咨询时确认。",

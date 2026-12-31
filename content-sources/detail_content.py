@@ -85,7 +85,7 @@ PAGES = [
     ("glance", None, [
       ("p", ["A liquor license lets premises sell alcohol, to drink there or to take away. Several departments have to give their support first, so most of the work is getting those approvals in the right order."]),
       ("rows", [("Decided by", "The liquor licensing authority for your area"),
-                ("Also involved", "Health department, local council, Bomba, Customs and the police"), ("Usual time", "Several months for a new license")])]),
+                ("Also involved", "Health department, local council, Bomba, Customs and the police")])]),
     ("who", None, [("ticks", ["You sell or serve alcohol in a restaurant, bar, café or shop", "You serve alcohol at a one-off event, which needs a temporary license", "The business is moving or changing hands"])]),
     ("handle", "Approvals we obtain for you", [("ticks", ["Health department approval", "Support letter from the local council", "Fire and Rescue Department (Bomba) support letter", "Royal Malaysian Customs support letter", "Police support letter", "Renewals and amendments"])]),
     ("docs", None, [("docs", [(None, ["Copy of the business license for the premises", "IC copy and passport-size photos of the applicant", "SSM and company documents", "Photos of the premises, inside and outside", "Proof of the public notice, where one is required"])])]),
@@ -110,7 +110,7 @@ PAGES = [
     ("glance", None, [
       ("p", ["酒类执照让营业场所可以售卖酒类，包括堂食和外带。多个部门须先给予支持，所以大部分工作是按顺序取得这些批准。"]),
       ("rows", [("决定机构", "所属地区的酒类执照主管机构"),
-                ("其他相关部门", "卫生局、市政局、消防局（Bomba）、关税局及警方"), ("一般所需时间", "新执照需要数个月")])]),
+                ("其他相关部门", "卫生局、市政局、消防局（Bomba）、关税局及警方")])]),
     ("who", None, [("ticks", ["在餐厅、酒吧、咖啡馆或商店售卖或提供酒类", "在一次性活动中提供酒类，须申请临时执照", "生意搬迁或转手时"])]),
     ("handle", "我们为您取得的批准", [("ticks", ["卫生局批准", "市政局支持信", "消防与拯救局（Bomba）支持信", "皇家关税局支持信", "警方支持信", "更新与修改"])]),
     ("docs", None, [("docs", [(None, ["场所的营业执照副本", "申请人身份证副本及护照型照片", "SSM 及公司文件", "场所内外的照片", "公告证明（如须公告）"])])]),
@@ -136,7 +136,7 @@ PAGES = [
    sections=[
     ("glance", None, [
       ("p", ["An entertainment license is needed where the public is entertained on your premises. There are rules on where these outlets may open, so the location decides most cases."]),
-      ("rows", [("Issued by", "The licensing authority for your area, usually through the local council"), ("Usual time", "Several months or longer")])]),
+      ("rows", [("Issued by", "The licensing authority for your area, usually through the local council")])]),
     ("who", None, [("ticks", ["Karaoke, live bands, DJs, snooker, video games, cyber cafés and similar outlets", "Live music, singing, dancing, games or screenings the public can attend", "Outlets that are moving or changing hands"])]),
     ("where", "Where it is restricted", [("p", ["Entertainment outlets usually have to keep a distance from:"]), ("ticks", ["Schools", "Places of worship", "Children’s playgrounds", "Residential areas"])]),
     ("handle", "What the application includes", [("ticks", ["The entertainment license application", "A report that justifies the chosen location, where one is needed", "Support letters from the community, where they apply", "Planning permission, where it is required", "Renewals and amendments"])]),
@@ -155,7 +155,7 @@ PAGES = [
    sections=[
     ("glance", None, [
       ("p", ["在营业场所内为公众提供娱乐，就需要娱乐执照。这类场所的地点受到限制，所以地点往往决定申请能否成功。"]),
-      ("rows", [("审批机构", "所属地区的执照主管机构，一般通过市政局办理"), ("一般所需时间", "数个月或更长时间")])]),
+      ("rows", [("审批机构", "所属地区的执照主管机构，一般通过市政局办理")])]),
     ("who", None, [("ticks", ["卡拉OK、现场乐队、DJ、桌球、电子游戏、网吧及类似场所", "公众可参加的现场音乐、歌唱、舞蹈、游戏或放映", "场所搬迁或转手时"])]),
     ("where", "地点限制", [("p", ["娱乐场所通常必须与以下地点保持距离："]), ("ticks", ["学校", "宗教场所", "儿童游乐场", "住宅区"])]),
     ("handle", "申请包括什么", [("ticks", ["娱乐执照申请", "选址理由报告（如需要）", "社区支持信（如适用）", "规划准证（如规定需要）", "更新与修改"])]),
@@ -477,7 +477,7 @@ PAGES = [
 
  # ------------------------------------------------------------------ FoSIM (food premises and imports)
  dict(id="license-fosim", art="l-fosim",
-  en=dict(name="FoSIM registration",
+  en=dict(name="FoSIM registration (food businesses)",
    lead="For food businesses in Malaysia, and for companies that import food. FoSIM is the Ministry of Health’s online food safety system. We register you and prepare the documents.",
    wa="Hi Toh’s Sign, I’d like help with FoSIM. My food business or imported product is: ",
    docs_lead="The list depends on whether you run food premises or import food. We confirm yours in the free consultation.",
@@ -491,7 +491,7 @@ PAGES = [
     ("steps", None, [("steps", [("Free consultation", "Tell us whether you run food premises, import food, or both."), ("Register in FoSIM", "We set up the registration with your company details."), ("Submit the documents", "For imports, we send in the product documents and the label."), ("Review", "Ministry of Health officers check the information."), ("Approval", "Food premises can print their certificate. Importers can go ahead, and each shipment is declared and checked at entry.")])]),
     ("know", None, [("ticks", ["A FoSIM certificate is not a business license. You still need a [[service-business]].", "Food handlers also need recognised training and vaccination.", "Food makers and central kitchens may need more. See [[license-mesti]], [[license-gmp]] and [[license-haccp]].", "Imported milk powder, other dairy products and frozen meat also involve DVS. See [[license-dvs-meat]] for meat, or ask us about dairy.", "Imported food that fails the rules can be refused entry, so check before you order."])]),
    ]),
-  zh=dict(name="FoSIM 登记",
+  zh=dict(name="FoSIM 登记（食品业者）",
    lead="适用于马来西亚的食品业者，以及进口食品的公司。FoSIM 是卫生部的网上食品安全系统，我们为您登记并准备文件。",
    wa="您好 Toh’s Sign，我想咨询 FoSIM。我的食品业务或进口产品是：",
    docs_lead="清单取决于您是经营食品场所还是进口食品。我们会在免费咨询时确认。",
@@ -583,7 +583,7 @@ EXTRA = {
 
 # Short names for the menu, the directory and page titles of the industry pages (the full wording stays in guides_content.py).
 GUIDE_NAMES = {
- "mida-manufacturing-licence": ("MIDA Manufacturing Licence and ICA10", "MIDA 制造执照与 ICA10 豁免信"),
+ "mida-manufacturing-licence": ("MIDA Manufacturing Licence and ICA10 exemption", "MIDA 制造执照与 ICA10 豁免信"),
  "certificate-of-origin": ("Certificate of Origin (MITI)", "原产地证明（MITI）"),
  "dosh-workplace": ("DOSH workplace notification (MyKKP)", "DOSH 职场责任与 MyKKP 通报"),
  "dosh-cf-pressure-plant": ("DOSH certificate: boilers and pressure vessels", "DOSH 合格证书：锅炉与压力容器"),

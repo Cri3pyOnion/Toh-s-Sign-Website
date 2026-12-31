@@ -1,19 +1,36 @@
 // A license sheet in 3D for the homepage opening, and an amber seal that stamps it. Plain WebGL, no library.
 // Nothing is drawn while the sheet is off screen or at rest. Reduced motion, data saver, very small devices and
 // browsers without WebGL keep the still picture instead (class "is-still").
-{
+if (typeof document === 'undefined') {
+  // Running as a helper beside the page (see "warm" below): wake the graphics card, say so, and that is all.
+  try { new OffscreenCanvas(1, 1).getContext('webgl2'); } catch { /* the page finds out for itself */ }
+  postMessage(1);
+} else {
   const canvas = document.querySelector('.cert-canvas');
   const box = canvas?.closest('.stage');
   const calm = !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  // The same two tests run in head.js, so the still picture can start loading before this file arrives.
   const weak = navigator.connection?.saveData || (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2;
-  const gl = !calm && !weak && canvas?.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
+  const file = document.currentScript?.src;
   const still = () => box?.classList.add('is-still');
 
-  if (!gl) still();
+  if (!canvas || calm || weak) still();
   else {
-    const pinned = window.matchMedia('(min-width: 64.01rem)');
-    const rest = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)));   // lets the page breathe between two heavy steps
+    const pinned = window.matchMedia('(min-width: 64.0625rem)');
+    // The preparation is cut into short steps, each started only when the browser has a moment free, so scrolling and taps never wait for it.
+    const idle = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 16));
+    const rest = () => new Promise((r) => idle(r, { timeout: 300 }));
+    // Waking the graphics card can take a few hundred milliseconds, during which the page would not answer. A helper thread running this same file takes that wait.
+    const warm = () => new Promise((r) => {
+      if (!window.Worker || !window.OffscreenCanvas) { r(); return; }
+      const helper = new Worker(file); helper.onmessage = helper.onerror = () => r(helper); setTimeout(() => r(helper), 3000);
+    });
     const start = async () => {
+      const helper = await warm(); await rest();
+      const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
+      helper?.terminate();
+      if (!gl) { still(); return; }
+      await rest();
       const words = canvas.dataset;
       const face = '"Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", sans-serif';
       try { await Promise.race([document.fonts.load(`600 80px ${face}`), new Promise((r) => setTimeout(r, 1500))]); } catch { /* system font is fine */ }
@@ -25,9 +42,15 @@
       const fineness = pinned.matches ? 1 : 0.75;   // a smaller picture on phones
       const page = (w, h, fill) => {
         const c = document.createElement('canvas'); c.width = w * fineness; c.height = h * fineness;
-        const x = c.getContext('2d'); if ('wordSpacing' in x) x.wordSpacing = '5px'; x.scale(fineness, fineness); x.fillStyle = fill; x.fillRect(0, 0, w, h); return x;
+        const x = c.getContext('2d', { alpha: false, willReadFrequently: true }); /* kept in ordinary memory: it is read back once, in strips */ if ('wordSpacing' in x) x.wordSpacing = '5px'; x.scale(fineness, fineness); x.fillStyle = fill; x.fillRect(0, 0, w, h); return x;
       };
-      const waves = (x, inset) => {   // engraved border: crossing sine lines along each edge
+      // The largest even size, up to the first one, at which the words fit the width. Measured once and worked out from that: every new font size costs time.
+      const fit = (x, text, top, width) => {
+        x.font = `600 ${top}px ${face}`;
+        x.font = `600 ${Math.min(top, Math.floor((top * width) / x.measureText(text).width / 2) * 2)}px ${face}`;
+      };
+      const settle = (x) => { x.getImageData(0, 0, 1, 1); return rest(); };   // makes the browser finish what has been drawn so far, then hands over
+      const waves = async (x, inset) => {   // engraved border: crossing sine lines along each edge
         const edge = (len, put) => {
           const n = Math.round(len / 44);
           for (let k = 0; k < 6; k += 1) {
@@ -37,19 +60,21 @@
           }
         };
         const w = W - inset * 2, h = H - inset * 2;
-        edge(w, (i, d) => [inset + i, inset + d]); edge(w, (i, d) => [inset + i, H - inset + d]);
-        edge(h, (i, d) => [inset + d, inset + i]); edge(h, (i, d) => [W - inset + d, inset + i]);
+        edge(w, (i, d) => [inset + i, inset + d]); await settle(x); edge(w, (i, d) => [inset + i, H - inset + d]); await settle(x);
+        edge(h, (i, d) => [inset + d, inset + i]); await settle(x); edge(h, (i, d) => [W - inset + d, inset + i]); await settle(x);
       };
 
       const picture = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
       const opening = async () => {
-        const sheet = page(W, H, colour('--c-license')), mark = await picture('assets/images/mark-informatic.png');
-        sheet.strokeStyle = NAVY; sheet.lineWidth = 1.3; sheet.globalAlpha = 0.6; waves(sheet, 70);
+        const sheet = page(W, H, colour('--c-license')), mark = await picture('assets/images/mark-informatic.png'); await settle(sheet);
+        sheet.strokeStyle = NAVY; sheet.lineWidth = 1.3; sheet.globalAlpha = 0.6; await waves(sheet, 70);
         sheet.globalAlpha = 1; sheet.fillStyle = NAVY; sheet.textAlign = 'center'; sheet.textBaseline = 'alphabetic';
         if (mark) { sheet.globalCompositeOperation = 'multiply'; sheet.drawImage(mark, W / 2 - 62, 176, 124, 124); sheet.globalCompositeOperation = 'source-over'; }
-        sheet.font = `600 32px ${face}`; sheet.fillText('Toh’s Sign', W / 2, 356);
-        let size = 136; do { size -= 2; sheet.font = `600 ${size}px ${face}`; } while (sheet.measureText(words.title).width > 700);
+        await settle(sheet);
+        sheet.font = `600 32px ${face}`; sheet.fillText('Toh’s Sign', W / 2, 356); await settle(sheet);
+        fit(sheet, words.title, 134, 700);
         sheet.fillText(words.title, W / 2, 520);
+        await settle(sheet);
         sheet.fillStyle = GOLD; sheet.fillRect(W / 2 - 60, 566, 120, 4);
         // The fields of a license, left blank: this is a picture of one, not a real document.
         const zh = document.documentElement.lang.startsWith('zh');
@@ -59,7 +84,7 @@
           sheet.fillStyle = NAVY; sheet.globalAlpha = 0.75; sheet.fillText(label, 172, y);
           sheet.globalAlpha = 0.3; sheet.fillRect(400, y + 6, 452, 2.5);
         });
-        sheet.globalAlpha = 1;
+        sheet.globalAlpha = 1; await settle(sheet);
         return sheet;
       };
       // Height maps, not colours: black is flat, white is raised.
@@ -68,17 +93,18 @@
       foil.lineWidth = 2.5; foil.strokeRect(128, 128, W - 256, H - 256); foil.strokeRect(34, 34, W - 68, H - 68);
       foil.fillStyle = '#fff'; foil.fillRect(158, 1226, 250, 5);
 
+      await settle(foil);
       const S = 512, relief = page(S, S, '#808080');
       relief.strokeStyle = '#e8e8e8'; relief.lineWidth = 5; relief.lineCap = 'round'; relief.beginPath();   // pressed ridges around the rim
       for (let i = 0; i < 72; i += 1) { const a = (i / 72) * Math.PI * 2; relief.moveTo(S / 2 + 180 * Math.cos(a), S / 2 + 180 * Math.sin(a)); relief.lineTo(S / 2 + 214 * Math.cos(a), S / 2 + 214 * Math.sin(a)); }
-      relief.stroke();
+      relief.stroke(); await settle(relief);
       relief.strokeStyle = '#fff'; relief.lineWidth = 6; relief.beginPath(); relief.arc(S / 2, S / 2, 158, 0, 7); relief.stroke();
       relief.fillStyle = '#fff'; relief.textAlign = 'center'; relief.textBaseline = 'middle';
-      let size = 92; do { size -= 2; relief.font = `600 ${size}px ${face}`; } while (relief.measureText(words.seal).width > 268);
+      fit(relief, words.seal, 90, 268);
       relief.fillText(words.seal, S / 2, S / 2 + 4);
       relief.fillRect(S / 2 - 70, S / 2 - 72, 140, 5); relief.fillRect(S / 2 - 70, S / 2 + 68, 140, 5);
 
-      await rest();
+      await settle(relief);
       // ---------- Shapes ----------
       const grid = [], gridIx = [], NX = 40, NY = 56, HALF = W / H;
       for (let j = 0; j <= NY; j += 1) for (let i = 0; i <= NX; i += 1) grid.push((i / NX * 2 - 1) * HALF, 1 - (j / NY) * 2, i / NX, j / NY);
@@ -94,6 +120,7 @@
         });
       }
 
+      await rest();
       // ---------- Programs ----------
       const BEND = `uniform float t, hit, gust; uniform vec2 at;
         float bend(vec2 p){ return -0.05*p.x*p.x + (0.018+0.10*gust)*sin(p.y*2.3 + t*0.8 + p.x*1.4) + (0.008+0.04*gust)*sin(p.x*3.6 - t*0.6 + p.y) + 0.025*p.x*p.y - hit*0.09*exp(-dot(p-at,p-at)*9.0) + hit*0.02*sin(length(p-at)*14.0 - t*18.0); }`;
@@ -102,12 +129,14 @@
       const later = gl.getExtension('KHR_parallel_shader_compile');
       const make = async (vs, fs) => {
         const p = gl.createProgram();
-        [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, src]) => {
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
           const s = gl.createShader(type); gl.shaderSource(s, `#version 300 es\nprecision highp float;\n${src}`); gl.compileShader(s); gl.attachShader(p, s);
-        });
+          await rest();
+        }
         gl.linkProgram(p);
         while (later && !gl.getProgramParameter(p, later.COMPLETION_STATUS_KHR) && !gl.isContextLost()) await rest();
         if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
+        await rest();
         const at = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i += 1) { const u = gl.getActiveUniform(p, i).name; at[u] = gl.getUniformLocation(p, u); }
         return { p, at };
       };
@@ -143,17 +172,24 @@
         if (index) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(index), gl.STATIC_DRAW); }
         return v;
       };
-      const paperV = vao(paper, grid, [['pos', 2], ['uv', 2]], gridIx);
+      const paperV = vao(paper, grid, [['pos', 2], ['uv', 2]], gridIx); await rest();
       const sealV = vao(stamp, disc, [['pos', 3], ['nor', 3]]);
       const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
-      const upload = (x, tex, unit) => {
-        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, x.canvas); gl.generateMipmap(gl.TEXTURE_2D);
+      // A picture goes to the graphics card in strips, as many at a time as the moment allows.
+      const upload = async (x, tex, unit) => {
+        const { width: w, height: h } = x.canvas, strip = 96, bind = () => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); };
+        let free = await rest();
+        bind(); gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(w, h))), gl.RGBA8, w, h);
+        for (let y = 0; y < h; y += strip) {
+          if (y && free.timeRemaining() < 6) { free = await rest(); bind(); }
+          const n = Math.min(strip, h - y); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, w, n, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(x.getImageData(0, y, w, n).data.buffer));
+        }
+        await rest(); bind(); gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       };
-      upload(await opening(), gl.createTexture(), 0); await rest(); upload(foil, gl.createTexture(), 1); await rest(); upload(relief, gl.createTexture(), 2); await rest();
+      await upload(await opening(), gl.createTexture(), 0); await upload(foil, gl.createTexture(), 1); await upload(relief, gl.createTexture(), 2); await rest();
 
       // ---------- Matrices ----------
       const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c += 1) for (let r = 0; r < 4; r += 1) for (let k = 0; k < 4; k += 1) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
@@ -168,7 +204,7 @@
       const SPOT = [0.3, -0.6];   // the seal sits on the sheet, lower right, as on a real license
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const ease = (a, b, v) => { const k = Math.min(Math.max((v - a) / (b - a), 0), 1); return k * k * (3 - 2 * k); };
-      let land = 0, gust = 0, lastY = window.scrollY, fps = 16, sharp = 1, p = 0, hit = 0, blow = 0, stamped = false, mx = 0, my = 0, tx = 0, ty = 0, seen = false, raf = 0, last = 0, shown = false,  clock = 0, played = 0, idle = 0, proj = null;
+      let land = 0, gust = 0, lastY = window.scrollY, fps = 16, sharp = 1, p = 0, hit = 0, blow = 0, stamped = false, mx = 0, my = 0, tx = 0, ty = 0, seen = false, raf = 0, last = 0, shown = false,  clock = 0, played = 0, quiet = 0, proj = null;
 
       const size2 = () => {
         const d = Math.max(Math.min(window.devicePixelRatio || 1, pinned.matches ? 2 : 1.75) * sharp, 1), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
@@ -180,8 +216,8 @@
       };
       const draw = (now) => {
         raf = seen ? requestAnimationFrame(draw) : 0;
-        const gap = now - (last || now - 16), dt = Math.min(gap, 50); last = now; played += dt; idle += dt;
-        const alive = 1 - ease(2500, 4500, idle); clock += (dt / 1000) * alive;   // it sways while someone is there, then comes to rest
+        const gap = now - (last || now - 16), dt = Math.min(gap, 50); last = now; played += dt; quiet += dt;
+        const alive = 1 - ease(2500, 4500, quiet); clock += (dt / 1000) * alive;   // it sways while someone is there, then comes to rest
         if (!proj) return;
         // A device that cannot keep up gets a slightly softer picture instead of a slower one.
         if (played > 2500 && gap < 200) { fps += (gap - fps) * 0.03; if (fps > 23 && sharp > 0.5) { sharp *= 0.8; fps = 16; size2(); } }
@@ -215,9 +251,9 @@
         gl.uniformMatrix4fv(stamp.at.M, false, Z); gl.uniformMatrix4fv(stamp.at.P, false, proj); gl.uniform1i(stamp.at.relief, 2);
         gl.drawArrays(gl.TRIANGLES, 0, disc.length / 6);
         if (!alive && stamped && shown && blow < 0.001 && hit < 0.001 && gust < 0.002 && Math.abs(tx - mx) + Math.abs(ty - my) < 0.002) { cancelAnimationFrame(raf); raf = 0; }   // at rest: stop drawing until something moves
-        if (!shown) { shown = true; idle = 0; canvas.classList.add('is-on'); box.classList.add('is-live'); }
+        if (!shown) { shown = true; quiet = 0; canvas.classList.add('is-on'); box.classList.add('is-live'); }
       };
-      const stir = () => { idle = 0; wake(); };
+      const stir = () => { quiet = 0; wake(); };
       const wake = () => { if (seen && !raf) { last = 0; raf = requestAnimationFrame(draw); } };
 
       new ResizeObserver(() => { size2(); wake(); }).observe(canvas); size2();
@@ -226,9 +262,13 @@
       if (fine) window.addEventListener('pointermove', (e) => { tx = (e.clientX / window.innerWidth) * 2 - 1; ty = (e.clientY / window.innerHeight) * 2 - 1; stir(); }, { passive: true });
       canvas.addEventListener('webglcontextlost', () => { seen = false; cancelAnimationFrame(raf); still(); });
     };
-    // Begins when the sheet is close to the screen and the page has nothing better to do.
-    const soon = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); soon(() => start().catch(still), { timeout: 700 }); } }, { rootMargin: '400px 0px' });
+    // Begins when the sheet is close to the screen, the page has loaded and its first picture has been painted.
+    const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else window.addEventListener('load', r, { once: true }); });
+    const painted = () => new Promise((r) => {
+      try { new PerformanceObserver((list) => { if (list.getEntriesByName('first-contentful-paint').length) r(); }).observe({ type: 'paint', buffered: true }); } catch { /* the wait below */ }
+      setTimeout(r, 2000);   // a browser that does not report its paints
+    });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); loaded.then(painted).then(() => idle(() => start().catch(still), { timeout: 700 })); } }, { rootMargin: '400px 0px' });
     near.observe(canvas);
   }
 }

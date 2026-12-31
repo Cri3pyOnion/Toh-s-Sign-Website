@@ -79,44 +79,99 @@
     // On a phone the cover is a row, and a tap opens or closes the list under it.
     const wide = window.matchMedia('(min-width: 40.0625rem)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     list.classList.add('has-covers');
+    // A drawing plays its animation when it loads, so it is loaded again to play again. Its file is fetched once and kept as text;
+    // the changing note at the end makes each picture a new one to the browser without asking the server.
+    const files = new Map();
+    const file = (src) => { if (!files.has(src)) files.set(src, fetch(src, { cache: 'force-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '')); return files.get(src); };
     const covers = groups.map((g) => {
       const b = g.querySelector('.dir-cover'), ul = g.querySelector('ul'), arts = [...b.querySelectorAll('img')].map((img) => [img, img.getAttribute('src')]);
       const on = { tap: false, point: false, keys: false };
       let turn = 0;
-      const replay = () => { if (!calm.matches) { turn += 1; arts.forEach(([img, src]) => { img.src = `${src}?play=${turn}`; }); } }; // a fresh address plays the drawing’s own animation again
+      const replay = () => {
+        if (calm.matches) return;
+        turn += 1; const now = turn;
+        arts.forEach(([img, src]) => file(src).then((svg) => { if (svg && now === turn) img.src = `data:image/svg+xml,${encodeURIComponent(`${svg}<!--${now}-->`)}`; }));
+      };
       const show = () => {
         const up = on.tap || on.point || on.keys;
         if (up === g.classList.contains('is-up')) return;
         g.classList.toggle('is-up', up); b.setAttribute('aria-expanded', String(up));
+        b.tabIndex = up && wide.matches ? -1 : 0; // a lifted cover is on its way out of sight, so the Tab key passes it by
+        if (!up) g.classList.remove('is-keys');
         if (!up && wide.matches) replay();
       };
       b.hidden = false;
-      b.addEventListener('click', (ev) => {
+      g.addEventListener('click', (ev) => {
+        // Pointing at the box has already begun to lift its cover, so with a mouse a click anywhere in the box counts as one on the cover, except on a license.
+        if (!b.contains(ev.target) && (!on.point || ev.target.closest('a') || list.classList.contains('is-filtered'))) return;
+        g.classList.toggle('is-keys', ev.detail === 0);
         if (wide.matches) covers.forEach((c) => { c.on.tap = c.g === g; c.show(); }); else { on.tap = !on.tap; show(); } // a tablet keeps one group open at a time
-        if (wide.matches && ev.detail === 0) ul.querySelector('a').focus(); // opened from the keyboard: carry on into the list
+        // The cover is about to be hidden, so the focus moves on into the list. From the keyboard the list shows at once (is-keys).
+        if (wide.matches) ul.querySelector('a').focus({ preventScroll: true, ...(ev.detail > 0 && { focusVisible: false }) }); // no ring after a click
       });
       g.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse' && wide.matches) { on.point = true; show(); } });
       g.addEventListener('pointerleave', () => { on.point = false; show(); });
       ul.addEventListener('focusin', () => { on.keys = true; show(); });
       ul.addEventListener('focusout', (ev) => { on.keys = ul.contains(ev.relatedTarget); show(); });
-      g.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && g.classList.contains('is-up')) { on.tap = false; on.keys = false; show(); b.focus(); } });
-      return { g, on, show, replay };
+      // Moving on to something else on the page closes the group. (Nothing focused at all, as when the window loses focus, leaves it open.)
+      g.addEventListener('focusout', (ev) => { if (wide.matches && ev.relatedTarget && !g.contains(ev.relatedTarget)) { on.tap = false; on.keys = false; show(); } });
+      g.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && g.classList.contains('is-up')) { on.tap = false; on.point = false; on.keys = false; show(); b.focus(); } }); // closes under a resting pointer too
+      return { g, b, on, show, replay };
     });
-    // A name that takes two lines would leave its picture shorter than its neighbours’, so the covers in one row all keep room for that row’s tallest name.
-    const names = covers.map(({ g }) => [g, g.querySelector('.dir-cover-words')]);
+    wide.addEventListener('change', () => covers.forEach((c) => { c.b.tabIndex = c.g.classList.contains('is-up') && wide.matches ? -1 : 0; }));
+    // A name that takes two lines would leave its picture shorter than its neighbours’, so all six covers keep room for the tallest name.
+    // Everything is measured first and written afterwards, so the page is laid out once.
+    const names = covers.map(({ g }) => g.querySelector('.dir-cover-words'));
+    let room = 0;
     const even = () => {
-      names.forEach(([g]) => g.style.removeProperty('--words')); if (!wide.matches) return;
-      const rows = new Map(); names.forEach(([g, n]) => rows.set(g.offsetTop, Math.max(rows.get(g.offsetTop) || 0, n.offsetHeight)));
-      names.forEach(([g]) => g.style.setProperty('--words', `${rows.get(g.offsetTop)}px`));
+      if (list.classList.contains('is-filtered')) return;
+      const gap = parseFloat(getComputedStyle(names[0]).rowGap); // between the name and the count, whatever room is being kept already
+      const tallest = Math.ceil(gap + Math.max(...names.map((n) => n.firstElementChild.getBoundingClientRect().height + n.lastElementChild.getBoundingClientRect().height)));
+      if (tallest !== room) { room = tallest; list.style.setProperty('--words', `${room}px`); }
     };
-    even(); if ('ResizeObserver' in window) new ResizeObserver(even).observe(list); if (document.fonts) document.fonts.ready.then(even);
+    if ('ResizeObserver' in window) new ResizeObserver(even).observe(list); else even(); // the observer’s first call comes before the first paint
+    if (document.fonts) document.fonts.ready.then(even);
     // The drawing on a cover moves when the cover first comes into view.
     if ('IntersectionObserver' in window) {
       const seen = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { covers.find((c) => c.g === e.target).replay(); seen.unobserve(e.target); } }), { threshold: 0.4 });
       covers.forEach((c) => seen.observe(c.g));
     }
+    // Phones and tablets: while the list passes the bottom right corner, the round WhatsApp button steps aside so it never covers a row’s arrow (calm.css).
+    const chat = document.querySelector('.wa-float');
+    if (chat && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => chat.classList.toggle('is-clear', e.isIntersecting), { rootMargin: '-88% 0px 0px 0px' }).observe(list);
     // A link from the footer or a license page to one group opens it.
     const jump = () => { const c = covers.find(({ g }) => `#${g.id}` === location.hash); if (c) { c.on.tap = true; c.show(); c.g.scrollIntoView({ block: 'start', behavior: 'instant' }); } };
     window.addEventListener('hashchange', jump); jump();
+  }
+}
+
+// ---------- Selected clients: two rows of logos that glide past each other ----------
+// Not for a visitor who asks for less motion (head.js marks that with "still"): they keep the even grid.
+{
+  const run = document.querySelector('.cloud-run'), still = document.documentElement.classList.contains('still');
+  if (run && !still) {
+    const first = run.querySelector('.cloud'), second = first.cloneNode(false);
+    // The list is written first row, second row, first row, …, so every logo stays where the stylesheet had already put it.
+    [...first.children].forEach((li, i) => { if (i % 2) second.append(li); });
+    run.append(second);
+    // Each row is followed by a copy of itself, kept from screen readers, so that it can run on without a seam.
+    [first, second].forEach((row) => row.append(...[...row.children].map((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.firstElementChild.alt = ''; return c; })));
+    run.classList.add('is-live');
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => run.classList.toggle('is-away', !e.isIntersecting)).observe(run);
+  }
+}
+
+// ---------- Google reviews: the stars fill once, when the rating comes into view ----------
+{
+  const rv = document.querySelector('.rv');
+  if (rv && !document.documentElement.classList.contains('still') && 'IntersectionObserver' in window) {
+    let first = true;
+    const eye = new IntersectionObserver(([e]) => {
+      if (first && !e.isIntersecting && e.boundingClientRect.top > 0) rv.classList.add('is-held'); // it starts below the screen: wait there
+      else if (e.isIntersecting) { rv.classList.remove('is-held'); eye.disconnect(); }
+      else if (first) eye.disconnect(); // already passed: leave it as it is
+      first = false;
+    }, { threshold: 0.5 });
+    eye.observe(rv);
   }
 }

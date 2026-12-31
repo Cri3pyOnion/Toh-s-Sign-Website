@@ -8,16 +8,19 @@ from directory import labels
 
 OUT = Path(sys.argv[1])
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
+DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg>'
 
 T = {
  "en": dict(sfx="", title="Which license do I need?", sfx_title=" · Toh’s Sign",
   desc="Answer four short questions and see which licenses and approvals usually apply to your business in Kuala Lumpur or Selangor.",
   h1="Which license do I need?", lead="Four short questions. You’ll see what usually applies, what to prepare, and can send the result to us on WhatsApp.",
-  step="Question {n} of 4", next="Next", back="Back", again="Start again", multi="Choose all that apply", see="Show my result",
+  step="Question {n} of 4", next="Next", back="Back", again="Start again", see="Show my result",
   need="Choose an answer to continue.", needm="Choose at least one, or “None of these”.", change="Change", yours="Your answers", keep="Back to my result", short=dict(kind="Business", has="What applies", where="Place", stage="Stage"),
+  hint=dict(kind="Pick the closest one. You can change it later.", has="Choose everything that applies, or “None of these”.", where="Pick where the premises are, or will be.", stage="Pick the stage you are at now."),
+  kinds=dict(signs="Signs", food="Food and drink", music="Music and events", site="Building and equipment", trade="Trade and ownership", pets="Animals"),
   also="You may also need", also_p="Depending on your premises and activity. We tell you which ones really apply.", w_h="Your local council", more="This check covers the common cases. See all licenses and approvals",
   r_h="Here’s what usually applies to you", r_note="This is a guide, not a decision by the council. We confirm your exact list in the free consultation.",
-  read="See documents and process", r_stage="Where you are now", send="Send my result on WhatsApp", nojs="Choose a service to see what it covers:",
+  read="See documents and process", r_stage="Where you are now", send="Send my result on WhatsApp", nojs="Choose your license from the list to see what to prepare and how the process works.",
   intro="Hi Toh’s Sign, I used the license check on your website.", a_lab="My answers:", r_lab="Likely needed:",
   q=[("kind", "What are you opening or running?", False,
       [("shop", "Shop, office or salon"), ("food", "Restaurant, café or food business"), ("night", "Bar, karaoke or live music venue"),
@@ -66,12 +69,14 @@ T = {
       ("renew", "Tell us if your activity, owner or premises details have changed, so the license is amended correctly.")]),
  "zh": dict(sfx="-zh", title="我需要哪种执照？", sfx_title=" · Toh’s Sign",
   desc="回答四个简短问题，了解您在吉隆坡或雪兰莪的生意通常需要哪些执照与审批。",
-  h1="我需要哪种执照？", lead="只需四个简短问题，即可了解通常需要办理的项目、要准备的文件，并可把结果用 WhatsApp 发给我们。",
-  step="第 {n} 题，共 4 题", next="下一题", back="上一题", again="重新开始", multi="可多选", see="查看结果",
+  h1="我需要<wbr>哪种执照？", lead="只需四个简短问题，即可了解通常需要办理的项目、要准备的文件，并可把结果用 WhatsApp 发给我们。",
+  step="第 {n} 题，共 4 题", next="下一题", back="上一题", again="重新开始", see="查看结果",
   need="请先选择一个答案。", needm="请至少选择一项，或选“以上皆无”。", change="更改", yours="您的回答", keep="返回结果", short=dict(kind="业务", has="适用情况", where="地点", stage="阶段"),
+  hint=dict(kind="选择最接近的一项，之后可以更改。", has="选择所有适用的项目，或选“以上皆无”。", where="选择场所现在或将来的所在地。", stage="选择您目前所处的阶段。"),
+  kinds=dict(signs="招牌与广告", food="食品与饮料", music="音乐与活动", site="装修与设备", trade="贸易与股权", pets="动物"),
   also="您可能还需要", also_p="视场所和业务而定。我们会告诉您哪些真正适用。", w_h="所属市政局", more="此测试涵盖常见情况。查看所有执照与审批",
   r_h="您通常需要办理<wbr>以下项目", r_note="此结果仅供参考，并非市政局的决定。我们会在免费咨询时确认您的确切清单。",
-  read="查看所需文件与流程", r_stage="您目前的情况", send="用 WhatsApp 发送结果", nojs="选择一项服务，了解详情：",
+  read="查看所需文件与流程", r_stage="您目前的情况", send="用 WhatsApp 发送结果", nojs="从列表中选择您的执照，查看所需文件与流程。",
   intro="您好 Toh’s Sign，我在网站上做了执照测试。", a_lab="我的回答：", r_lab="可能需要：",
   q=[("kind", "您要开设或经营什么？", False,
       [("shop", "商店、办公室或美发美容店"), ("food", "餐厅、咖啡馆或食品生意"), ("night", "酒吧、卡拉OK或现场音乐场所"),
@@ -129,6 +134,18 @@ WHERE = {"en": [("kl", "In Kuala Lumpur, one council covers the whole city."), (
          "zh": [("kl", "吉隆坡全市由同一个市政局管辖。"), ("sel", "雪兰莪的市政局视地址而定，各自的要求不同。把地址发给我们，我们会告诉您属于哪一个。"),
                 ("other", "每个市政局都有自己的要求，您的清单可能不同。请把地点发给我们，我们会确认能否协助。"), ("unsure", "各市政局的要求不同，请告诉我们您考虑的地区。")]}
 
+# The second question lists its answers under short headings, in this order. "None of these" stands by itself at the end.
+KINDS = [("signs", "board screen banner"), ("food", "alcohol halal food"), ("music", "music bgm road"), ("site", "reno lift boiler waste"), ("trade", "import export foreign"), ("pets", "pet")]
+
+
+def grouped(boxes, words):
+    """The answers of question two, given as {value: html}, set under their headings. Each group is announced by name; one with nothing to offer is hidden (check.js)."""
+    used = [v for _, vs in KINDS for v in vs.split()]
+    assert sorted(used + ["none"]) == sorted(boxes), "every answer of question two belongs to exactly one group"
+    rows = "".join(f'<div class="ck-group" role="group" aria-labelledby="ck-{k}"><p class="ck-kind" id="ck-{k}">{words[k]}</p><div class="ck-set">{"".join(boxes[v] for v in vs.split())}</div></div>' for k, vs in KINDS)
+    return f'<div class="ck-opts is-grouped">{rows}<div class="ck-group"><div class="ck-set">{boxes["none"]}</div></div></div>'
+
+
 for lang, t in T.items():
     shell = (Path(__file__).parent / "parts" / f"shell{t['sfx']}.html").read_text(encoding="utf-8")
     head, rest = re.split(r'  <main id="main"[^>]*>', shell, maxsplit=1)
@@ -138,15 +155,17 @@ for lang, t in T.items():
     head = head.replace("service-business", "check").replace('<body class="page-service">', '<body class="page-check">')
     head = re.sub(r' aria-current="page"(?=>[^<]*</a></li>)', "", head)
     head = re.sub(r'  <link rel="stylesheet" href="guide\.css[^\n]*\n', "", head)
+    head = head.replace('name="theme-color" content="#ffffff"', 'name="theme-color" content="#000b2f"') # this page is night navy from the top
     head = head.replace("</head>", '  <link rel="stylesheet" href="check.css?v=5">\n</head>')
     foot = re.sub(r'(<li><a href="service-business[^"]*") aria-current="page"', r"\1", foot)
     foot = re.sub(r'  <script src="(?:guide|service|cert)\.js[^\n]*\n', "", foot).replace("</body>", '  <script src="check.js?v=3" defer></script>\n</body>')
     qs = ""
     for n, (name, legend, multi, opts) in enumerate(t["q"], 1):
         kind = "checkbox" if multi else "radio"
-        o = "".join(f'<label class="ck-opt"{f' data-for="{only[0]}"' if only and only[0] else ""}><input type="{kind}" name="{name}" value="{v}"><span>{lab}</span></label>' for v, lab, *only in opts)
-        qs += (f'          <fieldset class="ck-q" data-q="{name}" data-short="{t["short"][name]}" data-need="{t["needm"] if multi else t["need"]}"{"" if n == 1 else " hidden"}>\n            <legend tabindex="-1"><span class="ck-step">{t["step"].format(n=n)}</span>{legend}</legend>\n'
-               + (f'            <p class="ck-hint">{t["multi"]}</p>\n' if multi else "") + f'            <div class="ck-opts">{o}</div>\n          </fieldset>\n')
+        boxes = {v: f'<label class="ck-opt"{f' data-for="{only[0]}"' if only and only[0] else ""}><input type="{kind}" name="{name}" value="{v}"><span>{lab}</span></label>' for v, lab, *only in opts}
+        o = grouped(boxes, t["kinds"]) if multi else f'<div class="ck-opts">{"".join(boxes.values())}</div>'
+        qs += (f'          <fieldset class="ck-q" data-q="{name}"{"" if multi else ' role="radiogroup"'} aria-describedby="ck-hint-{name} ck-need" data-short="{t["short"][name]}" data-need="{t["needm"] if multi else t["need"]}"{"" if n == 1 else " hidden"}>\n            <legend tabindex="-1"><span class="ck-step">{t["step"].format(n=n)}</span>{legend}</legend>\n'
+               f'            <p class="ck-hint" id="ck-hint-{name}">{t["hint"][name]}</p>\n            {o}\n          </fieldset>\n')
     rs = ""
     names = labels(t["sfx"])
     for rule, art, why, page, anchor in t["r"]:
@@ -165,20 +184,20 @@ for lang, t in T.items():
         <header class="ck-head">
           <h1 id="ck-title">{t['h1']}</h1>
           <p class="lead">{t['lead']}</p>
+          <noscript><p class="lead">{t['nojs']}</p></noscript>
         </header>
-        <noscript><p>{t['nojs']}</p><ul>{svc}</ul></noscript>
+        <noscript><ul>{svc}</ul></noscript>
         <form class="ck-form" data-sep="{'；' if t['sfx'] else '; '}" data-intro="{escape(t['intro'])}" data-answers="{escape(t['a_lab'])}" data-results="{escape(t['r_lab'])}">
-{qs}          <p class="ck-need" role="alert"></p>
-          <div class="ck-nav"><button class="btn ck-back" type="button" data-back="{t['back']}" data-keep="{t['keep']}" hidden>{t['back']}</button><button class="btn btn-primary ck-next" type="button" data-next="{t['next']}" data-see="{t['see']}">{t['next']}</button></div>
+{qs}          <div class="ck-nav"><p class="ck-need" id="ck-need" role="alert"></p><button class="btn ck-back" type="button" data-back="{t['back']}" data-keep="{t['keep']}" hidden>{t['back']}</button><button class="btn btn-primary ck-next" type="button" data-next="{t['next']}" data-see="{t['see']}">{t['next']}</button></div>
         </form>
         <div class="ck-result" hidden>
           <h2 tabindex="-1">{t['r_h']}</h2>
-          <section class="ck-yours" aria-label="{t['yours']}"><dl data-change="{t['change']}"></dl></section>
+          <section class="ck-yours" aria-label="{t['yours']}"><button class="ck-fold" type="button" aria-expanded="false" aria-controls="ck-yours">{t['yours']}<span>{t['change']}</span>{DOWN}</button><dl id="ck-yours" data-change="{t['change']}"></dl></section>
+          <div class="ck-act"><div class="ck-note"><strong>{t['r_stage']}</strong>{st}</div><div class="ck-note"><strong>{t['w_h']}</strong>{wh}</div><a class="btn btn-primary btn-lg ck-send" href="https://wa.me/60164397178" rel="noopener" target="_blank">{t['send']}</a></div>
           <ol class="ck-list">
 {rs}          </ol>
           <div class="ck-also" hidden><h3>{t['also']}</h3><p>{t['also_p']}</p><ul>{also}</ul></div>
-          <div class="ck-notes"><div class="ck-note"><strong>{t['r_stage']}</strong>{st}</div><div class="ck-note"><strong>{t['w_h']}</strong>{wh}</div></div>
-          <div class="ck-end"><a class="btn btn-primary ck-send" href="https://wa.me/60164397178" rel="noopener" target="_blank">{t['send']}</a><button class="btn ck-again" type="button">{t['again']}</button><p>{t['r_note']}</p><p><a href="{'zh.html' if t['sfx'] else './'}#services">{t['more']}</a></p></div>
+          <div class="ck-end"><a class="btn btn-primary btn-lg ck-send" href="https://wa.me/60164397178" rel="noopener" target="_blank">{t['send']}</a><button class="btn btn-lg ck-again" type="button">{t['again']}</button><p>{t['r_note']}</p><p><a href="{'zh.html' if t['sfx'] else './'}#services">{t['more']}</a></p></div>
         </div>
       </div>
     </section>
