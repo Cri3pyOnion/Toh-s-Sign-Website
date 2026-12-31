@@ -73,6 +73,16 @@
 .rv-sum { grid-column: 1 / -1; font-size: var(--text-md); line-height: var(--lh-read); color: var(--color-ink-2); text-wrap: pretty; }
 .rv-read { grid-column: 1 / -1; justify-self: start; min-height: 32px; color: var(--color-field); } .rv-read::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole card is the link */
 .rv-card:hover .rv-read .ico { transform: translateX(4px); }
+/* The moving wall (home.js): two columns of cards pass each other beside the panel, and wait only for someone who tabs through them. Before
+   that script has run the list can be scrolled. Without motion it is the plain grid, as long as it needs to be. */
+.no-js .rv-wall, .still .rv-wall { align-items: start; }
+@media (min-width: 68.01rem) { :is(.no-js, .still) .rv { position: sticky; top: 6.5rem; } }
+@media (min-width: 44.01rem) { :is(.no-js, .still) .rv-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.js:not(.still) .rv-view { position: relative; min-height: 38rem; } .js:not(.still) .rv-run { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; }
+.js .rv-view.is-live .rv-run { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-card); align-items: start; overflow: clip; -webkit-mask-image: linear-gradient(transparent, var(--c-black) 9%, var(--c-black) 91%, transparent); mask-image: linear-gradient(transparent, var(--c-black) 9%, var(--c-black) 91%, transparent); }
+.js .rv-view.is-live .rv-run:has(:focus-visible) { -webkit-mask: none; mask: none; }
+.rv-view.is-live .rv-cards { --gap: var(--gap-card); grid-template-columns: minmax(0, 1fr); gap: var(--gap); padding-bottom: var(--gap); will-change: transform; }
+@media print { .js .rv-view.is-live .rv-run, .js .rv-run { position: static; overflow: visible; -webkit-mask: none; mask: none; } .rv-view .rv-cards { transform: none !important; } .rv-view [aria-hidden="true"].rv-card { display: none; } }
 .rv-note { margin-top: var(--space-lg); font-size: var(--text-ui); color: var(--color-ink-2); }
 /* The stars and the bars fill once, and the figure settles, when the rating comes into view on every load (main.js holds them until then). */
 @media (prefers-reduced-motion: no-preference) {
@@ -87,7 +97,7 @@
 }
 @media (max-width: 44rem) {
   .rv { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); } .rv-said { grid-column: 1; grid-row: auto; }
-  .rv-cards { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--space-sm); }
+  .rv-cards { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--space-sm); } .rv-view.is-live .rv-cards { --gap: var(--space-sm); } .js .rv-view.is-live .rv-run { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Team: held like a hand of cards ---------- */

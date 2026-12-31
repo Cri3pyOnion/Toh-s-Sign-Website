@@ -157,7 +157,59 @@
     // Each row is followed by a copy of itself, kept from screen readers, so that it can run on without a seam.
     [first, second].forEach((row) => row.append(...[...row.children].map((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.firstElementChild.alt = ''; return c; })));
     run.classList.add('is-live');
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => run.classList.toggle('is-away', !e.isIntersecting)).observe(run);
+    if ('IntersectionObserver' in window) new IntersectionObserver((all) => run.classList.toggle('is-away', !all.at(-1).isIntersecting)).observe(run);
+  }
+}
+
+// ---------- Google reviews: a wall of cards in two columns, one gliding up and one down (one column on a phone) ----------
+// Not for a visitor who asks for less motion: they keep the plain grid.
+{
+  const view = document.querySelector('.rv-view');
+  if (view && !document.documentElement.classList.contains('still') && 'IntersectionObserver' in window && 'ResizeObserver' in window && view.animate) {
+    const left = view.querySelector('.rv-cards'), right = left.cloneNode(false), phone = window.matchMedia('(max-width: 44rem)');
+    const cards = [...left.children], SPEED = 26; // pixels a second
+    // Each column is followed by a copy of itself, so that it runs on without a seam. A copy opens the review too, but only the real card is read out or tabbed to.
+    const twin = new Map(cards.map((li) => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
+      return [li, c];
+    }));
+    left.after(right);
+    const cols = [left, right].map((ul, i) => {
+      const steps = [{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }];
+      return { ul, down: i === 1, run: ul.animate(i ? steps.reverse() : steps, { duration: 60000, iterations: Infinity }) };
+    });
+    const deal = () => {
+      const one = phone.matches;
+      cols.forEach(({ ul }, i) => { const own = one ? (i ? [] : cards) : cards.filter((_, k) => k % 2 === i); ul.replaceChildren(...own, ...own.map((li) => twin.get(li))); });
+      right.hidden = one;
+    };
+    deal(); phone.addEventListener('change', deal);
+    // The same speed in both columns, whatever their length, and the same place in the round when the page changes size.
+    const pace = () => cols.forEach(({ ul, run }) => {
+      const was = run.effect.getTiming().duration, now = Math.max((ul.offsetHeight / 2 / SPEED) * 1000, 1000);
+      if (ul.hidden || Math.abs(now - was) < 1) return;
+      const at = ((run.currentTime || 0) % was) / was; run.effect.updateTiming({ duration: now }); run.currentTime = at * now;
+    });
+    const size = new ResizeObserver(pace); cols.forEach(({ ul }) => size.observe(ul)); pace();
+    view.classList.add('is-live');
+    // It never rests for a mouse or a finger. Only while someone tabs through the cards does it wait, and then it picks up speed gently.
+    let keys = false, rate = 1, raf = 0, last = 0;
+    const speed = (r) => { rate = r; cols.forEach(({ run }) => { run.playbackRate = r; }); };
+    const ramp = (t) => { speed(Math.min(rate + Math.min(t - (last || t - 16), 50) / 350, 1)); last = t; raf = rate < 1 ? requestAnimationFrame(ramp) : 0; };
+    // From the keyboard: the card in focus is brought into the wall, and everything waits.
+    view.addEventListener('focusin', (e) => {
+      const li = e.target.closest('.rv-card');
+      if (!li || !e.target.matches(':focus-visible')) return;
+      keys = true; cancelAnimationFrame(raf); raf = 0; speed(0);
+      const box = view.getBoundingClientRect(), r = li.getBoundingClientRect(), edge = box.height * 0.09;
+      if (r.top >= box.top + edge && r.bottom <= box.bottom - edge) return;
+      const { ul, down, run } = cols.find((c) => c.ul.contains(li)), half = ul.offsetHeight / 2, part = Math.max(li.offsetTop - edge - 8, 0) / half;
+      run.currentTime = Math.min(down ? 1 - part : part, 0.99999) * run.effect.getTiming().duration; // a whole round would start again from the other end
+      requestAnimationFrame(() => li.scrollIntoView({ block: 'nearest', behavior: 'instant' })); // the browser had already scrolled to where the card was
+    });
+    view.addEventListener('focusout', (e) => { if (keys && !view.contains(e.relatedTarget)) { keys = false; last = 0; raf = requestAnimationFrame(ramp); } });
+    new IntersectionObserver((all) => cols.forEach(({ run }) => { if (all.at(-1).isIntersecting) run.play(); else run.pause(); })).observe(view);
   }
 }
 
