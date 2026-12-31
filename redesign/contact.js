@@ -1,20 +1,6 @@
 // Contact page. The chat asks one question at a time and writes the WhatsApp message from the answers.
 // The answers stay in this browser tab until it is closed (so a reload or a change of language loses nothing). Nothing is sent; the finished text only opens in WhatsApp.
 {
-  // Open or closed, in Malaysian time: Monday to Friday, 8:30 am to 6:00 pm.
-  const now = document.querySelector('.ct-now');
-  if (now) {
-    const tick = () => {
-      const t = new Date(Date.now() + 288e5), mins = t.getUTCHours() * 60 + t.getUTCMinutes(), day = t.getUTCDay(); // Malaysia is 8 hours ahead all year; head.js does the same sum before the first paint
-      const open = day > 0 && day < 6 && mins >= 510 && mins < 1080;
-      now.querySelector('.ct-state').textContent = open ? now.dataset.open : now.dataset.closed;
-      now.querySelector('.ct-time').textContent = t.toISOString().slice(11, 16);
-      now.classList.toggle('is-open', open); now.classList.add('is-live');
-      document.documentElement.classList.toggle('is-after-hours', !open); // shows the line that a message can still be sent
-    };
-    tick(); setInterval(tick, 30000);
-  }
-
   const form = document.querySelector('.chat');
   if (form) {
     const turns = [...form.querySelectorAll('.turn')], view = form.querySelector('.ct-preview'), go = form.querySelector('.ct-go'), composer = form.querySelector('.composer'), said = form.querySelector('.ct-said');

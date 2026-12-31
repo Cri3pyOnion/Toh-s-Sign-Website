@@ -1,8 +1,10 @@
-// On every page: the moving gradient behind the site, the header, the menu panel and the team portraits.
+// On every page: the moving gradient behind the site, the header, the menu panel and the team deck.
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Runs f when el first comes into view.
 const seen = (el, f, at = 0.3) => { const io = new IntersectionObserver((x) => { if (x.at(-1).isIntersecting) { io.disconnect(); f(); } }, { threshold: at }); io.observe(el); };
+// The alignment lines are part of the layout but never drawn. ?lines in the address shows them on every page of this visit, ?lines=off hides them again.
+try { const l = new URLSearchParams(location.search).get('lines'); if (l !== null) sessionStorage.setItem('lines', l === 'off' ? '' : 'on'); document.documentElement.classList.toggle('lines', !!sessionStorage.getItem('lines')); } catch { /* private mode */ }
 {
   // ---------- Gradient: a small WebGL picture stretched over the window. It flows by itself and shifts as the page scrolls. ----------
   const cv = document.getElementById('bg'), g = cv.getContext('webgl', { antialias: false });
@@ -47,13 +49,49 @@ vec3 o=ramp(clamp(k,0.,1.));o=mix(12.92*o,1.055*pow(max(o,1e-5),vec3(1./2.4))-.0
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) { set(false); opener().focus(); } });
   document.addEventListener('focusin', (e) => { if (panel.classList.contains('open') && !panel.contains(e.target) && !bar.contains(e.target)) set(false); });
 
-  // ---------- Portraits: the one pointed at, tapped or reached with the keyboard opens ----------
-  const faces = document.getElementById('faces');
-  if (faces) {
-    const all = [...faces.children], on = (i) => all.forEach((x, k) => x.classList.toggle('on', k === i));
-    on(0); all.forEach((x, i) => ['pointerenter', 'focus', 'click'].forEach((n) => x.addEventListener(n, () => on(i))));
-    if (!still) { faces.classList.add('wait'); seen(faces, () => faces.classList.remove('wait'), 0.12); }
-  }
+  // ---------- The team as a deck of cards: places 0 middle, 1 and -1 beside it, 2 and -2 outside, 9 out of sight behind the middle ----------
+  document.querySelectorAll('.deck').forEach((d) => {
+    const cards = [...d.children], flip = d.closest('section').querySelector('.flip'), n = cards.length, RING = [0, 1, 2, ...Array(n - 5).fill(9), -2, -1];
+    // Each card gets a pane of its own, so that it can tilt inside its place, and the glass over it.
+    const glass = cards.map((c) => { const box = document.createElement('figure'), i = document.createElement('i'); box.className = 'pane'; box.append(...c.childNodes); c.append(box); i.className = 'shine'; i.append(document.createElement('b')); box.append(i); return [c, box, i]; });
+    let at = 0, held = false, used = false, shown = false, due = 0; // at: who stands in the middle; the founder to begin with
+    const place = () => cards.forEach((c, i) => { c.dataset.slot = RING[(i - at + n) % n]; });
+    const go = (i) => { d.classList.remove('deal'); at = (i + n) % n; due = performance.now() + 4200; place(); };
+    place(); if (flip) { flip.hidden = false; flip.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { used = true; go(at + +b.dataset.to); } }); }
+    d.addEventListener('click', (e) => { const i = cards.findIndex((c) => c.contains(e.target)); if (i >= 0 && i !== at) { e.preventDefault(); used = true; go(i); } });
+    let x0 = null; d.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    d.addEventListener('touchend', (e) => { const x = e.changedTouches[0].clientX - x0; if (Math.abs(x) > 45) { used = true; go(at - Math.sign(x)); } }, { passive: true });
+    if (still) return;
+    d.classList.add('wait', 'deal'); seen(d, () => d.classList.remove('wait'), 0.25); // the cards turn open from the middle outwards
+    // Out of sight, the team deck goes back to the founder. In sight it turns by itself, waits under the pointer, and stops once someone has used it.
+    new IntersectionObserver((v) => { const k = v.at(-1).intersectionRatio; if (k > 0.4 && !shown) due = performance.now() + 5000; shown = k > 0.4; if (!k && (at || used)) { used = false; go(0); } }, { threshold: [0, 0.41] }).observe(d);
+    // One light for the whole deck: it follows the mouse, and wanders slowly by itself when there is none. The cards lean towards it.
+    { let mx = 0, my = 0, lx = null, ly = 0, mouse = false, last = 0;
+      const area = d.closest('section'); area.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mouse = true; mx = e.clientX; my = e.clientY; } }); area.addEventListener('pointerleave', () => { mouse = false; });
+      const light = (now) => {
+        requestAnimationFrame(light); if (!shown || document.hidden) { last = now; return; }
+        const dt = Math.min(now - last, 100), r = d.getBoundingClientRect(); last = now;
+        const gx = mouse ? mx : r.left + r.width * (0.5 + 0.46 * Math.sin(now / 2600)), gy = mouse ? my : r.top + r.height * (0.36 + 0.3 * Math.sin(now / 1900 + 1)), k = lx === null ? 1 : 1 - Math.exp(-dt / (mouse ? 90 : 500));
+        lx = lx === null ? gx : lx + (gx - lx) * k; ly += (gy - ly) * k;
+        glass.map(([c]) => c.getBoundingClientRect()).forEach((b, i) => {
+          const [, box, sh] = glass[i]; if (!b.width) return; const x = (lx - b.left) / b.width, y = (ly - b.top) / b.height;
+          sh.style.setProperty('--px', `${(clamp(x, -1.2, 2.2) * 100).toFixed(1)}%`); sh.style.setProperty('--py', `${(clamp(y, -1, 2) * 100).toFixed(1)}%`);
+          const far = Math.exp(-1.7 * Math.max(0, Math.abs(x - 0.5) - 0.5)), over = mouse && x > 0 && x < 1 && y > 0 && y < 1; box.style.setProperty('--ry', (clamp(x * 2 - 1, -1, 1) * far * (mouse ? 11 : 5)).toFixed(2)); box.style.setProperty('--rx', (clamp(y * 2 - 1, -1, 1) * far * (mouse ? -8 : -3)).toFixed(2)); box.classList.toggle('over', over);
+        });
+      }; requestAnimationFrame(light); }
+    d.addEventListener('pointerenter', (e) => { held = e.pointerType === 'mouse'; }); d.addEventListener('pointerleave', () => { held = false; due = performance.now() + 2500; }); setInterval(() => { if (shown && !held && !used && !document.hidden && performance.now() > due) go(at + 1); }, 250);
+  });
+
+  // ---------- Opening hours: open or closed now, in Malaysian time (8 hours ahead all year). head.js does the same sum before the first paint. ----------
+  document.querySelectorAll('.ct-now').forEach((now) => {
+    const tick = () => {
+      const t = new Date(Date.now() + 288e5), mins = t.getUTCHours() * 60 + t.getUTCMinutes(), day = t.getUTCDay(), open = day > 0 && day < 6 && mins >= 510 && mins < 1080;
+      now.querySelector('.ct-state').textContent = open ? now.dataset.open : now.dataset.closed; now.querySelector('.ct-time').textContent = t.toISOString().slice(11, 16);
+      now.classList.toggle('is-open', open); now.classList.add('is-live'); document.documentElement.classList.toggle('is-after-hours', !open);
+    };
+    tick(); setInterval(tick, 30000);
+  });
+
   // The message card leans a little towards the pointer.
   const msg = document.getElementById('msg');
   if (msg && !still) msg.closest('section').addEventListener('pointermove', (e) => { msg.style.setProperty('--mx', e.clientX / innerWidth * 2 - 1); msg.style.setProperty('--my', e.clientY / innerHeight * 2 - 1); });

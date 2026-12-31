@@ -22,105 +22,118 @@
     }
   }
 
-  // ---------- Figures: each digit rolls to its number ----------
-  if (!still) document.querySelectorAll('.fig dd').forEach((d, n) => {
-    const s = d.textContent, od = document.createElement('span'), reels = []; od.className = 'od'; od.setAttribute('role', 'img'); od.setAttribute('aria-label', s);
-    [...s].forEach((c, i) => { const box = document.createElement('span'); if (/\d/.test(c)) { const reel = document.createElement('i'); reel.style.transitionDelay = `${n * 90 + i * 70}ms`; for (const x of '01234567890123456789') { const b = document.createElement('b'); b.textContent = x; reel.append(b); } reels.push([reel, 10 + +c]); box.append(reel); } else box.textContent = c; od.append(box); });
-    d.replaceChildren(od); seen(d, () => reels.forEach(([r, k]) => { r.style.transform = `translateY(${-k * 1.1}em)`; }));
-  });
-
-  // ---------- Find your license: one 3D object for each group, in as many pieces as it has licenses ----------
-  {
-    const F = $('services'), cv = $('shape'), view = window.Shapes?.(cv), tabsBox = $('tabs'), tabs = [...tabsBox.children], res = $('res'), kinds = [...document.querySelectorAll('.kind[data-key]')], q = $('q'), N = kinds.length;
-    const lists = kinds.map((k) => [...k.querySelectorAll('li')]);
-    tabsBox.hidden = false; q.parentElement.hidden = false;
-    let cur = -1, hot = -1, found = null, pos = 0, want = 0, mx = 0, tx = 0, last = performance.now(), wake = false;
-    const S = kinds.map(() => ({ in: 0, apart: 0 }));
-    const show = (i) => {
-      cur = i; hot = -1; tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); // while searching, the tab shows which group the object belongs to
-      kinds.forEach((k, n) => { const on = n === i && !found; k.classList.toggle('on', on); k.inert = !on; });
-    };
-    const pick = (i, smooth) => { if (still) { want = i; show(i); } else to(F, (i + 0.42) / N, smooth); };
-    tabs.forEach((b, i) => b.addEventListener('click', () => { if (found) { q.value = ''; search(); } pick(i); }));
-    kinds.forEach((k, n) => lists[n].forEach((li, i) => { const on = () => { hot = lists[n].length - 1 - i; }, off = () => { hot = -1; }; li.addEventListener('pointerenter', on); li.addEventListener('pointerleave', off); li.addEventListener('focusin', on); li.addEventListener('focusout', off); }));
-    // Search: English, Chinese and common Malay words. The object is the group with the first match, its matching pieces pulled out in gold.
-    const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const all = kinds.flatMap((k, n) => lists[n].map((li, i) => ({ n, z: lists[n].length - 1 - i, li, name: plain(li.textContent), text: plain(`${li.textContent} ${li.dataset.find} ${k.querySelector('h3').textContent}`) })));
-    const search = () => {
-      const words = plain(q.value).trim().split(/\s+/).filter(Boolean);
-      if (!words.length) { found = null; res.hidden = true; res.classList.remove('on'); show(still ? Math.max(cur, 0) : Math.min(N - 1, Math.floor(prog(F) * N))); return; }
-      found = all.filter((x) => words.every((w) => x.text.includes(w))).sort((a, b) => words.every((w) => b.name.includes(w)) - words.every((w) => a.name.includes(w)));
-      const extra = found.length - 8, list = res.querySelector('ul');
-      list.replaceChildren(...found.slice(0, 8).map((x) => { const li = document.createElement('li'), a = x.li.querySelector('a').cloneNode(true), s = document.createElement('small'), box = document.createElement('span'); box.append(...a.childNodes); s.textContent = kinds[x.n].querySelector('h3').textContent; box.append(s); a.append(box); li.append(a); li.addEventListener('pointerenter', () => { want = x.n; hot = x.z; focusOn(x.n); }); return li; }));
-      res.querySelector('p').textContent = found.length === 1 ? res.dataset.one : res.dataset.many.replace('{n}', found.length); res.querySelector('.more').textContent = extra > 0 ? res.dataset.more.replace('{n}', extra) : '';
-      const none = res.querySelector('.none'); none.hidden = !!found.length; list.hidden = !found.length; const a = none.querySelector('a'); a.href = `${a.href.split('?')[0]}?text=${encodeURIComponent(a.dataset.text + q.value.trim())}`;
-      res.hidden = false; res.classList.add('on'); if (found.length) { want = found[0].n; focusOn(want); }
-    };
-    const focusOn = (i) => { const h = hot; show(i); hot = h; };
-    q.addEventListener('input', search); q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; search(); } });
-    F.addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth * 2 - 1; });
-    // Links from the menu and the footer: #dir-… opens that group, #search puts the cursor in the search box.
-    const arrive = (smooth) => { const k = kinds.findIndex((x) => `#${x.id}` === location.hash); if (k >= 0) { if (found) { q.value = ''; search(); } pick(k, smooth); } else if (location.hash === '#search') { to(F, 0.07, smooth); q.focus({ preventScroll: true }); } else if (location.hash === '#services') to(F, 0.07, smooth); };
-    addEventListener('hashchange', () => arrive(true)); addEventListener('load', () => { if (location.hash) arrive(false); }); if (location.hash) arrive(false);
-    document.addEventListener('click', (e) => { const a = e.target.closest('a[href*="#dir-"],a[href$="#services"],a[href$="#search"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) { e.preventDefault(); arrive(true); } });
-    show(0);
-    const ease = (x) => 1 - (1 - x) ** 3;
-    const frame = (now) => {
-      const dt = Math.min(120, Math.max(1, now - last)); last = now; requestAnimationFrame(frame);
-      if (!near(F) || document.hidden) return;
-      if (!still) { const p = prog(F) * N; tabs.forEach((b, i) => b.style.setProperty('--f', found ? (i === cur ? 1 : 0) : clamp(p - i))); if (!found) { const i = Math.min(N - 1, Math.floor(p)); if (i !== cur) show(i); } } else tabs.forEach((b, i) => b.style.setProperty('--f', i === cur ? 1 : 0));
-      if (!view) return;
-      tx = follow(tx, mx, dt, 160); view.clear();
-      const box = cv.getBoundingClientRect(), list = found ? res.querySelector('ul') : kinds[cur].querySelector('ul'), r = list.getBoundingClientRect(), edge = kinds[cur].getBoundingClientRect();
-      const top = found ? edge.top + 60 : r.top, H = (found ? edge.height - 60 : r.height), left = document.querySelector('.fin').getBoundingClientRect().left, space = edge.left - left, x = left + space * (innerWidth > 860 ? 0.46 : 0.45), y = top - box.top + H / 2, wide = space * (innerWidth > 860 ? 0.82 : 0.9);
-      S.forEach((s, i) => {
-        const on = i === cur ? 1 : 0; s.in = follow(s.in, on, dt, on ? 260 : 150); s.apart = follow(s.apart, on && s.in > 0.72 ? 1 : 0, dt, 260);
-        if (s.in < 0.02) { s.side = null; return; }
-        s.side ??= on ? 1 : -1; if (!on) s.side = i < cur ? -1 : 1; const k = ease(clamp(s.in)), m = view.get(kinds[i].dataset.key), h = Math.min(H * 0.99, wide / 0.56 * 1.25);
-        const pull = found ? found.filter((f) => f.n === i).map((f) => f.z) : [];
-        view.draw({ key: kinds[i].dataset.key, x: x + (1 - k) * s.side * space * 1.1, y: y + (1 - k) * H * 0.06, height: H * 0.99, width: wide, apart: ease(s.apart), turn: tx * 0.5 + (1 - k) * s.side * 2.2, hot: found && hot < 0 ? pull : hot, ease: still ? 1 : 1 - Math.exp(-dt / 110), alpha: clamp((s.in - 0.05) * 1.6), back: (1 - k) * 2.6, time: still ? 0.6 : now / 1000 });
-        if (on && !found) { const f = Math.min(1, wide / (H * 0.99) / 0.56); lists[i].forEach((li, n) => li.style.setProperty('--l', `${Math.max(10, edge.left - x - m.wide[lists[i].length - 1 - n] * H * f * 0.98 - 4).toFixed(0)}px`)); }
-      });
-    };
-    requestAnimationFrame(frame);
+  // ---------- Numbers: they move every time they come into view ----------
+  const watch = (el, on, off, at = 0.35) => { let was = false; new IntersectionObserver((v) => { const e = v.at(-1); if (!was && e.isIntersecting && e.intersectionRatio >= at) { was = true; on(); } else if (was && !e.isIntersecting) { was = false; off(); } }, { threshold: [0, at] }).observe(el); };
+  if (!still) {
+    // The four figures: each digit rolls to its place.
+    const reels = []; document.querySelectorAll('.fig dd').forEach((d, n) => {
+      const s = d.textContent, od = document.createElement('span'); od.className = 'od'; od.setAttribute('role', 'img'); od.setAttribute('aria-label', s);
+      [...s].forEach((c, i) => { const box = document.createElement('span'); if (/\d/.test(c)) { const reel = document.createElement('i'); reel.style.transitionDelay = `${n * 90 + i * 70}ms`; for (const x of '01234567890123456789') { const b = document.createElement('b'); b.textContent = x; reel.append(b); } reels.push([reel, 10 + +c]); box.append(reel); } else box.textContent = c; od.append(box); });
+      d.replaceChildren(od);
+    });
+    const turn = (on) => reels.forEach(([r, k]) => { r.style.transitionProperty = on ? '' : 'none'; r.style.transform = on ? `translateY(${-k * 1.1}em)` : ''; });
+    watch(document.querySelector('.fig dl'), () => turn(true), () => turn(false), 0.15);
+    // The rating and how often each thing is mentioned: they count up, and the bars grow with them.
+    const count = (el, to, places, ms) => { let raf = 0; el.setAttribute('role', 'img'); el.setAttribute('aria-label', to.toFixed(places)); const zero = () => { cancelAnimationFrame(raf); el.textContent = (0).toFixed(places); }; zero(); return [() => { const t0 = performance.now(), go = (t) => { const k = clamp((t - t0) / ms); el.textContent = (to * (1 - (1 - k) ** 4)).toFixed(places); if (k < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }, zero]; };
+    watch($('score'), ...count($('score'), 4.9, 1, 2200));
+    const said = $('said'), all = [...said.querySelectorAll('b')].map((b) => count(b, +b.dataset.n, 0, 1700)); said.classList.add('off');
+    watch(said, () => { said.classList.remove('off'); all.forEach(([go]) => go()); }, () => { said.classList.add('off'); all.forEach(([, zero]) => zero()); });
   }
 
-  // ---------- The application moves through its six steps, and the reviews fly past ----------
+  // ---------- Find your license: a card opens while pointed at, and stays open after a tap, a click or Enter. One card is open at a time. ----------
   {
-    const D = $('doc'), st = [...$('steps').children], prom = $('why'), go = (i) => { D.dataset.s = i; st.forEach((l, k) => l.classList.toggle('on', k === i)); };
-    go(0); st.forEach((l, i) => l.addEventListener('click', () => (still ? go(i) : to(prom, (i + 0.5) / 6))));
-    const V = $('reviews'), box = $('fly'), score = $('score'), cards = [...box.querySelectorAll('.rv')], words = [...box.querySelectorAll('.said li')], it = [];
-    cards.forEach((e, i) => it.push({ e, at: 1 + i * 0.78, s: i % 2 ? -1 : 1 })); words.forEach((e, i) => it.push({ e, at: 0.62 + i * 1.56, s: i % 2 ? 1 : -1, w: true }));
-    const end = 1 + (cards.length - 1) * 0.78, span = end + 0.2; let rp = 0, last = performance.now();
-    const frame = (now) => {
-      const dt = Math.min(120, now - last); last = now; requestAnimationFrame(frame); if (document.hidden) return;
-      if (near(prom)) { const p = prog(prom) * 6, i = Math.min(5, Math.floor(p)); if (+D.dataset.s !== i) go(i); D.style.setProperty('--q', (p - i).toFixed(3)); }
-      if (!near(V)) return;
-      rp = follow(rp, prog(V) * span, dt, 130); const W = innerWidth, H = box.clientHeight, wide = W > 860;
-      for (const x of it) {
-        const t = rp - x.at, a = Math.abs(t), stay = x.at >= end - 0.01, z = x.w ? t * 1900 : t < 0 ? -2600 * a ** 1.7 : stay ? 0 : 1500 * a ** 1.8, o = clamp(t < 0 ? (x.w ? 1.15 - a * 3.2 : 1.35 - a * 2.1) : stay ? 1 : 1.35 - a * (x.w ? 3.2 : 2.7));
-        x.e.style.visibility = o > 0.01 ? 'visible' : 'hidden'; x.e.style.opacity = o; if (!x.w) x.e.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
-        const sx = x.w ? x.s * (wide ? W * 0.27 : W * 0.13) : x.s * (wide ? W * 0.17 : W * 0.03), sy = x.w ? (x.s > 0 ? -1 : 1) * H * (wide ? 0.27 : 0.29) : H * 0.15;
-        x.e.style.transform = `translate3d(${sx}px,${sy}px,${z}px) rotateY(${x.w ? 0 : -x.s * (wide ? 9 : 4) + clamp(t, -1, 1) * -x.s * 22}deg)`; x.e.style.zIndex = Math.round(1000 + z / 10);
-      }
-      const k = clamp(rp / 0.7); score.style.transform = `translateY(-50%) translate3d(0,${-k * H * (wide ? 0.13 : 0.15)}px,${-k * (wide ? 760 : 330)}px) scale(${0.82 + 0.18 * clamp(1 - V.getBoundingClientRect().top / H)})`; score.style.opacity = 1 - 0.45 * k; score.style.setProperty('--o', clamp(1 - rp / 0.3));
+    const F = $('services'), grid = $('kinds'), cv = $('shape'), view = window.Shapes?.(cv), res = $('res'), q = $('q'), box = q.closest('.q'), wide = matchMedia('(min-width:1000px)');
+    const cards = [...grid.querySelectorAll('.kind')].map((el) => ({ el, key: el.dataset.key, btn: el.querySelector('button'), list: el.querySelector('.kl'), li: [...el.querySelectorAll('li')], p: 0, came: 0 }));
+    let point = null, tap = null, cur = null, busy = 0, timer = 0, came = still;
+    const show = () => { const next = point || tap; if (next === cur) return; cur = next; busy = performance.now() + 1600; for (const c of cards) { const on = c === cur; c.el.classList.toggle('on', on); c.btn.setAttribute('aria-expanded', String(on)); c.list.inert = !on; } for (const r of grid.querySelectorAll('.krow')) r.classList.toggle('has', !!cur && r.contains(cur.el)); };
+    for (const c of cards) {
+      c.list.inert = true;
+      c.el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || !wide.matches) return; clearTimeout(timer); timer = setTimeout(() => { point = c; show(); }, cur ? 140 : 60); });
+      c.el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(() => { point = null; show(); }, 220); });
+      c.el.addEventListener('click', (e) => {
+        if (e.target.closest('a') || (!e.target.closest('button') && c === cur)) return;
+        const shut = tap === c; tap = shut ? null : c; if (shut) point = null; show(); if (!shut && e.detail === 0) c.li[0].querySelector('a').focus({ preventScroll: true });
+      });
+      c.el.addEventListener('focusout', (e) => { if (wide.matches && e.relatedTarget && !c.el.contains(e.relatedTarget) && tap === c) { tap = null; show(); } });
+      c.el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && c === cur) { tap = point = null; show(); c.btn.focus(); } });
+    }
+    document.addEventListener('pointerdown', (e) => { if (wide.matches && tap && !grid.contains(e.target) && !box.contains(e.target)) { tap = null; show(); } });
+
+    // ---------- Search: English, Chinese and common Malay words; one wrong letter is forgiven ----------
+    const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/licen[cs]e?s?\b/g, 'license').replace(/[’'"“”().,/&-]+/g, ' ');
+    const filler = new Set('license permit permits lesen permohonan approval approvals certificate application apply applying registration register get need needs want how to for a an the my our in at of and with open opening new renew renewal renewing expired start starting run running i we is do kl selangor kuala lumpur malaysia'.split(' '));
+    const fillerZh = /执照|牌照|准证|许可证|许可|证书|申请|办理|审批|需要|续期|更新|如何|怎么|怎样|什么|哪些|想要|我要|我想|[我想开做办的吗]|牌$/g, notOurs = /\bwork (permit|pass|visa)s?\b|工作准证/, zh = /[\u3400-\u9fff]+/g;
+    const close = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
+    const items = cards.flatMap((c) => c.li.map((li) => { const name = plain(li.textContent), text = plain(`${li.textContent} ${c.btn.textContent} ${li.dataset.find}`); return { c, li, name, text, solid: text.replace(/\s+/g, ''), words: text.replace(zh, ' ').split(/\s+/).filter(Boolean) }; }));
+    const known = (w) => items.some((it) => it.text.includes(w));
+    const split = (run) => (known(run) ? [run] : run.replace(fillerZh, ' ').split(' ').filter(Boolean).flatMap((w) => { if (known(w)) return [w]; const pairs = [...w].slice(1).map((ch, i) => w[i] + ch).filter(known); return pairs.length ? pairs : [w]; }));
+    const hits = (it, w) => (/[\u3400-\u9fff]/.test(w) ? it.text.includes(w) : it.words.some((x) => x.startsWith(w) || (x.length > 3 && w.startsWith(x) && w.length - x.length < 3) || (w.length > 4 && close(w, x))));
+    const ask = res.querySelector('.none a'), out = res.querySelector('ul');
+    const search = () => {
+      const typed = q.value.trim(), t = plain(typed), latin = t.replace(zh, ' ').split(/\s+/).filter(Boolean), words = [...latin.filter((w) => !filler.has(w)), ...(t.match(zh) || []).flatMap(split)], solid = latin.join('');
+      for (const it of items) it.li.classList.remove('hit'); busy = performance.now() + 1600;
+      if (!words.length) { res.hidden = true; tap = null; show(); return; }
+      const score = items.map((it) => (solid.length > 4 && it.solid.includes(solid) ? words.length : words.filter((w) => hits(it, w)).length)), best = Math.max(...score); // every word if some license has them all, otherwise the ones that fit most of them
+      const found = best && !notOurs.test(t) ? items.filter((_, i) => score[i] === best).sort((a, b) => words.some((w) => b.name.includes(w)) - words.some((w) => a.name.includes(w))) : [];
+      for (const f of found) f.li.classList.add('hit');
+      out.replaceChildren(...found.slice(0, 7).map((f) => { const li = document.createElement('li'), a = f.li.querySelector('a').cloneNode(true), s = document.createElement('small'); s.textContent = f.c.btn.textContent; a.append(s); li.append(a); li.addEventListener('pointerenter', () => { tap = f.c; show(); }); return li; }));
+      const extra = found.length - 7; res.querySelector('p').textContent = found.length === 1 ? res.dataset.one : found.length ? res.dataset.many.replace('{n}', found.length) : ''; res.querySelector('.more').textContent = extra > 0 ? res.dataset.more.replace('{n}', extra) : '';
+      res.querySelector('.none').hidden = !!found.length; out.hidden = !found.length; ask.href = `${ask.href.split('?')[0]}?text=${encodeURIComponent(ask.dataset.text + typed)}`; res.hidden = false; tap = found[0]?.c || null; point = null; show();
     };
-    if (!still) {
-      requestAnimationFrame(frame);
-      cards.forEach((c, i) => c.addEventListener('focusin', () => { if (c.querySelector('a').matches(':focus-visible')) to(V, it[i].at / span); })); // the Tab key brings each card forward
+    box.hidden = false; q.addEventListener('input', search); q.addEventListener('focus', () => { if (q.value.trim() && res.hidden) search(); });
+    // Enter opens the only match, or moves to the first of several. Escape clears.
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; search(); q.focus(); } else if (e.key === 'Enter' && e.target === q && !e.isComposing && q.value.trim()) { e.preventDefault(); const l = [...res.querySelectorAll('a')].filter((a) => a.checkVisibility()); if (l.length === 1 && !out.hidden) l[0].click(); else l[0]?.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) res.hidden = true; });
+    // Links from the menu and the footer: #dir-… opens that card, #search puts the cursor in the search box.
+    const arrive = (smooth) => { const c = cards.find((x) => `#${x.el.id}` === location.hash), how = still || !smooth ? 'instant' : 'smooth'; if (c) { tap = c; show(); c.el.scrollIntoView({ block: wide.matches ? 'center' : 'start', behavior: how }); } else if (location.hash === '#search') { F.scrollIntoView({ block: 'start', behavior: how }); q.focus({ preventScroll: true }); } };
+    addEventListener('hashchange', () => arrive(true)); if (location.hash) { arrive(false); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(() => arrive(false)), { once: true }); }
+    document.addEventListener('click', (e) => { const a = e.target.closest('a[href*="#dir-"],a[href$="#search"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) { e.preventDefault(); arrive(true); } });
+
+    // On a phone or tablet the round WhatsApp button steps aside while the cards pass under it, so it never covers their arrows.
+    const chat = document.querySelector('.float'); if (chat) new IntersectionObserver((v) => chat.classList.toggle('aside', v.at(-1).isIntersecting && !wide.matches), { rootMargin: '-86% 0px 0px 0px' }).observe(grid);
+
+    // ---------- The six objects, on one canvas behind the words ----------
+    if (view) {
+      const todo = cards.map((c) => c.key); let last = performance.now(), odd = false;
+      const build = () => { if (todo.length) { view.get(todo.shift()); setTimeout(build, 30); } }; (window.requestIdleCallback || setTimeout)(build); // made one by one, so the page never stops for them
+      if (!still) seen(grid, () => { came = true; busy = performance.now() + 3000; }, 0.12);
+      const paint = (now) => {
+        const gone = still ? 1e4 : Math.max(1, now - last), dt = still ? 1e4 : Math.min(120, gone); last = now; const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), g = grid.getBoundingClientRect(), big = wide.matches; view.clear();
+        cards.forEach((c, i) => {
+          c.came = follow(c.came, came && now > busy - 3000 + i * 130 ? 1 : 0, dt, 420); c.p = follow(c.p, c === cur ? 1 : 0, gone, c === cur ? 100 : 240);
+          const k = clamp(c.p), see = clamp(c.came * 1.5) * (1 - k); if (see < 0.02) return; // an open card shows only its list
+          const r = c.el.getBoundingClientRect(), s = (0.55 + 0.45 * c.came) * (1 - k * 0.3);
+          view.draw({ key: c.key, x: (big ? r.left + r.width / 2 : r.left + 3.7 * rem) - g.left, y: (big ? r.top + 12.95 * rem : r.top + 3 * rem) - g.top, height: (big ? 14.2 : 5) * rem * s, width: (big ? 10.5 : 5) * rem * s, turn: (1 - c.came) * 2.4 + i * 0.12 + k * 1.4, alpha: see, time: still ? 0.6 : now / 1000 + i });
+        });
+      };
+      if (still) { let once = 0; const again = () => { cancelAnimationFrame(once); once = requestAnimationFrame(() => paint(performance.now())); }; new ResizeObserver(again).observe(grid); new MutationObserver(again).observe(grid, { attributes: true, subtree: true, attributeFilter: ['class'] }); again(); }
+      else { const frame = (now) => { requestAnimationFrame(frame); if (document.hidden || !near(grid)) return; odd = !odd; if (now < busy || odd) paint(now); }; requestAnimationFrame(frame); } // at rest every other frame is enough
     }
   }
 
-  // ---------- The enquiry: three choices write the WhatsApp message. It shows a few by itself until someone touches it. ----------
+  // ---------- The application moves through its six steps ----------
   {
-    const box = $('sn'), pk = [...box.querySelectorAll('.pk')], v = { b: 0, p: 0, n: 1 }, text = (e) => e.querySelector('select').options; let mine = false;
-    const put = (e, roll) => {
-      const k = e.dataset.k, s = e.firstElementChild, sel = e.querySelector('select'); s.textContent = text(e)[v[k]].textContent; sel.selectedIndex = v[k]; e.style.width = `${Math.ceil(s.getBoundingClientRect().width + 1)}px`;
-      if (roll && !still) { e.classList.remove('sw'); void e.offsetWidth; e.classList.add('sw'); }
-      const m = pk.reduce((t, x) => t.replace(`{${x.dataset.k}}`, text(x)[v[x.dataset.k]].textContent), box.dataset.say); $('mt').textContent = m; $('ms').href = `${$('ms').href.split('?')[0]}?text=${encodeURIComponent(m)}`;
-    };
-    pk.forEach((e) => { const s = e.querySelector('select'); for (const n of ['pointerdown', 'focus']) s.addEventListener(n, () => { mine = true; }); s.addEventListener('change', () => { mine = true; v[e.dataset.k] = s.selectedIndex; put(e, true); }); });
-    const all = () => pk.forEach((e) => put(e)); all(); document.fonts?.ready.then(all); addEventListener('resize', all); addEventListener('pageshow', all);
-    if (!still) { let n = 0; setInterval(() => { if (mine || !near(box) || document.hidden) return; const e = pk[[0, 2, 1, 2][n++ % 4]], k = e.dataset.k; v[k] = (v[k] + 1) % text(e).length; put(e, true); }, 2600); }
+    const D = $('doc'), st = [...$('steps').children], prom = $('why'), go = (i) => { D.dataset.s = i; st.forEach((l, k) => { l.classList.toggle('on', k === i); l.classList.toggle('past', k < i); }); };
+    go(0); st.forEach((l, i) => l.addEventListener('click', () => (still ? go(i) : to(prom, (i + 0.5) / 6))));
+    const frame = () => { requestAnimationFrame(frame); if (document.hidden || !near(prom)) return; const p = prog(prom) * 6, i = Math.min(5, Math.floor(p)); if (+D.dataset.s !== i) go(i); D.style.setProperty('--q', (p - i).toFixed(3)); };
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  // ---------- Reviews: two columns glide past each other, one up and one down (one column on a phone). They wait for a pointer or the Tab key. ----------
+  if (!still) {
+    const wall = $('wall'), left = wall.querySelector('.revs'), right = left.cloneNode(false), one = matchMedia('(max-width:620px)'), cards = [...left.children];
+    // Each column is followed by a copy of itself, so it runs on without a seam. Only the real card is read out or reached with the Tab key.
+    const twin = new Map(cards.map((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('a').tabIndex = -1; return [li, c]; })); left.after(right); wall.classList.add('live');
+    const cols = [left, right].map((ul, i) => { const s = [{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }]; return { ul, down: i === 1, run: ul.animate(i ? s.reverse() : s, { duration: 60000, iterations: Infinity }) }; });
+    const deal = () => { cols.forEach(({ ul }, i) => { const own = one.matches ? (i ? [] : cards) : cards.filter((_, k) => k % 2 === i); ul.replaceChildren(...own, ...own.map((li) => twin.get(li))); }); right.hidden = one.matches; }; deal(); one.addEventListener('change', deal);
+    const size = new ResizeObserver(() => cols.forEach(({ ul, run }) => { const was = run.effect.getTiming().duration, now = Math.max(ul.offsetHeight / 2 / 28 * 1000, 1000); if (ul.hidden || Math.abs(now - was) < 1) return; const k = ((run.currentTime || 0) % was) / was; run.effect.updateTiming({ duration: now }); run.currentTime = k * now; })); cols.forEach(({ ul }) => size.observe(ul));
+    let rate = 1, goal = 1, raf = 0; const ramp = () => { rate += (goal - rate) * 0.12; if (Math.abs(goal - rate) < 0.02) rate = goal; cols.forEach(({ run }) => { run.playbackRate = rate; }); raf = rate === goal ? 0 : requestAnimationFrame(ramp); }, pace = (g) => { goal = g; raf ||= requestAnimationFrame(ramp); };
+    wall.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pace(0); }); wall.addEventListener('pointerleave', () => pace(1));
+    wall.addEventListener('focusin', (e) => {
+      const li = e.target.closest('.rv'); if (!li || !e.target.matches(':focus-visible')) return; goal = rate = 0; cols.forEach(({ run }) => { run.playbackRate = 0; });
+      const { ul, down, run } = cols.find((c) => c.ul.contains(li)), part = Math.max(li.offsetTop - wall.clientHeight * 0.15, 0) / (ul.offsetHeight / 2); run.currentTime = Math.min(down ? 1 - part : part, 0.9999) * run.effect.getTiming().duration; wall.scrollTop = 0;
+    });
+    wall.addEventListener('focusout', (e) => { if (!wall.contains(e.relatedTarget)) pace(1); });
+    new IntersectionObserver((v) => cols.forEach(({ run }) => (v.at(-1).isIntersecting ? run.play() : run.pause()))).observe(wall);
   }
 }

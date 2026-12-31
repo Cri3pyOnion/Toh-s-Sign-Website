@@ -16,7 +16,7 @@ from site_text import *
 # The address the site is published at, ending in a slash. The sharing tags, robots.txt and sitemap.xml use it. Change it when the site moves.
 SITE = "https://cri3pyonion.github.io/Toh-s-Sign-Website/try/6th-design/"
 # Raise the number whenever a style or script file changes, so returning visitors get the new one.
-VERSION = 1
+VERSION = 2
 
 ARROW = '<svg class="ar" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>'
 STARS = '<span class="stars" aria-hidden="true">' + '<svg viewBox="0 0 20 20"><path d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"/></svg>' * 5 + "</span>"
@@ -169,7 +169,35 @@ def cta(z, text=None, link=None):
 
 
 def portraits(people):
-    return '<ul class="faces" id="faces">' + "".join(f'<li tabindex="0"><img src="assets/team/{f}.webp" width="480" height="797" alt="{n}" loading="lazy"><div><b>{n}</b><span>{r}</span></div></li>' for f, n, r in people) + "</ul>"
+    """The team as a deck of cards: the founder stays in the middle, the others move round on both sides (site.js)."""
+    return ('<ul class="deck faces" id="faces">' + "".join(f'<li><img src="assets/team/{f}.webp" width="480" height="797" alt="{n}" loading="lazy"><div><b>{n}</b><span>{r}</span></div></li>' for f, n, r in people) + "</ul>")
+
+
+def flips(c):
+    chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
+    return f'<div class="flip" hidden><button type="button" data-to="-1" aria-label="{c["prev"]}">{chev("M10 3L5 8l5 5")}</button><button type="button" data-to="1" aria-label="{c["next"]}">{chev("M6 3l5 5-5 5")}</button></div>'
+
+
+PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21zM9.500 9.500h5M12 7v5"/></svg>'
+
+
+def talk(z, head):
+    """The chat asks one question at a time and writes the WhatsApp message (contact.js). Beside it, every direct way to reach the office. On the homepage and the contact page."""
+    k, c = CONTACT[z], CHROME[z]
+    topics = [t for _k, t, _i in directory(z)] + [k["unsure"]]
+    turns = ""
+    for i, (name, q, opts) in enumerate(k["q"]):
+        pills = "".join(f'<label class="ct-pill"><input type="radio" name="{name}" value="{o}"><span>{o}</span></label>' for o in (opts or topics))
+        turns += f'<div class="turn" role="radiogroup"{" hidden" if i else ""} aria-labelledby="q{i}"><p class="turn-q" id="q{i}">{q}</p><div class="ct-set">{pills}<button class="turn-edit" type="button">{k["change"]}</button></div></div>\n'
+    return f'''<div class="ct-chat">{head}<p class="lead">{k["lead"]}</p><noscript><p class="lead">{k["nojs"]}</p></noscript>
+<form class="chat">
+{turns}<div class="turn" hidden><label class="turn-q" for="ct-more">{k["more"]}</label><textarea id="ct-more" name="more" rows="2" maxlength="400" placeholder="{k["more_ph"]}"></textarea></div>
+<div class="composer"><div><small>{k["yours"]}</small><p class="ct-preview" data-parts="{"|".join(k["parts"])}">{k["parts"][0]}</p></div><a class="btn gold big ct-go" href="{WA}" rel="noopener" target="_blank">{k["open_wa"]}</a></div>
+<p class="ct-said vh" role="status"></p></form></div>
+<div class="ct-side"><div class="ct-card ct-now" data-open="{k["open"]}" data-closed="{k["closed"]}"><p class="ct-line"><i></i><b class="ct-state">{c["hours_h"]}</b> <span class="ct-clock"><span class="ct-time">00:00</span> <span>{k["my"]}</span></span></p><p class="ct-after">{k["after"]}</p>{hours(c)}</div>
+<div class="ct-card ct-wa"><a class="ct-way" href="{wa(c["wa_text"])}" rel="noopener" target="_blank"><span>WhatsApp</span><b>016-439 7178</b>{ARROW}</a><div class="ct-qr"><img src="assets/images/qr-whatsapp.svg" width="116" height="116" alt=""><p>{k["qr"]}</p></div></div>
+<a class="ct-card ct-way" href="tel:+60391082871"><span>{c["call"]}</span><b>03-9108 2871</b>{ARROW}</a>
+<a class="ct-card ct-way" href="mailto:info@tohssign.my"><span>{c["email"]}</span><b>info@tohssign.my</b>{ARROW}</a></div>'''
 
 
 # ---------- Homepage ----------
@@ -179,17 +207,15 @@ def home(z):
     groups = directory(z)
     trusted = "".join(f'<li><img class="t-{f}" src="assets/trusted/{f}.webp" width="{w}" height="{hh}" alt="{n}"></li>' for f, n, w, hh in TRUSTED)
     figures = "".join(f"<div><dt>{t}</dt><dd>{n}</dd></div>" for n, t in h["figures"])
-    tabs = "".join(f'<button type="button" aria-pressed="false" data-key="{k}">{t}</button>' for k, t, _i in groups)
-    lists = "".join(f'<div class="kind" id="dir-{k}" data-key="{k}"><h3>{t}</h3><p>{h["n"].format(n=len(items))}</p><ul class="n{len(items)}">'
-                    + "".join(f'<li data-find="{escape(SEARCH[pid(f)])} {escape(other[pid(f)])}"><a href="{f}">{abbr(l, z)}</a></li>' for f, l in items) + "</ul></div>" for k, t, items in groups)
+    kind = lambda k, t, items: (f'<div class="kind" id="dir-{k}" data-key="{k}"><h3><button type="button" aria-expanded="false" aria-controls="list-{k}">{t}</button></h3><p>{h["n"].format(n=len(items))}</p><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>'
+                                f'<div class="kl" id="list-{k}"><ul class="n{len(items)}">' + "".join(f'<li data-find="{escape(SEARCH[pid(f)])} {escape(other[pid(f)])}"><a href="{f}"><span>{abbr(l, z)}</span></a></li>' for f, l in items) + "</ul></div></div>")
+    lists = "".join('<div class="krow">' + "".join(kind(*g) for g in groups[i:i + 3]) + "</div>" for i in (0, 3))
     steps = "".join(f"<li><h3>{a}</h3><p><span>{b}</span></p></li>" for a, b, _t in h["steps"])
     tags = "".join(f'<span class="tag t{i}">{t}</span>' for i, (_a, _b, t) in enumerate(h["steps"]))
     rows = "".join(f'<div class="rw r{i}"><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 8.500l4 4 8-9"/></svg></div>' for i in range(7))
-    revs = "".join(f'<li class="rv"><a href="https://share.google/{link}" rel="noopener" target="_blank">{STARS}<span class="vh">{h["stars"]}</span><p>{(zh if z else en)[1]}</p><p class="who"><b>{n}</b> {(zh if z else en)[0]}</p><span class="go">{h["rev_read"]}<span class="vh">{h["rev_by"].format(n=n)}</span> {ARROW}</span></a></li>' for n, link, en, zh in REVIEWS)
-    said = "".join(f'<li>{t}<span>{h["said_n"].format(n=n)}</span></li>' for t, n in h["said"])
-    pick = lambda k, lab, opts: f'<label class="pk" data-k="{k}"><span aria-hidden="true">{opts[1 if k == "n" else 0]}</span><select aria-label="{lab}">' + "".join(f"<option>{o}</option>" for o in opts) + "</select></label>"
-    line = h["line"].format(b=pick("b", h["l_b"], h["o_b"]), p=pick("p", h["l_p"], h["o_p"]), n=pick("n", h["l_n"], h["o_n"]))
-    first = h["say"].format(b=h["o_b"][0], p=h["o_p"][0], n=h["o_n"][1])
+    face = ["plum", "ink", "rose", "blue", "slate", "ink", "rose", "violet", "blue", "plum", "slate"]
+    revs = "".join(f'<li class="rv"><a href="https://share.google/{link}" rel="noopener" target="_blank"><span class="rv-who"><span class="rv-face {face[i]}" aria-hidden="true">{n[0].upper()}</span><b>{n}</b><small>{(zh if z else en)[0]}</small><img src="assets/images/google-g.svg" width="24" height="24" alt="Google"></span>{STARS}<span class="vh">{h["stars"]}</span><p>{(zh if z else en)[1]}</p><span class="go">{h["rev_read"]}<span class="vh">{h["rev_by"].format(n=n)}</span> {ARROW}</span></a></li>' for i, (n, link, en, zh) in enumerate(REVIEWS))
+    said = "".join(f'<li><span>{t}</span><b data-n="{n}">{n}</b><span class="vh"> {h["said_n"].format(n="")}</span><i class="m{n}"></i></li>' for t, n in h["said"])
     main = f'''<main id="main">
 <!-- The front page: Kuala Lumpur in 3D (a film joined with its cut-out shape in home.js), the headline and six clients. -->
 <section class="hero" aria-labelledby="hero-title">
@@ -201,31 +227,31 @@ def home(z):
 </section>
 <section class="fig" aria-label="{h["figures_h"]}"><div class="w"><dl>{figures}</dl></div></section>
 
-<!-- Find your license: each group has its own 3D object (shapes.js) that comes apart, one piece beside each name. Without the script it is a plain list. -->
-<section class="find pin" id="services" aria-labelledby="find-title"><div class="in"><div class="w fin">
-<div class="find-top" id="search"><div><h2 id="find-title">{h["find_h"]}</h2><p>{h["find_p"]}</p></div><label class="q" hidden>{LENS}<span class="vh">{h["find"]}</span><input id="q" type="search" placeholder="{h["find_ph"]}" autocomplete="off"></label></div>
-<canvas id="shape" aria-hidden="true"></canvas>
-<div class="kinds" id="kinds">{lists}
-<div class="kind res" id="res" hidden data-title="{h["res"]}" data-many="{h["many"]}" data-one="{h["one"]}" data-more="{h["more"]}"><h3>{h["res"]}</h3><p role="status"></p><ul></ul><p class="more"></p><div class="none" hidden><p>{h["none"]}</p><a class="btn gold" href="{WA}" data-text="{h["none_wa"]}" rel="noopener" target="_blank">{h["none_btn"]}</a></div></div></div>
-<div class="find-end"><div class="tabs" id="tabs" role="group" aria-label="{h["groups"]}" hidden>{tabs}</div><p class="help">{h["help"]} <a href="check{z}.html">{h["help_a"]}</a></p></div>
-</div></div></section>
+<!-- Find your license: six cards, each with its own 3D object (shapes.js). A card opens when pointed at, tapped or chosen from the keyboard: its object steps away and the names take the whole card. Without the script it is a plain list. -->
+<section class="find" id="services" aria-labelledby="find-title"><div class="w">
+<div class="find-top" id="search"><div><h2 id="find-title">{h["find_h"]}</h2><p class="sub">{h["find_p"]}</p></div>
+<div class="q" hidden><label>{LENS}<span class="vh">{h["find"]}</span><input id="q" type="search" placeholder="{h["find_ph"]}" autocomplete="off"></label>
+<div class="res" id="res" hidden data-many="{h["many"]}" data-one="{h["one"]}" data-more="{h["more"]}"><p role="status"></p><ul></ul><p class="more"></p><div class="none" hidden><p>{h["none"]}</p><a class="btn gold" href="{WA}" data-text="{h["none_wa"]}" rel="noopener" target="_blank">{h["none_btn"]}</a></div></div></div></div>
+<div class="kinds" id="kinds"><canvas id="shape" aria-hidden="true"></canvas>{lists}</div>
+<p class="help">{h["help"]} <a href="check{z}.html">{h["help_a"]}</a></p>
+</div></section>
 
 <!-- How a case runs: an application that goes through six steps as you scroll. -->
 <section class="prom pin" id="why" aria-labelledby="why-title"><div class="in" id="doc" data-s="0"><div class="w pg-w"><div class="pw"><h2 id="why-title">{h["why_h"]}</h2><p class="sub">{h["why_p"]}</p><ol class="steps" id="steps">{steps}</ol></div>
 <div class="desk" aria-hidden="true"><div class="rig"><div class="pg b2"></div><div class="pg b1"></div><div class="pg sh"><b>{h["paper"]}</b>{rows}</div><div class="scan"></div>{tags}<div class="seal">{h["seal"]}</div></div></div></div></div></section>
 
-<!-- Google reviews: they fly past the rating. The lines are our own summaries; each card opens the client’s own review. -->
-<section class="rev pin" id="reviews" aria-labelledby="rev-title"><div class="in" id="fly"><div class="w rev-top"><h2 id="rev-title">{h["rev_h"]}</h2>{ext(ALL_REVIEWS, h["rev_all"] + " " + ARROW, "lk")}</div>
-<div class="score" id="score"><b>4.9</b><span>{h["rev_of"]}</span>{STARS}</div>
-<ul class="revs">{revs}</ul><h3 class="vh">{h["said_h"]}</h3><ul class="said">{said}</ul><p class="src">{h["rev_note"]}</p></div></section>
+<!-- Google reviews: the rating counts up beside a moving wall of reviews. The lines are our own summaries; each card opens the client’s own review. -->
+<section class="rev" id="reviews" aria-labelledby="rev-title"><div class="w rev-in"><div class="rate"><h2 id="rev-title">{h["rev_h"]}</h2>
+<p class="score"><b id="score">4.9</b><span>{h["rev_out"]}</span></p>{STARS}<p class="sub">{h["rev_count"]}</p>
+<h3>{h["said_h"]}</h3><ul class="said" id="said">{said}</ul>{ext(ALL_REVIEWS, h["rev_all"], "btn gold big")}<p class="src">{h["rev_asof"]}</p></div>
+<div class="wall" id="wall"><ul class="revs">{revs}</ul></div></div></section>
 
-<section class="team" id="team" aria-labelledby="team-title"><div class="w"><div class="hd2"><h2 id="team-title">{h["team_h"]}</h2><div><p>{h["team_p"]}</p><p class="acts"><a class="btn out" href="about{z}.html">{h["team_a"]}</a><a class="lk" href="about{z}.html#careers">{h["team_b"]} {ARROW}</a></p></div></div>{portraits([(f, n, r) for (f, n), r in zip(TEAM, h["roles"])])}</div></section>
+<section class="team" id="team" aria-labelledby="team-title"><div class="w"><div class="dh"><h2 id="team-title">{h["team_h"]}</h2>{flips(c)}</div>{portraits([(f, n, r) for (f, n), r in zip(TEAM, h["roles"])])}
+<div class="team-end"><p>{h["team_p"]}</p><p class="acts"><a class="btn out big" href="about{z}.html">{h["team_a"]}</a><a class="lk" href="about{z}.html#careers">{h["team_b"]} {ARROW}</a></p></div></div></section>
 
-<!-- The enquiry writes itself: three choices in a sentence, and the WhatsApp message follows. -->
-<section class="con" id="contact" aria-labelledby="con-title"><div class="w"><h2 id="con-title">{h["con_h"]}</h2><div class="sn" id="sn" data-say="{h["say"]}"><p class="ln">{line}</p>
-<div class="phn"><div class="msg" id="msg"><small>{h["yours"]}</small><p id="mt">{first}</p><a class="btn gold" id="ms" href="{wa(first)}" rel="noopener" target="_blank">{h["send"]}</a></div></div></div></div></section>
+<section class="con" id="contact" aria-labelledby="con-title"><div class="w talk">{talk(z, f'<h2 id="con-title">{h["con_h"]}</h2>')}</div></section>
 </main>'''
-    page(z, "index", h["title"], h["desc"], main, css="home", js=("shapes", "home"), body="home", whole_title=True)
+    page(z, "index", h["title"], h["desc"], main, css="home", js=("shapes", "home", "contact"), body="home", whole_title=True)
 
 
 # ---------- License pages ----------
@@ -271,7 +297,7 @@ def licenses(z):
                 secs += f'<section id="{sid}" class="s-{sid}"><h2>{head}</h2><div class="s-in">{html}</div></section>\n'
                 toc += f'<a href="#{sid}">{head}</a>'
             near = [items[(i + k) % len(items)] for k in range(1, min(4, len(items)))]
-            rel = "".join(f'<li><a href="{p}">{abbr(l, z)} {ARROW}</a></li>' for p, l in near)
+            rel = "".join(f'<li><a href="{p}"><span>{abbr(l, z)}</span> {ARROW}</a></li>' for p, l in near)
             main = f'''<main id="main">
 <section class="top" aria-labelledby="title"><div class="w top-in"><div>
 <nav class="crumb" aria-label="{t["crumb"]}"><a href="{t["home"]}#services">{t["services"]}</a><span aria-hidden="true">/</span><a href="{t["home"]}#dir-{key}">{title}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
@@ -340,7 +366,7 @@ def about(z):
 <section class="ab-say"><div class="w">{"".join(f"<p>{x}</p>" for x in d["paras"])}</div></section>
 <section class="ab-facts"><div class="w"><dl>{facts}</dl></div></section>
 <section class="ab-cos" id="companies" aria-labelledby="cos"><div class="w"><h2 id="cos">{d["cos_title"]}</h2><div class="cos">{cos}</div></div></section>
-<section class="ab-team" id="team" aria-labelledby="mem"><div class="w"><h2 id="mem">{d["mem_title"]}</h2>{portraits(people)}</div></section>
+<section class="ab-team" id="team" aria-labelledby="mem"><div class="w"><div class="dh"><h2 id="mem">{d["mem_title"]}</h2>{flips(c)}</div>{portraits(people)}</div></section>
 <section class="ab-cl" id="clients" aria-labelledby="cl"><div class="w"><h2 id="cl">{a["clients_h"]}</h2><p>{a["clients_p"]}</p></div><div class="run"><ul>{"".join(tiles[:20])}</ul><ul>{"".join(tiles[20:])}</ul></div></section>
 <section class="ab-work" id="careers" aria-labelledby="work"><div class="w"><div><h2 id="work">{d["cr_title"]}</h2><p class="lead">{d["cr_lead"]}</p><p>{d["cr_team"]}</p></div><ul class="roles">{"".join(f"<li>{x}</li>" for x in d["roles"])}</ul>
 <div class="apply"><h3>{d["ap_title"]}</h3><p>{d["ap_text"]}</p><a class="btn gold big" {d["ap_btn"][0]}>{d["ap_btn"][1]}</a></div></div></section>
@@ -351,25 +377,11 @@ def about(z):
 
 def contact(z):
     k, c = CONTACT[z], CHROME[z]
-    topics = [t for _k, t, _i in directory(z)] + [k["unsure"]]
-    turns = ""
-    for i, (name, q, opts) in enumerate(k["q"]):
-        pills = "".join(f'<label class="ct-pill"><input type="radio" name="{name}" value="{o}"><span>{o}</span></label>' for o in (opts or topics))
-        turns += f'<div class="turn" role="radiogroup"{" hidden" if i else ""} aria-labelledby="q{i}"><p class="turn-q" id="q{i}">{q}</p><div class="ct-set">{pills}<button class="turn-edit" type="button">{k["change"]}</button></div></div>\n'
     main = f'''<main id="main">
-<!-- One question at a time writes the WhatsApp message (contact.js). Beside it, the message as it grows; below, every direct way to reach the office. -->
-<section class="top ct-top" aria-labelledby="title"><div class="w"><h1 id="title">{k["h1"]}</h1><p class="lead">{k["lead"]}</p><noscript><p class="lead">{k["nojs"]}</p></noscript>
-<form class="chat"><div class="turns">
-{turns}<div class="turn" hidden><label class="turn-q" for="ct-more">{k["more"]}</label><textarea id="ct-more" name="more" rows="2" maxlength="400" placeholder="{k["more_ph"]}"></textarea></div></div>
-<div class="phn"><div class="msg composer" id="msg"><small>{k["yours"]}</small><p class="ct-preview" data-parts="{"|".join(k["parts"])}">{k["parts"][0]}</p><a class="btn gold big ct-go" href="{WA}" rel="noopener" target="_blank">{k["open_wa"]}</a></div></div>
-<p class="ct-said vh" role="status"></p></form></div></section>
-<section class="ct-ways ct-side" aria-label="{c["contact"]}"><div class="w">
-<div class="ct-big">{ext(wa(c["wa_text"]), "<span>WhatsApp</span><b>016-439 7178</b>")}<a href="tel:+60391082871"><span>{c["call"]}</span><b>03-9108 2871</b></a><a href="mailto:info@tohssign.my"><span>{c["email"]}</span><b>info@tohssign.my</b></a></div>
-<div class="ct-now" data-open="{k["open"]}" data-closed="{k["closed"]}"><p class="ct-line"><i></i><b class="ct-state">{c["hours_h"]}</b> <span class="ct-clock"><span class="ct-time">00:00</span> <span>{k["my"]}</span></span></p><p class="ct-after">{k["after"]}</p>{hours(c)}</div>
-<div class="ct-qr"><img src="assets/images/qr-whatsapp.svg" width="160" height="160" alt=""><p>{k["qr"]}</p></div></div></section>
+<section class="top ct-top" aria-labelledby="title"><div class="w talk">{talk(z, f'<h1 id="title">{k["h1"]}</h1>')}</div></section>
 <section class="ct-more"><div class="w"><div class="sheet"><h2>{k["ready_h"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in k["ready"])}</ul><p>{k["ready_p"]}</p><p class="lists">{"".join(f'<a href="{f}{z}.html#docs">{t}</a>' for f, t in k["lists"])}</p></div>
-<div class="office"><h2>{k["office"]}</h2><address lang="en">{ADDRESS}</address>{ext(MAPS, k["maps"] + " " + ARROW, "lk")}</div></div></section>
-<section class="cta" aria-label="{k["check"]}"><div class="w"><p>{k["check_p"]}</p><a class="btn gold big" href="check{z}.html">{k["check"]}</a></div></section>
+<div class="ct-card ct-office"><span class="ri">{PIN}</span><h2>{k["office"]}</h2><address lang="en">{ADDRESS}</address>{ext(MAPS, k["maps"], "btn gold big")}</div>
+<div class="ct-check"><h2>{k["check_p"]}</h2><a class="btn out big" href="check{z}.html">{k["check"]}</a></div></div></section>
 </main>'''
     page(z, "contact", k["title"], k["desc"], main, js=("page", "contact"))
 
