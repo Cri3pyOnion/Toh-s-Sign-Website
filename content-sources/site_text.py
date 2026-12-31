@@ -12,13 +12,13 @@ CHROME = {
              f_line="Business licensing consultancy in Kuala Lumpur since 1997.", f_company="Company", f_links=[("about", "", "About Toh’s Sign"), ("about", "#team", "Our team"), ("about", "#careers", "Careers"), ("contact", "", "Contact"), ("privacy", "", "Privacy policy"), ("terms", "", "Terms of service")],
              f_contact="Contact", call="Call", email="Email", hours_h="Opening hours", hours=[("Monday to Friday", "8:30 am to 6:00 pm"), ("Saturday and Sunday", "Closed")],
              cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation", toc="On this page", lang_name="Choose a language",
-             pause="Pause the moving background", play="Play the moving background", prev="Previous", next="Next"),
+             pause="Pause all moving parts", play="Play all moving parts", prev="Previous", next="Next"),
     "-zh": dict(html="zh-Hans", skip="跳至内容", home="Toh’s Sign 首页", menu="菜单", close="关闭", services="服务", about="关于我们", contact="联系我们", wa="WhatsApp 咨询", chat="用 WhatsApp 联系我们",
                 wa_text="您好 Toh’s Sign，我想预约免费的执照咨询。", find_all="搜索所有执照", check="不确定需要哪一种？做个执照测试",
                 f_line="吉隆坡商业执照咨询公司，始于 1997 年。", f_company="公司", f_links=[("about", "", "关于 Toh’s Sign"), ("about", "#team", "我们的团队"), ("about", "#careers", "加入我们"), ("contact", "", "联系我们"), ("privacy", "", "隐私政策"), ("terms", "", "服务条款")],
                 f_contact="联系我们", call="致电", email="电子邮件", hours_h="营业时间", hours=[("星期一至星期五", "上午 8:30 至下午 6:00"), ("星期六及星期日", "休息")],
                 cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询", toc="本页内容", lang_name="选择语言",
-                pause="暂停动态背景", play="播放动态背景", prev="上一位", next="下一位"),
+                pause="暂停所有动态效果", play="播放所有动态效果", prev="上一位", next="下一位"),
 }
 
 TRUSTED = [("hsbc", "HSBC", 66, 42), ("dior", "Dior", 103, 29), ("chanel", "Chanel", 66, 42), ("adidas", "adidas", 63, 42), ("muji", "MUJI", 62, 42), ("zus-coffee", "ZUS Coffee", 34, 54)]
@@ -27,15 +27,15 @@ CLIENTS = ["Dior", "Chow Tai Fook", "HSBC", "Ferragamo", "ZUS Coffee", "New Bala
 
 # name, link, (month, summary) in English and in Chinese. The summaries are in our own words; the link opens the client’s own review.
 REVIEWS = [
-    ("NovaNine", "Gg4QRHyLGADfMvSJD", ("November 2026", "Thanks Tiffany for patient, clear and prompt answers to every question along the way."), ("2026 年 11 月", "感谢 Tiffany 全程耐心、清楚又及时地解答每个问题。")),
-    ("DJ Yeoh", "CxKcTKA089Z9Eci5Z", ("October 2026", "Found the business license application quick and easy, and has been happy with us over the years."), ("2026 年 10 月", "认为执照申请快速又省心，多年来一直满意。")),
-    ("ang exin", "Rt62ZmWDEAxQEoLK0", ("September 2026", "Thanks Kingsley for efficient help and guidance in getting the license renewed."), ("2026 年 9 月", "感谢 Kingsley 高效协助和指导，顺利完成执照更新。")),
-    ("Kim Ng", "CyVqOQUZ2sZa3ARPI", ("August 2026", "Had a great experience, and found Kingsley and the team friendly and helpful."), ("2026 年 8 月", "合作体验很好，认为 Kingsley 和团队亲切又热心。")),
-    ("Kelvin Tan", "5Lsw6Q59zr8mNpnS8", ("August 2026", "Got a fast, friendly reply from Kingsley when updating the company’s information."), ("2026 年 8 月", "更新公司资料时，Kingsley 回复迅速又亲切。")),
-    ("On.CPY_4311", "6HbJRa2HwJA7ueZTJ", ("July 2026", "Got the business licenses approved smoothly, and rates the team as responsive and efficient."), ("2026 年 7 月", "营业执照顺利获批，认为团队反应快、效率高。")),
-    ("Yee Stepyan", "Pn4efMi7hzi96EfKe", ("July 2026", "Renewed the business license in time after a reminder from Vera, with no late fee to pay."), ("2026 年 7 月", "收到 Vera 提醒后及时更新执照，没有逾期费用。")),
-    ("Danny Tan", "aJthRG5G1EYYDfrLK", ("June 2026", "A long-time client who finds May, Tiffany and the rest of the team patient and helpful."), ("2026 年 6 月", "长期客户，认为 May、Tiffany 和团队一直耐心又乐于协助。")),
-    ("Sharon Kek", "3WVXjULaeZ3on5PWR", ("June 2026", "A client since 2019, with the trading license renewed through us every year."), ("2026 年 6 月", "自 2019 年起的客户，每年由我们代办执照更新。")),
+    ("NovaNine", "Gg4QRHyLGADfMvSJD", ("Nov 2026", "Thanks Tiffany for patient, clear and prompt answers to every question along the way."), ("2026 年 11 月", "感谢 Tiffany 全程耐心、清楚又及时地解答每个问题。")),
+    ("DJ Yeoh", "CxKcTKA089Z9Eci5Z", ("Oct 2026", "Found the business license application quick and easy, and has been happy with us over the years."), ("2026 年 10 月", "认为执照申请快速又省心，多年来一直满意。")),
+    ("ang exin", "Rt62ZmWDEAxQEoLK0", ("Sep 2026", "Thanks Kingsley for efficient help and guidance in getting the license renewed."), ("2026 年 9 月", "感谢 Kingsley 高效协助和指导，顺利完成执照更新。")),
+    ("Kim Ng", "CyVqOQUZ2sZa3ARPI", ("Aug 2026", "Had a great experience, and found Kingsley and the team friendly and helpful."), ("2026 年 8 月", "合作体验很好，认为 Kingsley 和团队亲切又热心。")),
+    ("Kelvin Tan", "5Lsw6Q59zr8mNpnS8", ("Aug 2026", "Got a fast, friendly reply from Kingsley when updating the company’s information."), ("2026 年 8 月", "更新公司资料时，Kingsley 回复迅速又亲切。")),
+    ("On.CPY_4311", "6HbJRa2HwJA7ueZTJ", ("Jul 2026", "Got the business licenses approved smoothly, and rates the team as responsive and efficient."), ("2026 年 7 月", "营业执照顺利获批，认为团队反应快、效率高。")),
+    ("Yee Stepyan", "Pn4efMi7hzi96EfKe", ("Jul 2026", "Renewed the business license in time after a reminder from Vera, with no late fee to pay."), ("2026 年 7 月", "收到 Vera 提醒后及时更新执照，没有逾期费用。")),
+    ("Danny Tan", "aJthRG5G1EYYDfrLK", ("Jun 2026", "A long-time client who finds May, Tiffany and the rest of the team patient and helpful."), ("2026 年 6 月", "长期客户，认为 May、Tiffany 和团队一直耐心又乐于协助。")),
+    ("Sharon Kek", "3WVXjULaeZ3on5PWR", ("Jun 2026", "A client since 2019, with the trading license renewed through us every year."), ("2026 年 6 月", "自 2019 年起的客户，每年由我们代办执照更新。")),
     ("Janice Yee", "bWeJEuFAnF1L9wUkv", ("May 2026", "Finds the team professional and quick to reply, for licenses and for signs."), ("2026 年 5 月", "认为团队专业、回复快，执照和招牌都处理得很好。")),
     ("xyrus sim", "oLEjstFEEBhwT6few", ("May 2026", "With us for more than five years, and reminded a month before anything expires. Thanks Zhi Qing."), ("2026 年 5 月", "合作超过五年，到期前一个月就会收到提醒，并感谢 Zhi Qing 持续跟进。")),
 ]
@@ -52,9 +52,9 @@ HOME = {
         steps=[("Free consultation", "We review your case at no charge and tell you plainly whether you are eligible before you commit.", "Reviewing your case"), ("Assess your chances", "Approval chances are assessed before anything is submitted, so your application is compliant from day one.", "Requirements checked"),
                ("Flag problems early", "We point out roadblocks before submission, so you avoid rejections and resubmissions.", "Fix this before submission"), ("Prepare the documents", "Every submission is prepared for your specific license category and industry.", "Documents ready"),
                ("Submit and follow up", "The same consultant handles your case end to end and keeps you updated on WhatsApp.", "Submitted"), ("Approval and renewal", "After approval we keep track of renewal dates and compliance for you.", "Renewal date tracked")], seal="Approved",
-        rev_h="Google reviews", rev_all="See all reviews on Google", rev_out="out of 5", rev_count="426 reviews on Google", rev_asof="As of 31 December 2026. Short summaries in our words.", rev_read="Read the full review", rev_by=" by {n} on Google", stars="5 out of 5 stars",
+        rev_h="Google reviews", rev_all="See all reviews on Google", rev_out="out of 5", rev_count="426 reviews on Google", rev_asof="As of 31 December 2026. Short summaries in our words.", rev_tag="Summary", rev_read="Read the full review", rev_by=" by {n} on Google", stars="5 out of 5 stars",
         said_h="What the reviews mention most", said=[("Business license applications", 35), ("Professional team", 31), ("Clear explanations", 26), ("Smooth process", 23), ("License renewal", 22), ("Responsive staff", 17)], said_n="{n} mentions",
-        team_h="About Toh’s Sign", team_p="Founded in 1997 by CK Toh, Toh’s Sign draws on decades of experience to resolve licensing problems quickly, so businesses keep operating smoothly.", team_a="More about the company", team_b="Join our team", roles=["CEO and HR", "General Manager", "Account Manager", "Admin Consultant", "Admin Operations Manager", "Liaison Manager"],
+        team_h="About Toh’s Sign", team_p="Founded in 1997 by CK Toh, Toh’s Sign draws on decades of experience to resolve licensing problems quickly, so businesses keep operating smoothly.", team_a="More about the company", team_b="Join our team", roles=["Founder · CEO and HR", "General Manager", "Account Manager", "Admin Consultant", "Admin Operations Manager", "Liaison Manager"],
         con_h="Contact us"),
     "-zh": dict(title="Toh’s Sign：吉隆坡商业执照咨询公司，始于 1997 年", desc="为马来西亚企业全程办理营业、招牌与娱乐执照，以及 MIDA、DOSH 和 DOE 的审批。首次咨询免费。",
         big="执照之道", gold="尽在掌握 · 一站式咨询", lead="我们为吉隆坡与雪兰莪的企业全程办理执照，从资格评估、文件准备，到提交申请、获批与续期。", btn="立即咨询", trusted="客户信赖",
@@ -66,21 +66,21 @@ HOME = {
         steps=[("免费咨询", "免费评估您的情况，在您决定之前，坦白告诉您是否符合资格。", "正在评估您的个案"), ("评估获批机会", "提交前先评估审批通过率，确保申请从第一天起就符合规定。", "已核对要求"),
                ("提早指出问题", "提交前指出潜在障碍，避免被拒和重新提交。", "提交前先修正"), ("准备文件", "每份申请均根据您的执照类别和行业专门准备。", "文件齐全"),
                ("提交并跟进", "同一位顾问从头到尾跟进您的案件，并通过 WhatsApp 随时汇报进度。", "已提交"), ("获批与续期", "执照获批后，我们为您跟进续期日期与合规事项。", "已记录续期日期")], seal="已批准",
-        rev_h="Google 评价", rev_all="到 Google 查看全部评价", rev_out="满分 5 分", rev_count="Google 上的 426 则评价", rev_asof="截至 2026 年 12 月 31 日。摘要由我们整理。", rev_read="阅读完整评价", rev_by="：{n} 在 Google 上的评价", stars="5 星（满分 5 星）",
+        rev_h="Google 评价", rev_all="到 Google 查看全部评价", rev_out="满分 5 分", rev_count="Google 上的 426 则评价", rev_asof="截至 2026 年 12 月 31 日。摘要由我们整理。", rev_tag="摘要", rev_read="阅读完整评价", rev_by="：{n} 在 Google 上的评价", stars="5 星（满分 5 星）",
         said_h="评价中最常提到", said=[("营业执照申请", 35), ("专业团队", 31), ("讲解清楚", 26), ("流程顺利", 23), ("执照更新", 22), ("回复迅速", 17)], said_n="{n} 次",
-        team_h="关于 Toh’s Sign", team_p="Toh’s Sign 由 CK Toh 于 1997 年创办，凭借数十年的经验，高效解决各类执照申请难题，确保企业运营顺畅。", team_a="了解更多公司资料", team_b="加入我们的团队", roles=["总裁兼人力资源", "总经理", "客户经理", "行政顾问", "行政运营经理", "联络经理"],
+        team_h="关于 Toh’s Sign", team_p="Toh’s Sign 由 CK Toh 于 1997 年创办，凭借数十年的经验，高效解决各类执照申请难题，确保企业运营顺畅。", team_a="了解更多公司资料", team_b="加入我们的团队", roles=["创办人 · 总裁兼人力资源", "总经理", "客户经理", "行政顾问", "行政运营经理", "联络经理"],
         con_h="联系我们"),
 }
 TEAM = [("ck-toh", "CK Toh"), ("may-lee", "May Lee"), ("chloe", "Chloe"), ("pecky", "Pecky"), ("mahe-v", "Mahe.V"), ("azir", "Azir")]
 
 CONTACT = {
-    "": dict(title="Contact", desc="Talk to Toh’s Sign about your license. WhatsApp 016-439 7178, call 03-9108 2871, or visit our office in Cheras, Kuala Lumpur. First consultation free.", h1="Tell us what you need", lead="Answer three quick questions and your WhatsApp message writes itself. Nothing is sent until you press send there.", nojs="WhatsApp, call or email us, whichever is easiest. Your first consultation is free.", change="Change",
+    "": dict(title="Contact", desc="Talk to Toh’s Sign about your license. WhatsApp 016-439 7178, call 03-9108 2871, or visit our office in Cheras, Kuala Lumpur. First consultation free.", h1="Tell us what you need", lead="Answer a few quick questions and your WhatsApp message writes itself. Nothing is sent until you press send in WhatsApp.", nojs="WhatsApp, call or email us, whichever is easiest. Your first consultation is free.", change="Change",
         q=[("topic", "Hi! Your first consultation is free. What do you need help with?", None), ("place", "Where is it?", ["Kuala Lumpur", "Selangor", "Another state"]), ("stage", "How far along are you?", ["Still looking for a unit", "Tenancy signed, not open yet", "Already open, no license yet", "Rejected, or got a notice", "Renewing or changing a license"])], unsure="Not sure yet",
         more="Anything else we should know? You can leave this empty.", more_ph="For example: a café in Cheras, opening in March", yours="Your message", parts=["Hi Toh’s Sign, I’d like a free consultation.", "About: ", "Location: ", "Stage: ", "Details: "], open_wa="Open in WhatsApp",
         open="Open now", closed="Closed now", my="Malaysian time", after="You can still send a message now. We’ll read it when the office opens.", qr="On a computer? Scan this with your phone.",
         ready_h="Have these ready if you can", ready=["Your SSM registration", "The address of the premises", "A floor plan or a few photos", "Any letter or notice you have received"], ready_p="You can message us without them too. For the full list, open a checklist:", lists=[("service-business", "Business premises"), ("license-liquor", "Liquor"), ("license-entertainment", "Entertainment"), ("service-advertisement", "Signboard"), ("license-renovation", "Renovation")],
         office="Visit our office", maps="Open in Google Maps", check_p="Not sure which license you need?", check="Take the license check"),
-    "-zh": dict(title="联系我们", desc="联系 Toh’s Sign 咨询执照事宜。WhatsApp 016-439 7178，致电 03-9108 2871，或到访我们位于吉隆坡蕉赖的办公室。首次咨询免费。", h1="告诉我们您的需求", lead="回答三个简单问题，WhatsApp 信息就会自动写好。您在 WhatsApp 按下发送之前，不会发出任何内容。", nojs="欢迎用 WhatsApp、电话或电子邮件联系我们。首次咨询免费。", change="更改",
+    "-zh": dict(title="联系我们", desc="联系 Toh’s Sign 咨询执照事宜。WhatsApp 016-439 7178，致电 03-9108 2871，或到访我们位于吉隆坡蕉赖的办公室。首次咨询免费。", h1="告诉我们您的需求", lead="回答几个简单问题，WhatsApp 信息就会自动写好。您在 WhatsApp 按下发送之前，不会发出任何内容。", nojs="欢迎用 WhatsApp、电话或电子邮件联系我们。首次咨询免费。", change="更改",
         q=[("topic", "您好！首次咨询免费。您需要什么帮助？", None), ("place", "地点在哪里？", ["吉隆坡", "雪兰莪", "其他州属"]), ("stage", "您目前在哪个阶段？", ["还在找单位", "已签租约，还没开业", "已经营业，但没有执照", "申请被拒或收到通知", "更新或更改执照"])], unsure="还不确定",
         more="还有什么想告诉我们的吗？可以留空。", more_ph="例如：蕉赖的咖啡馆，三月开业", yours="您的信息", parts=["您好 Toh’s Sign，我想预约免费咨询。", "咨询：", "地点：", "阶段：", "详情："], open_wa="在 WhatsApp 打开",
         open="营业中", closed="现已休息", my="马来西亚时间", after="您现在仍可发送信息，我们会在上班后查看。", qr="正在使用电脑？用手机扫描此码。",

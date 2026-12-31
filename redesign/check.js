@@ -12,6 +12,10 @@
     const picks = () => qs.flatMap((q) => picked(q).map((i) => `${i.name}:${i.value}`));
     const put = (all) => { form.reset(); all.forEach((x) => { const [n, v] = x.split(':'); const i = form.querySelector(`input[name="${n}"][value="${v}"]`); if (i) i.checked = true; }); };
     const words = (q) => picked(q).map((i) => i.nextElementSibling.textContent.trim()).join(form.dataset.sep);
+    // The bar with Next gets its own pane only while it floats over the answers.
+    { const nav = form.querySelector('.ck-nav'), over = () => { const f = form.getBoundingClientRect(); nav.classList.toggle('over', !form.hidden && f.bottom - nav.getBoundingClientRect().bottom > 8); }; addEventListener('scroll', over, { passive: true }); new ResizeObserver(over).observe(form); addEventListener('resize', over); }
+    // A tap or click on the answer of a one-answer question goes on by itself. From the keyboard the answers can be looked through first, so there Next does it.
+    let going = 0; form.addEventListener('click', (e) => { if (!e.detail || !e.target.closest('.ck-opt') || !e.target.closest('.ck-q').querySelector('[type="radio"]')) return; const q = e.target.closest('.ck-q'); clearTimeout(going); going = setTimeout(() => { if (!q.hidden && !form.hidden && q.querySelector(':checked')) next.click(); }, 320); });
     let at = 0, changing = false, done = false, before = null; // before: the answers as they were when "Change" was pressed
     let rounds = {}; // the answers of every round: "Start again" begins a new one, and Back finds the earlier one with its answers
 

@@ -16,7 +16,7 @@ from site_text import *
 # The address the site is published at, ending in a slash. The sharing tags, robots.txt and sitemap.xml use it. Change it when the site moves.
 SITE = "https://cri3pyonion.github.io/Toh-s-Sign-Website/try/6th-design/"
 # Raise the number whenever a style or script file changes, so returning visitors get the new one.
-VERSION = 2
+VERSION = 3
 
 ARROW = '<svg class="ar" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>'
 STARS = '<span class="stars" aria-hidden="true">' + '<svg viewBox="0 0 20 20"><path d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"/></svg>' * 5 + "</span>"
@@ -147,10 +147,11 @@ def page(z, name, title, desc, main, css="page", js=(), body="", dock="", whole_
 <nav aria-labelledby="f2"><h2 id="f2">{c["f_company"]}</h2><ul>{"".join(f'<li><a href="{f}{z}.html{h}">{t}</a></li>' for f, h, t in c["f_links"][:4])}<li>{ext("https://www.facebook.com/tohssignlicense.my", "Facebook")}</li>{"".join(f'<li><a href="{f}{z}.html{h}">{t}</a></li>' for f, h, t in c["f_links"][4:])}</ul></nav>
 <div><h2>{c["f_contact"]}</h2><ul><li>{ext(wa(c["wa_text"]), "WhatsApp 016-439 7178")}</li><li><a href="tel:+60391082871">{c["call"]} 03-9108 2871</a></li><li><a href="mailto:info@tohssign.my">info@tohssign.my</a></li></ul>
 <address lang="en">{ADDRESS}</address>{hours(c)}</div></div>
-<p class="w legal">{LEGAL}</p></footer>
+<div class="w legal"><p>{LEGAL}</p>{hold(c)}</div></footer>
 {dock or ext(wa(c["wa_text"]), WA_ICON + f'<span>{c["chat"]}</span>', "float")}
 '''
     s = keep_words(s, z)
+    s = re.sub(r"<h[12][ >].*?</h[12]>", lambda m: m[0].replace("Toh’s Sign", "Toh’s\u00a0Sign"), s, flags=re.S)  # the name stays on one line in a heading
     if name == "404":  # shown at any address, so its links start from the folder the site is published in
         head, s = (re.sub(r'\b(href|src|srcset)="(?!#|/|https?:|mailto:|tel:|data:)([^"]*)"', lambda m: f'{m[1]}="{urljoin(urlparse(SITE).path, m[2])}"', x) for x in (head, s))
     scripts = "".join(f'<script src="{urlparse(SITE).path if name == "404" else ""}{x}.js?v={VERSION}" defer></script>\n' for x in ("site", *js))
@@ -170,12 +171,17 @@ def cta(z, text=None, link=None):
 
 def portraits(people):
     """The team as a deck of cards: the founder stays in the middle, the others move round on both sides (site.js)."""
-    return ('<ul class="deck faces" id="faces">' + "".join(f'<li><img src="assets/team/{f}.webp" width="480" height="797" alt="{n}" loading="lazy"><div><b>{n}</b><span>{r}</span></div></li>' for f, n, r in people) + "</ul>")
+    return ('<ul class="deck faces" id="faces">' + "".join(f'<li data-slot="{(0, 1, 2, *[9] * (len(people) - 5), -2, -1)[i]}"><img src="assets/team/{f}.webp" width="480" height="797" alt="{n}" loading="lazy"><div><b>{n}</b><span>{r}</span></div></li>' for i, (f, n, r) in enumerate(people)) + "</ul>")
+
+
+def hold(c):
+    """Stops and starts everything that moves by itself (site.js)."""
+    return f'<button class="pause" type="button" aria-label="{c["pause"]}" data-pause="{c["pause"]}" data-play="{c["play"]}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.500 2.500h3v11h-3z"/></svg></button>'
 
 
 def flips(c):
     chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
-    return f'<div class="flip" hidden><button type="button" data-to="-1" aria-label="{c["prev"]}">{chev("M10 3L5 8l5 5")}</button><button type="button" data-to="1" aria-label="{c["next"]}">{chev("M6 3l5 5-5 5")}</button></div>'
+    return f'<div class="flip" hidden>{hold(c)}<button type="button" data-to="-1" aria-label="{c["prev"]}">{chev("M10 3L5 8l5 5")}</button><button type="button" data-to="1" aria-label="{c["next"]}">{chev("M6 3l5 5-5 5")}</button><p class="vh" role="status"></p></div>'
 
 
 PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21zM9.500 9.500h5M12 7v5"/></svg>'
@@ -210,18 +216,18 @@ def home(z):
     kind = lambda k, t, items: (f'<div class="kind" id="dir-{k}" data-key="{k}"><h3><button type="button" aria-expanded="false" aria-controls="list-{k}">{t}</button></h3><p>{h["n"].format(n=len(items))}</p><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>'
                                 f'<div class="kl" id="list-{k}"><ul class="n{len(items)}">' + "".join(f'<li data-find="{escape(SEARCH[pid(f)])} {escape(other[pid(f)])}"><a href="{f}"><span>{abbr(l, z)}</span></a></li>' for f, l in items) + "</ul></div></div>")
     lists = "".join('<div class="krow">' + "".join(kind(*g) for g in groups[i:i + 3]) + "</div>" for i in (0, 3))
-    steps = "".join(f"<li><h3>{a}</h3><p><span>{b}</span></p></li>" for a, b, _t in h["steps"])
+    steps = "".join(f"<li><h3><button type=\"button\">{a}</button></h3><p><span>{b}</span></p></li>" for a, b, _t in h["steps"])
     tags = "".join(f'<span class="tag t{i}">{t}</span>' for i, (_a, _b, t) in enumerate(h["steps"]))
     rows = "".join(f'<div class="rw r{i}"><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 8.500l4 4 8-9"/></svg></div>' for i in range(7))
     face = ["plum", "ink", "rose", "blue", "slate", "ink", "rose", "violet", "blue", "plum", "slate"]
-    revs = "".join(f'<li class="rv"><a href="https://share.google/{link}" rel="noopener" target="_blank"><span class="rv-who"><span class="rv-face {face[i]}" aria-hidden="true">{n[0].upper()}</span><b>{n}</b><small>{(zh if z else en)[0]}</small><img src="assets/images/google-g.svg" width="24" height="24" alt="Google"></span>{STARS}<span class="vh">{h["stars"]}</span><p>{(zh if z else en)[1]}</p><span class="go">{h["rev_read"]}<span class="vh">{h["rev_by"].format(n=n)}</span> {ARROW}</span></a></li>' for i, (n, link, en, zh) in enumerate(REVIEWS))
+    revs = "".join(f'<li class="rv"><a href="https://share.google/{link}" rel="noopener" target="_blank"><span class="rv-who"><span class="rv-face {face[i]}" aria-hidden="true">{n[0].upper()}</span><b>{n}</b><small>{(zh if z else en)[0]} · {h["rev_tag"]}</small><img src="assets/images/google-g.svg" width="24" height="24" alt="Google"></span>{STARS}<span class="vh">{h["stars"]}</span><p>{(zh if z else en)[1]}</p><span class="go">{h["rev_read"]}<span class="vh">{h["rev_by"].format(n=n)}</span> {ARROW}</span></a></li>' for i, (n, link, en, zh) in enumerate(REVIEWS))
     said = "".join(f'<li><span>{t}</span><b data-n="{n}">{n}</b><span class="vh"> {h["said_n"].format(n="")}</span><i class="m{n}"></i></li>' for t, n in h["said"])
     main = f'''<main id="main">
 <!-- The front page: Kuala Lumpur in 3D (a film joined with its cut-out shape in home.js), the headline and six clients. -->
 <section class="hero" aria-labelledby="hero-title">
 <div class="city"><picture><source media="(max-width:560px)" srcset="assets/city/city-phone.webp"><img src="assets/city/city.webp" alt="{h["city"]}" fetchpriority="high"></picture><canvas id="film" width="1920" height="540" aria-hidden="true"></canvas></div>
 <div class="frame"></div>
-<button class="pause" id="pause" type="button" aria-label="{c["pause"]}" data-pause="{c["pause"]}" data-play="{c["play"]}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg></button>
+{hold(c)}
 <div class="intro"><div class="say"><h1 id="hero-title"><span class="big">{h["big"]}</span> <span class="au">{h["gold"]}</span></h1><p>{h["lead"]}</p><a class="btn gold" href="#contact">{h["btn"]}</a></div>
 <div class="trust"><h2>{h["trusted"]}</h2><ul class="six">{trusted}</ul></div></div>
 </section>
@@ -229,11 +235,10 @@ def home(z):
 
 <!-- Find your license: six cards, each with its own 3D object (shapes.js). A card opens when pointed at, tapped or chosen from the keyboard: its object steps away and the names take the whole card. Without the script it is a plain list. -->
 <section class="find" id="services" aria-labelledby="find-title"><div class="w">
-<div class="find-top" id="search"><div><h2 id="find-title">{h["find_h"]}</h2><p class="sub">{h["find_p"]}</p></div>
+<div class="find-top" id="search"><div><h2 id="find-title">{h["find_h"]}</h2><p class="sub">{h["find_p"]}</p><p class="help">{h["help"]} <a href="check{z}.html">{h["help_a"]}</a></p></div>
 <div class="q" hidden><label>{LENS}<span class="vh">{h["find"]}</span><input id="q" type="search" placeholder="{h["find_ph"]}" autocomplete="off"></label>
-<div class="res" id="res" hidden data-many="{h["many"]}" data-one="{h["one"]}" data-more="{h["more"]}"><p role="status"></p><ul></ul><p class="more"></p><div class="none" hidden><p>{h["none"]}</p><a class="btn gold" href="{WA}" data-text="{h["none_wa"]}" rel="noopener" target="_blank">{h["none_btn"]}</a></div></div></div></div>
+<div class="res" id="res" hidden data-many="{h["many"]}" data-one="{h["one"]}"><p role="status"></p><ul></ul><div class="none" hidden><p>{h["none"]}</p><a class="btn gold" href="{WA}" data-text="{h["none_wa"]}" rel="noopener" target="_blank">{h["none_btn"]}</a><a class="lk" href="check{z}.html">{h["help_a"]} {ARROW}</a></div></div></div></div>
 <div class="kinds" id="kinds"><canvas id="shape" aria-hidden="true"></canvas>{lists}</div>
-<p class="help">{h["help"]} <a href="check{z}.html">{h["help_a"]}</a></p>
 </div></section>
 
 <!-- How a case runs: an application that goes through six steps as you scroll. -->
@@ -243,7 +248,7 @@ def home(z):
 <!-- Google reviews: the rating counts up beside a moving wall of reviews. The lines are our own summaries; each card opens the client’s own review. -->
 <section class="rev" id="reviews" aria-labelledby="rev-title"><div class="w rev-in"><div class="rate"><h2 id="rev-title">{h["rev_h"]}</h2>
 <p class="score"><b id="score">4.9</b><span>{h["rev_out"]}</span></p>{STARS}<p class="sub">{h["rev_count"]}</p>
-<h3>{h["said_h"]}</h3><ul class="said" id="said">{said}</ul>{ext(ALL_REVIEWS, h["rev_all"], "btn gold big")}<p class="src">{h["rev_asof"]}</p></div>
+<h3>{h["said_h"]}</h3><ul class="said" id="said">{said}</ul>{ext(ALL_REVIEWS, h["rev_all"], "btn gold big")}<p class="src"><span>{h["rev_asof"]}</span>{hold(c)}</p></div>
 <div class="wall" id="wall"><ul class="revs">{revs}</ul></div></div></section>
 
 <section class="team" id="team" aria-labelledby="team-title"><div class="w"><div class="dh"><h2 id="team-title">{h["team_h"]}</h2>{flips(c)}</div>{portraits([(f, n, r) for (f, n), r in zip(TEAM, h["roles"])])}
@@ -295,7 +300,7 @@ def licenses(z):
                 head = head or t["h"][sid]
                 html = "".join(block(k, x, t, name, link, d) for k, x in blocks)
                 secs += f'<section id="{sid}" class="s-{sid}"><h2>{head}</h2><div class="s-in">{html}</div></section>\n'
-                toc += f'<a href="#{sid}">{head}</a>'
+                toc += f'<a href="#{sid}">{t["bar"].get(head) or t["bar"].get(sid, head)}</a>'
             near = [items[(i + k) % len(items)] for k in range(1, min(4, len(items)))]
             rel = "".join(f'<li><a href="{p}"><span>{abbr(l, z)}</span> {ARROW}</a></li>' for p, l in near)
             main = f'''<main id="main">
@@ -303,13 +308,13 @@ def licenses(z):
 <nav class="crumb" aria-label="{t["crumb"]}"><a href="{t["home"]}#services">{t["services"]}</a><span aria-hidden="true">/</span><a href="{t["home"]}#dir-{key}">{title}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
 <h1 id="title">{name}</h1><p class="lead">{d["lead"]}</p>
 <p class="acts">{ext(link, t["ask"], "btn gold big")}<a class="lk" href="check{z}.html">{t["check"]} {ARROW}</a></p></div>
-<canvas class="obj" data-shape="{key}" data-hot="{i}" aria-hidden="true"></canvas></div></section>
+<canvas class="obj" data-shape="{key}" data-hot="{i}" aria-hidden="true"></canvas></div>{hold(c)}</section>
 <div class="w body">
 {secs}<section id="related" class="s-related"><h2>{t["related"]}</h2><div class="s-in"><ul class="near">{rel}</ul><a class="lk" href="{t["home"]}#services">{t["all"]} {ARROW}</a></div></section>
 </div>
 {cta(z, d.get("cta", t["cta"]), link)}
 </main>'''
-            dock = f'''<div class="dock"><nav id="dock" aria-label="{t["toc"]}">{toc}<a href="#related">{t["related"]}</a></nav>{ext(link, WA_ICON + "<span>WhatsApp</span>", "btn gold")}<a class="btn call" href="tel:+60391082871">{t["call"]}<span class="vh"> 03-9108 2871</span></a></div>'''
+            dock = f'''<div class="dock"><nav id="dock" aria-label="{t["toc"]}">{toc}<a href="#related">{t["bar"].get("related", t["related"])}</a></nav>{ext(link, WA_ICON + "<span>WhatsApp</span>", "btn gold")}<a class="btn call" href="tel:+60391082871">{t["call"]}<span class="vh"> 03-9108 2871</span></a></div>'''
             page(z, pid, name, d["lead"], link_names(main), js=("shapes", "page"), body="license", dock=dock)
 
 
@@ -335,7 +340,7 @@ def check(z):
     svc = "".join(f'<li><a href="{p}{z}.html">{n}</a></li>' for p, n in names.items())
     main = f'''<main id="main">
 <!-- Four questions, one at a time (check.js). Everything shown is written here; the script only shows and hides. The object beside them comes together with each answer. -->
-<section class="ck" aria-labelledby="ck-title"><div class="w">
+<section class="top ck" aria-labelledby="ck-title">{hold(CHROME[z])}<div class="w">
 <header class="ck-head"><h1 id="ck-title">{t["h1"]}</h1><p class="lead">{t["lead"]}</p><noscript><p class="lead">{t["nojs"]}</p></noscript></header>
 <noscript><ul class="near">{svc}</ul></noscript>
 <div class="ck-body"><form class="ck-form" data-sep="{"；" if z else "; "}" data-intro="{escape(t["intro"])}" data-answers="{escape(t["a_lab"])}" data-results="{escape(t["r_lab"])}">
@@ -362,12 +367,12 @@ def about(z):
     logo = {n: Path(f"{f}").stem for n, f in zip(CLIENTS, CLIENT_FILES)}
     tiles = [f'<li><img src="assets/clients/{f}.webp" width="640" height="320" alt="{n}" loading="lazy"></li>' for n, f in logo.items()]
     main = f'''<main id="main">
-<section class="top ab-top" aria-labelledby="title"><div class="w"><h1 id="title">{a["h1"]}</h1><p class="lead">{d["lead"]}</p></div></section>
+<section class="top ab-top" aria-labelledby="title"><div class="w"><h1 id="title">{a["h1"]}</h1><p class="lead">{d["lead"]}</p></div>{hold(c)}</section>
 <section class="ab-say"><div class="w">{"".join(f"<p>{x}</p>" for x in d["paras"])}</div></section>
 <section class="ab-facts"><div class="w"><dl>{facts}</dl></div></section>
 <section class="ab-cos" id="companies" aria-labelledby="cos"><div class="w"><h2 id="cos">{d["cos_title"]}</h2><div class="cos">{cos}</div></div></section>
 <section class="ab-team" id="team" aria-labelledby="mem"><div class="w"><div class="dh"><h2 id="mem">{d["mem_title"]}</h2>{flips(c)}</div>{portraits(people)}</div></section>
-<section class="ab-cl" id="clients" aria-labelledby="cl"><div class="w"><h2 id="cl">{a["clients_h"]}</h2><p>{a["clients_p"]}</p></div><div class="run"><ul>{"".join(tiles[:20])}</ul><ul>{"".join(tiles[20:])}</ul></div></section>
+<section class="ab-cl" id="clients" aria-labelledby="cl"><div class="w"><div class="dh"><h2 id="cl">{a["clients_h"]}</h2>{hold(c)}</div><p>{a["clients_p"]}</p></div><div class="run"><ul>{"".join(tiles[:20])}</ul><ul>{"".join(tiles[20:])}</ul></div></section>
 <section class="ab-work" id="careers" aria-labelledby="work"><div class="w"><div><h2 id="work">{d["cr_title"]}</h2><p class="lead">{d["cr_lead"]}</p><p>{d["cr_team"]}</p></div><ul class="roles">{"".join(f"<li>{x}</li>" for x in d["roles"])}</ul>
 <div class="apply"><h3>{d["ap_title"]}</h3><p>{d["ap_text"]}</p><a class="btn gold big" {d["ap_btn"][0]}>{d["ap_btn"][1]}</a></div></div></section>
 {cta(z)}
@@ -378,7 +383,7 @@ def about(z):
 def contact(z):
     k, c = CONTACT[z], CHROME[z]
     main = f'''<main id="main">
-<section class="top ct-top" aria-labelledby="title"><div class="w talk">{talk(z, f'<h1 id="title">{k["h1"]}</h1>')}</div></section>
+<section class="top ct-top" aria-labelledby="title"><div class="w talk">{talk(z, f'<h1 id="title">{k["h1"]}</h1>')}</div>{hold(c)}</section>
 <section class="ct-more"><div class="w"><div class="sheet"><h2>{k["ready_h"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in k["ready"])}</ul><p>{k["ready_p"]}</p><p class="lists">{"".join(f'<a href="{f}{z}.html#docs">{t}</a>' for f, t in k["lists"])}</p></div>
 <div class="ct-card ct-office"><span class="ri">{PIN}</span><h2>{k["office"]}</h2><address lang="en">{ADDRESS}</address>{ext(MAPS, k["maps"], "btn gold big")}</div>
 <div class="ct-check"><h2>{k["check_p"]}</h2><a class="btn out big" href="check{z}.html">{k["check"]}</a></div></div></section>
@@ -392,7 +397,7 @@ def legal(z, doc):
     lead = re.search(r'<p class="lead">(.*?)</p>', src, re.S)[1].strip()
     secs = re.findall(r'<section id="(p\d+)"[^>]*><h2[^>]*>(.*?)</h2>(.*?)</section>', src, re.S)
     main = f'''<main id="main">
-<section class="top law-top" aria-labelledby="title"><div class="w"><h1 id="title">{title}</h1><p class="lead">{lead}</p></div></section>
+<section class="top law-top" aria-labelledby="title"><div class="w"><h1 id="title">{title}</h1><p class="lead">{lead}</p></div>{hold(CHROME[z])}</section>
 <div class="w law"><nav aria-label="{CHROME[z]["toc"]}"><ol>{"".join(f'<li><a href="#{i}">{h}</a></li>' for i, h, _b in secs)}</ol></nav>
 <div>{"".join(f'<section id="{i}"><h2>{h}</h2>{b.strip()}</section>' for i, h, b in secs)}</div></div>
 </main>'''
@@ -400,12 +405,12 @@ def legal(z, doc):
 
 
 def gone(z):
-    g = GONE[z]
+    g, c = GONE[z], CHROME[z]
     href, hl, words = g["other"]
     main = f'''<main id="main">
 <section class="top lost" aria-labelledby="title"><div class="w top-in"><div><h1 id="title">{g["h1"]}</h1><p class="lead">{g["p"]}</p>
-<p class="acts"><a class="btn gold big" href="{home_of(z)}#services">{g["all"]}</a><a class="lk" href="check{z}.html">{g["check"]} {ARROW}</a><a class="lk" href="{href}" hreflang="{hl}" lang="{hl}">{words} {ARROW}</a></p></div>
-<canvas class="obj" data-shape="works" data-hot="4" aria-hidden="true"></canvas></div></section>
+<p class="acts"><a class="btn gold big" href="{home_of(z)}#services">{g["all"]}</a><a class="lk" href="check{z}.html">{g["check"]} {ARROW}</a>{ext(wa(c["wa_text"]), f'{c["wa"]} {ARROW}', "lk")}<a class="lk" href="{href}" hreflang="{hl}" lang="{hl}">{words} {ARROW}</a></p></div>
+<canvas class="obj" data-shape="works" data-hot="4" aria-hidden="true"></canvas></div>{hold(c)}</section>
 </main>'''
     page(z, "404", g["title"], g["p"], main, js=("shapes", "page"))
 

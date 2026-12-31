@@ -1,6 +1,7 @@
 // The 3D object of each license group: a shop, a box of popcorn, a pylon sign, a traffic cone, a burger and a stack of gears.
 // Each is built here from rings of points, in as many pieces as the group has licenses, so it can come apart with one piece beside each name.
 // Used by the homepage (home.js) and the license pages (page.js): const view = Shapes(canvas); view.draw({...}).
+// The points are worked out in a worker (this same file, loaded a second time), so the page never stops for them. draw() does nothing until its object has arrived.
 {
   const TAU = Math.PI * 2, mix = (a, b, k) => a + (b - a) * k, hex = (c) => [1, 3, 5].map((i) => (parseInt(c.slice(i, i + 2), 16) / 255) ** 2.2);
   const circle = (t) => [Math.cos(t), Math.sin(t)];
@@ -119,6 +120,11 @@
     },
   };
 
+  // One finished object, ready to hand over: x y z, direction, colour, gloss and piece for every point.
+  const make = (key) => { const { v, low, high, wide, pieces, tilt, fill, spin } = SHAPES[key](); return { key, v: new Float32Array(v), low, high, wide, pieces, tilt, fill, spin }; };
+  if (typeof document === 'undefined') { onmessage = ({ data }) => { const m = make(data); postMessage(m, [m.v.buffer]); }; } else {
+  const src = document.currentScript.src;
+
   const VERT = `#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in vec2 e;
 uniform float Y[9],O[9],R[9],S,As,T;uniform vec3 D;uniform vec2 C;out vec3 vn,vc,vp;out float g,h;
@@ -135,24 +141,38 @@ k=k/(1.+.18*k);k=mix(12.92*k,1.055*pow(max(k,1e-5),vec3(1./2.4))-.055,step(.0031
   window.Shapes = (canvas) => {
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
     if (!gl) return null;
-    const prog = gl.createProgram();
-    for (const [t, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(x)); return null; } gl.attachShader(prog, x); }
-    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return null; }
-    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
-    const u = {}; for (const k of ['Y', 'O', 'R', 'S', 'As', 'T', 'D', 'C', 'V']) u[k] = gl.getUniformLocation(prog, k);
-    const made = {};
-    const get = (key) => made[key] || (made[key] = (() => {
-      const m = SHAPES[key](), va = gl.createVertexArray(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW);
+    const prog = gl.createProgram(), par = gl.getExtension('KHR_parallel_shader_compile'), u = {}, made = {}, asked = new Set(), waiting = [];
+    for (const [t, x] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); gl.attachShader(prog, o); }
+    gl.linkProgram(prog);
+    let up = false, dead = false, worker = null;
+    // True once the graphics card has the program. Asking is free where the browser can say so without waiting.
+    const on = () => {
+      if (up || dead) return up;
+      if (par && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) return false;
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { dead = true; return false; }
+      gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); for (const k of ['Y', 'O', 'R', 'S', 'As', 'T', 'D', 'C', 'V']) u[k] = gl.getUniformLocation(prog, k);
+      up = true; return true;
+    };
+    const keep = (m) => {
+      const va = gl.createVertexArray(); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW);
       [[3, 0], [3, 12], [3, 24], [2, 36]].forEach(([n, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 44, at); });
-      return { va, count: m.v.length / 11, low: m.low, high: m.high, wide: m.wide, pieces: m.pieces, tilt: m.tilt, fill: m.fill, spin: m.spin, out: new Float32Array(9), off: new Float32Array(9), rot: new Float32Array(9) };
-    })());
+      made[m.key] = { ...m, v: null, va, count: m.v.length / 11, out: new Float32Array(9), off: new Float32Array(9), rot: new Float32Array(9) }; waiting.forEach((f) => f());
+    };
+    // The object, or null while it is on its way. Without a worker it is made here.
+    const get = (key) => {
+      if (made[key] || asked.has(key)) return made[key] || null; asked.add(key);
+      try { if (!worker) { worker = new Worker(src); worker.onmessage = ({ data }) => keep(data); worker.onerror = () => { worker = { postMessage: (k) => keep(make(k)) }; asked.forEach((k) => { if (!made[k]) worker.postMessage(k); }); }; } worker.postMessage(key); } catch { worker = { postMessage: (k) => keep(make(k)) }; worker.postMessage(key); }
+      return made[key] || null;
+    };
     let W = 1, H = 1;
     return {
       get,
-      clear() { W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; const d = Math.min(devicePixelRatio || 1, W > 1500 ? 1.5 : 2), w = Math.round(W * d), h = Math.round(H * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); },
+      // Calls f each time something new can be shown (for visitors who asked for less motion: there is no running picture then).
+      when(f) { waiting.push(f); const look = () => { if (on()) f(); else if (!dead) setTimeout(look, 60); }; look(); },
+      clear() { W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; const d = Math.min(devicePixelRatio || 1, W > 1500 ? 1.5 : 2), w = Math.round(W * d), h = Math.round(H * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } if (!on()) return; gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); },
       // key: which object · x, y, height, width: the space it has, in pixels · apart: 0 whole, 1 in pieces · turn: angle · hot: the piece pulled out (-1 none) · ease: 0..1 · alpha · back: how far behind
       draw({ key, x, y, height, width, apart = 0, turn = 0, hot = -1, ease = 1, alpha = 1, back = 0, shift = 0, time = 0 }) {
-        const m = get(key), k = m.pieces, base = Math.min(...m.low), top = Math.max(...m.high), whole = top - base, fit = Math.min(1, (width || 1e9) / height / 0.56); // fit: narrower than it wants to be. The pieces get smaller, the distance between them does not.
+        const m = get(key); if (!m || !on()) return; const k = m.pieces, base = Math.min(...m.low), top = Math.max(...m.high), whole = top - base, fit = Math.min(1, (width || 1e9) / height / 0.56); // fit: narrower than it wants to be. The pieces get smaller, the distance between them does not.
         for (let z = 0; z < k; z++) {
           const c = (m.low[z] + m.high[z]) / 2; m.off[z] = mix(-(base + whole / 2), ((z + 0.5) / k * m.fill + (1 - m.fill) / 2 - 0.5) / fit - c, apart);
           const on = Array.isArray(hot) ? hot.includes(z) : z === hot; m.out[z] += ((on ? 1 : 0) - m.out[z]) * ease;
@@ -164,4 +184,5 @@ k=k/(1.+.18*k);k=mix(12.92*k,1.055*pow(max(k,1e-5),vec3(1./2.4))-.055,step(.0031
       },
     };
   };
+  }
 }

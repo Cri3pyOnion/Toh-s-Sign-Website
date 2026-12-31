@@ -13,6 +13,7 @@ from prepare_content import PREPARE
 T = {
     "": dict(lang="en", home="./", services="Services", crumb="Breadcrumb", sections="Sections", ask="WhatsApp us about this", check="Not sure? Take the license check", toc="On this page",
              related="Related licenses", talk="Talk to us about this", call="Call", hours="Opening hours", all="See all licenses and approvals", cta="Every case is different. Tell us yours and we’ll confirm what applies, free of charge.", cta_btn="Get a free consultation",
+             bar=dict(who="Who", **{"How we help you prepare": "How we help", "What the application includes": "What it includes", "Approvals we obtain for you": "Approvals"}, before="Before", docs="Documents", steps="Process", faq="Questions", related="Related"),
              h=dict(glance="At a glance", who="Who needs it", handle="What we handle", docs="Documents to prepare", steps="How the process works", know="Good to know", faq="Common questions"),
              agency="Agency", criteria="What MIDA looks at", send_h="What to send us first", send_lead="Send what you have. We confirm your exact list in the free consultation.",
              guide_lead="Requirements depend on your type of application. We confirm your exact list in the free consultation.",
@@ -20,6 +21,7 @@ T = {
              docs_intro="Hi Toh’s Sign, I’m asking about: {}.", have="I already have:", missing="I still need help with:", count="{n} of {t} ready", group="{n} of {t}", send="Send this list on WhatsApp"),
     "-zh": dict(lang="zh", home="zh.html", services="服务", crumb="面包屑导航", sections="目录", ask="用 WhatsApp 咨询此项", check="不确定？做个执照测试", toc="本页内容",
                 related="相关执照", talk="和我们聊聊", call="致电", hours="营业时间", all="查看所有执照与审批", cta="每个个案都不同。告诉我们您的情况，我们会免费确认适用的项目。", cta_btn="获取免费咨询",
+                bar={},
                 h=dict(glance="重点一览", who="哪些情况需要", handle="我们办理的项目", docs="需要准备的文件", steps="申请流程", know="须知", faq="常见问题"),
                 agency="主管部门", criteria="MIDA 审核的标准", send_h="请先发给我们的资料", send_lead="请先提供手上已有的资料。我们会在免费咨询时确认您的确切清单。",
                 guide_lead="所需文件视申请类型而定。我们会在免费咨询时确认您的确切清单。",
