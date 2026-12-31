@@ -34,15 +34,14 @@
       turns.forEach((t, k) => { const i = t.querySelectorAll('input')[was.picks[k]]; if (i) { i.checked = true; t.classList.add('is-done'); } });
       more.value = was.more || '';
     };
-    // The shared speed and curve (tokens.css), read at the first answer: asking for them while the page loads would make the browser work out every style early.
-    let speed; const glide = () => { if (!speed) { const css = getComputedStyle(document.documentElement); speed = { duration: parseFloat(css.getPropertyValue('--dur-long')), easing: css.getPropertyValue('--ease-out').trim() }; } return speed; };
+    const glide = () => ({ duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
     const answered = (t) => !!t.querySelector('input:checked');
     const show = () => { let ok = true; turns.forEach((t) => { t.hidden = !ok; ok = ok && answered(t); }); };
     turns.forEach((t) => {
       // A click or tap folds the options down to the answer. Arrow keys keep them open until focus moves on.
       t.addEventListener('click', (e) => {
         if (!e.target.matches('input') || !(e.detail > 0)) return;
-        const moved = [e.target.closest('.ct-pill'), composer, ...document.querySelectorAll('.ct-side, .ct-more, .lp-cta')].map((el) => [el, el.getBoundingClientRect()]);
+        const moved = [e.target.closest('.ct-pill'), composer, ...document.querySelectorAll('.ct-side, .ct-more, .cta')].map((el) => [el, el.getBoundingClientRect()]);
         t.classList.add('is-done');
         // The answer and the message box glide to their new places instead of jumping there.
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => moved.forEach(([el, was]) => {

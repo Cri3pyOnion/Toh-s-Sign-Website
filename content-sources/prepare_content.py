@@ -1,6 +1,6 @@
 """What to prepare and how it works, for the license pages that did not have both parts.
 Every item comes from that page, the contact page's list ("Have these ready if you can") or the homepage's six steps. Nothing official is added here.
-drop: sections these replace. head: "send" when the list is what we ask for first, not an official list. detail_gen.py puts them in place."""
+drop: sections these replace. head: "send" when the list is what we ask for first, not an official list. license_pages.py puts them in place."""
 
 SSM, ADDRESS, PHOTOS, LETTER = "Your SSM registration", "The address of the premises", "A floor plan or a few photos", "Any letter or notice you have received"
 Z_SSM, Z_ADDRESS, Z_PHOTOS, Z_LETTER = "SSM 注册文件", "场所地址", "平面图或几张照片", "您收到的任何信件或通知"

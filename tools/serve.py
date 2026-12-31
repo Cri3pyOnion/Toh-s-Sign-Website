@@ -15,8 +15,8 @@ from urllib.parse import urlparse
 
 # The folder the site is published in, read from the builder. The not-found page links from there, so the preview
 # answers under it too, as well as at the root.
-CHROME = Path(__file__).resolve().parent.parent / "content-sources" / "chrome.py"
-PREFIX = urlparse(re.search(r'^SITE = "([^"]+)"', CHROME.read_text(encoding="utf-8"), re.M)[1]).path
+BUILDER = Path(__file__).resolve().parent.parent / "content-sources" / "build.py"
+PREFIX = urlparse(re.search(r'^SITE = "([^"]+)"', BUILDER.read_text(encoding="utf-8"), re.M)[1]).path
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):

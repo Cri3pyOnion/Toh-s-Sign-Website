@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cri3pyonion.github.io/Toh-s-Sign-Website/try/5th-design-3d/sitemap.xml
+Sitemap: https://cri3pyonion.github.io/Toh-s-Sign-Website/try/6th-design/sitemap.xml

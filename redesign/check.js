@@ -42,6 +42,8 @@
       [q, ...q.querySelectorAll('[type="checkbox"]')].forEach((el) => { if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); });
     };
     const label = () => { back.textContent = changing ? back.dataset.keep : back.dataset.back; next.textContent = at === END - 1 || (changing && at > 0) ? next.dataset.see : next.dataset.next; };
+    // Tells the 3D object beside the questions (page.js) how far along the visitor is.
+    const tell = () => box.dispatchEvent(new CustomEvent('step', { detail: { at, kind: picked(qs[0])[0]?.value } }));
     const show = (i, focus = true) => {
       ask(''); at = i; done = false;
       box.classList.toggle('is-under-way', i > 0); // the introduction is for the first question only
@@ -54,7 +56,7 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
         if (form.getBoundingClientRect().top > window.innerHeight * 0.5) form.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
-      keep();
+      keep(); tell();
     };
     const finish = (focus = true) => {
       const have = new Set(picks());
@@ -72,13 +74,10 @@
       yours.replaceChildren(...qs.map((q, i) => {
         const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), b = document.createElement('button'), hide = document.createElement('span');
         dt.textContent = q.dataset.short; dd.append(words(q));
-        hide.className = 'visually-hidden'; hide.textContent = ` ${q.dataset.short}`;
+        hide.className = 'vh'; hide.textContent = ` ${q.dataset.short}`;
         b.type = 'button'; b.append(yours.dataset.change, hide); b.addEventListener('click', () => { if (landing) return; before = picks(); changing = true; push({ at: i, ch: true, up: 1 }); show(i); });
         dd.append(' ', b); row.append(dt, dd); return row;
       }));
-      // Two cards to a row: with an odd number of them, the last one takes the whole row (check.css).
-      const cards = [...result.querySelectorAll('.ck-r:not([hidden])')];
-      cards.forEach((r, i) => r.classList.toggle('is-last-odd', cards.length % 2 === 1 && i === cards.length - 1));
       const text = encodeURIComponent([form.dataset.intro, '', form.dataset.answers, ...qs.map((q) => `- ${words(q)}`), '', form.dataset.results, ...(names.length ? names : ['-'])].join('\n'));
       result.querySelectorAll('.ck-send').forEach((send) => { send.href = `${send.href.split('?')[0]}?text=${text}`; }); // one with the advice, one at the end
       changing = false; before = null; done = true; open(false);
@@ -86,7 +85,7 @@
       if (focus) { window.scrollTo({ top: 0, behavior: 'instant' }); result.querySelector('h2').focus({ preventScroll: true }); }
       keep();
     };
-    // The answers in short. On phones they are folded to one row, and the advice comes after the licenses, so the first license is on the first screen (check.css hides the rest).
+    // The answers in short. On phones they are folded to one row, and the advice comes after the licenses, so the first license is on the first screen (page.css hides the rest).
     const open = (yes) => { fold.setAttribute('aria-expanded', String(yes)); fold.parentElement.classList.toggle('is-open', yes); };
     fold.addEventListener('click', () => open(fold.getAttribute('aria-expanded') !== 'true'));
     const phone = window.matchMedia('(max-width: 40rem)');
@@ -113,7 +112,7 @@
       const i = e.target;
       if (i.type === 'checkbox' && i.checked) picked(qs[at]).forEach((o) => { if (o !== i && (i.value === 'none' || o.value === 'none')) o.checked = false; });
       if (picked(qs[at]).length) ask('');
-      keep();
+      keep(); tell();
     });
     form.addEventListener('submit', (e) => { e.preventDefault(); go(); });
     form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); go(); } });

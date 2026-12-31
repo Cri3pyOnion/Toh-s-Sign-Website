@@ -1,13 +1,11 @@
 // Runs in <head> before first paint (kept in a file so the Content Security Policy needs no inline script).
 document.documentElement.classList.replace('no-js', 'js');
-// Reduced motion, data saver and very small devices get the still license on the homepage (the same tests as in cert.js), so that picture can load at once.
-if (!matchMedia('(prefers-reduced-motion: no-preference)').matches || (navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2) document.documentElement.classList.add('still');
 // Contact page: outside office hours (Monday to Friday, 8:30 am to 6:00 pm in Malaysia, 8 hours ahead all year) one more line is shown, so the page knows before it is drawn.
 (function () {
   var t = new Date(Date.now() + 288e5), day = t.getUTCDay(), mins = t.getUTCHours() * 60 + t.getUTCMinutes();
   if (day < 1 || day > 5 || mins < 510 || mins >= 1080) document.documentElement.classList.add('is-after-hours');
 })();
-// Contact chat and license check, for a visitor whose answers are kept in this tab: what those answers change stays out of sight (contact.css, check.css) until
+// Contact chat and license check, for a visitor whose answers are kept in this tab: what those answers change stays out of sight (page.css) until
 // contact.js or check.js has put them back, so the page is not first drawn without them and then moved. If that script never comes, it shows all the same.
 (function () {
   var root = document.documentElement, page = /\/(contact|check)(-zh)?(\.html)?$/.exec(location.pathname), waiting = false;
