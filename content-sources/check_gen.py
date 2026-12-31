@@ -127,7 +127,7 @@ T = {
 
 # Pages worth a look for the same answers, as short links under the results. One already in the results is left out (check.js).
 ALSO = [("has:import", "license-fosim"), ("kind:shop kind:food kind:night kind:factory kind:warehouse kind:hotel", "license-fire-safety"), ("kind:sign has:screen", "license-structural-drawings"), ("has:reno", "service-engineering"), ("has:reno", "license-road-closure"),
-        ("has:food", "license-haccp"), ("has:food", "license-gmp"), ("has:import", "license-dvs-meat"), ("has:import", "license-maqis"), ("has:import", "license-cosmetic"),
+        ("has:food", "license-haccp"), ("has:food", "license-gmp"), ("has:import", "license-dvs"), ("has:import", "license-maqis"), ("has:import", "license-cosmetic"),
         ("kind:factory", "guide-dosh-workplace"), ("kind:factory", "license-land-conversion")]
 WHERE = {"en": [("kl", "In Kuala Lumpur, one council covers the whole city."), ("sel", "In Selangor, the council depends on the address, and requirements differ between them. Send us the address and we’ll tell you which one applies."),
                 ("other", "Each council has its own requirements, so your list may differ. Send us the location and we’ll confirm what we can do there."), ("unsure", "Requirements differ from council to council. Tell us the areas you are considering.")],

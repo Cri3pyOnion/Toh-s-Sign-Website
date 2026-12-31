@@ -17,7 +17,7 @@ Work happens on the branch [`try/5th-design-3d`](https://github.com/Cri3pyOnion/
 
 ## What’s on the new site
 
-There are 88 pages, 44 in each language. The site opens in English; a visitor whose phone or computer is set to Chinese is taken to the Chinese page, and choosing EN or 中文 in the menu is remembered after that.
+There are 86 pages, 43 in each language. The site opens in English; a visitor whose phone or computer is set to Chinese is taken to the Chinese page, and choosing EN or 中文 in the menu is remembered after that.
 
 The pages:
 

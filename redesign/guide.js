@@ -18,10 +18,14 @@
       title.append(' ', out);
       return [{ out, own: [...g.querySelectorAll('input[type="checkbox"]')] }];
     });
+    // A page that covers several kinds of business (data-pick): the first group is for everyone, any other counts only once something in it is ticked,
+    // so a pet shop’s message does not ask about papers for importing meat.
+    const groups = [...docs.querySelectorAll('.gd-docs-group')].map((g) => [...g.querySelectorAll('input[type="checkbox"]')]);
     const update = () => {
+      const asked = 'pick' in docs.dataset ? groups.filter((own, k) => k === 0 || own.some((b) => b.checked)).flat() : boxes;
       const have = boxes.filter((b) => b.checked).map((b) => '- ' + b.closest('.gd-doc').querySelector('label').textContent.trim());
-      const missing = boxes.filter((b) => !b.checked).map((b) => '- ' + b.closest('.gd-doc').querySelector('label').textContent.trim());
-      count.textContent = docs.dataset.countText.replace('{n}', have.length).replace('{t}', boxes.length);
+      const missing = asked.filter((b) => !b.checked).map((b) => '- ' + b.closest('.gd-doc').querySelector('label').textContent.trim());
+      count.textContent = docs.dataset.countText.replace('{n}', have.length).replace('{t}', asked.length);
       tallies.forEach(({ out, own }) => { out.textContent = docs.dataset.groupText.replace('{n}', own.filter((b) => b.checked).length).replace('{t}', own.length); });
       const text = [docs.dataset.intro, ...(have.length ? ['', docs.dataset.have, ...have] : []), ...(missing.length ? ['', docs.dataset.missing, ...missing] : [])].join('\n');
       send.setAttribute('href', `${base}?text=${encodeURIComponent(text)}`);

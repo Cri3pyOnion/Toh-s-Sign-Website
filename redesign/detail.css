@@ -6,6 +6,8 @@
 .lp-rows dt { color: var(--color-ink-2); } .lp-rows dd { margin: 0; font-weight: var(--weight-medium); color: var(--color-ink); }
 .lp-main :is(p, dd, li) a { color: var(--color-field); text-underline-offset: 3px; }
 
+/* A title over one group inside a part of the page, such as “Pets” on the DVS page. */
+.lp-main section > h3 { margin-bottom: var(--space-md); color: var(--color-field); } .lp-main section > :not(h2) + h3 { margin-top: var(--space-xl); }
 .lp-main .lp-ticks + p, .lp-main .lp-ticks + .lp-ticks { margin-top: var(--space-md); } .lp-main .lp-ticks + .lp-ticks { margin-top: var(--space-sm); }
 
 /* Documents: tick what you have, then send the list. */

@@ -93,7 +93,7 @@ def prepared(pid, d, lang, t):
     d["sections"] = secs
 
 
-def block(kind, items, t, name, wa, docs_lead=None, mark=""):
+def block(kind, items, t, name, wa, docs_lead=None, mark="", pick=False):
     if kind == "p":
         return "".join(f"<p>{x}</p>" for x in items)
     if kind == "h3":
@@ -116,7 +116,7 @@ def block(kind, items, t, name, wa, docs_lead=None, mark=""):
                 k += 1
                 li += f'<li class="gd-doc"><input type="checkbox" id="doc-{k}"><label for="doc-{k}">{x}</label></li>'
             groups += '<div class="gd-docs-group">' + (f'<h3 class="gd-docs-title">{title}</h3>' if title else "") + f'<ul class="gd-doc-list">{li}</ul></div>'
-        return (f'<p>{docs_lead or t["docs_lead"]}</p><div class="lp-docs" data-docs data-intro="{escape(t["docs_intro"].format(name))}" data-have="{escape(t["have"])}" data-missing="{escape(t["missing"])}" data-count-text="{escape(t["count"])}" data-group-text="{escape(t["group"])}">{groups}'
+        return (f'<p>{docs_lead or t["docs_lead"]}</p><div class="lp-docs" data-docs{' data-pick' if pick else ''} data-intro="{escape(t["docs_intro"].format(name))}" data-have="{escape(t["have"])}" data-missing="{escape(t["missing"])}" data-count-text="{escape(t["count"])}" data-group-text="{escape(t["group"])}">{groups}'
                 f'<div class="gd-docs-foot" hidden><p class="gd-docs-count" data-docs-count></p><a class="btn btn-ink" data-docs-send href="{wa}" rel="noopener" target="_blank">{t["send"]}</a><p class="gd-docs-note">{t["docs_note"]}</p></div></div>')
     raise ValueError(kind)
 
@@ -165,7 +165,7 @@ for z, t in T.items():
             for sid, head, blocks in d["sections"]:
                 head = head or t["h"][sid]
                 key_part = ' class="is-key"' if sid in ("docs", "steps") else ""  # the two parts people come for carry the most weight
-                secs += f'        <section id="{sid}"{key_part}><h2>{head}</h2>{"".join(block(k, x, t, name, wa, d.get("docs_lead"), MARK.get(sid, "")) for k, x in blocks)}</section>\n'
+                secs += f'        <section id="{sid}"{key_part}><h2>{head}</h2>{"".join(block(k, x, t, name, wa, d.get("docs_lead"), MARK.get(sid, ""), d.get("pick")) for k, x in blocks)}</section>\n'
                 toc += f'<li><a href="#{sid}">{head}</a></li>'
             toc += f'<li><a href="#related">{t["related"]}</a></li>'
             near = [items[(i + k) % len(items)] for k in range(1, min(4, len(items)))]

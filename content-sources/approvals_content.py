@@ -231,7 +231,7 @@ APPROVALS = [
       ("For most shipments", ["SSM registration documents", "Product details and country of origin", "Invoice and packing list", "Shipping documents"]),
       ("By product", ["Plants: plant health certificate from the exporting country", "Animals and meat: veterinary health certificate", "Meat: halal certificate, where required", "Fish: fish health certificate"])])]),
     ("steps", None, [("steps", [("Check the conditions", "They depend on the product and the country it comes from."), ("Register", "You need an online account before you apply."), ("Get supporting approvals", "Some products are assessed by another department first."), ("Apply for the permit", "We submit the application and follow up."), ("Send the conditions to your supplier", "Their certificates must match the permit."), ("Inspection at entry", "MAQIS checks the documents and the goods.")])]),
-    ("know", None, [("ticks", ["A permit is valid for a limited period, so time it with your shipment.", "Some plants and animals must stay in quarantine after they arrive.", "Processed food usually goes through the Ministry of Health instead. See [[license-fosim]].", "Importing frozen meat? You usually need DVS’s approval first. See [[license-dvs-meat]]."])]),
+    ("know", None, [("ticks", ["A permit is valid for a limited period, so time it with your shipment.", "Some plants and animals must stay in quarantine after they arrive.", "Processed food usually goes through the Ministry of Health instead. See [[license-fosim]].", "Importing frozen meat or dairy products? You usually need DVS’s approval first. See [[license-dvs]]."])]),
    ]),
   zh=dict(name="MAQIS 准证",
    lead="适用于进口或出口植物、动物、肉类、鱼类和农产品。我们查明您的产品和国家适用的条件，并在装运前取得准证。",
@@ -247,7 +247,7 @@ APPROVALS = [
       ("大多数货物", ["SSM 注册文件", "产品资料及来源国", "发票及装箱单", "运输文件"]),
       ("按产品", ["植物：出口国的植物检疫证书", "动物及肉类：兽医卫生证书", "肉类：清真证书（如规定需要）", "鱼类：鱼类卫生证书"])])]),
     ("steps", None, [("steps", [("查明条件", "视产品及来源国而定。"), ("注册", "申请之前须先开设网上户口。"), ("取得相关批准", "部分产品须先由其他部门评估。"), ("申请准证", "我们提交申请并跟进。"), ("把条件发给供应商", "供应商的证书必须与准证相符。"), ("入境检查", "MAQIS 检查文件和货物。")])]),
-    ("know", None, [("ticks", ["准证有一定的有效期，请配合装运时间申请。", "部分动植物抵达后须接受隔离检疫。", "加工食品一般由卫生部负责，请参阅[[license-fosim]]。", "进口冷冻肉类？通常须先取得 DVS 批准，请参阅[[license-dvs-meat]]。"])]),
+    ("know", None, [("ticks", ["准证有一定的有效期，请配合装运时间申请。", "部分动植物抵达后须接受隔离检疫。", "加工食品一般由卫生部负责，请参阅[[license-fosim]]。", "进口冷冻肉类或乳制品？通常须先取得 DVS 批准，请参阅[[license-dvs]]。"])]),
    ])),
 ]
 
