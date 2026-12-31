@@ -74,7 +74,7 @@
 .rv-read { grid-column: 1 / -1; justify-self: start; min-height: 32px; color: var(--color-field); } .rv-read::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole card is the link */
 .rv-card:hover .rv-read .ico { transform: translateX(4px); }
 .rv-note { margin-top: var(--space-lg); font-size: var(--text-ui); color: var(--color-ink-2); }
-/* The stars and the bars fill once, and the figure settles, when the rating comes into view (home.js holds them back only when it starts below the screen). */
+/* The stars and the bars fill once, and the figure settles, when the rating comes into view on every load (main.js holds them until then). */
 @media (prefers-reduced-motion: no-preference) {
   .rv-stars-on { transition: clip-path var(--dur-enter) var(--ease-out) 200ms; } .rv-num { transition: opacity var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out); }
   .rv-bar-on { transform-origin: 0 50%; transition: transform var(--dur-enter) var(--ease-out) 300ms; } .rv.is-held .rv-bar-on { transform: scaleX(0); transition: none; }
@@ -100,7 +100,7 @@
 .home .person:nth-child(1) { --n: 0; } .home .person:nth-child(2) { --n: 1; } .home .person:nth-child(3) { --n: 2; } .home .person:nth-child(4) { --n: 3; } .home .person:nth-child(5) { --n: 4; } .home .person:nth-child(6) { --n: 5; }
 /* A card comes to the front the moment the pointer reaches it and goes back only once it has settled down again, so it never cuts under its neighbour in mid-air. */
 .home .person { z-index: 0; transform: translateY(calc(var(--k) * var(--k) * 11px)) rotate(calc(var(--k) * 4.2deg)); transition: transform var(--dur-enter) var(--ease-out) calc(var(--stagger) * var(--n)), z-index 0s linear var(--dur-long); }
-.home .people.is-held .person { transform: translateX(calc(var(--k) * var(--w) * -0.94)) translateY(90px) rotate(calc(var(--k) * 1.6deg)); } .home .people.is-held .person > p { opacity: 0; } .home .person > p { transition: opacity var(--dur-short) var(--dur-short); }
+.home .people.is-held .person { transform: translateX(calc(var(--k) * var(--w) * -0.94)) translateY(90px) rotate(calc(var(--k) * 1.6deg)); } .home .people.is-held .person > p { opacity: 0; } .home .people.is-held :is(.person, .person > p) { transition: none; } .home .person > p { transition: opacity var(--dur-short) var(--dur-short); }
 .home .person-photo { aspect-ratio: 3 / 4; border-radius: var(--radius-lg); border: 6px solid var(--c-white); background: var(--c-white); box-shadow: var(--shadow-2); transition: transform var(--dur-long) var(--ease-lift); will-change: transform; backface-visibility: hidden; }
 .home .person-photo img { border-radius: calc(var(--radius-lg) - 6px); }
 .home .person:hover { z-index: var(--z-raised); transition-delay: calc(var(--stagger) * var(--n)), 0s; } .home .person:hover .person-photo { transform: translateY(-22px) rotate(calc(var(--k) * -4.2deg)) scale(1.05); }
@@ -269,8 +269,13 @@
 
 /* Track record: four plain figures in a row, two by two on phones. In the markup the label comes before its number, as a list of terms needs; on screen the number is on top. */
 .home .record { background: var(--pale); }
-@media (prefers-reduced-motion: no-preference) { .figures.is-in dd { animation: figure-in var(--dur-slow) var(--ease-out) backwards; } .figures.is-in .figure:nth-child(2) dd { animation-delay: var(--stagger); } .figures.is-in .figure:nth-child(3) dd { animation-delay: calc(var(--stagger) * 2); } .figures.is-in .figure:nth-child(4) dd { animation-delay: calc(var(--stagger) * 3); } }
-@keyframes figure-in { from { translate: 0 -10px; opacity: 0; } }
+/* The digits roll up to their place (home.js) while an amber line is drawn under each figure. Until the script has set the digits up they are out of
+   sight, for two seconds at most, so the figure is not seen, taken away and seen again. */
+.js:not(.still) .figures:not(.is-set) dd { animation: wait 2s; }
+.fig-reels { display: inline-flex; } .fig-reel { display: block; height: 1lh; overflow: clip; overflow-clip-margin: 0.06em; -webkit-mask-image: linear-gradient(transparent, var(--c-black) 12%, var(--c-black) 88%, transparent); mask-image: linear-gradient(transparent, var(--c-black) 12%, var(--c-black) 88%, transparent); }
+.fig-strip { display: block; will-change: transform; } .fig-strip > span { display: block; height: 1lh; }
+.home .figure dt::before { content: ""; display: block; width: 3rem; height: 3px; margin-bottom: var(--space-sm); border-radius: var(--radius-pill); background: var(--c-amber); transform-origin: 0 50%; }
+.figures.is-set dt::before { transform: scaleX(0); } .figures.is-in dt::before { transform: none; transition: transform 1.4s var(--ease-out) 300ms; }
 .home .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); border: 0; }
 .home .figure { display: flex; flex-direction: column; padding: 0; border: 0; }
 .home .figure dd { order: -1; font-size: max(min(var(--text-figure), 8.4vw), 1.45rem); color: var(--color-field); } .home .figure dt { margin-top: var(--space-xs); font-size: var(--text-md); line-height: var(--lh-label); color: var(--color-ink-2); overflow-wrap: anywhere; }

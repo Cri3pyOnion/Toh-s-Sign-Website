@@ -91,26 +91,20 @@ document.querySelectorAll('.has-sub').forEach((li) => {
 }
 
 if (motionOK && 'IntersectionObserver' in window) {
-  // Something below the first screen waits in its starting place and moves once, when enough of it (share) is in view. The observer’s first
-  // report says where it is, so nothing has to be measured while the page is still being drawn. What is in view already just stays as it is.
-  const once = (el, share, wait, go) => {
-    if (!el) return;
-    let first = true;
-    const eye = new IntersectionObserver((all) => {
-      const e = all.at(-1);
-      if (first && !e.isIntersecting && e.boundingClientRect.top > (e.rootBounds ? e.rootBounds.height : window.innerHeight)) wait();
-      else if (e.isIntersecting) { if (!first) go(); eye.disconnect(); }
-      else if (first) eye.disconnect();
-      first = false;
-    }, { threshold: share });
-    eye.observe(el);
+  // Each of these waits in its starting place and moves once, when enough of it (share) is in view. That goes for what is on the screen already as well,
+  // so every load and every refresh plays it, wherever on the page it happens. The class is set before the page is first painted.
+  const held = (el, share, part = el) => {
+    if (!el || document.documentElement.classList.contains('still')) return;
+    el.classList.add('is-held');
+    const go = () => { eye.disconnect(); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-held'))); }; // painted once in its starting place first
+    const eye = new IntersectionObserver((all) => { if (all.at(-1).isIntersecting) go(); }, { threshold: share });
+    eye.observe(part);
+    window.addEventListener('beforeprint', () => el.classList.remove('is-held'), { once: true });
   };
-  const held = (el, share) => once(el, share, () => el.classList.add('is-held'), () => el.classList.remove('is-held'));
   held(document.querySelector('.hand .people'), 0.35); // the team cards are held together, then dealt out
   held(document.querySelector('.cr-envelope'), 0.6); // the letter rises out of its envelope (About)
-  // The record: each number rises into place. The real figure is always what is shown, never a number on its way there.
-  const record = document.querySelector('.figures');
-  once(record, 0, () => {}, () => record.classList.add('is-in'));
+  held(document.querySelector('.rv'), 0.9, document.querySelector('.rv-stars')); // the rating’s stars fill
+  document.documentElement.classList.add('is-set'); // the starting places are taken, so they may be seen (base.css)
 }
 
 // ---------- The round WhatsApp button ----------

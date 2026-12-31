@@ -8,7 +8,7 @@
 :lang(zh) main h1 { word-break: keep-all; overflow-wrap: break-word; }
 @media (prefers-reduced-motion: no-preference) {
   /* main.js holds the letter inside until the envelope is in view, then it rises once. */
-  .cr-envelope i { transition: translate var(--dur-enter) var(--ease-out); } .cr-envelope.is-held i { translate: 0 26%; }
+  .cr-envelope i { transition: translate var(--dur-enter) var(--ease-out); } .cr-envelope.is-held i { translate: 0 26%; transition: none; }
 }
 
 /* ---------- About ---------- */

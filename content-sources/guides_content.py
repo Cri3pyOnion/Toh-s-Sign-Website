@@ -116,7 +116,7 @@ zh=dict(
 # ------------------------------------------------------------------ 2. MIDA machinery exemption (SPM)
 dict(slug="certificate-of-origin", agency="MITI",
 en=dict(
-  nav="Certificate of Origin (MITI)",
+  nav="Certificate of Origin (COO)",
   title="Certificate of Origin, Prepared With You",
   lead="A preferential Certificate of Origin lets your overseas buyer pay less import duty under a free trade agreement. MITI issues it online. We help you register, prepare the Cost Analysis and apply.",
   btn="WhatsApp us your product and export market",
@@ -163,7 +163,7 @@ en=dict(
   ],
 ),
 zh=dict(
-  nav="原产地证明（MITI）",
+  nav="原产地证明（COO）",
   title="原产地证明，和您一起准备",
   lead="优惠原产地证明让您的海外买家在自由贸易协定下少付进口税。由 MITI 在网上签发。我们协助您注册、准备成本分析（Cost Analysis）并提出申请。",
   btn="WhatsApp 告诉我们您的产品和出口市场",

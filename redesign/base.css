@@ -22,3 +22,8 @@ button, input, select, textarea { font: inherit; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation: none !important; transition-property: color, background-color, border-color, opacity !important; transition-duration: var(--dur-micro) !important; transition-delay: 0s !important; }
 }
+/* What moves when it comes into view stays out of sight until main.js has put it in its starting place, for two seconds at most, so a refresh never
+   shows it finished first and moving afterwards. */
+@keyframes wait { from { opacity: 0; } to { opacity: 0; } }
+.js:not(.still, .is-set) :is(.hand .people, .cr-envelope i, .rv-num, .rv-stars-on, .rv-bar-on) { animation: wait 2s; }
+@media print { *, ::before, ::after { transition: none !important; } } /* paper gets the finished state */

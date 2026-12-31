@@ -161,17 +161,37 @@
   }
 }
 
-// ---------- Google reviews: the stars fill once, when the rating comes into view ----------
+// ---------- The record: the digits of each figure roll up to their place the first time the figures are on screen, on every load ----------
+// The real figure stays in the page for screen readers all the while, and is put back as plain text when its digits have stopped.
 {
-  const rv = document.querySelector('.rv');
-  if (rv && !document.documentElement.classList.contains('still') && 'IntersectionObserver' in window) {
-    let first = true;
-    const eye = new IntersectionObserver(([e]) => {
-      if (first && !e.isIntersecting && e.boundingClientRect.top > 0) rv.classList.add('is-held'); // it starts below the screen: wait there
-      else if (e.isIntersecting) { rv.classList.remove('is-held'); eye.disconnect(); }
-      else if (first) eye.disconnect(); // already passed: leave it as it is
-      first = false;
-    }, { threshold: 0.5 });
-    eye.observe(rv);
+  const record = document.querySelector('.figures');
+  if (record && !document.documentElement.classList.contains('still') && 'IntersectionObserver' in window && record.animate) {
+    const span = (name, text) => { const s = document.createElement('span'); s.className = name; s.textContent = text; return s; };
+    const figures = [...record.querySelectorAll('dd')].map((dd) => {
+      const text = dd.textContent, reels = span('fig-reels', '');
+      reels.setAttribute('aria-hidden', 'true');
+      let place = 0;
+      [...text].forEach((c) => {
+        if (c < '0' || c > '9') { reels.append(span('fig-mark', c)); return; }
+        const reel = span('fig-reel', ''), strip = span('fig-strip', ''), last = Number(c) + 10 * (1 + Math.min(place, 2)); // the further right, the more turns
+        for (let n = 0; n <= last; n += 1) strip.append(span('', String(n % 10)));
+        reel.append(strip); reels.append(reel); place += 1;
+      });
+      dd.replaceChildren(span('visually-hidden', text), reels);
+      return { dd, text, strips: [...reels.querySelectorAll('.fig-strip')] };
+    });
+    record.classList.add('is-set');
+    const roll = () => {
+      record.classList.add('is-in');
+      figures.forEach(({ dd, text, strips }, i) => {
+        const runs = strips.map((strip, k) => strip.animate(
+          { transform: ['translateY(0)', `translateY(${-100 * (strip.children.length - 1) / strip.children.length}%)`] },
+          { duration: 1900 + k * 110, delay: 200 + i * 140, easing: 'cubic-bezier(0.4, 0.1, 0.15, 1)', fill: 'both' }));
+        Promise.all(runs.map((r) => r.finished)).then(() => { dd.textContent = text; }, () => { dd.textContent = text; });
+      });
+    };
+    const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { eye.disconnect(); roll(); } }, { threshold: 0.4 });
+    eye.observe(record);
+    window.addEventListener('beforeprint', () => { eye.disconnect(); record.classList.add('is-in'); figures.forEach(({ dd, text }) => { dd.textContent = text; }); }, { once: true });
   }
 }

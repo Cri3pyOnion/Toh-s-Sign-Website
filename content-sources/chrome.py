@@ -7,8 +7,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from directory import SEARCH, directory, labels
 OUT = Path(sys.argv[1])
 # Versions of the shared files, set here on every page. Raise the number whenever one of them changes.
-VERSIONS = {"tokens.css": 13, "base.css": 9, "styles.css": 66, "home.css": 40, "pages.css": 16, "contact.css": 7, "check.css": 13, "detail.css": 10, "calm.css": 16,
-            "head.js": 7, "main.js": 46, "home.js": 22, "cert.js": 9, "guide.js": 12, "check.js": 9, "contact.js": 9}
+VERSIONS = {"tokens.css": 13, "base.css": 10, "styles.css": 66, "home.css": 41, "pages.css": 17, "contact.css": 7, "check.css": 13, "detail.css": 10, "calm.css": 16,
+            "head.js": 7, "main.js": 47, "home.js": 23, "cert.js": 9, "guide.js": 12, "check.js": 9, "contact.js": 9}
 ARROW = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 DOWN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5 10 12.5 15 7.5"/></svg>'
 NOTHING = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271%27 height=%271%27/%3E"  # an empty picture, for screens that show none

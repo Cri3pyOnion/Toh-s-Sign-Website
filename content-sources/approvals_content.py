@@ -147,7 +147,7 @@ APPROVALS = [
 
  # ------------------------------------------------------------------ WRT
  dict(id="license-wrt", art="l-trade",
-  en=dict(name="WRT approval for foreign owners",
+  en=dict(name="WRT approval",
    lead="For foreign-owned companies that want to sell in Malaysia, from wholesale and retail to e-commerce. We check that your activity is open to foreign owners, then prepare the application to KPDN.",
    wa="Hi Toh’s Sign, I’d like help with WRT approval. Our business activity and shareholding are: ",
    docs_lead="The list depends on your activity. We confirm yours in the free consultation.",
@@ -163,7 +163,7 @@ APPROVALS = [
     ("steps", None, [("steps", [("Check the activity", "Some trades are not open to foreign owners, so this comes first."), ("Set up the company", "It must be registered in Malaysia, with enough capital for its activity."), ("Prepare the documents", "We put the business plan and the supporting documents together."), ("Submit to KPDN", "We submit the application and follow up."), ("Decision", "KPDN decides, and may add conditions."), ("Council and product licenses", "These are separate, and we can handle them together.")])]),
     ("know", None, [("ticks", ["KPDN sets a minimum capital that depends on the type of business.", "Some types of business have extra rules on who may hold the shares.", "The guideline changes from time to time, so check with us before you set your capital."])]),
    ]),
-  zh=dict(name="WRT 批准（外资贸易）",
+  zh=dict(name="WRT 批准",
    lead="适用于要在马来西亚销售的外资公司，涵盖批发、零售和电子商务。我们先确认您的业务是否开放给外资，再准备向 KPDN 提出申请。",
    wa="您好 Toh’s Sign，我想咨询 WRT 批准。我们的业务和股权结构是：",
    docs_lead="清单视业务而定。我们会在免费咨询时确认。",
@@ -217,7 +217,7 @@ APPROVALS = [
 
  # ------------------------------------------------------------------ MAQIS
  dict(id="license-maqis", art="l-maqis",
-  en=dict(name="MAQIS permit (plants, animals and fish)",
+  en=dict(name="MAQIS permit",
    lead="For importing or exporting plants, animals, meat, fish and farm produce. We check the conditions for your product and country, and get the permit before it ships.",
    wa="Hi Toh’s Sign, I’d like help with a MAQIS permit. My product and country are: ",
    docs_lead="The list depends on the product and the country. We confirm yours in the free consultation.",
@@ -233,7 +233,7 @@ APPROVALS = [
     ("steps", None, [("steps", [("Check the conditions", "They depend on the product and the country it comes from."), ("Register", "You need an online account before you apply."), ("Get supporting approvals", "Some products are assessed by another department first."), ("Apply for the permit", "We submit the application and follow up."), ("Send the conditions to your supplier", "Their certificates must match the permit."), ("Inspection at entry", "MAQIS checks the documents and the goods.")])]),
     ("know", None, [("ticks", ["A permit is valid for a limited period, so time it with your shipment.", "Some plants and animals must stay in quarantine after they arrive.", "Processed food usually goes through the Ministry of Health instead. See [[license-fosim]].", "Importing frozen meat? You usually need DVS’s approval first. See [[license-dvs-meat]]."])]),
    ]),
-  zh=dict(name="MAQIS 动植物检疫准证",
+  zh=dict(name="MAQIS 准证",
    lead="适用于进口或出口植物、动物、肉类、鱼类和农产品。我们查明您的产品和国家适用的条件，并在装运前取得准证。",
    wa="您好 Toh’s Sign，我想咨询 MAQIS 准证。我的产品和国家是：",
    docs_lead="清单取决于产品和国家。我们会在免费咨询时确认。",

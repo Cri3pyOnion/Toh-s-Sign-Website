@@ -78,7 +78,7 @@ PAGES = [
 
  # ------------------------------------------------------------------ Food, drink and entertainment
  dict(id="license-liquor", art="l-bottle",
-  en=dict(name="Liquor license",
+  en=dict(name="RMK or liquor license",
    lead="For restaurants, bars and shops that sell alcohol. We prepare the application, collect every department’s support letter and follow up until the license is issued.",
    wa="Hi Toh’s Sign, I’d like help with a liquor license. My outlet is at: ",
    sections=[
@@ -103,7 +103,7 @@ PAGES = [
       "Selling alcohol without a license is an offence.",
       "The government license fee, any deposit and the public notice are paid separately from our service."])]),
    ]),
-  zh=dict(name="酒类执照",
+  zh=dict(name="RMK 或酒类执照",
    lead="适用于售卖酒类的餐厅、酒吧和商店。我们准备申请文件，取得各部门的支持信，并跟进至执照发出。",
    wa="您好 Toh’s Sign，我想申请酒类执照。我的店址是：",
    sections=[
@@ -409,37 +409,39 @@ PAGES = [
     ("know", None, [("ticks", ["程序视州属而定。", "土地上的建筑工程须另外申请批准，请参阅[[service-engineering]]。"])]),
    ])),
 
- # ------------------------------------------------------------------ Animals: DVS (Animal Welfare Act 2015, and the department's licensing portal)
+ # ------------------------------------------------------------------ DVS: pets (Animal Welfare Act 2015), frozen meat (own page) and dairy products (import approval, MAQIS permit, health certificate)
  dict(id="license-dvs", art="l-pet",
-  en=dict(name="DVS license (animals and pets)",
-   lead="For pet shops, pet boarding, stables and animal shelters. The Department of Veterinary Services (DVS) licenses these activities to protect the animals. We prepare your application and follow it through.",
-   wa="Hi Toh’s Sign, I’d like help with a DVS license. My activity and premises address are: ",
-   docs_lead="The list depends on the activity and the animals you keep. We confirm yours in the free consultation.",
+  en=dict(name="DVS license (pets, frozen meat and dairy products)",
+   lead="For pet shops, pet boarding and animal shelters, and for importers of frozen meat and dairy products. The Department of Veterinary Services (DVS) looks after all of them. We prepare your application and follow it through.",
+   wa="Hi Toh’s Sign, I’d like help with a DVS license. My activity or product, and my premises address, are: ",
+   docs_lead="The list depends on your activity or product. We confirm yours in the free consultation.",
    sections=[
-    ("glance", None, [("p", ["A business that sells, boards or shelters animals usually needs a license from DVS under the Animal Welfare Act 2015. It is separate from the license your council issues for the premises."]),
-      ("rows", [("Issued by", "The Department of Veterinary Services (DVS)"), ("Applied for", "Online, in DVS’s own system"), ("Also needed", "A [[service-business]] from your local council"), ("Transferable", "No. The license is issued to the applicant")])]),
-    ("who", None, [("ticks", ["Pet shops that sell live animals kept in cages", "Paid boarding or care for pets, such as a pet hotel", "Stables, and premises that offer horse riding", "Shelters and other places that keep stray, rescued or surrendered animals"])]),
-    ("handle", None, [("ticks", ["Checking whether your activity needs the license", "Preparing the floor plan, photos and cage measurements", "Filling in the application with you and submitting it", "Answering questions from DVS", "Reminding you before the license is due for renewal"])]),
+    ("glance", None, [("p", ["A business that sells, boards or shelters animals usually needs a license from DVS under the Animal Welfare Act 2015. It is separate from the license your council issues for the premises.", "Frozen meat and dairy products come under DVS too. DVS approves the import first, then MAQIS issues the permit for the goods."]),
+      ("rows", [("Issued by", "The Department of Veterinary Services (DVS)"), ("Pets", "A license for the premises where the animals are kept. It can’t be transferred to someone else"), ("Frozen meat", "DVS approval, then an import permit. See [[license-dvs-meat]]"), ("Dairy products", "DVS approval, then an import permit"), ("Also needed", "A [[service-business]] from your local council")])]),
+    ("who", None, [("ticks", ["Pet shops that sell live animals kept in cages", "Paid boarding or care for pets, such as a pet hotel", "Stables, and premises that offer horse riding", "Shelters and other places that keep stray, rescued or surrendered animals", "Importers of frozen meat, such as beef, lamb, chicken or pork", "Importers of dairy products, such as milk, cheese and butter"])]),
+    ("handle", None, [("ticks", ["Checking whether your activity or product needs the license", "For pets: preparing the floor plan, photos and cage measurements", "For frozen meat and dairy: checking that your overseas supplier is registered with DVS", "For frozen meat and dairy: applying for the MAQIS permit once DVS approves", "Filling in the application with you and submitting it", "Answering questions from DVS", "Reminding you before the license is due for renewal"])]),
     ("docs", None, [("docs", [("About you and your business", ["Copy of the applicant’s IC", "SSM registration documents", "Your council business license, if you have it"]),
       ("About the premises", ["Floor plan", "Photos of the premises, inside and outside, and of the neighbouring units", "Photos of the cages, with their measurements"]),
-      ("About the animals", ["The types of animals, and how many of each", "How you feed them, clean the cages and check their health", "The name of the veterinarian you refer to"])])]),
-    ("steps", None, [("steps", [("Free consultation", "Tell us what you do with the animals, and where."), ("Prepare the documents", "We put together the plan, the photos and the details of the animals."), ("Register and apply", "You need an account in DVS’s online system. We complete the application with you."), ("DVS visit", "An officer arranges a visit to the premises, and may ask for more documents."), ("Payment and license", "Once it is approved, the official fee is paid and the license is issued.")])]),
-    ("know", None, [("ticks", ["The license has to be displayed at the premises.", "DVS officers may visit from time to time to check that the conditions are being followed.", "Apply for renewal well before the license expires.", "Importing animals needs its own permit. See [[license-maqis]].", "Making, importing or selling pet food needs a different DVS license. Ask us which one applies.", "Importing frozen meat is a different approval too. See [[license-dvs-meat]]."])]),
+      ("For pets", ["The types of animals, and how many of each", "How you feed them, clean the cages and check their health", "The name of the veterinarian you refer to"]),
+      ("For frozen meat and dairy products", ["The type of product, the quantity and the country it comes from", "The name of the overseas producer or processing plant", "Veterinary health certificate from the exporting country", "Photos of your cold storage"])])]),
+    ("steps", None, [("steps", [("Free consultation", "Tell us about your animals or your product, and where your premises are."), ("Prepare the documents", "We put together the company papers, the plan, the photos and the details of the animals or the product."), ("Register and apply", "You need an account in DVS’s online system. We complete the application with you."), ("DVS check", "DVS reviews the application. For pets, an officer arranges a visit to the premises."), ("Payment and license", "Once it is approved, the official fee is paid and the license is issued.")])]),
+    ("know", None, [("ticks", ["For pets, the license has to be displayed at the premises.", "DVS officers may visit from time to time to check that the conditions are being followed.", "Apply for renewal well before the license expires.", "Importing animals needs its own permit. See [[license-maqis]].", "Making, importing or selling pet food needs a different DVS license. Ask us which one applies.", "Don’t ship frozen meat or dairy products before the import permit is issued.", "The rules for dairy depend on the product and the country, so check with us before you order."])]),
    ]),
-  zh=dict(name="DVS 执照（动物与宠物）",
-   lead="适用于宠物店、宠物寄宿、马房和动物收容所。兽医服务局（DVS）为保障动物福利，对这些活动发出执照。我们为您准备申请并全程跟进。",
-   wa="您好 Toh’s Sign，我想申请 DVS 执照。我的业务和场所地址是：",
-   docs_lead="清单取决于业务性质和饲养的动物。我们会在免费咨询时确认。",
+  zh=dict(name="DVS 执照（宠物、冷冻肉类与乳制品）",
+   lead="适用于宠物店、宠物寄宿和动物收容所，以及冷冻肉类和乳制品的进口商。这些都由兽医服务局（DVS）负责。我们为您准备申请并全程跟进。",
+   wa="您好 Toh’s Sign，我想申请 DVS 执照。我的业务或产品，以及场所地址是：",
+   docs_lead="清单取决于您的业务或产品。我们会在免费咨询时确认。",
    sections=[
-    ("glance", None, [("p", ["售卖、寄养或收容动物的业务，通常须根据《2015年动物福利法令》向 DVS 申请执照。这与市政局发出的场所执照是分开的。"]),
-      ("rows", [("审批机构", "兽医服务局（DVS）"), ("申请方式", "在 DVS 的网上系统申请"), ("还需要", "所属市政局的[[service-business]]"), ("可否转让", "不可以，执照只发给申请人")])]),
-    ("who", None, [("ticks", ["售卖笼养活体动物的宠物店", "收费的宠物寄宿或照顾，例如宠物酒店", "马房，以及提供骑马服务的场所", "收容流浪、获救或弃养动物的收容所及其他场所"])]),
-    ("handle", None, [("ticks", ["确认您的业务是否需要此执照", "准备平面图、照片和笼子尺寸", "和您一起填写并提交申请", "回应 DVS 的提问", "执照到期前提醒您续期"])]),
+    ("glance", None, [("p", ["售卖、寄养或收容动物的业务，通常须根据《2015年动物福利法令》向 DVS 申请执照。这与市政局发出的场所执照是分开的。", "冷冻肉类和乳制品也由 DVS 负责：先由 DVS 批准进口，再由 MAQIS 为货物发出准证。"]),
+      ("rows", [("审批机构", "兽医服务局（DVS）"), ("宠物", "为饲养动物的场所申请执照，执照不可转让"), ("冷冻肉类", "先取得 DVS 批准，再申请进口准证，请参阅[[license-dvs-meat]]"), ("乳制品", "先取得 DVS 批准，再申请进口准证"), ("还需要", "所属市政局的[[service-business]]")])]),
+    ("who", None, [("ticks", ["售卖笼养活体动物的宠物店", "收费的宠物寄宿或照顾，例如宠物酒店", "马房，以及提供骑马服务的场所", "收容流浪、获救或弃养动物的收容所及其他场所", "冷冻肉类进口商，例如牛肉、羊肉、鸡肉或猪肉", "乳制品进口商，例如牛奶、奶酪和牛油"])]),
+    ("handle", None, [("ticks", ["确认您的业务或产品是否需要此执照", "宠物：准备平面图、照片和笼子尺寸", "冷冻肉类和乳制品：确认海外供应商是否已在 DVS 注册", "冷冻肉类和乳制品：DVS 批准后，申请 MAQIS 准证", "和您一起填写并提交申请", "回应 DVS 的提问", "执照到期前提醒您续期"])]),
     ("docs", None, [("docs", [("您与企业的资料", ["申请人身份证副本", "SSM 注册文件", "市政局营业执照（如有）"]),
       ("场所资料", ["平面图", "场所内外及相邻单位的照片", "笼子的照片及尺寸"]),
-      ("动物资料", ["动物的种类及各类数量", "喂食、清洁笼子和检查健康的方式", "您所咨询的兽医姓名"])])]),
-    ("steps", None, [("steps", [("免费咨询", "告诉我们您的业务涉及哪些动物，以及场所地点。"), ("准备文件", "我们整理平面图、照片和动物资料。"), ("注册并申请", "您需要在 DVS 的网上系统开设账户，我们和您一起完成申请。"), ("DVS 到访", "官员会安排到场检查，也可能要求补交文件。"), ("付款与领取执照", "获批并缴付官方费用后，即可领取执照。")])]),
-    ("know", None, [("ticks", ["执照须在场所内展示。", "DVS 官员可能不时到场，检查是否遵守执照条件。", "请在执照到期之前尽早申请续期。", "进口动物需要另外的准证，请参阅[[license-maqis]]。", "制造、进口或售卖宠物食品需要另一种 DVS 执照，请向我们查询适用哪一种。", "进口冷冻肉类也是另一项批准，请参阅[[license-dvs-meat]]。"])]),
+      ("宠物", ["动物的种类及各类数量", "喂食、清洁笼子和检查健康的方式", "您所咨询的兽医姓名"]),
+      ("冷冻肉类和乳制品", ["产品种类、数量和来源国", "海外生产商或加工厂的名称", "出口国发出的兽医卫生证书", "冷藏设施的照片"])])]),
+    ("steps", None, [("steps", [("免费咨询", "告诉我们您饲养的动物或产品，以及场所地点。"), ("准备文件", "我们整理公司文件、平面图、照片，以及动物或产品的资料。"), ("注册并申请", "您需要在 DVS 的网上系统开设账户，我们和您一起完成申请。"), ("DVS 审核", "DVS 审核申请。宠物类申请，官员会安排到场检查。"), ("付款与领取执照", "获批并缴付官方费用后，即可领取执照。")])]),
+    ("know", None, [("ticks", ["宠物类执照须在场所内展示。", "DVS 官员可能不时到场，检查是否遵守执照条件。", "请在执照到期之前尽早申请续期。", "进口动物需要另外的准证，请参阅[[license-maqis]]。", "制造、进口或售卖宠物食品需要另一种 DVS 执照，请向我们查询适用哪一种。", "冷冻肉类和乳制品在进口准证发出之前，请勿装运。", "乳制品的规定视产品和来源国而定，订货之前请先向我们查询。"])]),
    ])),
 
  # ------------------------------------------------------------------ Frozen meat: DVS import approval, then a MAQIS permit for each shipment
@@ -515,8 +517,8 @@ PAGES = [
     ("handle", None, [("rows", [
       ("Foreign ownership", "[[license-wrt]]"),
       ("Ministries and investment", "MITI, MIDA, MOF, MOTAC"), ("Health and food", "Ministry of Health, NPRA, food handling certificate"), ("Certifications", "[[license-halal]], [[license-haccp]], [[license-gmp]], [[license-mesti]]"),
-      ("Import, export and customs", "[[license-import-export]], [[license-maqis]], LMW, RMK, HS code, duty-free"), ("Environment and safety", "DOE, DOSH, fire extinguisher, pest control"),
-      ("Industry boards", "MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST"), ("Utilities and construction", "TNB, Air Selangor, CIDB"), ("Others", "Home Ministry printing license, signboard wording (DBP)")])]),
+      ("Import, export and customs", "[[guide-certificate-of-origin]], [[license-import-export]], [[license-maqis]], LMW, RMK, HS code, duty-free"), ("Environment and safety", "DOE, DOSH, fire extinguisher, pest control"),
+      ("Industry boards", "MPOB, MTIB, LGM (rubber), MDA, SIRIM, ST"), ("Utilities and construction", "TNB, Air Selangor, CIDB")])]),
     ("who", None, [("ticks", ["You import or export products and need permits or HS code classification", "You manufacture food, cosmetics, medical devices or electrical products", "You’re applying for government tenders or investment incentives"])]),
     ("we", "What we do for you", [("ticks", ["Identify which agencies apply", "Prepare the applications and documentation", "Submit and follow up", "Keep track of renewals"])]),
     ("know", None, [("ticks", ["One product can involve several agencies. Find out all of them before you launch or import.", "Some certifications depend on your premises and process, not only on paperwork.", "Start early if a buyer or tender has a deadline."])]),
@@ -527,8 +529,8 @@ PAGES = [
    sections=[
     ("handle", None, [("rows", [
       ("外资企业", "[[license-wrt]]"), ("部门与投资", "MITI、MIDA、MOF、MOTAC"), ("卫生与食品", "卫生部、NPRA、食品处理证书"), ("认证", "[[license-halal]]、[[license-haccp]]、[[license-gmp]]、[[license-mesti]]"),
-      ("进出口与关税", "[[license-import-export]]、[[license-maqis]]、LMW、RMK、HS 编码、免税"), ("环境与安全", "DOE、DOSH、灭火器、虫害防治"), ("行业局", "MPOB、MTIB、LGM（橡胶）、MDA、SIRIM、ST"),
-      ("公用事业与建筑", "TNB、Air Selangor、CIDB"), ("其他", "内政部印刷执照、招牌文字审核（DBP）")])]),
+      ("进出口与关税", "[[guide-certificate-of-origin]]、[[license-import-export]]、[[license-maqis]]、LMW、RMK、HS 编码、免税"), ("环境与安全", "DOE、DOSH、灭火器、虫害防治"), ("行业局", "MPOB、MTIB、LGM（橡胶）、MDA、SIRIM、ST"),
+      ("公用事业与建筑", "TNB、Air Selangor、CIDB")])]),
     ("who", None, [("ticks", ["您进口或出口产品，需要准证或 HS 编码分类", "您生产食品、化妆品、医疗器材或电器产品", "您要申请政府招标或投资奖励"])]),
     ("we", "我们为您做什么", [("ticks", ["确定涉及哪些部门", "准备申请和文件", "提交并跟进", "跟踪更新日期"])]),
     ("know", None, [("ticks", ["一种产品可能涉及多个部门。在推出或进口之前，先弄清楚所有相关部门。", "有些认证取决于您的场所和流程，不只是文件。", "如果买家或招标有截止日期，请尽早开始。"])]),
@@ -584,7 +586,7 @@ EXTRA = {
 # Short names for the menu, the directory and page titles of the industry pages (the full wording stays in guides_content.py).
 GUIDE_NAMES = {
  "mida-manufacturing-licence": ("MIDA Manufacturing Licence and ICA10 exemption", "MIDA 制造执照与 ICA10 豁免信"),
- "certificate-of-origin": ("Certificate of Origin (MITI)", "原产地证明（MITI）"),
+ "certificate-of-origin": ("Certificate of Origin (COO)", "原产地证明（COO）"),
  "dosh-workplace": ("DOSH workplace notification (MyKKP)", "DOSH 职场责任与 MyKKP 通报"),
  "dosh-cf-pressure-plant": ("DOSH certificate: boilers and pressure vessels", "DOSH 合格证书：锅炉与压力容器"),
  "dosh-cf-lifting": ("DOSH certificate: lifts and cranes", "DOSH 合格证书：电梯与起重机"),
