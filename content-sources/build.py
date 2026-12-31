@@ -188,7 +188,7 @@ PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 21s7-6
 
 
 def talk(z, head):
-    """The chat asks one question at a time and writes the WhatsApp message (contact.js). Beside it, every direct way to reach the office. On the homepage and the contact page."""
+    """The chat asks one question at a time and writes the WhatsApp message (contact.js). Beside it, every direct way to reach the office. On the contact page."""
     k, c = CONTACT[z], CHROME[z]
     topics = [t for _k, t, _i in directory(z)] + [k["unsure"]]
     turns = ""
@@ -254,9 +254,14 @@ def home(z):
 <section class="team" id="team" aria-labelledby="team-title"><div class="w"><div class="dh"><h2 id="team-title">{h["team_h"]}</h2>{flips(c)}</div>{portraits([(f, n, r) for (f, n), r in zip(TEAM, h["roles"])])}
 <div class="team-end"><p>{h["team_p"]}</p><p class="acts"><a class="btn out big" href="about{z}.html">{h["team_a"]}</a><a class="lk" href="about{z}.html#careers">{h["team_b"]} {ARROW}</a></p></div></div></section>
 
-<section class="con" id="contact" aria-labelledby="con-title"><div class="w talk">{talk(z, f'<h2 id="con-title">{h["con_h"]}</h2>')}</div></section>
+<section class="con" id="contact" aria-labelledby="con-title"><div class="w"><h2 id="con-title">{h["con_h"]}</h2><p class="con-p">{h["con_p"]}</p>
+<div class="touch"><a class="touch-wa" href="{wa(c["wa_text"])}" rel="noopener" target="_blank"><span>WhatsApp</span><b>016-439 7178</b>{ARROW}</a>
+<a href="tel:+60391082871"><span>{c["call"]}</span><b>03-9108 2871</b>{ARROW}</a>
+<a href="mailto:info@tohssign.my"><span>{c["email"]}</span><b>info@tohssign.my</b>{ARROW}</a>
+<div><h3>{CONTACT[z]["office"]}</h3><address lang="en">{ADDRESS}</address></div>
+<div><h3>{c["hours_h"]}</h3>{hours(c)}</div></div></div></section>
 </main>'''
-    page(z, "index", h["title"], h["desc"], main, css="home", js=("shapes", "home", "contact"), body="home", whole_title=True)
+    page(z, "index", h["title"], h["desc"], main, css="home", js=("shapes", "home"), body="home", whole_title=True)
 
 
 # ---------- License pages ----------

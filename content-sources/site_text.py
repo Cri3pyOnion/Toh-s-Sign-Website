@@ -55,7 +55,7 @@ HOME = {
         rev_h="Google reviews", rev_all="See all reviews on Google", rev_out="out of 5", rev_count="426 reviews on Google", rev_asof="As of 31 December 2026. Short summaries in our words.", rev_tag="Summary", rev_read="Read the full review", rev_by=" by {n} on Google", stars="5 out of 5 stars",
         said_h="What the reviews mention most", said=[("Business license applications", 35), ("Professional team", 31), ("Clear explanations", 26), ("Smooth process", 23), ("License renewal", 22), ("Responsive staff", 17)], said_n="{n} mentions",
         team_h="About Toh’s Sign", team_p="Founded in 1997 by CK Toh, Toh’s Sign draws on decades of experience to resolve licensing problems quickly, so businesses keep operating smoothly.", team_a="More about the company", team_b="Join our team", roles=["Founder · CEO and HR", "General Manager", "Account Manager", "Admin Consultant", "Admin Operations Manager", "Liaison Manager"],
-        con_h="Contact us"),
+        con_h="Contact us", con_p="Your first consultation is free of charge."),
     "-zh": dict(title="Toh’s Sign：吉隆坡商业执照咨询公司，始于 1997 年", desc="为马来西亚企业全程办理营业、招牌与娱乐执照，以及 MIDA、DOSH 和 DOE 的审批。首次咨询免费。",
         big="执照之道", gold="尽在掌握 · 一站式咨询", lead="我们为吉隆坡与雪兰莪的企业全程办理执照，从资格评估、文件准备，到提交申请、获批与续期。", btn="立即咨询", trusted="客户信赖",
         city="吉隆坡夜景：吉隆坡塔、双峰塔、默迪卡 118 与敦拉萨国际贸易中心大楼，以浅蓝色细线勾勒",
@@ -69,7 +69,7 @@ HOME = {
         rev_h="Google 评价", rev_all="到 Google 查看全部评价", rev_out="满分 5 分", rev_count="Google 上的 426 则评价", rev_asof="截至 2026 年 12 月 31 日。摘要由我们整理。", rev_tag="摘要", rev_read="阅读完整评价", rev_by="：{n} 在 Google 上的评价", stars="5 星（满分 5 星）",
         said_h="评价中最常提到", said=[("营业执照申请", 35), ("专业团队", 31), ("讲解清楚", 26), ("流程顺利", 23), ("执照更新", 22), ("回复迅速", 17)], said_n="{n} 次",
         team_h="关于 Toh’s Sign", team_p="Toh’s Sign 由 CK Toh 于 1997 年创办，凭借数十年的经验，高效解决各类执照申请难题，确保企业运营顺畅。", team_a="了解更多公司资料", team_b="加入我们的团队", roles=["创办人 · 总裁兼人力资源", "总经理", "客户经理", "行政顾问", "行政运营经理", "联络经理"],
-        con_h="联系我们"),
+        con_h="联系我们", con_p="首次咨询免费。"),
 }
 TEAM = [("ck-toh", "CK Toh"), ("may-lee", "May Lee"), ("chloe", "Chloe"), ("pecky", "Pecky"), ("mahe-v", "Mahe.V"), ("azir", "Azir")]
 
