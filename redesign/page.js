@@ -63,5 +63,5 @@
   if (!still) document.querySelectorAll('.run ul').forEach((u) => [...u.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; u.append(c); }));
 
   // ---------- Parts further down rise in as they are reached ----------
-  if (!still) document.querySelectorAll('.body>section, .ab-say p, .ab-facts dl div, .cos, .roles li, .apply, .ct-ways .w>*, .ct-more .w>*, .cta .w').forEach((e) => { if (e.getBoundingClientRect().top < innerHeight * 0.95) return; e.classList.add('rise'); seen(e, () => e.classList.add('in'), 0.05); });
+  if (!still) document.querySelectorAll('.body>section, .ab-say p, .ab-facts dl div, .cos, .roles li, .apply, .ct-ways .w>*, .prep .w>*, .cta .w').forEach((e) => { if (e.getBoundingClientRect().top < innerHeight * 0.95) return; e.classList.add('rise'); seen(e, () => e.classList.add('in'), 0.05); });
 }

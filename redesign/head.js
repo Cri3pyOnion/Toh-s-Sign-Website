@@ -5,15 +5,14 @@ document.documentElement.classList.replace('no-js', 'js');
   var t = new Date(Date.now() + 288e5), day = t.getUTCDay(), mins = t.getUTCHours() * 60 + t.getUTCMinutes();
   if (day < 1 || day > 5 || mins < 510 || mins >= 1080) document.documentElement.classList.add('is-after-hours');
 })();
-// Contact chat and license check, for a visitor whose answers are kept in this tab: what those answers change stays out of sight (page.css) until
-// contact.js or check.js has put them back, so the page is not first drawn without them and then moved. If that script never comes, it shows all the same.
+// License check, for a visitor whose answers are kept in this tab: what those answers change stays out of sight (page.css) until
+// check.js has put them back, so the page is not first drawn without them and then moved. If that script never comes, it shows all the same.
 (function () {
-  var root = document.documentElement, page = /\/(contact|check)(-zh)?(\.html)?$/.exec(location.pathname), waiting = false;
+  var root = document.documentElement, page = /\/check(-zh)?(\.html)?$/.test(location.pathname), waiting = false;
   if (!page) return;
   try {
-    var was = JSON.parse(sessionStorage.getItem(page[1] === 'contact' ? 'contact-chat' : 'license-check')), step = history.state;
-    waiting = page[1] === 'contact' ? was.picks.some(function (i) { return i >= 0; })
-      : was.changing || (step && step.at !== undefined ? step.at : was.done ? 1 : was.at) > 0; // on the first question nothing moves
+    var was = JSON.parse(sessionStorage.getItem('license-check')), step = history.state;
+    waiting = was.changing || (step && step.at !== undefined ? step.at : was.done ? 1 : was.at) > 0; // on the first question nothing moves
   } catch (e) { /* nothing kept, or storage is off */ }
   if (!waiting) return;
   var reveal = function () { root.classList.remove('is-restoring'); };

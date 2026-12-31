@@ -184,26 +184,17 @@ def flips(c):
     return f'<div class="flip" hidden>{hold(c)}<button type="button" data-to="-1" aria-label="{c["prev"]}">{chev("M10 3L5 8l5 5")}</button><button type="button" data-to="1" aria-label="{c["next"]}">{chev("M6 3l5 5-5 5")}</button><p class="vh" role="status"></p></div>'
 
 
-PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21zM9.500 9.500h5M12 7v5"/></svg>'
 
 
-def talk(z, head):
-    """The chat asks one question at a time and writes the WhatsApp message (contact.js). Beside it, every direct way to reach the office. On the contact page."""
-    k, c = CONTACT[z], CHROME[z]
-    topics = [t for _k, t, _i in directory(z)] + [k["unsure"]]
-    turns = ""
-    for i, (name, q, opts) in enumerate(k["q"]):
-        pills = "".join(f'<label class="ct-pill"><input type="radio" name="{name}" value="{o}"><span>{o}</span></label>' for o in (opts or topics))
-        turns += f'<div class="turn" role="radiogroup"{" hidden" if i else ""} aria-labelledby="q{i}"><p class="turn-q" id="q{i}">{q}</p><div class="ct-set">{pills}<button class="turn-edit" type="button">{k["change"]}</button></div></div>\n'
-    return f'''<div class="ct-chat">{head}<p class="lead">{k["lead"]}</p><noscript><p class="lead">{k["nojs"]}</p></noscript>
-<form class="chat">
-{turns}<div class="turn" hidden><label class="turn-q" for="ct-more">{k["more"]}</label><textarea id="ct-more" name="more" rows="2" maxlength="400" placeholder="{k["more_ph"]}"></textarea></div>
-<div class="composer"><div><small>{k["yours"]}</small><p class="ct-preview" data-parts="{"|".join(k["parts"])}">{k["parts"][0]}</p></div><a class="btn gold big ct-go" href="{WA}" rel="noopener" target="_blank">{k["open_wa"]}</a></div>
-<p class="ct-said vh" role="status"></p></form></div>
-<div class="ct-side"><div class="ct-card ct-now" data-open="{k["open"]}" data-closed="{k["closed"]}"><p class="ct-line"><i></i><b class="ct-state">{c["hours_h"]}</b> <span class="ct-clock"><span class="ct-time">00:00</span> <span>{k["my"]}</span></span></p><p class="ct-after">{k["after"]}</p>{hours(c)}</div>
-<div class="ct-card ct-wa"><a class="ct-way" href="{wa(c["wa_text"])}" rel="noopener" target="_blank"><span>WhatsApp</span><b>016-439 7178</b>{ARROW}</a><div class="ct-qr"><img src="assets/images/qr-whatsapp.svg" width="116" height="116" alt=""><p>{k["qr"]}</p></div></div>
-<a class="ct-card ct-way" href="tel:+60391082871"><span>{c["call"]}</span><b>03-9108 2871</b>{ARROW}</a>
-<a class="ct-card ct-way" href="mailto:info@tohssign.my"><span>{c["email"]}</span><b>info@tohssign.my</b>{ARROW}</a></div>'''
+PIN3 = '<svg viewBox="0 0 60 78"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE8A3"/><stop offset=".45" stop-color="#F2CA63"/><stop offset="1" stop-color="#B98320"/></linearGradient></defs><path fill="url(#pg)" d="M30 2C14.500 2 3 13.500 3 28.500 3 47 24 66 30 76c6-10 27-29 27-47.500C57 13.500 45.500 2 30 2z"/><path fill="#00022E" d="M20 20h20v20H20z" transform="rotate(45 30 30)"/></svg>'
+
+
+def reach(z):
+    """WhatsApp, call and email, on the homepage and the contact page."""
+    c = CHROME[z]
+    return f'''<a class="touch-wa" href="{wa(c["wa_text"])}" rel="noopener" target="_blank"><span>WhatsApp</span><b>016-439 7178</b>{ARROW}</a>
+<a href="tel:+60391082871"><span>{c["call"]}</span><b>03-9108 2871</b>{ARROW}</a>
+<a href="mailto:info@tohssign.my"><span>{c["email"]}</span><b>info@tohssign.my</b>{ARROW}</a>'''
 
 
 # ---------- Homepage ----------
@@ -255,9 +246,7 @@ def home(z):
 <div class="team-end"><p>{h["team_p"]}</p><p class="acts"><a class="btn out big" href="about{z}.html">{h["team_a"]}</a><a class="lk" href="about{z}.html#careers">{h["team_b"]} {ARROW}</a></p></div></div></section>
 
 <section class="con" id="contact" aria-labelledby="con-title"><div class="w"><h2 id="con-title">{h["con_h"]}</h2><p class="con-p">{h["con_p"]}</p>
-<div class="touch"><a class="touch-wa" href="{wa(c["wa_text"])}" rel="noopener" target="_blank"><span>WhatsApp</span><b>016-439 7178</b>{ARROW}</a>
-<a href="tel:+60391082871"><span>{c["call"]}</span><b>03-9108 2871</b>{ARROW}</a>
-<a href="mailto:info@tohssign.my"><span>{c["email"]}</span><b>info@tohssign.my</b>{ARROW}</a>
+<div class="touch">{reach(z)}
 <div><h3>{CONTACT[z]["office"]}</h3><address lang="en">{ADDRESS}</address></div>
 <div><h3>{c["hours_h"]}</h3>{hours(c)}</div></div></div></section>
 </main>'''
@@ -386,11 +375,26 @@ def about(z):
 
 
 def contact(z):
+    """A short form writes the WhatsApp message, and the 3D phone beside it shows it being written (contact.js). Then the direct ways, the map and what to have ready."""
     k, c = CONTACT[z], CHROME[z]
+    topics = [t for _k, t, _i in directory(z)] + [k["unsure"]]
+    fields = "".join(f'<label class="f-{name}"><span>{q}</span><select name="{name}"><option value="">{k["choose"]}</option>{"".join(f"<option>{o}</option>" for o in (opts or topics))}</select></label>\n' for (name, _q, opts), q in zip(k["q"], k["fields"]))
+    now = f'data-open="{k["open"]}" data-closed="{k["closed"]}"'
     main = f'''<main id="main">
-<section class="top ct-top" aria-labelledby="title"><div class="w talk">{talk(z, f'<h1 id="title">{k["h1"]}</h1>')}</div>{hold(c)}</section>
-<section class="ct-more"><div class="w"><div class="sheet"><h2>{k["ready_h"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in k["ready"])}</ul><p>{k["ready_p"]}</p><p class="lists">{"".join(f'<a href="{f}{z}.html#docs">{t}</a>' for f, t in k["lists"])}</p></div>
-<div class="ct-card ct-office"><span class="ri">{PIN}</span><h2>{k["office"]}</h2><address lang="en">{ADDRESS}</address>{ext(MAPS, k["maps"], "btn gold big")}</div>
+<section class="top ct-top" aria-labelledby="title"><div class="w ask-w"><div><h1 id="title">{k["h1"]}</h1><p class="lead">{k["lead"]}</p><noscript><p class="lead">{k["nojs"]}</p></noscript>
+<form class="ask">
+{fields}<label class="f-more"><span>{k["more"]}</span><textarea name="more" rows="2" maxlength="400" placeholder="{k["more_ph"]}"></textarea></label>
+<div class="ask-go"><a class="btn gold big ct-go" href="{WA}" rel="noopener" target="_blank">{WA_ICON}<span>{k["open_wa"]}</span></a><p class="ct-qr"><img src="assets/images/qr-whatsapp.svg" width="64" height="64" alt=""><span>{k["qr"]}</span></p></div>
+<p class="ct-said vh" role="status"></p></form></div>
+<div class="fone" role="group" aria-label="{k["yours"]}"><div class="fone-in">{"<i></i>" * 12}<div class="screen ct-now" {now}><p class="fone-top"><span class="ct-time">00:00</span><span class="ct-my">{k["my"]}</span></p>
+<p class="fone-who"><img src="assets/images/mark-informatic.png" width="36" height="36" alt=""><b>Toh’s Sign</b><small class="ct-line"><i></i><span class="ct-state">{c["hours_h"]}</span></small></p>
+<div class="talks"><p class="in">{k["q"][0][1]}</p><p class="out ct-preview" data-parts="{"|".join(k["parts"])}">{k["parts"][0]}</p><p class="in late">{k["after"]}</p></div>
+<i class="shine" aria-hidden="true"><b></b></i></div></div></div></div>{hold(c)}</section>
+<section class="ct-ways"><div class="w touch three">{reach(z)}</div></section>
+<section class="spot" aria-labelledby="office"><div class="plan" aria-hidden="true"><div class="plan-in"><img src="assets/images/map.svg" width="1600" height="900" alt="" loading="lazy"><b class="mrt">{k["mrt"]}</b><i class="pin">{PIN3}</i></div></div>
+<div class="w"><div class="spot-card ct-now" {now}><h2 id="office">{k["office"]}</h2><address lang="en">{ADDRESS}</address><p class="ct-line"><i></i><b class="ct-state">{c["hours_h"]}</b><span class="ct-clock"><span class="ct-time">00:00</span> {k["my"]}</span></p>{hours(c)}{ext(MAPS, k["maps"], "btn gold big")}</div>
+<p class="osm">{ext("https://www.openstreetmap.org/copyright", "© OpenStreetMap")}</p></div></section>
+<section class="prep"><div class="w"><div><h2>{k["ready_h"]}</h2><p>{k["ready_p"]}</p><p class="lists">{"".join(f'<a href="{f}{z}.html#docs">{t}</a>' for f, t in k["lists"])}</p></div><ul>{"".join(f"<li>{x}</li>" for x in k["ready"])}</ul>
 <div class="ct-check"><h2>{k["check_p"]}</h2><a class="btn out big" href="check{z}.html">{k["check"]}</a></div></div></section>
 </main>'''
     page(z, "contact", k["title"], k["desc"], main, js=("page", "contact"))
